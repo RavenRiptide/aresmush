@@ -1,4 +1,5 @@
 require "plugin_test_loader"
+require_relative "../../pf2e/specs/support/auto_builder"
 
 module AresMUSH
   module Pf2emagic
@@ -69,6 +70,60 @@ module AresMUSH
         result = Pf2emagic.prepare_spell('Force Barrage', Character[@char.id], 'Cleric', '1')
 
         expect(result).to eq t('pf2emagic.cant_prepare_trad', :cc => 'Cleric')
+      end
+
+      describe "several spells in one command" do
+        before(:each) { Roles.add_role(@char, 'approved') }
+
+        def run(line, command = PF2PrepareSpellCmd)
+          client = Pf2e::AutoBuilder::CaptureClient.new
+          command.new(client, Command.new(line), Character[@char.id]).on_command
+          client
+        end
+
+        def prepared
+          PF2Magic[@magic.id].spells_prepared.dig('Cleric', '1')
+        end
+
+        # No spell in the list has a comma in its name yet, so this one stands in for one.
+        it "should split at commas, keeping a spell whose name has commas together" do
+          spells = Global.read_config('pf2e_spells').merge('Hop, Skip, Jump' => {})
+          allow(Global).to receive(:read_config).and_call_original
+          allow(Global).to receive(:read_config).with('pf2e_spells').and_return(spells)
+
+          expect(Pf2emagic.spell_names_in('fear, Hop, Skip, Jump,heal')).to eq [ 'fear', 'Hop, Skip, Jump', 'heal' ]
+          expect(Pf2emagic.spell_names_in('hop, skip')).to eq [ 'hop', 'skip' ]
+          expect(Pf2emagic.spell_names_in('Fear')).to eq [ 'Fear' ]
+          expect(Pf2emagic.spell_names_in(nil)).to eq []
+        end
+
+        it "should prepare each one at the rank" do
+          client = run('prepare cleric/1=fear, bless')
+
+          expect(client.failures).to be_empty
+          expect(client.successes.size).to eq 2
+          expect(prepared).to eq [ 'Bless', 'Fear' ]
+        end
+
+        it "should prepare the ones that fit, and name the spell each failure is about" do
+          client = run('prepare cleric/1=fear, bless, heal')
+
+          expect(prepared).to eq [ 'Bless', 'Fear' ]
+          expect(client.failures).to eq [ t('pf2emagic.spell_prepare_one_failed', :name => 'heal',
+                                            :error => t('pf2emagic.no_available_slots')) ]
+        end
+
+        it "should give one spell's failure as it was" do
+          expect(run('prepare cleric/1=force barrage').failures).to eq [ t('pf2emagic.cant_prepare_trad', :cc => 'Cleric') ]
+        end
+
+        it "should unprepare each one" do
+          run('prepare cleric/1=fear, bless')
+          client = run('unprepare cleric/1=fear, bless', PF2UnprepareSpellCmd)
+
+          expect(client.failures).to be_empty
+          expect(prepared).to eq []
+        end
       end
 
       # "Your deity grants you additional spells", which a Cleric prepares as if they were on the

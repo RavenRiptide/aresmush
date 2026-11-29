@@ -206,7 +206,21 @@ module AresMUSH
             picked = found.state
           end
 
-          Ok.new(:state => picked)
+          check_filled(char, picked)
+        end
+
+        # Every ability the familiar can have today, chosen in one command: a second prepare/familiar finds the
+        # pick locked and can't add to it, so a short list would leave the rest empty until the next rest. Last,
+        # so a list with a mistake in it says what the mistake is first. A rest drops a list a higher count
+        # has left short, for the master to choose again.
+        def self.check_filled(char, picked)
+          budget = budget(char)
+          return Ok.new(:state => picked) if picked.size >= budget
+
+          example = (picked.map { |one| Familiar.abilities_text([ one ]) } + [ '<ability>' ] * (budget - picked.size)).join(', ')
+
+          Err.new(:familiar_daily_too_few, 'pf2e.familiar_daily_too_few', 'count' => budget, 'picked' => picked.size,
+                  'example' => example)
         end
 
         # An entry as the catalogue spells it, still carrying what was typed for its choice.

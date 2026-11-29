@@ -123,6 +123,7 @@ en:
     spell_prepare_ok: "You prepare %{name} as a %{as} at rank %{level}."
     spell_prepare_as_signature_ok: "You prepare %{name} as a signature spell at rank %{level}."
     spell_unprepare_ok: "You unprepare %{name} from your %{as} spell list."
+    spell_prepare_one_failed: "%{name}: %{error}"
     no_spellbook: "No spellbook exists for %{item}."
     spellbook_no_args: "You must specify a class and, optionally, a spell rank. Possible options are: %{options}"
     spellbook_invalid_level: "Invalid spell ranks. Please choose a spell rank between 0 and 10."

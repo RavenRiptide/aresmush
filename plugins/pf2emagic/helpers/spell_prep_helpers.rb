@@ -177,6 +177,31 @@ module AresMUSH
       return nil
     end
 
+    # The spells named in one prepare or unprepare, "fireball, haste, hop, skip, jump": split at commas, with
+    # the pieces of a spell whose name has commas in it ("Hop, Skip, Jump") joined again. Only a run that
+    # spells such a name exactly is joined, since "Skip" on its own may match another spell in part. No spell
+    # in pf2e_spells has a comma today, but the mechanics data does ("Hop, Skip, Jump"), so an import may add one.
+    def self.spell_names_in(text)
+      pieces = text.to_s.split(',').map(&:strip).reject(&:empty?)
+      with_commas = (Global.read_config('pf2e_spells') || {}).keys.select { |name| name.include?(',') }
+      longest = with_commas.map { |name| name.count(',') + 1 }.max || 1
+
+      names = []
+      at = 0
+
+      while at < pieces.size
+        size = [ longest, pieces.size - at ].min.downto(2).find do |run|
+          joined = pieces[at, run].join(', ')
+          with_commas.any? { |name| name.casecmp?(joined) }
+        end || 1
+
+        names << pieces[at, size].join(', ')
+        at += size
+      end
+
+      names
+    end
+
     def self.spellbook_check(obj, castclass, level, spell)
 
       # Some classes may have their repertoire automatically written in a spellbook.

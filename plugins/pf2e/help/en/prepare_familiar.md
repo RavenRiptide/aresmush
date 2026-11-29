@@ -17,10 +17,11 @@ For more information about familiars and pets, see `help familiars`.
 
 ## Commands
 
-`prepare/familiar`: Shows the abilities your familiar has and the ones it can have.
-`prepare/familiar <ability>, <ability>`: Chooses your familiar's abilities for the day, such as `prepare/familiar Darkvision, Skilled (Arcana), Resistance (fire, cold)`. Put a choice in parentheses, and separate the abilities with commas.
+`prepare/familiar`: Shows the abilities your familiar has, the ones it can have, and how many it can have today.
+`prepare/familiar <ability>, <ability>`: Chooses all your familiar's abilities for the day in one command, such as `prepare/familiar Darkvision, Skilled (Arcana), Resistance (fire, cold)`. Separate the abilities with commas, and put a choice in parentheses.
 `unprepare/familiar`: Takes back the abilities you chose since your last rest.
-%t **Note:** Your choice is locked until your next rest. After the rest, your familiar keeps the same abilities until you choose others, as long as it can still have them.
+%t **Note:** Choose as many abilities as your familiar can have. A second `prepare/familiar` doesn't add to the first. To change your choice before your next rest, use `unprepare/familiar` and then choose all the abilities again.
+%t **Note:** After a rest, your familiar keeps the same abilities until you choose others, as long as it can still have them. If it can have more than you chose, such as after you gain a level, the rest clears them, and you choose all of them again.
 %t **Note:** Your familiar can't choose abilities until staff approve it. A pet from the Pet feat keeps its two approved abilities and doesn't choose any.
 %t **Note:** A specific familiar uses some of your familiar's abilities each day, so you choose only the rest.
 %t **Note:** Spell Battery gives you one more spell slot, 3 ranks lower than your highest-rank slot. Cantrip Connection gives a prepared caster one more cantrip slot. A prepared caster fills them with `prepare` as usual. Like your other spell slots, they count from your next rest.

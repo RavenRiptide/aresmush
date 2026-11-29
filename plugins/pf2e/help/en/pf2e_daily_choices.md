@@ -19,6 +19,7 @@ Some feats and class features have you make a choice during your daily preparati
 
 ## Daily choice types
 
+`prepare/familiar <ability>, <ability>`: **Familiar.** Chooses all your familiar's abilities for the day in one command. For more information about familiar abilities, see `help prepare/familiar`.
 `prepare/longevity <skill>`: **Ancestral Longevity.** Picks the skill you're trained in until your next rest.
 `prepare/studies <skill>`: **Flexible Studies.** Picks the skill you're trained in until your next rest.
 `prepare/swordpractice <weapon>`: **Egalrin Weapon Familiarity.** Picks the sword you practice with. It stays in force until you pick another.

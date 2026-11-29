@@ -32,6 +32,10 @@ module AresMUSH
       end
 
       before(:each) do
+        # A list must name every ability the familiar can have (familiar_daily_specs checks that); these
+        # examples name only the abilities they are about.
+        allow(Familiar::Daily).to receive(:check_filled) { |_char, picked| Ok.new(:state => picked) }
+
         bootstrapper = AresMUSH::Bootstrapper.new
         bootstrapper.config_reader.load_game_config
         bootstrapper.db.load_config

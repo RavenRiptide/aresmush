@@ -21,6 +21,10 @@ module AresMUSH
         @abilities = Pf2e::ABILITIES.map { |name| Pf2eAbilities.create(:character => @char, :name => name, :base_val => 14) }
         witch(6)
         approve('Familiar')
+
+        # A list must name every ability the familiar can have; "how many" checks that. Elsewhere a short list
+        # keeps each example to the abilities it is about.
+        allow(Familiar::Daily).to receive(:check_filled) { |_char, picked| Ok.new(:state => picked) }
       end
 
       after(:each) do
@@ -82,6 +86,8 @@ module AresMUSH
       end
 
       describe "how many" do
+        before(:each) { allow(Familiar::Daily).to receive(:check_filled).and_call_original }
+
         it "should take as many as the count allows, master abilities included" do
           found = answers('Darkvision, Flier, Tough, Lifelink')
 
@@ -103,6 +109,39 @@ module AresMUSH
           expect(Familiar::Daily.budget(char)).to eq 1
           expect(answers('Tough').ok?).to be true
           expect(answers('Tough, Scent').code).to eq :familiar_daily_count
+        end
+
+        it "should refuse fewer, showing the command with a place for each one left" do
+          found = answers('Fast Movement (land), Scent')
+
+          expect(found.code).to eq :familiar_daily_too_few
+          expect(found.args).to include('count' => 4, 'picked' => 2,
+                                        'example' => 'Fast Movement (land), Scent, <ability>, <ability>')
+        end
+
+        it "should say what is wrong with a short list before that it is short" do
+          expect(answers('Darkvision (owl)').code).to eq :familiar_daily_no_choice
+          expect(answers('Construct').code).to eq :familiar_daily_prereq
+        end
+
+        it "should drop at a rest a list that a higher count has left short" do
+          DailyChoices.pick!(char, 'familiar', 'Darkvision, Flier, Tough, Lifelink')
+          allow(Familiar::Daily).to receive(:budget).and_return(5)
+
+          dropped = DailyChoices.rested!(char)
+
+          expect(dropped.map { |one| one['switch'] }).to eq [ 'familiar' ]
+          expect(Familiar::Daily.today(char)).to eq []
+        end
+
+        it "should refuse a short list from prepare/familiar, and choose nothing" do
+          Roles.add_role(@char, 'approved')
+          client = AutoBuilder::CaptureClient.new
+
+          PF2PrepareDailyCmd.new(client, Command.new('prepare/familiar Fast Movement (land)'), char).on_command
+
+          expect(client.failures.first).to include 'Choose all 4 in one command'
+          expect(Familiar::Daily.today(char)).to eq []
         end
       end
 
