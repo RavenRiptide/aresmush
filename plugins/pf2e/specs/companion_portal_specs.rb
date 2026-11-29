@@ -129,6 +129,12 @@ module AresMUSH
           expect(view.to_s).not_to include('%x')
         end
 
+        it "should name the master in a mount's notes" do
+          notes = Companion::ProfileView.notes(@char, 'Ash', stats.merge('mount' => true))
+
+          expect(notes).to include("Ash is a mount: #{@char.name} or an ally can ride it.")
+        end
+
         it "should list what it wears" do
           wear_barding!
 

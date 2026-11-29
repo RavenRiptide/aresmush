@@ -82,7 +82,7 @@ module AresMUSH
 
           lines = [ t('pf2e.profile_companion_note_command', :name => name, :char => char.name) ]
           lines << t('pf2e.profile_companion_note_independent', :name => name, :char => char.name) if independent
-          lines << t('pf2e.profile_companion_note_mount', :name => name) if stats['mount']
+          lines << t('pf2e.profile_companion_note_mount', :name => name, :char => char.name) if stats['mount']
           lines << t('pf2e.profile_companion_note_items', :name => name)
           lines.join(' ')
         end
