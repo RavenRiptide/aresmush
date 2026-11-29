@@ -124,6 +124,35 @@ module AresMUSH
         expect(Pf2egear.display_shield_hp(reinforced(1))).to eq '64%xn / 64'
       end
 
+      it "should turn a broken shield's Hit Points red on a game screen" do
+        @shield.update(:damage => 32)
+
+        expect(Pf2egear.display_shield_hp(reinforced(1))).to eq '%xr32%xn / 64'
+      end
+
+      # A browser shows the game's colour codes as they are, so the portal gets plain text and a flag.
+      describe "on the portal's Inventory tab" do
+        def portal_shield
+          InventoryView.of(Character[@char.id])[:shields].first
+        end
+
+        it "should show the Hit Points without colour codes" do
+          reinforced(1)
+
+          expect(portal_shield).to include(hp: '64 / 64', broken: false)
+        end
+
+        it "should mark a shield broken at half its Hit Points" do
+          @shield.update(:damage => 31)
+          reinforced(1)
+          expect(portal_shield).to include(hp: '33 / 64', broken: false)
+
+          @shield.update(:damage => 32)
+          reinforced(1)
+          expect(portal_shield).to include(hp: '32 / 64', broken: true)
+        end
+      end
+
       describe "etching one" do
         def etch(text)
           PF2EtchReinforcingCmd.new(@client, Command.new(text), Character[@char.id]).on_command

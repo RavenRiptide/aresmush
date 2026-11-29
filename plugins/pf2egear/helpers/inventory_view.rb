@@ -10,7 +10,7 @@ module AresMUSH
           bulk: bulk(char),
           weapons: Inventory.held(char, 'weapons').map { |item| worn(char, item, 'weapons', Pf2eCombat.get_weapon_prof(char, item.name)) },
           armor: Inventory.held(char, 'armor').map { |item| worn(char, item, 'armor', Pf2eCombat.get_armor_prof(char, item.name)) },
-          shields: listed(char.shields).map { |item| worn(char, item, 'shields', nil).merge(hp: Pf2egear.display_shield_hp(item)) },
+          shields: listed(char.shields).map { |item| shield(char, item) },
           worn: own(listed(char.magic_items)).map { |item| magic_item(char, item) },
           gear: own(listed(char.gear)).map { |item| counted(item) },
           companion_worn: companion_worn(char),
@@ -69,6 +69,13 @@ module AresMUSH
         { item: named(item), bulk: bulk_word(item), rank: rank, equipped: !!item.equipped, invested: invested(item),
           runes: Pf2egear.rune_summary(item, category),
           reservoir: held ? t('pf2e.reservoir_contains_mark', :spell => held['spell'], :rank => held['rank']) : nil }
+      end
+
+      # A shield, with its Hit Points as plain text: a browser shows the game's colour codes as they are.
+      def self.shield(char, item)
+        hp = Pf2egear.shield_hp(item)
+
+        worn(char, item, 'shields', nil).merge(hp: "#{hp[:current]} / #{hp[:max]}", broken: hp[:broken])
       end
 
       def self.magic_item(char, item)

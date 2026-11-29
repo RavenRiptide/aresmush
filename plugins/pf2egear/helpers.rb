@@ -63,13 +63,18 @@ module AresMUSH
       char.save
     end
 
-    def self.display_shield_hp(item)
-      hp = ShieldRunes.max_hp(item)
-      dmg = item.damage
-      cur_hp = hp - dmg
-      broken = (cur_hp <= hp / 2) ? "%xr" : ""
+    # A shield's Hit Points as plain data: `{ current:, max:, broken: }`.
+    def self.shield_hp(item)
+      max = ShieldRunes.max_hp(item)
 
-      "#{broken}#{cur_hp}%xn / #{hp}"
+      { current: max - item.damage.to_i, max: max, broken: Pf2e::ShieldBlock.broken?(item) }
+    end
+
+    # The same, for a game screen: the current Hit Points turn red once the shield is broken.
+    def self.display_shield_hp(item)
+      hp = shield_hp(item)
+
+      "#{hp[:broken] ? '%xr' : ''}#{hp[:current]}%xn / #{hp[:max]}"
     end
 
     def self.items_in_inventory(list)
