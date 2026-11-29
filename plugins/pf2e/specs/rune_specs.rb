@@ -107,8 +107,8 @@ module AresMUSH
       after(:each) { @skills.each(&:delete) }
 
       def armor(runes, equipped: true)
-        info = Global.read_config('pf2e_armor', 'Leather') || raise('no Leather armour')
-        item = Pf2egear.create_item(@char, 'armor', 'Leather', 1, info)
+        info = Global.read_config('pf2e_armor', 'Leather Armor') || raise('no Leather Armor')
+        item = Pf2egear.create_item(@char, 'armor', 'Leather Armor', 1, info)
         item.update(:equipped => equipped,
                     :runes => { 'fundamental' => { 'potency' => 1 }, 'property' => { 'list' => runes } })
         @items << item

@@ -48,11 +48,30 @@ module AresMUSH
         { id: one.number, name: one.label, initiative: one.minion? ? nil : one.init.to_i, minion: one.minion?, creature: one.creature?,
           lines: lines(encounter, one),
           conditions: holder ? Pf2e.condition_labels(holder, false) : [],
+          condition_items: holder ? condition_items(holder) : [],
           effects: holder ? ActiveEffects.on(holder).map { |effect| "#{effect.name} (#{plain(ActiveEffects.remaining(effect))})" } : [],
           cover: (encounter.cover || {})[number], concealment: (encounter.concealment || {})[number],
+          concealment_item: concealment_item((encounter.concealment || {})[number]),
           hp: hit_points_seen(holder, viewer, gm), hero_points: hero_points_seen(encounter, holder, viewer, gm),
           turn: holder ? turn(encounter, holder) : nil,
           shapes: gm && one.creature? && holder ? Shapes.shown(holder) : nil }.compact
+      end
+
+      # Their conditions as names the page can open cards for: `{ name, kind, label }`, the label as the Conditions
+      # column shows it. Dead is no condition, so it has no kind and shows as plain text.
+      def self.condition_items(holder)
+        return [ { name: Pf2e::DEAD, label: Pf2e::DEAD } ] if Pf2e.dead?(holder)
+
+        Pf2e.held_conditions(holder).sort.map do |name, held|
+          { name: name, kind: 'condition', label: Pf2e.condition_label(name, held) }
+        end
+      end
+
+      # How hidden they are ("concealed", "hidden", "undetected"), as a condition's name, or nil.
+      def self.concealment_item(concealment)
+        return nil if concealment.to_s.empty?
+
+        { name: Pf2e.canonical_condition(concealment), kind: 'condition', label: concealment }
       end
 
       # What is said beneath a combatant's name: whose familiar or companion it is, who rides whom, and the prey a

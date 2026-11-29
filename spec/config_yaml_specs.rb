@@ -103,7 +103,7 @@ module AresMUSH
     # a level and became a field of the spell above it.
     SPELL_FIELDS = %w{
       base_level traits actions effect range duration tradition heighten
-      target area bloodline mystery trigger requirements
+      target area bloodline mystery trigger requirements defense
     }.freeze
 
     REQUIRED_SPELL_FIELDS = %w{base_level traits actions effect}.freeze

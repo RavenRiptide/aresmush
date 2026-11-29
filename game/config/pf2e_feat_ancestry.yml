@@ -1678,6 +1678,7 @@ pf2e_feats:
       level: 9
     actions: 1
   Egalrin Feather Fan:
+    frequency: "once per day"
     feat_type:
       - Ancestry
     assoc_ancestry:

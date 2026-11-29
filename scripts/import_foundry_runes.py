@@ -411,6 +411,15 @@ def price_of(price):
                if coin in COINS)
 
 
+def allowed(document):
+    """Whether the game may carry a pack item. Emblem of Ea has no Unique items, the artifacts among them, so a
+    rune Foundry marks unique or artifact is left out and a re-import can't bring one back."""
+    traits = (document.get('system') or {}).get('traits') or {}
+    marks = {str(one).lower() for one in (traits.get('value') or [])}
+
+    return traits.get('rarity') != 'unique' and not marks & {'unique', 'artifact'}
+
+
 def pack_runes(checkout):
     """Every rune item in their equipment pack, by its joined name: what it is etched onto, its book,
     level, price, rarity, and traits."""
@@ -426,7 +435,7 @@ def pack_runes(checkout):
             held = document['system']
             usage = (held.get('usage') or {}).get('value') or ''
 
-            if not usage.startswith('etched-onto-'):
+            if not usage.startswith('etched-onto-') or not allowed(document):
                 continue
 
             traits = held.get('traits') or {}

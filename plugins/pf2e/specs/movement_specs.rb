@@ -361,7 +361,7 @@ module AresMUSH
         end
 
         it "should show a speed prereq as the Speed it asks for" do
-          expect(Pf2e.format_feat('Marsh Runner', @feats['Marsh Runner'])).to include('Speed:%xn a swim Speed')
+          expect(Pf2e.format_feat('Marsh Runner', @feats['Marsh Runner'])).to include('Prerequisites:%xn a swim Speed')
         end
 
         it "should offer War Conditioning's climb or swim as a choice" do

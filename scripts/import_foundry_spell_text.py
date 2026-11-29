@@ -43,6 +43,11 @@ def resolve_check(match):
     return f"{kind} check (DC {dc})" if dc else f"{kind} check"
 
 
+def trim(text):
+    """`text` without the line breaks and spaces around it. Only whole `%r` tokens go: `str.strip('%r ')`
+    would strip the letter r too, taking the last letter off "once per hour"."""
+    return re.sub(r'\A(?:%r|\s)+|(?:%r|\s)+\Z', '', text)
+
 def to_markup(raw):
     """Foundry's description HTML in the markup the game's templates speak."""
     text = raw or ''
@@ -71,7 +76,7 @@ def to_markup(raw):
     text = tighten_degrees(text)
     text = open_sentences(text)
 
-    return text.strip('%r ').strip()
+    return trim(text)
 
 
 DEGREES = r'\*\*(?:Critical Success|Success|Failure|Critical Failure)\*\*'
@@ -97,7 +102,7 @@ def split_trigger(effect):
     if not match:
         return None, effect
 
-    return match.group(1).strip(), effect[match.end():].strip('%r ').strip()
+    return match.group(1).strip(), trim(effect[match.end():])
 
 
 HEIGHTENED = re.compile(r'(%r)*\s*(\*\*Heightened.*)$', re.S)
@@ -116,7 +121,7 @@ def split_heighten(effect):
     # One rank to a line, the way the catalogue's existing heighten fields read.
     tail = re.sub(r'%r%r(?=\*\*[^*]+:\*\*)', '%r', tail)
 
-    return effect[:match.start()].strip('%r ').strip(), tail.strip('%r ').strip()
+    return trim(effect[:match.start()]), trim(tail)
 
 
 def load_foundry(path):
@@ -208,4 +213,5 @@ def main():
             rewrite(path, name, trigger, effect, heighten)
 
 
-main()
+if __name__ == '__main__':
+    main()

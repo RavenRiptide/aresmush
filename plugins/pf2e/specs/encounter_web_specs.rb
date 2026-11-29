@@ -73,6 +73,42 @@ module AresMUSH
         end
       end
 
+      describe "conditions" do
+        it "should give each condition as a name that opens its card, with the label the column shows" do
+          Pf2e.set_condition(hero, 'Frightened', 2)
+          Pf2e.set_condition(hero, 'Grabbed')
+
+          row = of(shown(Character[@gm.id], true), @hero.name)
+
+          expect(row[:condition_items]).to include(
+            { name: 'Frightened', kind: 'condition', label: 'Frightened 2' },
+            { name: 'Grabbed', kind: 'condition', label: 'Grabbed' },
+            { name: 'Off-Guard', kind: 'condition', label: 'Off-Guard (Grabbed)' }
+          )
+          expect(row[:condition_items].map { |one| one[:label] }).to eq row[:conditions]
+        end
+
+        it "should give Dead as plain text, with no card" do
+          hero.update(:pf2_is_dead => true)
+
+          expect(of(shown(Character[@gm.id], true), @hero.name)[:condition_items]).to eq [ { name: 'Dead', label: 'Dead' } ]
+        end
+
+        it "should give how hidden someone is as the condition's name" do
+          number = of(shown(Character[@gm.id], true), @hero.name)[:id].to_s
+          encounter.update(:concealment => { number => 'hidden' })
+
+          row = of(shown(Character[@gm.id], true), @hero.name)
+
+          expect(row[:concealment_item]).to eq(name: 'Hidden', kind: 'condition', label: 'hidden')
+          expect(row[:concealment]).to eq 'hidden'
+        end
+
+        it "should give nothing for someone who can be seen" do
+          expect(of(shown(Character[@gm.id], true), @hero.name)).not_to have_key(:concealment_item)
+        end
+      end
+
       describe "Hero Points" do
         it "should be shown to the GM for each character, and for no creature" do
           rows = shown(Character[@gm.id], true)

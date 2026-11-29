@@ -992,79 +992,22 @@ module AresMUSH
         traits = "%x229Traits:%xn None"
       end
 
-      # Prerequisites needs its own level of formatting.
+      prereq = details['prereq'].is_a?(Hash) ? details['prereq'] : {}
+      level = "%x229Level:%xn #{prereq['level'] || 1}"
 
-      prereq_list = []
-
-      if details['prereq'].is_a?(Hash)
-        details['prereq'].each_pair do |k,v|
-          key_display = k.capitalize
-
-          # Set by keys whose plural is not the label plus an "s".
-          skip_plural = false
-
-          if k == 'orfeat'
-            key_display = 'One of the following feat'
-          elsif k == 'orskill'
-            key_display = 'One of the following skill'
-          elsif k == 'oralign'
-            key_display = 'One of the following alignment'
-          elsif k == 'ordeity'
-            key_display = Array(v).length > 1 ? 'One of the following deities' : 'One of the following deity'
-            skip_plural = true
-          elsif k == 'innate_tradition'
-            key_display = 'Innate spell tradition'
-          elsif k == 'caster'
-            key_display = 'Ability to cast'
-          elsif k == 'recall_skill'
-            key_display = 'Skill requirement'
-            v = "#{v} in a skill with the Recall Knowledge action"
-          elsif k == 'speed'
-            v = Array(v).map { |type| "a #{type} Speed" }
-            v = v.first if v.length == 1
-          elsif k == 'max_class_hp'
-            key_display = 'Class Hit Points'
-            v = "no more than #{v} + your Constitution modifier per level"
-          elsif k == 'tradition_skill'
-            # Stored as "source/proficiency", and the skill depends on the character.
-            key_display = 'Skill requirement'
-
-            v = Array(v).map do |entry|
-              source, prof = entry.to_s.split("/")
-
-              "#{prof} in the skill for your #{source}'s tradition"
-            end
-          elsif k == 'anyskills'
-            # Stored as "rank/count", which is not something to show a player as-is.
-            key_display = 'Skill requirement'
-
-            v = Array(v).map do |entry|
-              rank, count = entry.to_s.split("/")
-              num = count.nil? ? 1 : count.to_i
-
-              "#{num} skill#{num == 1 ? '' : 's'} at #{rank} or better"
-            end
-          end
-
-          if v.is_a?(Array)
-            key_display = key_display + "s" if v.length > 1 && !skip_plural
-            # Array: key(s): followed by bulleted items
-            prereq_list << "%r%t%xh%xw#{key_display}:%xn"
-            v.each do |item|
-              prereq_list << "%r%t  - #{item}"
-            end
-          else
-            # Single value: key: value on same line
-            prereq_list << "%r%t%xh%xw#{key_display}:%xn #{v}"
-          end
-        end
-      end
-
-      prereqs = "%x229Prerequisites:%xn" + prereq_list.join()
+      phrases = prereq_lines(prereq, details['assoc_charclass']).map(&:last)
+      prereqs = "%x229Prerequisites:%xn #{phrases.empty? ? 'None' : phrases.join('; ')}"
 
       desc = "%x229Description:%xn #{details['shortdesc']}"
 
-      "#{fmt_name}%r%r#{feat_type}%r#{associated}%r#{traits}%r#{prereqs}%r#{desc}"
+      "#{fmt_name}%r%r#{feat_type}%r#{associated}%r#{traits}%r#{level}%r#{prereqs}%r#{desc}"
+    end
+
+    # A feat's prerequisites as [ key, phrase ] pairs in Archives of Nethys's words, without the level.
+    # `format_feat` and the portal's feat card both read these, so the game and the portal describe a
+    # prerequisite alike. `charclasses` (the feat's `assoc_charclass`) settles a subclass name two classes share.
+    def self.prereq_lines(prereq, charclasses = [])
+      PrereqWords.lines(prereq, charclasses)
     end
 
     # A feat type to the line that says one of its slots is still open.

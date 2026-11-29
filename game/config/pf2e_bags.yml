@@ -1,24 +1,28 @@
 ---
 pf2e_bags:
   Backpack:
+    shortdesc: "A backpack holds up to 4 Bulk of items and the first 2 Bulk of these items don't count against your Bulk limits. If you're carrying or stowing the pack rather than wearing it on your back, its Bulk is light instead of negligible."
     price: 10
     level: 0
     bulk: 0
     bulk_bonus: 2
     capacity: 4
   Chest:
+    shortdesc: "A wooden chest can hold up to 8 Bulk of items."
     price: 60
     level: 0
     bulk: 2
     bulk_bonus: 0
     capacity: 8
   Sack:
+    shortdesc: "A sack can hold up to 8 Bulk worth of items. A sack containing 2 Bulk or less can be worn on the body, usually tucked into a belt. You can carry a sack with one hand, but must use two hands to transfer items in and out."
     price: 1
     level: 0
     bulk: 0.1
     capacity: 8
     bulk_bonus: 0
   Sleeves of Storage:
+    shortdesc: "This loose robe has wide, voluminous sleeves that each contain an extradimensional space. These spaces each function as a spacious pouch that can hold up to 5 Bulk of items (for a total of 10 Bulk), though no individual item can be of more than 1 Bulk; the sleeves grow slightly heavy as you reach maximum capacity. You can add or remove an item from a sleeve with a single hand free as an Interact action.%r%rIf a sleeve is completely empty, you can place your own familiar into that extradimensional space. It can survive comfortably in your sleeve for up to 1 hour, after which it begins to suffocate. While in your sleeve, it can't be affected or targeted by any effects, but you don't benefit from any master abilities. A familiar can exit the sleeve of its own volition with a single action that has the manipulate and move traits. You can't place any other creature into your sleeves, nor can you place your familiar in a sleeve if it's larger than Tiny. If your familiar is in your sleeve, you can't place any items in the sleeve."
     price: 10000
     level: 4
     bulk: 0.1
@@ -30,6 +34,7 @@ pf2e_bags:
       - invested
       - magical
   Spacious Pouch (Type I):
+    shortdesc: "Though it appears to be a cloth bag decorated with panels of richly colored silk or stylish embroidery, a *spacious pouch* opens into a magical space larger than its outside dimensions. The Bulk held inside the bag doesn't change the Bulk of the *spacious pouch* itself. The amount of Bulk the bag's extradimensional space can hold depends on its type.%r%rYou can Interact with the *spacious pouch* to stow items in it or remove them just like a mundane sack. Though the bag can hold a great amount of material, an object still needs to be able to fit through the opening of the sack to be stored inside.%r%rIf the bag is overloaded or broken, it ruptures and is ruined, causing the items inside to be lost forever. If it's turned inside out, the items inside spill out unharmed, but the bag must be put right before it can be used again. A living creature placed inside the bag has enough air for 10 minutes before it begins to suffocate, and it can attempt to Escape against a DC of 13. An item inside the bag provides no benefits unless it's retrieved first. An item in the bag can't be detected by magic that detects only things on the same plane.%r%r**Capacity** 25 Bulk"
     price: 7500
     level: 4
     bulk: 1
@@ -39,6 +44,7 @@ pf2e_bags:
       - extradimensional
       - magical
   Retrieval Belt:
+    shortdesc: "This belt is covered in small pouches that clasp with buttons of painstakingly carved stone. The belt is tied to an extradimensional space that can hold one item of 1 Bulk or less. Anyone holding the belt can sense its contents, but only those who've invested it can store or retrieve items. Many retrieval belts are found with an item already inside.%r%r**Activate--Store Item** [1] (manipulate) **Requirements** There is room for an item in the belt; **Effect** One item you're holding with a Bulk of 1 or less vanishes into the belt's extradimensional space.%r%r**Activate--Retrieve Item** [f] (manipulate) **Requirements** An item is stored in the belt and you have a free hand; **Effect** The item stored in the belt appears in your hand. Neither Store Item nor Retrieve Item can be activated again for 1 minute."
     price: 34000
     level: 7
     bulk: 0
@@ -52,6 +58,7 @@ pf2e_bags:
       - invested
       - magical
   Spacious Pouch (Type II):
+    shortdesc: "Though it appears to be a cloth bag decorated with panels of richly colored silk or stylish embroidery, a *spacious pouch* opens into a magical space larger than its outside dimensions. The Bulk held inside the bag doesn't change the Bulk of the *spacious pouch* itself. The amount of Bulk the bag's extradimensional space can hold depends on its type.%r%rYou can Interact with the *spacious pouch* to stow items in it or remove them just like a mundane sack. Though the bag can hold a great amount of material, an object still needs to be able to fit through the opening of the sack to be stored inside.%r%rIf the bag is overloaded or broken, it ruptures and is ruined, causing the items inside to be lost forever. If it's turned inside out, the items inside spill out unharmed, but the bag must be put right before it can be used again. A living creature placed inside the bag has enough air for 10 minutes before it begins to suffocate, and it can attempt to Escape against a DC of 13. An item inside the bag provides no benefits unless it's retrieved first. An item in the bag can't be detected by magic that detects only things on the same plane.%r%r**Capacity** 50 Bulk"
     price: 30000
     level: 7
     bulk: 1
@@ -61,6 +68,7 @@ pf2e_bags:
       - extradimensional
       - magical
   Sleeves of Storage (Greater):
+    shortdesc: "This loose robe has wide, voluminous sleeves that each contain an extradimensional space. These spaces each function as a spacious pouch that can hold up to 5 Bulk of items (for a total of 10 Bulk), though no individual item can be of more than 1 Bulk; the sleeves grow slightly heavy as you reach maximum capacity. You can add or remove an item from a sleeve with a single hand free as an Interact action.%r%rIf a sleeve is completely empty, you can place your own familiar into that extradimensional space. It can survive comfortably in your sleeve for up to 1 hour, after which it begins to suffocate. While in your sleeve, it can't be affected or targeted by any effects, but you don't benefit from any master abilities. A familiar can exit the sleeve of its own volition with a single action that has the manipulate and move traits. You can't place any other creature into your sleeves, nor can you place your familiar in a sleeve if it's larger than Tiny. If your familiar is in your sleeve, you can't place any items in the sleeve.%r%rEach sleeve can hold up to 20 Bulk of items, and a familiar can survive within a sleeve for up to 4 hours."
     price: 60000
     level: 9
     bulk: 0.1
@@ -72,6 +80,7 @@ pf2e_bags:
       - invested
       - magical
   Retrieval Belt (Greater):
+    shortdesc: "This belt is covered in small pouches that clasp with buttons of painstakingly carved stone. The belt is tied to an extradimensional space that can hold one item of 1 Bulk or less. Anyone holding the belt can sense its contents, but only those who've invested it can store or retrieve items. Many retrieval belts are found with an item already inside.%r%r**Activate--Store Item** [1] (manipulate) **Requirements** There is room for an item in the belt; **Effect** One item you're holding with a Bulk of 1 or less vanishes into the belt's extradimensional space.%r%r**Activate--Retrieve Item** [f] (manipulate) **Requirements** An item is stored in the belt and you have a free hand; **Effect** The item stored in the belt appears in your hand. Neither Store Item nor Retrieve Item can be activated again for 1 minute.%r%rThe belt can store up to three items at a time."
     price: 60000
     level: 9
     bulk: 0
@@ -85,6 +94,7 @@ pf2e_bags:
       - invested
       - magical
   Spacious Pouch (Type III):
+    shortdesc: "Though it appears to be a cloth bag decorated with panels of richly colored silk or stylish embroidery, a *spacious pouch* opens into a magical space larger than its outside dimensions. The Bulk held inside the bag doesn't change the Bulk of the *spacious pouch* itself. The amount of Bulk the bag's extradimensional space can hold depends on its type.%r%rYou can Interact with the *spacious pouch* to stow items in it or remove them just like a mundane sack. Though the bag can hold a great amount of material, an object still needs to be able to fit through the opening of the sack to be stored inside.%r%rIf the bag is overloaded or broken, it ruptures and is ruined, causing the items inside to be lost forever. If it's turned inside out, the items inside spill out unharmed, but the bag must be put right before it can be used again. A living creature placed inside the bag has enough air for 10 minutes before it begins to suffocate, and it can attempt to Escape against a DC of 13. An item inside the bag provides no benefits unless it's retrieved first. An item in the bag can't be detected by magic that detects only things on the same plane.%r%r**Capacity** 100 Bulk"
     price: 120000
     level: 11
     bulk: 1
@@ -94,6 +104,7 @@ pf2e_bags:
       - extradimensional
       - magical
   Spacious Pouch (Type IV):
+    shortdesc: "Though it appears to be a cloth bag decorated with panels of richly colored silk or stylish embroidery, a *spacious pouch* opens into a magical space larger than its outside dimensions. The Bulk held inside the bag doesn't change the Bulk of the *spacious pouch* itself. The amount of Bulk the bag's extradimensional space can hold depends on its type.%r%rYou can Interact with the *spacious pouch* to stow items in it or remove them just like a mundane sack. Though the bag can hold a great amount of material, an object still needs to be able to fit through the opening of the sack to be stored inside.%r%rIf the bag is overloaded or broken, it ruptures and is ruined, causing the items inside to be lost forever. If it's turned inside out, the items inside spill out unharmed, but the bag must be put right before it can be used again. A living creature placed inside the bag has enough air for 10 minutes before it begins to suffocate, and it can attempt to Escape against a DC of 13. An item inside the bag provides no benefits unless it's retrieved first. An item in the bag can't be detected by magic that detects only things on the same plane.%r%r**Capacity** 150 Bulk"
     price: 240000
     level: 13
     bulk: 1
@@ -103,6 +114,7 @@ pf2e_bags:
       - extradimensional
       - magical
   Retrieval Belt (Major):
+    shortdesc: "This belt is covered in small pouches that clasp with buttons of painstakingly carved stone. The belt is tied to an extradimensional space that can hold one item of 1 Bulk or less. Anyone holding the belt can sense its contents, but only those who've invested it can store or retrieve items. Many retrieval belts are found with an item already inside.%r%r**Activate--Store Item** [1] (manipulate) **Requirements** There is room for an item in the belt; **Effect** One item you're holding with a Bulk of 1 or less vanishes into the belt's extradimensional space.%r%r**Activate--Retrieve Item** [f] (manipulate) **Requirements** An item is stored in the belt and you have a free hand; **Effect** The item stored in the belt appears in your hand. Neither Store Item nor Retrieve Item can be activated again for 1 minute.%r%rThe belt can store up to 10 items at a time."
     price: 250000
     level: 13
     bulk: 0
@@ -118,6 +130,7 @@ pf2e_bags:
   # A spacious pouch (type II) that's worn and invested (GM Core). Its +3 to Survival applies only while it's
   # invested; its climber's kit, tracking a creature that teleported, and its activation are the GM's to apply.
   Voyager's Pack:
+    shortdesc: "This leather rucksack has icons burned into it, and every time it's taken to a plane it hasn't been to before, a new icon representing that plane scorches into the surface. The pack grants you a +3 bonus to Survival checks. It also enables you to see the magical traces of creatures' passage, allowing you to Track a creature that has teleported. The GM sets the DC of this check, usually using the spell DC or the level of the teleportation's caster. This lets you find the location of the creature's destination, and you can use that destination when casting teleport or activating the pack, even though you don't know what it looks like.%r%rThe pack contains an extradimensional space with the same properties as a type II *spacious pouch*. This space contains the contents of a climber's kit. If any components of that kit are removed and not returned, they return to the pack at dawn each day.%r%r**Activate--Group Voyage** 10 minutes (concentrate, manipulate) **Effect** As you activate the pack, you can harness up to four willing creatures to the ropes on the pack. At the end of the activation time, the pack casts a 7th-rank *interplanar teleport* or *teleport* spell, transporting you and everyone attached to the pack. Attempt a DC 45 Survival check. On a success, you arrive 25 miles off target using *interplanar teleport* or halve the distance you're off-target with *teleport*. On a critical success, you arrive exactly on target."
     price: 1480000
     level: 17
     bulk: 0

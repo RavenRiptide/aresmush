@@ -120,7 +120,7 @@ module AresMUSH
         expect(made('weapons', 'Longbow', 'duskwood', 'standard').ok?).to be true
         expect(made('weapons', 'Longsword', 'duskwood', 'standard').code).to eq :metal_only
         expect(made('weapons', 'Whip', 'silver', 'low').code).to eq :no_substance
-        expect(made('armor', 'Leather', 'dawnsilver', 'standard').code).to eq :no_substance
+        expect(made('armor', 'Leather Armor', 'dawnsilver', 'standard').code).to eq :no_substance
       end
 
       it "should keep a wooden shield to duskwood and a steel shield to the metals, and let a buckler be anything" do

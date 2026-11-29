@@ -29,6 +29,7 @@ pf2e_spell_items:
       9: { level: 17, price: 300000 }
       10: { level: 19, price: 800000 }
   wand:
+    shortdesc: "This baton is about a foot long and contains a single spell. The appearance typically relates to the spell within.%r%r**Activate** Cast a Spell; **Frequency** once per day, plus overcharge; **Effect** You cast the spell at the indicated rank.%r%r**Overcharge** After the spell is cast from the wand for the day, you can cast it one more time, at the risk of destroying the wand. Cast the spell again and attempt a DC 10 flat check. On a success, the wand is broken. On a failure, the wand is destroyed. If someone tries to overcharge a wand that has already been overcharged that day, the wand is destroyed and no spell is cast.%r%r**Craft Requirements** Supply a casting of the spell at the listed rank."
     category: magicitem
     name: "Wand of %{spell} (rank %{rank})"
     bulk: 0.1

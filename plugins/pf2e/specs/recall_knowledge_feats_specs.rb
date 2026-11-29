@@ -174,7 +174,7 @@ module AresMUSH
 
         it "should show a recall_skill prereq in words" do
           expect(Pf2e.format_feat('Dubious Knowledge', @feats['Dubious Knowledge']))
-            .to include('Skill requirement:%xn trained in a skill with the Recall Knowledge action')
+            .to include('Prerequisites:%xn trained in a skill with the Recall Knowledge action')
         end
       end
     end

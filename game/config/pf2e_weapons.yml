@@ -1,6 +1,7 @@
 ---
 pf2e_weapons:
   Adze:
+    shortdesc: "A common cutting tool, an adze resembles an axe--but the cutting edge is horizontal, rather than vertical. The adze's shape makes it popular among woodworkers. The tool also serves as an effective weapon, due in part to the immense strength required to swing it."
     wp_type: melee
     category: martial
     traits:
@@ -16,6 +17,7 @@ pf2e_weapons:
     bulk: 2
     group: Axe
   Animal Staff:
+    shortdesc: "This staff is topped with carved animal and monster heads. While wielding the staff, you gain a +2 circumstance bonus to Nature checks to identify animals.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *know the way*%r%t- **1st** *runic body* *summon animal*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -45,6 +47,7 @@ pf2e_weapons:
         cantrip: [ Know the Way ]
         1: [ Runic Body, Summon Animal ]
   Animal Staff (Greater):
+    shortdesc: "This staff is topped with carved animal and monster heads. While wielding the staff, you gain a +2 circumstance bonus to Nature checks to identify animals.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *know the way*%r%t- **1st** *runic body* *summon animal*%r%t- **2nd** *animal messenger* *speak with animals* *summon animal*%r%t- **3rd** *animal form* *summon animal*%r%r**Craft Requirements** Supply one casting of all listed levels of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -74,6 +77,7 @@ pf2e_weapons:
         2: [ Animal Messenger, Speak with Animals, Summon Animal ]
         3: [ Animal Form, Summon Animal ]
   Animal Staff (Major):
+    shortdesc: "This staff is topped with carved animal and monster heads. While wielding the staff, you gain a +2 circumstance bonus to Nature checks to identify animals.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *know the way*%r%t- **1st** *runic body* *summon animal*%r%t- **2nd** *animal messenger* *speak with animals* *summon animal*%r%t- **3rd** *animal form* *summon animal*%r%t- **4th** *summon animal*%r%t- **5th** *animal form* *moon frenzy* *summon animal*%r%r**Craft Requirements** Supply one casting of all listed levels of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -103,6 +107,7 @@ pf2e_weapons:
         4: [ Summon Animal ]
         5: [ Animal Form, Moon Frenzy, Summon Animal ]
   Arbalest:
+    shortdesc: "This large and well-made crossbow requires some training to use effectively, but it's assembled with a cutting-edge firing mechanism that maximizes its speed, power, and accuracy."
     wp_type: ranged
     category: martial
     traits:
@@ -117,6 +122,7 @@ pf2e_weapons:
     bulk: 2
     group: Crossbow
   Bassin Sling Staff:
+    shortdesc: "This staff ends in a Y-shaped split that cradles a sling. The length of the staff provides excellent leverage when used two-handed to fling rocks or bullets from the sling."
     wp_type: ranged
     category: martial
     traits:
@@ -133,6 +139,7 @@ pf2e_weapons:
     bulk: 1
     group: Sling
   Bastard Sword:
+    shortdesc: "This broad-bladed sword, sometimes called the hand-and-a-half sword, has a longer grip so it can be held in one hand or used with two hands to provide extra slashing power."
     wp_type: melee
     category: martial
     traits:
@@ -148,6 +155,7 @@ pf2e_weapons:
     bulk: 1
     group: Sword
   Battle Axe:
+    shortdesc: "These axes are designed explicitly as weapons, rather than tools. They typically weigh less, with a shaft reinforced with metal bands or bolts, and have a sharper blade, making them ideal for chopping limbs rather than wood."
     wp_type: melee
     category: martial
     traits:
@@ -162,6 +170,7 @@ pf2e_weapons:
     bulk: 1
     group: Axe
   Bloodletting Kukri:
+    shortdesc: "This *+1 striking kukri* has a crimson blade that shimmers eerily in bright light. On a critical hit, the kukri deals 1d8 persistent bleed damage. If the target didn't already have persistent bleed damage when you scored the critical hit, you also gain 1d8 temporary Hit Points for 1 minute."
     wp_type: melee
     category: martial
     traits:
@@ -197,6 +206,7 @@ pf2e_weapons:
         text: "If the target didn't already have persistent bleed damage when you scored the critical hit, you also gain 1d8 temporary Hit Points."
         predicate: [{"not": "target:condition:persistent-damage:bleed"}]
   Blowgun:
+    shortdesc: "This long, narrow tube is used for shooting blowgun darts, using only the power of a forcefully exhaled breath."
     wp_type: ranged
     category: simple
     traits:
@@ -212,6 +222,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Dart
   Bo Staff:
+    shortdesc: "This strong but slender staff is tapered at the ends and well balanced. It's designed to be an offensive and defensive weapon."
     wp_type: melee
     category: martial
     traits:
@@ -229,6 +240,7 @@ pf2e_weapons:
     bulk: 2
     group: Club
   Bola:
+    shortdesc: "This throwing weapon consists of weights tied to the end of long cords, which can be used to entangle foes."
     wp_type: ranged
     category: martial
     traits:
@@ -245,6 +257,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Sling
   Breaching Pike:
+    shortdesc: "Forged with a heavy metal wedge as a spearhead, breaching pikes are often used by arvek infantry alongside a tower shield. Breaching pikes are particularly effective at damaging enemy shields, leaving large, triangular puncture holes behind."
     wp_type: melee
     category: martial
     traits:
@@ -262,6 +275,7 @@ pf2e_weapons:
     bulk: 1
     group: Spear
   Capturing Spetum:
+    shortdesc: "Arveks use these polearms both as standard issue for aggressive military units and on an individual basis for hunting fugitives."
     wp_type: melee
     category: advanced
     traits:
@@ -280,6 +294,7 @@ pf2e_weapons:
     bulk: 2
     group: Polearm
   Caterwaul Sling:
+    shortdesc: "Made of shiny brown leather, this *+1 striking sling* has a single white thread interwoven into its cord.%r%r**Activate--Unleash Roar** [2] (manipulate, sonic); **Frequency** once per day; **Effect** You pull the white thread free, then whirl the sling in circles at high speed. It lets out an ear-piercing wave of sound. Each creature in a 30-ft cone takes 4d6 sonic damage (DC 21 basic Fortitude save). Any creature that fails is deafened for 1 round, or 1 hour on a critical failure."
     wp_type: ranged
     category: simple
     traits:
@@ -299,6 +314,7 @@ pf2e_weapons:
         potency: 1
         power: 1
   Chalice of Justice:
+    shortdesc: "This gleaming golden sword is a *+2 greater striking holy cold iron longsword* given only to the worthiest heroes of a holy faith. It's made of a sacred, secret alloy that makes the blade both cold iron and silver. If you're unholy, you're drained 2 while holding a chalice of justice. You can't recover from this condition while holding the weapon.%r%r**Activate--Sip of Justice** [1] (manipulate) **Frequency** once per day; **Effect** The pommel of the weapon transmutes into the shape of a miniature chalice. You drink deep from the chalice and regain HP equal to the chalice's level. If you're holy, you regain double the HP, and for 1 minute, whenever you critically hit an unholy creature with the chalice of justice, the creature takes 2d6 persistent spirit damage, and it's slowed 1 for 1 round. The persistent spirit damage has the holy trait.%r%r**Craft Requirements** You're holy."
     wp_type: melee
     category: martial
     traits:
@@ -327,6 +343,7 @@ pf2e_weapons:
         alterations: [{"mode": "override", "property": "badge-value", "value": 2}]
         predicate: ["self:trait:unholy"]
   Chaplain's Cudgel:
+    shortdesc: "This simple wooden *+1 striking mace* transforms in the hands of a wielder with great faith in a deity.%r%r**Activate--Bow to a Higher Power** [1] (concentrate); **Requirements** You worship a deity; **Effect** You supplicate yourself to your deity, and the *chaplain's cudgel* becomes a conduit for their power. It transforms into your deity's favored weapon, as the *shifting* rune except that it functions even if the favored weapon is a ranged weapon, a weapon requiring two hands, or both. Etchings of your deity's religious symbol and other divine depictions spread across the weapon from end to end. This lasts until this activation is used again. While the weapon is attuned to you in this way, you get the following benefits.%r%r%t- If you have the holy or unholy trait, you can add that trait to Strikes you make with the weapon.%r%t- Whenever you cast a divine spell that takes 2 actions or more to cast, the next Strike you make with this weapon before the end of your next turn gets a status bonus to its damage roll equal to the weapon's number of damage dice. Casting a spell matching the options from your deity's divine font grants this benefit no matter how many actions you spent casting it."
     wp_type: melee
     category: simple
     traits:
@@ -376,6 +393,7 @@ pf2e_weapons:
         value: "@weapon.system.damage.dice"
         predicate: ["chaplains-cudgel:two-action-spell", "item:id:{item|_id}"]
   Claw Blade:
+    shortdesc: "This handheld weapon's three parallel blades extend between the fingers to resemble the natural claws of lycanthropes, providing a way for followers of Caracoroth without suitable natural claws to share the fighting customs of their kin."
     wp_type: melee
     category: martial
     traits:
@@ -395,6 +413,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Knife
   Club:
+    shortdesc: "This is a piece of stout wood shaped or repurposed to bludgeon an enemy. Clubs can be intricately carved pieces of martial art or as simple as a tree branch or piece of wood."
     wp_type: melee
     category: simple
     traits:
@@ -409,6 +428,7 @@ pf2e_weapons:
     bulk: 1
     group: Club
   Composite Longbow:
+    shortdesc: "This projectile weapon is made from horn, wood, and sinew laminated together to increase the power of its pull and the force of its projectile. Like all longbows, its great size also increases the bow's range and power. You must use two hands to fire it, and it cannot be used while mounted. Any time an ability is specifically restricted to a longbow, such as Gilead's favored weapon, it also applies to composite longbows unless otherwise stated."
     wp_type: ranged
     category: martial
     traits:
@@ -425,6 +445,7 @@ pf2e_weapons:
     bulk: 2
     group: Bow
   Composite Shortbow:
+    shortdesc: "This shortbow is made from horn, wood, and sinew laminated together to increase the power of its pull and the force of its projectile. Its compact size and power make it a favorite of mounted archers. Any time an ability is specifically restricted to a shortbow, it also applies to composite shortbows unless otherwise stated."
     wp_type: ranged
     category: martial
     traits:
@@ -440,6 +461,7 @@ pf2e_weapons:
     bulk: 1
     group: Bow
   Crossbow:
+    shortdesc: "This ranged weapon has a bow-like assembly mounted on a handled frame called a tiller. The tiller has a mechanism to lock the bowstring in place, attached to a trigger mechanism that releases the tension and launches a bolt."
     wp_type: ranged
     category: simple
     traits: []
@@ -453,6 +475,7 @@ pf2e_weapons:
     bulk: 1
     group: Crossbow
   Cruuk:
+    shortdesc: "This specialized club is designed for throwing and useful in both combat and hunting."
     wp_type: melee
     category: martial
     traits:
@@ -469,6 +492,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Club
   Dagger:
+    shortdesc: "This small, bladed weapon is held in one hand and used to stab a creature in close combat. It can also be thrown."
     wp_type: melee
     category: simple
     traits:
@@ -486,6 +510,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Knife
   Daikyu:
+    shortdesc: "This asymmetrical bow, made of laminated bamboo, wood, and leather, stands 6 feet or more in height. It's most often used while mounted."
     wp_type: ranged
     category: advanced
     traits:
@@ -502,6 +527,7 @@ pf2e_weapons:
     bulk: 2
     group: Bow
   Dart:
+    shortdesc: "This thrown weapon is larger than an arrow but shorter than a javelin. It typically has a short shaft of wood ending in a metal tip and is sometimes stabilized by feathers or fur."
     wp_type: ranged
     category: simple
     traits:
@@ -517,6 +543,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Dart
   Dogslicer:
+    shortdesc: "This short, curved, and crude makeshift blade often has holes drilled into it to reduce its weight. It's a favored weapon of goblins."
     wp_type: melee
     category: martial
     traits:
@@ -535,6 +562,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Sword
   Egalrin Gale Blade:
+    shortdesc: "This fan-shaped sword designed by egalrin smiths has five broad blades that join at its hilt. Egalrin sailors use them as makeshift weather vanes, for the sword spins in the wind's direction when loosely held aloft."
     wp_type: melee
     category: martial
     traits:
@@ -553,6 +581,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Sword
   Falchion:
+    shortdesc: "This weapon is a heavier, two-handed version of the curved-bladed scimitar. It is weighted toward the blade's end, making it a powerful slashing weapon."
     wp_type: melee
     category: martial
     traits:
@@ -568,6 +597,7 @@ pf2e_weapons:
     bulk: 2
     group: Sword
   Fangwire:
+    shortdesc: "This wire is thin and hard to see, making it perfect for an ambush. The wielder flicks one handle around a vulnerable spot so that it serves as a catch for the wire, then yanks the other handle back, pulling the wire tight and inflicting painful lacerations. The function and name come from a wire-based trap called a 'slow fang.'"
     wp_type: melee
     category: martial
     traits:
@@ -587,6 +617,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Brawling
   Fighter's Fork:
+    shortdesc: "This *+1 trident*, usually engraved with a decorative pattern resembling fish scales, is a common weapon among warriors of aquatic ancestries.%r%r**Activate--Fluid Length** [1] manipulate; **Effect** You extend or shorten the trident's haft. When extended, the trident requires two hands to wield and gains the reach trait, but loses the trident's normal thrown trait."
     wp_type: melee
     category: martial
     traits:
@@ -622,6 +653,7 @@ pf2e_weapons:
         value: "thrown-20"
         predicate: ["fighters-fork:fluid-length"]
   Filcher's Fork:
+    shortdesc: "This bassin weapon looks like a long, two-pronged fork and is used as both a weapon and a cooking implement."
     wp_type: melee
     category: martial
     traits:
@@ -642,6 +674,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Spear
   Flail:
+    shortdesc: "This weapon consists of a wooden handle attached to a spiked ball or cylinder by a chain, rope, or strap of leather."
     wp_type: melee
     category: martial
     traits:
@@ -658,6 +691,7 @@ pf2e_weapons:
     bulk: 1
     group: Flail
   Fluid Form Staff:
+    shortdesc: "A glass orb atop this metal staff contains fine sand. While wielding the staff, you gain a +2 circumstance bonus to Perception checks to identify morph and polymorph magic.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **1st** *pest form*%r%t- **2nd** *animal form*, *enlarge*, *shrink*%r%r**Craft Requirements** Supply one casting of all listed levels of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -686,6 +720,7 @@ pf2e_weapons:
         1: [ Pest Form ]
         2: [ Animal Form, Enlarge, Shrink ]
   Fluid Form Staff (Greater):
+    shortdesc: "A glass orb atop this metal staff contains fine sand. While wielding the staff, you gain a +2 circumstance bonus to Perception checks to identify morph and polymorph magic.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **1st** *pest form*%r%t- **2nd** *animal form*, *enlarge*, *shrink*%r%t- **3rd** *feet to fins*, *insect form*%r%t- **4th** *aerial form*, *animal form*, *dinosaur form*%r%r**Craft Requirements** Supply one casting of all listed levels of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -714,6 +749,7 @@ pf2e_weapons:
         3: [ Feet to Fins, Insect Form ]
         4: [ Aerial Form, Animal Form, Dinosaur Form ]
   Fluid Form Staff (Major):
+    shortdesc: "A glass orb atop this metal staff contains fine sand. While wielding the staff, you gain a +2 circumstance bonus to Perception checks to identify morph and polymorph magic.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **1st** *pest form*%r%t- **2nd** *animal form*, *enlarge*, *shrink*%r%t- **3rd** *feet to fins*, *insect form*%r%t- **4th** *aerial form*, *animal form*, *dinosaur form*%r%t- **5th** *animal form*, *insect form*%r%t- **6th** *cursed metamorphosis*, *dragon form*, *plant form*%r%r**Craft Requirements** Supply one casting of all listed levels of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -742,6 +778,7 @@ pf2e_weapons:
         5: [ Animal Form, Insect Form ]
         6: [ Cursed Metamorphosis, Dragon Form, Plant Form ]
   Flying Talon:
+    shortdesc: "This weapon consists of a three-pronged barbed hook attached to a length of chain. It can be used in melee to stab foes or hurled at a range."
     wp_type: melee
     category: advanced
     traits:
@@ -762,6 +799,7 @@ pf2e_weapons:
     bulk: 1
     group: Flail
   Four-Ways Dogslicer:
+    shortdesc: "This *+2 striking dogslicer* is obviously the work of a brilliant but scrappy artisan who valued versatility over safety. Four toothy gems line the blade's cutting edge, three of which glow--one with fiery red light, one with a chill blue, and one that gives off sparks--while the last is a glistening black. Each of these gems embodies a weapon property rune, but only one rune can be active at a time.%r%r**Activate--Gem Twist** [1] (manipulate) **Effect** You twist the gem along the blade corresponding with the desired weapon property rune: red for flaming, blue for frost, or yellow for shock. You take 1d6 damage of the type the chosen rune deals. You can instead twist the black gem to disable the active property rune, taking no damage."
     wp_type: melee
     category: martial
     traits:
@@ -816,6 +854,7 @@ pf2e_weapons:
         requiresEquipped: false
         predicate: ["gem-twist:shock"]
   Gauntlet:
+    shortdesc: "A pair of these metal gloves comes with full plate, half plate, and splint armor; they can also be purchased separately and worn with other types of armor. They not only protect your hands but also transform your hands into lethal weapons."
     wp_type: melee
     category: simple
     traits:
@@ -831,6 +870,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Brawling
   Glaive:
+    shortdesc: "This polearm consists of a long, single-edged blade on the end of a 7-foot pole. It is extremely effective at delivering lethal cuts at a distance."
     wp_type: melee
     category: martial
     traits:
@@ -847,6 +887,7 @@ pf2e_weapons:
     bulk: 2
     group: Polearm
   Gloom Blade:
+    shortdesc: "As black as coal, this blade grows more potent in darkness. While in bright light, it functions as a *+1 shortsword* and doesn't appear to radiate a magic aura to *detect magic* or similar spells unless the spells are 4th rank or higher.%r%rIn dim light or darkness, the *gloom blade* becomes a *+2 striking shortsword*. Whenever you use the *gloom blade* to attack a creature you're undetected by, you deal 1d6 additional precision damage.%r%rTo upgrade the *gloom blade's* fundamental runes, start with the base *+1 shortsword*, but if you improve it beyond a *+2 striking shortsword*, the runes apply in dim light or darkness as well."
     wp_type: melee
     category: martial
     traits:
@@ -890,6 +931,7 @@ pf2e_weapons:
         dieSize: "d6"
         predicate: ["self:condition:undetected"]
   Gnome Flickmace:
+    shortdesc: "More a flail than a mace, this weapon has a short handle attached to a length of chain with a ball at the end. The ball is propelled to its reach with the flick of the wrist, the momentum of which brings the ball back to the wielder after the strike."
     wp_type: melee
     category: advanced
     traits:
@@ -907,6 +949,7 @@ pf2e_weapons:
     bulk: 1
     group: Flail
   Gnome Hooked Hammer:
+    shortdesc: "This gnome tool and weapon features a hammer at one end and a curved pick on the other. It's such a strange and awkward weapon that others think the gnomes are slightly erratic for using it."
     wp_type: melee
     category: martial
     traits:
@@ -926,6 +969,7 @@ pf2e_weapons:
     bulk: 1
     group: Hammer
   Greataxe:
+    shortdesc: "This large battle axe is too heavy to wield with only one hand. Many greataxes incorporate two blades, and they are often 'bearded,' having a hook at the bottom to increase the strength of their chopping power."
     wp_type: melee
     category: martial
     traits:
@@ -940,6 +984,7 @@ pf2e_weapons:
     bulk: 2
     group: Axe
   Greatclub:
+    shortdesc: "While many greatclubs are intricately carved, others are little more than a sturdy tree branch. These massive clubs are too heavy to wield with only one hand."
     wp_type: melee
     category: martial
     traits:
@@ -955,6 +1000,7 @@ pf2e_weapons:
     bulk: 2
     group: Club
   Greatpick:
+    shortdesc: "This pick has a longer handle and broader head than a regular pick. It is too heavy to wield in one hand."
     wp_type: melee
     category: martial
     traits:
@@ -969,6 +1015,7 @@ pf2e_weapons:
     bulk: 2
     group: Pick
   Greatsword:
+    shortdesc: "This immense two-handed sword is nearly as tall as its wielder. Its lower blade is often somewhat dulled to allow it to be gripped for extra leverage in close-quarter fights."
     wp_type: melee
     category: martial
     traits:
@@ -983,6 +1030,7 @@ pf2e_weapons:
     bulk: 2
     group: Sword
   Guisarme:
+    shortdesc: "This polearm bears a long, often one-sided, curved blade with a hook protruding from the blunt side of the blade, which can allow its wielder to trip opponents at a distance. Its shaft is usually 8 feet long."
     wp_type: melee
     category: martial
     traits:
@@ -998,6 +1046,7 @@ pf2e_weapons:
     bulk: 2
     group: Polearm
   Halberd:
+    shortdesc: "This polearm has a relatively short, 5-foot shaft. The business end is a long spike with an axe blade attached."
     wp_type: melee
     category: martial
     traits:
@@ -1013,6 +1062,7 @@ pf2e_weapons:
     bulk: 2
     group: Polearm
   Hand Adze:
+    shortdesc: "The adze's smaller version is useful for delicate woodworking in cramped spaces."
     wp_type: melee
     category: martial
     traits:
@@ -1031,6 +1081,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Axe
   Hand Crossbow:
+    shortdesc: "Sometimes referred to as an alley bow by rogues or ruffians, this small crossbow fires small bolts that are sometimes used to deliver poison to the target. It's small enough to be shot one-handed, but it still requires two hands to load."
     wp_type: ranged
     category: simple
     traits: []
@@ -1044,6 +1095,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Crossbow
   Handwraps of Mighty Blows (+1):
+    shortdesc: "As you invest these embroidered strips of cloth, you must meditate and slowly wrap them around your hands. These handwraps have weapon runes etched into them to give your unarmed attacks the benefits of those runes, making your unarmed attacks work like magic weapons. For example, *+1 striking handwraps of mighty blows* would give you a +1 item bonus to attack rolls with your unarmed attacks and increase the damage of your unarmed attacks from one weapon die to two (normally 2d4 instead of 1d4, but if your fists have a different weapon damage die or you have other unarmed attacks, use two of that die size instead).%r%rYou can upgrade, add, and transfer runes to and from the handwraps just as you would for a weapon, and you can attach talismans to the handwraps. Treat the handwraps as melee weapons of the brawling group with light Bulk for these purposes. Property runes apply only when they would be applicable to the unarmed attack you're using. For example, a property that must be applied to a slashing weapon wouldn't function when you attacked with a fist, but you would gain its benefits if you attacked with a claw or some other slashing unarmed attack.%r%rThe entries below list the most typical combinations of fundamental runes."
     unarmed_runes: true
     wp_type: melee
     category: simple
@@ -1063,6 +1115,7 @@ pf2e_weapons:
       fundamental:
         potency: 1
   Handwraps of Mighty Blows (+1 Striking):
+    shortdesc: "As you invest these embroidered strips of cloth, you must meditate and slowly wrap them around your hands. These handwraps have weapon runes etched into them to give your unarmed attacks the benefits of those runes, making your unarmed attacks work like magic weapons. For example, *+1 striking handwraps of mighty blows* would give you a +1 item bonus to attack rolls with your unarmed attacks and increase the damage of your unarmed attacks from one weapon die to two (normally 2d4 instead of 1d4, but if your fists have a different weapon damage die or you have other unarmed attacks, use two of that die size instead).%r%rYou can upgrade, add, and transfer runes to and from the handwraps just as you would for a weapon, and you can attach talismans to the handwraps. Treat the handwraps as melee weapons of the brawling group with light Bulk for these purposes. Property runes apply only when they would be applicable to the unarmed attack you're using. For example, a property that must be applied to a slashing weapon wouldn't function when you attacked with a fist, but you would gain its benefits if you attacked with a claw or some other slashing unarmed attack.%r%rThe entries below list the most typical combinations of fundamental runes."
     unarmed_runes: true
     level: 4
     price: 10000
@@ -1083,6 +1136,7 @@ pf2e_weapons:
         potency: 1
         power: 1
   Handwraps of Mighty Blows (+2 Striking):
+    shortdesc: "As you invest these embroidered strips of cloth, you must meditate and slowly wrap them around your hands. These handwraps have weapon runes etched into them to give your unarmed attacks the benefits of those runes, making your unarmed attacks work like magic weapons. For example, *+1 striking handwraps of mighty blows* would give you a +1 item bonus to attack rolls with your unarmed attacks and increase the damage of your unarmed attacks from one weapon die to two (normally 2d4 instead of 1d4, but if your fists have a different weapon damage die or you have other unarmed attacks, use two of that die size instead).%r%rYou can upgrade, add, and transfer runes to and from the handwraps just as you would for a weapon, and you can attach talismans to the handwraps. Treat the handwraps as melee weapons of the brawling group with light Bulk for these purposes. Property runes apply only when they would be applicable to the unarmed attack you're using. For example, a property that must be applied to a slashing weapon wouldn't function when you attacked with a fist, but you would gain its benefits if you attacked with a claw or some other slashing unarmed attack.%r%rThe entries below list the most typical combinations of fundamental runes."
     unarmed_runes: true
     level: 10
     price: 100000
@@ -1103,6 +1157,7 @@ pf2e_weapons:
         potency: 2
         power: 1
   Handwraps of Mighty Blows (+2 Greater Striking):
+    shortdesc: "As you invest these embroidered strips of cloth, you must meditate and slowly wrap them around your hands. These handwraps have weapon runes etched into them to give your unarmed attacks the benefits of those runes, making your unarmed attacks work like magic weapons. For example, *+1 striking handwraps of mighty blows* would give you a +1 item bonus to attack rolls with your unarmed attacks and increase the damage of your unarmed attacks from one weapon die to two (normally 2d4 instead of 1d4, but if your fists have a different weapon damage die or you have other unarmed attacks, use two of that die size instead).%r%rYou can upgrade, add, and transfer runes to and from the handwraps just as you would for a weapon, and you can attach talismans to the handwraps. Treat the handwraps as melee weapons of the brawling group with light Bulk for these purposes. Property runes apply only when they would be applicable to the unarmed attack you're using. For example, a property that must be applied to a slashing weapon wouldn't function when you attacked with a fist, but you would gain its benefits if you attacked with a claw or some other slashing unarmed attack.%r%rThe entries below list the most typical combinations of fundamental runes."
     unarmed_runes: true
     level: 12
     price: 200000
@@ -1123,6 +1178,7 @@ pf2e_weapons:
         potency: 2
         power: 2
   Handwraps of Mighty Blows (+3 Greater Striking):
+    shortdesc: "As you invest these embroidered strips of cloth, you must meditate and slowly wrap them around your hands. These handwraps have weapon runes etched into them to give your unarmed attacks the benefits of those runes, making your unarmed attacks work like magic weapons. For example, *+1 striking handwraps of mighty blows* would give you a +1 item bonus to attack rolls with your unarmed attacks and increase the damage of your unarmed attacks from one weapon die to two (normally 2d4 instead of 1d4, but if your fists have a different weapon damage die or you have other unarmed attacks, use two of that die size instead).%r%rYou can upgrade, add, and transfer runes to and from the handwraps just as you would for a weapon, and you can attach talismans to the handwraps. Treat the handwraps as melee weapons of the brawling group with light Bulk for these purposes. Property runes apply only when they would be applicable to the unarmed attack you're using. For example, a property that must be applied to a slashing weapon wouldn't function when you attacked with a fist, but you would gain its benefits if you attacked with a claw or some other slashing unarmed attack.%r%rThe entries below list the most typical combinations of fundamental runes."
     unarmed_runes: true
     level: 16
     price: 1000000
@@ -1143,6 +1199,7 @@ pf2e_weapons:
         potency: 3
         power: 2
   Handwraps of Mighty Blows (+3 Major Striking):
+    shortdesc: "As you invest these embroidered strips of cloth, you must meditate and slowly wrap them around your hands. These handwraps have weapon runes etched into them to give your unarmed attacks the benefits of those runes, making your unarmed attacks work like magic weapons. For example, *+1 striking handwraps of mighty blows* would give you a +1 item bonus to attack rolls with your unarmed attacks and increase the damage of your unarmed attacks from one weapon die to two (normally 2d4 instead of 1d4, but if your fists have a different weapon damage die or you have other unarmed attacks, use two of that die size instead).%r%rYou can upgrade, add, and transfer runes to and from the handwraps just as you would for a weapon, and you can attach talismans to the handwraps. Treat the handwraps as melee weapons of the brawling group with light Bulk for these purposes. Property runes apply only when they would be applicable to the unarmed attack you're using. For example, a property that must be applied to a slashing weapon wouldn't function when you attacked with a fist, but you would gain its benefits if you attacked with a claw or some other slashing unarmed attack.%r%rThe entries below list the most typical combinations of fundamental runes."
     unarmed_runes: true
     level: 19
     price: 4000000
@@ -1163,6 +1220,7 @@ pf2e_weapons:
         potency: 3
         power: 3
   Hatchet:
+    shortdesc: "This small axe can be used in close combat or thrown."
     wp_type: melee
     category: martial
     traits:
@@ -1179,6 +1237,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Axe
   Heavy Crossbow:
+    shortdesc: "This large crossbow is harder to load and more substantial than a regular crossbow, but it packs a greater punch."
     wp_type: ranged
     category: simple
     traits: []
@@ -1192,6 +1251,7 @@ pf2e_weapons:
     bulk: 2
     group: Crossbow
   Horsechopper:
+    shortdesc: "Created by goblins to battle horses, this weapon is essentially a long shaft ending in a blade with a large hook."
     wp_type: melee
     category: martial
     traits:
@@ -1210,6 +1270,7 @@ pf2e_weapons:
     bulk: 2
     group: Polearm
   Hunter's Anthem:
+    shortdesc: "This *+2 striking longbow* is carefully handcrafted from a length of flexible green-tinted wood, etched in a variety of runic symbols, and strung with a dawnsilver bowstring. When you shoot the bow in rapid succession, the echoing chords generated by the bowstring form a haunting dirge that evokes the inevitable end of all things. If you have the hunt prey class feature, the weapon gains the *thundering* rune on Strikes against your prey.%r%r**Activate--Song of the Bow** [2] (concentration); **Frequency** once per day; **Effect** You shoot an arrow thrumming with the song of the bow. Make a Strike with the bow that deals damage as normal. As long as the Strike isn't a critical failure, the arrow explodes in a 20-ft emanation around your target, dealing 5d10 sonic damage to creatures in the area, including the target, with a DC 28 basic Fortitude. Any creature that critically fails is deafened for 1 minute. If any creature in the area is undetected or unnoticed by you, you learn its location, making it hidden to you instead."
     wp_type: ranged
     category: martial
     traits:
@@ -1236,6 +1297,7 @@ pf2e_weapons:
         value: "thundering"
         predicate: [{"or": ["feat:ranger-dedication", "feat:bounty-hunter-dedication", "feat:game-hunter-dedication", "feature:avenger", "feature:hunt-prey"]}, "target:mark:hunted-prey"]
   Icicle:
+    shortdesc: "This *+2 greater striking greater frost longspear* appears to be a single continuous icicle stretching over 6 feet long. The icicle automatically extinguishes non-magical fires in a 20-ft emanation. While wielding it, you gain fire resistance 5.%r%r**Activate--Quench Flames** [2] (concentrate, manipulate); **Effect** You swing the icicle into the area of an ongoing magical fire, and the spear attempts to counteract the fire with a counteract modifier of +27. If it fails, it can't attempt to counteract the same fire again.%r%r**Activate--Ice Spike** [2] (concentrate, manipulate); **Frequency** once per day; **Effect** The icicle grows rapidly, piercing creatures in a 30-ft line. Each creature in the area takes 11d6 cold damage with a DC 35 Reflex. A creature that fails its save also takes 3d6 persistent bleed damage (double on a critical failure)."
     wp_type: melee
     category: simple
     traits:
@@ -1261,6 +1323,7 @@ pf2e_weapons:
         type: "fire"
         value: 5
   Infiltrator's Accessory:
+    shortdesc: "This elegant *+1 striking sword cane* serves equally well as both a fashionable accessory and a hidden weapon suitable for high-society events where weapons aren't typically permitted.%r%r**Activate--Hide Magic** [1] (manipulate) **Effect** You twist the sword cane's hilt, magically merging the blade into the cane. While the blade is merged, it can't be drawn and gains the benefits of a 3rd-rank *disguise magic* spell to appear non-magical. Passive observers can't attempt a check to notice the cane is anything more than a mundane, if superb, fashion accessory. Those carefully examining it can discern the cane is more than it appears, but doing so is extremely difficult (DC 30 Perception). Activating the sword cane again releases the blade, allowing it to be drawn normally."
     wp_type: melee
     category: martial
     traits:
@@ -1279,6 +1342,7 @@ pf2e_weapons:
     bulk: 1
     group: Sword
   Javelin:
+    shortdesc: "This thin spear is well balanced for throwing but is not designed for melee use."
     wp_type: ranged
     category: simple
     traits:
@@ -1293,6 +1357,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Dart
   Kama:
+    shortdesc: "Similar to a sickle and used in some regions to reap grain, a kama has a short, slightly curved blade and a wooden handle."
     wp_type: melee
     category: martial
     traits:
@@ -1310,6 +1375,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Knife
   Katana:
+    shortdesc: "A katana is a curved, single-edged sword known for its wickedly sharped blade."
     wp_type: melee
     category: martial
     traits:
@@ -1328,6 +1394,7 @@ pf2e_weapons:
     bulk: 1
     group: Sword
   Katar:
+    shortdesc: "Also known as punching daggers, katars are characterized by their H-shaped hand grip that allows the blade to jut out from the knuckles."
     wp_type: melee
     category: simple
     traits:
@@ -1345,6 +1412,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Knife
   Khakkhara:
+    shortdesc: "This staff is topped by a pointed metal circle from which hang several smaller rings that jingle and clang noisily as the staff is moved, allowing you to announce your presence and scare off wild animals as you walk."
     wp_type: melee
     category: martial
     traits:
@@ -1363,6 +1431,7 @@ pf2e_weapons:
     bulk: 1
     group: Club
   Khazadi Dagger:
+    shortdesc: "This broad dagger is carried by some khazadi as a weapon and tool."
     wp_type: melee
     category: simple
     traits:
@@ -1381,6 +1450,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Knife
   Khazadi War Axe:
+    shortdesc: "This favored weapon of the khazadi has a large, ornate head mounted on a thick handle. This powerful axe can be wielded with one hand or two."
     wp_type: melee
     category: advanced
     traits:
@@ -1399,6 +1469,7 @@ pf2e_weapons:
     bulk: 2
     group: Axe
   Khopesh:
+    shortdesc: "This curved sickle sword has a pointed tip, allowing it to be swung in wide arcs or thrust vertically around enemy defenses. The tip of a khopesh is hooked and can be used to trip an opponent."
     wp_type: melee
     category: martial
     traits:
@@ -1414,6 +1485,7 @@ pf2e_weapons:
     bulk: 1
     group: Sword
   Kukri:
+    shortdesc: "The blade of this foot-long knife curves inward and lacks a cross guard at the hilt."
     wp_type: melee
     category: martial
     traits:
@@ -1431,6 +1503,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Knife
   Lance:
+    shortdesc: "This spear-like weapon is used by a mounted creature to deal a great deal of damage."
     wp_type: melee
     category: martial
     traits:
@@ -1447,6 +1520,7 @@ pf2e_weapons:
     bulk: 2
     group: Spear
   Light Hammer:
+    shortdesc: "This smaller version of the warhammer has a wooden or metal shaft ending in a metal head. Unlike its heavier cousin, it is light enough to throw."
     wp_type: melee
     category: martial
     traits:
@@ -1462,6 +1536,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Hammer
   Light Mace:
+    shortdesc: "A light mace has a short wooden or metal shaft ending with a dense metal head. Used much like a club, it delivers heavy bludgeoning blows, but with extra power derived from the head's metal ridges or spikes."
     wp_type: melee
     category: simple
     traits:
@@ -1478,6 +1553,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Club
   Light Pick:
+    shortdesc: "A light pick is a modified mining implement with a wooden shaft ending in a pick head crafted more to pierce armor and flesh than chip rocks."
     wp_type: melee
     category: martial
     traits:
@@ -1493,6 +1569,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Pick
   Longbow:
+    shortdesc: "This 5-foot-tall bow, usually made of a single piece of elm, hickory, or yew, has a powerful draw and is excellent at propelling arrows with great force and at an extreme distance. You must use two hands to fire a longbow, and it can't be used while mounted."
     wp_type: ranged
     category: martial
     traits:
@@ -1508,6 +1585,7 @@ pf2e_weapons:
     bulk: 2
     group: Bow
   Longspear:
+    shortdesc: "This very long spear, sometimes called a pike, is purely for thrusting rather than throwing. Used by many soldiers and city watch for crowd control and defense against charging enemies, it must be wielded with two hands."
     wp_type: melee
     category: simple
     traits:
@@ -1522,6 +1600,7 @@ pf2e_weapons:
     bulk: 2
     group: Spear
   Longsword:
+    shortdesc: "Longswords, also known as arming swords, can be one-edged or two-edged swords. Their blades are heavy and they're between 3 and 4 feet in length."
     wp_type: melee
     category: martial
     traits:
@@ -1536,6 +1615,7 @@ pf2e_weapons:
     bulk: 1
     group: Sword
   Mace:
+    shortdesc: "With a stout haft and a heavy metal head, a mace is sturdy and allows its wielder to deliver powerful blows and dent armor."
     wp_type: melee
     category: simple
     traits:
@@ -1550,6 +1630,7 @@ pf2e_weapons:
     bulk: 1
     group: Club
   Main-Gauche:
+    shortdesc: "This parrying dagger features a robust guard to protect the wielder's hand."
     wp_type: melee
     category: martial
     traits:
@@ -1568,6 +1649,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Knife
   Mambele:
+    shortdesc: "Also known as a hunga munga or danisco, this knife-axe hybrid consists of a hilt and a blade that curves backward toward the wielder. The curve of the blade is such that after a victim has been struck by a mambele, more damage is dealt as the weapon is extracted from the victim's body."
     wp_type: melee
     category: martial
     traits:
@@ -1585,6 +1667,7 @@ pf2e_weapons:
     bulk: 1
     group: Axe
   Maul:
+    shortdesc: "Mauls are massive warhammers that must be swung with two hands."
     wp_type: melee
     category: martial
     traits:
@@ -1599,6 +1682,7 @@ pf2e_weapons:
     bulk: 2
     group: Hammer
   Mentalist's Staff:
+    shortdesc: "This polished wooden staff bears a swirling motif reminiscent of the folds of a brain. While wielding the staff, you gain a +2 circumstance bonus to checks to identify mental magic.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *daze*%r%t- **1st** *mindlink* *phantom pain*%r%r**Craft Requirements** Supply one casting of all listed levels of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -1628,6 +1712,7 @@ pf2e_weapons:
         cantrip: [ Daze ]
         1: [ Mindlink, Phantom Pain ]
   Mentalist's Staff (Greater):
+    shortdesc: "This polished wooden staff bears a swirling motif reminiscent of the folds of a brain. While wielding the staff, you gain a +2 circumstance bonus to checks to identify mental magic.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *daze*%r%t- **1st** *mindlink* *phantom pain*%r%t- **2nd** *paranoia*%r%t- **3rd** *hypercognition* *phantom pain*%r%r**Craft Requirements** Supply one casting of all listed levels of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -1657,6 +1742,7 @@ pf2e_weapons:
         2: [ Paranoia ]
         3: [ Hypercognition, Phantom Pain ]
   Mentalist's Staff (Major):
+    shortdesc: "This polished wooden staff bears a swirling motif reminiscent of the folds of a brain. While wielding the staff, you gain a +2 circumstance bonus to checks to identify mental magic.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *daze*%r%t- **1st** *mindlink* *phantom pain*%r%t- **2nd** *paranoia*%r%t- **3rd** *hypercognition* *phantom pain*%r%t- **4th** *rewrite memory* *telepathy*%r%t- **5th** *hallucination* *phantom pain* *synaptic pulse*%r%r**Craft Requirements** Supply one casting of all listed levels of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -1686,6 +1772,7 @@ pf2e_weapons:
         4: [ Rewrite Memory, Telepathy ]
         5: [ Hallucination, Phantom Pain, Synaptic Pulse ]
   Morningstar:
+    shortdesc: "This weapon has a short shaft ending in a metal ball studded with spikes."
     wp_type: melee
     category: simple
     traits:
@@ -1700,6 +1787,7 @@ pf2e_weapons:
     bulk: 1
     group: Club
   Nunchaku:
+    shortdesc: "The nunchaku is constructed of two wooden or metal bars connected by a short length of rope or chain."
     wp_type: melee
     category: martial
     traits:
@@ -1718,6 +1806,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Club
   Oruch Knuckle Dagger:
+    shortdesc: "This stout, metal blade of oruch design has a horizontal basket hilt with blades jutting from each end, or sometimes one blade like that of a katar."
     wp_type: melee
     category: martial
     traits:
@@ -1735,6 +1824,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Knife
   Oruch Necksplitter:
+    shortdesc: "This single-bladed bearded axe has a jagged blade that's perfect for separating bone from tendon and cartilage."
     wp_type: melee
     category: advanced
     traits:
@@ -1752,6 +1842,7 @@ pf2e_weapons:
     bulk: 1
     group: Axe
   Pick:
+    shortdesc: "A pick designed solely for combat has a sturdy wooden shaft and a heavy, pointed head to deliver devastating blows."
     wp_type: melee
     category: martial
     traits:
@@ -1766,6 +1857,7 @@ pf2e_weapons:
     bulk: 1
     group: Pick
   Ranseur:
+    shortdesc: "This polearm is a long trident with a central prong that's longer than the other two."
     wp_type: melee
     category: martial
     traits:
@@ -1781,6 +1873,7 @@ pf2e_weapons:
     bulk: 2
     group: Polearm
   Rapier:
+    shortdesc: "The rapier is a long and thin piercing blade with a basket hilt. It is prized among many as a dueling weapon."
     wp_type: melee
     category: martial
     traits:
@@ -1797,6 +1890,7 @@ pf2e_weapons:
     bulk: 1
     group: Sword
   Retribution Axe:
+    shortdesc: "The blade of this *+1 greataxe* bears a design of a human skull.%r%rWhenever a creature damages you with an attack, the skull changes its appearance to look like the face of that creature. You gain a +2 circumstance bonus to your next damage roll against that creature before the end of your next turn.%r%rBecause the face reshapes each time you're damaged, you get the additional damage only if you attack the creature that damaged you most recently."
     wp_type: melee
     category: martial
     traits:
@@ -1826,6 +1920,7 @@ pf2e_weapons:
         value: 2
         predicate: ["retribution-axe"]
   Sai:
+    shortdesc: "This piercing dagger is a metal spike flanked by a pair of prongs that can be used to trap an enemy's weapon."
     wp_type: melee
     category: martial
     traits:
@@ -1845,6 +1940,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Knife
   Sap:
+    shortdesc: "A sap has a soft wrapping around a dense core, typically a leather sheath around a lead rod. Its head is wider than its grip to disperse the force of a blow, as the weapon's purpose is to knock out its victim rather than to draw blood."
     wp_type: melee
     category: martial
     traits:
@@ -1860,6 +1956,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Club
   Sawtooth Saber:
+    shortdesc: "This curved blade is serrated like a saw, hence the name."
     wp_type: melee
     category: advanced
     traits:
@@ -1877,6 +1974,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Sword
   Scimitar:
+    shortdesc: "This one-handed curved blade is sharp on one side."
     wp_type: melee
     category: martial
     traits:
@@ -1892,6 +1990,7 @@ pf2e_weapons:
     bulk: 1
     group: Sword
   Scythe:
+    shortdesc: "Derived from a farming tool used to mow down long grains and cereals, this weapon has a long wooden shaft with protruding handles, capped with a curved blade set at a right angle."
     wp_type: melee
     category: martial
     traits:
@@ -1907,6 +2006,7 @@ pf2e_weapons:
     bulk: 2
     group: Polearm
   Searing Blade:
+    shortdesc: "This *+2 greater striking flaming longsword* has an ornate brass hilt and a blade shaped like stylized flames. When wielded, the blade projects illumination resembling shimmering firelight, emitting dim light in a 10-foot radius.%r%r**Activate--Shoot Fire** [2] (concentrate, manipulate); **Effect** You cast the *ignition* cantrip from the sword as a 7th-rank arcane spell, using your melee attack modifier with *searing blade* as your spell attack modifier."
     wp_type: melee
     category: martial
     traits:
@@ -1929,6 +2029,7 @@ pf2e_weapons:
       property:
         - Flaming
   Searing Blade (Greater):
+    shortdesc: "This *+3 greater striking greater flaming longsword* has an ornate brass hilt and a blade shaped like stylized flames. When wielded, the blade projects illumination resembling shimmering firelight, emitting dim light in a 10-foot radius.%r%r**Activate--Shoot Fire** [2] (concentrate, manipulate); **Effect** You cast the *ignition* cantrip from the sword as a 9th-rank arcane spell, using your melee attack modifier with *searing blade* as your spell attack modifier.%r%r**Activate--Radiate Flames** [1] (aura, concentrate, fire); **Frequency** once per day; **Effect** A 10-ft emanation of flame radiates from the *greater searing blade* for 1 minute. All weapon and unarmed attacks by you and your allies within the area gain the effect of the *flaming* property rune."
     wp_type: melee
     category: martial
     traits:
@@ -1951,6 +2052,7 @@ pf2e_weapons:
       property:
         - Flaming (Greater)
   Serpent Dagger:
+    shortdesc: "The serrated blade of this *+1 striking dagger* has a greenish tinge, and the hilt is sculpted to look like the head of a serpent about to strike.%r%rWhen you critically succeed at an attack roll with the *serpent dagger*, the target becomes sickened 1 unless it succeeds at a DC 19 Fortitude save. This is a poison effect.%r%rIn addition, you can activate the dagger to poison a creature with a more potent poison.%r%r**Activate--Drip Poison** [f] (manipulate); **Frequency** once per day; **Trigger** You damage a creature with the *serpent dagger*; **Effect** You poison the creature you hit with dagger venom.%r%r**Dagger Venom** (poison)%r%r**Saving Throw** DC 21 Fortitude; **Maximum Duration** 4 rounds; **Stage 1** 1d8 poison damage and enfeebled 1"
     wp_type: melee
     category: simple
     traits:
@@ -1980,6 +2082,7 @@ pf2e_weapons:
         title: "{item|name}"
         text: "When you critically succeed at an attack roll with the serpent dagger, the target becomes Sickened 1 unless it succeeds at a DC 19 Fortitude save."
   Shield Boss:
+    shortdesc: "Typically a round, convex, or conical piece of thick metal attached to the center of a shield, a shield boss increases the bludgeoning damage of a shield bash."
     wp_type: melee
     category: martial
     shield: true
@@ -1994,6 +2097,7 @@ pf2e_weapons:
     bulk: 0
     group: Shield
   Shield Spikes:
+    shortdesc: "These metal spikes are strategically placed on the defensive side of the shield to deal piercing damage with a shield bash."
     wp_type: melee
     category: martial
     shield: true
@@ -2008,6 +2112,7 @@ pf2e_weapons:
     bulk: 0
     group: Shield
   Shortbow:
+    shortdesc: "This smaller bow is made of a single piece of wood and favored by skirmishers and cavalry."
     wp_type: ranged
     category: martial
     traits:
@@ -2022,6 +2127,7 @@ pf2e_weapons:
     bulk: 1
     group: Bow
   Shortsword:
+    shortdesc: "These blades come in a variety of shapes and styles, but they are typically 2 feet long."
     wp_type: melee
     category: martial
     traits:
@@ -2038,6 +2144,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Sword
   Shuriken:
+    shortdesc: "This 'throwing star' is a small piece of flat metal with sharp edges, designed to be flung with a flick of the wrist."
     wp_type: ranged
     category: martial
     traits:
@@ -2055,6 +2162,7 @@ pf2e_weapons:
     bulk: 0
     group: Dart
   Sickle:
+    shortdesc: "Originally a farming tool used for reaping grain, this one-handed weapon has a short wooden handle ending in a curved blade, sometimes sharpened on both sides."
     wp_type: melee
     category: simple
     traits:
@@ -2071,6 +2179,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Knife
   Sildanyari Curve Blade:
+    shortdesc: "Essentially a longer version of the scimitar, this traditional sildanyari weapon has a thinner blade than its cousin."
     wp_type: melee
     category: martial
     traits:
@@ -2088,6 +2197,7 @@ pf2e_weapons:
     bulk: 2
     group: Sword
   Singing Sword:
+    shortdesc: "**Perception** +11; precise vision 30 feet, imprecise hearing 30 feet%r%r**Communication** speech (Kamin and four other common languages)%r%r**Skills** Performance +15%r%r**Int** +2, **Wis** +2, **Cha** +4%r%r**Will** +13 +17 against attempts to quiet its singing%r%rA *singing sword* is a *+1 striking longsword* imbued with the consciousness of a boisterous bard, and therefore constantly sings at all times. A singing sword can't stop singing and in fact communicates in no way other than by singing. A successful Diplomacy or Intimidation check against its Will DC can convince it to quiet its singing to a whisper for 10 minutes, or 20 minutes on a critical success, though it quickly grows displeased at anyone who attempts this repeatedly. The *singing sword* can spend its actions to attack on its own, with the effects of a *dancing* weapon's activation, except that its attack modifier is +12. Additionally, it can perform the following activations; each casts a composition spell and follows all the usual rules for compositions.%r%r**Activate--Courageous Anthem** [1] (concentrate) **Frequency** once per minute; **Effect** The *singing sword* casts *courageous anthem*.%r%r**Activate--Rallying Anthem** [1] (concentrate) **Frequency** once per minute; **Effect** The *singing sword* casts rallying anthem.%r%r**Activate--Counter Performance** [r] (concentrate) **Frequency** once per hour; **Trigger** You or an ally within 60 feet rolls a saving throw against an auditory effect; **Effect** The *singing sword* casts *counter performance*."
     wp_type: melee
     category: martial
     traits:
@@ -2105,6 +2215,7 @@ pf2e_weapons:
     bulk: 1
     group: Sword
   Sky Hammer:
+    shortdesc: "The sturdy head of this *+3 major striking flaming shock orichalcum warhammer* is shaped like a blazing comet.%r%r**Activate--Comet Fall** [r] (concentration); **Trigger** Your attack roll with the *sky hammer* is a critical success; **Effect** A 6th-rank arcane *fireball* spell explodes, centered on the *sky hammer*. The spell DC is 45. You are immune to the *fireball's* effect, though your allies are not."
     wp_type: melee
     category: martial
     traits:
@@ -2128,6 +2239,7 @@ pf2e_weapons:
         - Flaming
         - Shock
   Sling:
+    shortdesc: "Little more than a leather cup attached to a pair of straps, a sling can be used to fling smooth stones or sling bullets at a range."
     wp_type: ranged
     category: simple
     traits:
@@ -2142,6 +2254,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Sling
   Spear:
+    shortdesc: "A long metal shaft ending with a metal spike, a spear can be used one-handed as a melee weapon and can be thrown."
     wp_type: melee
     category: simple
     traits:
@@ -2157,6 +2270,7 @@ pf2e_weapons:
     bulk: 1
     group: Spear
   Spellguard Blade:
+    shortdesc: "The guard of this *+1 striking main-gauche* is inscribed with eldritch glyphs that guard against magic. When you're benefiting from the circumstance bonus to AC from this weapon's parry trait, you also apply that circumstance bonus to your saving throws against spells that target you."
     wp_type: melee
     category: martial
     traits:
@@ -2176,6 +2290,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Knife
   Spiked Chain:
+    shortdesc: "This 4-foot-long length of chain is covered with barbs and has spikes on one or both ends. Some feature metal hoops used as handgrips."
     wp_type: melee
     category: martial
     traits:
@@ -2193,6 +2308,7 @@ pf2e_weapons:
     bulk: 1
     group: Flail
   Spiked Gauntlet:
+    shortdesc: "Providing the same defensive function as a standard gauntlet, this version has a group of spikes protruding from the knuckles."
     wp_type: melee
     category: simple
     traits:
@@ -2208,6 +2324,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Brawling
   Spirit Thresher:
+    shortdesc: "Bones, some solid and others splintered, are affixed to metal chains at the end of a long stick to form a powerful flail."
     wp_type: melee
     category: advanced
     traits:
@@ -2224,6 +2341,7 @@ pf2e_weapons:
     bulk: 2
     group: Flail
   Spiritsight Crossbow:
+    shortdesc: "This *+1 striking ghost touch crossbow* has an array of crystalline lenses and silver fittings along the stock and feels strangely light.%r%r**Activate--Ethereal Vision** [1] (concentrate) **Frequency** once per minute; **Effect** You aim through the crossbow's crystalline lenses, gaining imprecise vision onto the Ethereal Plane with a range of 60 feet in addition to your normal senses until the end of your turn. You can sense through objects in the Universe this way, and the sense is precise for detecting creatures. Because this sense detects spiritual energy, a creature that's immune to spirit can't be detected in this way.%r%r**Activate--Ethereal Shot** [1]; **Requirements** Ethereal Vision is active; **Effect** You Strike with the *spiritsight crossbow*. This shot travels through the Ethereal Plane, allowing it to pass through and ignore cover from physical objects within the range of your Ethereal Vision."
     wp_type: ranged
     category: simple
     traits:
@@ -2240,6 +2358,7 @@ pf2e_weapons:
     bulk: 2
     group: Crossbow
   Staff:
+    shortdesc: "This long piece of wood can aid in walking and deliver a mighty blow."
     wp_type: melee
     category: simple
     traits:
@@ -2258,6 +2377,7 @@ pf2e_weapons:
   # A Staff Nexus wizard's own staff, made for them and never sold. Its two spells are the ones they pick
   # in chargen with addspell makeshift/<rank>, which only staff change after that.
   Makeshift Staff:
+    shortdesc: "The makeshift staff is the basic staff you start with from the Wizard's Staff Nexus thesis. It has the magical trait and contains one cantrip and one 1st-rank spell, both from your spellbook. During your daily preparations, you can expend one spell to grant the staff a number of charges equal to that spell's rank, which dissipate after 24 hours. While you are holding the staff, you can Cast the Spells it contains. The 1st-rank spell consumes 1 charge but the cantrip doesn't require charges. If your staff is destroyed, you can create a new one over the course of 1 hour, though it has no charges.%r%rDuring your daily preparations, you can merge your makeshift staff with another staff in your possession, adding the two chosen spells to it. This staff gains charges from preparing it and from expending spells.%r%rAt 8th level, you can expend two spells instead of one when preparing any staff, adding additional charges equal to the combined ranks of the expended spells. At 16th level, you can expend up to a total of three spells to add charges to the staff, adding additional charges equal to the combined ranks of all three spells."
     wp_type: melee
     category: simple
     traits:
@@ -2279,6 +2399,7 @@ pf2e_weapons:
       of: Makeshift Staff
       makeshift: true
   Staff of Arcane Might:
+    shortdesc: "This staff of magically hardened wood is topped with a silver sculpture depicting magical runic symbols. A staff of arcane might is a *+1 striking staff*.%r%r**Activate--Sunder** [2] (death, force, manipulate); **Effect** You destroy the staff, unleashing a blast of arcane power in a 30-ft cone, dealing 2d6 force damage per charge remaining in the staff with a DC 30 basic Reflex save.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *detect magic*%r%t- **1st** *phantasmal minion*%r%t- **2nd** *everlight*%r%t- **3rd** *force barrage*, *paralyze*%r%t- **4th** *dispelling globe*, *mystic armor*, *translocate*%r%t- **5th** *fireball*, *force barrage*, *lightning bolt*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -2306,6 +2427,7 @@ pf2e_weapons:
         4: [ Dispelling Globe, Mystic Armor, Translocate ]
         5: [ Fireball, Force Barrage, Lightning Bolt ]
   Staff of Arcane Might (Greater):
+    shortdesc: "This staff of magically hardened wood is topped with a silver sculpture depicting magical runic symbols. A staff of arcane might is a *+2 greater striking staff*.%r%r**Activate--Sunder** [2] (death, force, manipulate); **Effect** You destroy the staff, unleashing a blast of arcane power in a 30-ft cone, dealing 2d8 force damage per charge remaining in the staff with a DC 35 basic Reflex save.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *detect magic*%r%t- **1st** *phantasmal minion*%r%t- **2nd** *everlight*%r%t- **3rd** *force barrage*, *paralyze*%r%t- **4th** *dispelling globe*, *mystic armor*, *translocate*%r%t- **5th** *fireball*, *force barrage*, *lightning bolt*%r%t- **6th** *disintegrate*, *mystic armor*, *wall of force*%r%t- **7th** *howling blizzard*, *fireball*, *lightning bolt*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -2329,6 +2451,7 @@ pf2e_weapons:
         6: [ Disintegrate, Mystic Armor, Wall of Force ]
         7: [ Howling Blizzard, Fireball, Lightning Bolt ]
   Staff of Arcane Might (Major):
+    shortdesc: "This staff of magically hardened wood is topped with a silver sculpture depicting magical runic symbols. A staff of arcane might is a *+3 greater striking staff*.%r%r**Activate--Sunder** [2] (death, force, manipulate); **Effect** You destroy the staff, unleashing a blast of arcane power in a 30-ft cone, dealing 2d10 force damage per charge remaining in the staff with a DC 40 basic Reflex save.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *detect magic*%r%t- **1st** *phantasmal minion*%r%t- **2nd** *everlight*%r%t- **3rd** *force barrage*, *paralyze*%r%t- **4th** *dispelling globe*, *mystic armor*, *translocate*%r%t- **5th** *fireball*, *force barrage*, *lightning bolt*%r%t- **6th** *disintegrate*, *mystic armor*, *wall of force*%r%t- **7th** *howling blizzard*, *fireball*, *lightning bolt*%r%t- **8th** *mystic armor*, *wall of force*%r%t- **9th** *dispel magic*, *falling stars*, *howling blizzard*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -2352,6 +2475,7 @@ pf2e_weapons:
         8: [ Mystic Armor, Wall of Force ]
         9: [ Dispel Magic, Falling Stars, Howling Blizzard ]
   Staff of Control:
+    shortdesc: "An array of dazzling gemstones lines the twisting head of the golden staff. While wielding the staff, you gain a +1 status bonus to Diplomacy checks to make a Request.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *daze*%r%t- **1st** *charm*, *command*%r%t- **2nd** *laughing fit*, *stupefy*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -2381,6 +2505,7 @@ pf2e_weapons:
         1: [ Charm, Command ]
         2: [ Laughing Fit, Stupefy ]
   Staff of Control (Greater):
+    shortdesc: "An array of dazzling gemstones lines the twisting head of the golden staff. While wielding the staff, you gain a +1 status bonus to Diplomacy checks to make a Request.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *daze*%r%t- **1st** *charm*, *command*%r%t- **2nd** *laughing fit*, *stupefy*%r%t- **3rd** *enthrall*%r%t- **4th** *charm*, *confusion*, *suggestion*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -2409,6 +2534,7 @@ pf2e_weapons:
         3: [ Enthrall ]
         4: [ Charm, Confusion, Suggestion ]
   Staff of Control (Major):
+    shortdesc: "An array of dazzling gemstones lines the twisting head of the golden staff. While wielding the staff, you gain a +1 status bonus to Diplomacy checks to make a Request.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *daze*%r%t- **1st** *charm*, *command*%r%t- **2nd** *laughing fit*, *stupefy*%r%t- **3rd** *enthrall*%r%t- **4th** *charm*, *confusion*, *suggestion*%r%t- **5th** *command*, *subconscious suggestion*%r%t- **6th** *dominate*, *never mind*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -2438,6 +2564,7 @@ pf2e_weapons:
         5: [ Command, Subconscious Suggestion ]
         6: [ Dominate, Never Mind ]
   Staff of Elemental Power:
+    shortdesc: "This staff is tapered at the base and carved into a gem-studded twist at the top. While wielding the staff, you gain a +2 circumstance bonus to checks to identify elemental creatures.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *frostbite*%r%t- **1st** *breathe fire*, *pummeling rubble*, *thunderstrike*%r%t- **2nd** *blazing bolt*, *resist energy*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -2467,6 +2594,7 @@ pf2e_weapons:
         1: [ Breathe Fire, Pummeling Rubble, Thunderstrike ]
         2: [ Blazing Bolt, Resist Energy ]
   Staff of Elemental Power (Greater):
+    shortdesc: "This staff is tapered at the base and carved into a gem-studded twist at the top. While wielding the staff, you gain a +2 circumstance bonus to checks to identify elemental creatures.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *frostbite*%r%t- **1st** *breathe fire*, *pummeling rubble*, *thunderstrike*%r%t- **2nd** *blazing bolt*, *resist energy*%r%t- **3rd** *fireball*, *lightning bolt*%r%t- **4th** *resist energy*, *wall of fire*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -2495,6 +2623,7 @@ pf2e_weapons:
         3: [ Fireball, Lightning Bolt ]
         4: [ Resist Energy, Wall of Fire ]
   Staff of Elemental Power (Major):
+    shortdesc: "This staff is tapered at the base and carved into a gem-studded twist at the top. While wielding the staff, you gain a +2 circumstance bonus to checks to identify elemental creatures.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *frostbite*%r%t- **1st** *breathe fire*, *pummeling rubble*, *thunderstrike*%r%t- **2nd** *blazing bolt*, *resist energy*%r%t- **3rd** *fireball*, *lightning bolt*%r%t- **4th** *resist energy*, *wall of fire*%r%t- **5th** *howling blizzard*, *wall of ice*%r%t- **6th** *chain lightning*, *fireball*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -2523,6 +2652,7 @@ pf2e_weapons:
         5: [ Howling Blizzard, Wall of Ice ]
         6: [ Chain Lightning, Fireball ]
   Staff of Fire:
+    shortdesc: "This staff resembles a blackened and burned length of ashen wood. You can Interact to touch the tip of this staff to a torch, tinder, or a flammable substance to ignite a flame.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *ignition*%r%t- **1st** *breathe fire*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -2545,6 +2675,7 @@ pf2e_weapons:
         cantrip: [ Ignition ]
         1: [ Breathe Fire ]
   Staff of Fire (Greater):
+    shortdesc: "This staff resembles a blackened and burned length of ashen wood. You can Interact to touch the tip of this staff to a torch, tinder, or a flammable substance to ignite a flame.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *ignition*%r%t- **1st** *breathe fire*%r%t- **2nd** *breathe fire*, *floating flame*%r%t- **3rd** *floating flame*, *fireball*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -2567,6 +2698,7 @@ pf2e_weapons:
         2: [ Breathe Fire, Floating Flame ]
         3: [ Floating Flame, Fireball ]
   Staff of Fire (Major):
+    shortdesc: "This staff resembles a blackened and burned length of ashen wood. You can Interact to touch the tip of this staff to a torch, tinder, or a flammable substance to ignite a flame.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *ignition*%r%t- **1st** *breathe fire*%r%t- **2nd** *breathe fire*, *floating flame*%r%t- **3rd** *floating flame*, *fireball*%r%t- **4th** *fire shield*, *fireball* *wall of fire*%r%t- **5th** *fireball* *wall of fire*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -2589,6 +2721,7 @@ pf2e_weapons:
         4: [ Fire Shield, Fireball, Wall of Fire ]
         5: [ Fireball, Wall of Fire ]
   Staff of Healing:
+    shortdesc: "This white wood staff is capped at each end with a golden cross adorned with ruby cabochons. A *staff of healing* grants a +1 item bonus to the Hit Points you restore anytime you cast the *heal* spell using your own spell slots or charges from the staff.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *stabilize*%r%t- **1st** *heal*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -2611,6 +2744,7 @@ pf2e_weapons:
         cantrip: [ Stabilize ]
         1: [ Heal ]
   Staff of Healing (Greater):
+    shortdesc: "This white wood staff is capped at each end with a golden cross adorned with ruby cabochons. A *staff of healing* grants a +2 item bonus to the Hit Points you restore anytime you cast the *heal* spell using your own spell slots or charges from the staff.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *stabilize*%r%t- **1st** *heal*%r%t- **2nd** *clear mind* *heal* *sound body*%r%t- **3rd** *cleanse affliction* *heal*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -2633,6 +2767,7 @@ pf2e_weapons:
         2: [ Clear Mind, Heal, Sound Body ]
         3: [ Cleanse Affliction, Heal ]
   Staff of Healing (Major):
+    shortdesc: "This white wood staff is capped at each end with a golden cross adorned with ruby cabochons. A *staff of healing* grants a +3 item bonus to the Hit Points you restore anytime you cast the *heal* spell using your own spell slots or charges from the staff.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *stabilize*%r%t- **1st** *heal*%r%t- **2nd** *clear mind* *heal* *sound body*%r%t- **3rd** *cleanse affliction* *heal*%r%t- **4th** *cleanse affliction* *clear mind* *sound body*%r%t- **5th** *breath of life* *heal*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -2655,6 +2790,7 @@ pf2e_weapons:
         4: [ Cleanse Affliction, Clear Mind, Sound Body ]
         5: [ Breath of Life, Heal ]
   Staff of Healing (True):
+    shortdesc: "This white wood staff is capped at each end with a golden cross adorned with ruby cabochons. A *staff of healing* grants a +4 item bonus to the Hit Points you restore anytime you cast the *heal* spell using your own spell slots or charges from the staff.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *stabilize*%r%t- **1st** *heal*%r%t- **2nd** *clear mind* *heal* *sound body*%r%t- **3rd** *cleanse affliction* *heal*%r%t- **4th** *cleanse affliction* *clear mind* *sound body*%r%t- **5th** *breath of life* *heal*%r%t- **6th** *clear mind* *field of life* *heal*%r%t- **7th** *heal* *regenerate*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -2677,6 +2813,7 @@ pf2e_weapons:
         6: [ Clear Mind, Field of Life, Heal ]
         7: [ Heal, Regenerate ]
   Staff of Illumination:
+    shortdesc: "This simple iron staff is capped with a faceted, clear gem.%r%r**Activate** [1] Interact%r%r**Effect** The gem at the top of the staff glows as a torch, shedding bright light in a 20-foot radius (and dim light to the next 20 feet) for 10 minutes.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *light*%r%t- **2nd** *everlight*%r%t- **3rd** *everlight*, *holy light*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -2700,6 +2837,7 @@ pf2e_weapons:
         2: [ Everlight ]
         3: [ Everlight, Holy Light ]
   Staff of Impossible Visions:
+    shortdesc: "This bizarre staff is made from oak, capped with a cluster of eye-shaped gemstones that seem to move and undulate at the corner of your vision. While wielding the staff, you can peer through the eyes on the staff rather than your own, using your normal visual senses (including any benefits of spells like *see the unseen*). You can maneuver the staff to see things around corners, at higher elevations, or in places where the staff can fit but your head can't. This doesn't provide sufficient line of effect to target creatures around corners. The eyes are as vulnerable as your eyes and can be affected by anything that alters your vision, such as a blinding flash of light.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *daze*%r%t- **1st** *fear*, *phantom pain*%r%t- **2nd** *augury*, *paranoia*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -2724,6 +2862,7 @@ pf2e_weapons:
         1: [ Fear, Phantom Pain ]
         2: [ Augury, Paranoia ]
   Staff of Impossible Visions (Greater):
+    shortdesc: "This bizarre staff is made from oak, capped with a cluster of eye-shaped gemstones that seem to move and undulate at the corner of your vision. While wielding the staff, you can peer through the eyes on the staff rather than your own, using your normal visual senses (including any benefits of spells like *see the unseen*). You can maneuver the staff to see things around corners, at higher elevations, or in places where the staff can fit but your head can't. This doesn't provide sufficient line of effect to target creatures around corners. The eyes are as vulnerable as your eyes and can be affected by anything that alters your vision, such as a blinding flash of light.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *daze*%r%t- **1st** *fear*, *phantom pain*%r%t- **2nd** *augury*, *paranoia*%r%t- **3rd** *hypnotize*, *paralyze*%r%t- **4th** *countless eyes*, *vision of death*%r%t- **5th** *strange geometry*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -2748,6 +2887,7 @@ pf2e_weapons:
         4: [ Countless Eyes, Vision of Death ]
         5: [ Strange Geometry ]
   Staff of Impossible Visions (Major):
+    shortdesc: "This bizarre staff is made from oak, capped with a cluster of eye-shaped gemstones that seem to move and undulate at the corner of your vision. While wielding the staff, you can peer through the eyes on the staff rather than your own, using your normal visual senses (including any benefits of spells like *see the unseen*). You can maneuver the staff to see things around corners, at higher elevations, or in places where the staff can fit but your head can't. This doesn't provide sufficient line of effect to target creatures around corners. The eyes are as vulnerable as your eyes and can be affected by anything that alters your vision, such as a blinding flash of light.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *daze*%r%t- **1st** *fear*, *phantom pain*%r%t- **2nd** *augury*, *paranoia*%r%t- **3rd** *hypnotize*, *paralyze*%r%t- **4th** *countless eyes*, *vision of death*%r%t- **5th** *strange geometry*%r%t- **6th** *blinding fury*, *phantasmal calamity*%r%t- **7th** *visions of danger*, *warp mind*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -2771,6 +2911,7 @@ pf2e_weapons:
         6: [ Blinding Fury, Phantasmal Calamity ]
         7: [ Visions of Danger, Warp Mind ]
   Staff of Impossible Visions (True):
+    shortdesc: "This bizarre staff is made from oak, capped with a cluster of eye-shaped gemstones that seem to move and undulate at the corner of your vision. While wielding the staff, you can peer through the eyes on the staff rather than your own, using your normal visual senses (including any benefits of spells like *see the unseen*). You can maneuver the staff to see things around corners, at higher elevations, or in places where the staff can fit but your head can't. This doesn't provide sufficient line of effect to target creatures around corners. The eyes are as vulnerable as your eyes and can be affected by anything that alters your vision, such as a blinding flash of light.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *daze*%r%t- **1st** *fear*, *phantom pain*%r%t- **2nd** *augury*, *paranoia*%r%t- **3rd** *hypnotize*, *paralyze*%r%t- **4th** *countless eyes*, *vision of death*%r%t- **5th** *strange geometry*%r%t- **6th** *blinding fury*, *phantasmal calamity*%r%t- **7th** *visions of danger*, *warp mind*%r%t- **8th** *spirit song*, *uncontrollable dance*%r%t- **9th** *unfathomable song*, *phantasmagoria*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -2794,6 +2935,7 @@ pf2e_weapons:
         8: [ Spirit Song, Uncontrollable Dance ]
         9: [ Unfathomable Song, Phantasmagoria ]
   Staff of Phantasms:
+    shortdesc: "This ornate metal staff shines with precious inlays of gold. When you Cast a Spell from the staff, the illusory image of something you desire flashes across its surface. While wielding the staff, you gain a +2 status bonus to checks to disbelieve an illusion.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *figment*%r%t- **1st** *illusory disguise*, *illusory object*%r%t- **2nd** *illusory creature*, *illusory object*, *item facade*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -2823,6 +2965,7 @@ pf2e_weapons:
         1: [ Illusory Disguise, Illusory Object ]
         2: [ Illusory Creature, Illusory Object, Item Facade ]
   Staff of Phantasms (Greater):
+    shortdesc: "This ornate metal staff shines with precious inlays of gold. When you Cast a Spell from the staff, the illusory image of something you desire flashes across its surface. While wielding the staff, you gain a +2 status bonus to checks to disbelieve an illusion.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *figment*%r%t- **1st** *illusory disguise*, *illusory object*%r%t- **2nd** *illusory creature*, *illusory object*, *item facade*%r%t- **3rd** *illusory disguise*, *item facade*%r%t- **4th** *illusory creature*, *illusory scene*, *illusory disguise*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -2851,6 +2994,7 @@ pf2e_weapons:
         3: [ Illusory Disguise, Item Facade ]
         4: [ Illusory Creature, Illusory Disguise ]
   Staff of Phantasms (Major):
+    shortdesc: "This ornate metal staff shines with precious inlays of gold. When you Cast a Spell from the staff, the illusory image of something you desire flashes across its surface. While wielding the staff, you gain a +2 status bonus to checks to disbelieve an illusion.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *figment*%r%t- **1st** *illusory disguise*, *illusory object*%r%t- **2nd** *illusory creature*, *illusory object*, *item facade*%r%t- **3rd** *illusory disguise*, *item facade*%r%t- **4th** *illusory creature*, *illusory scene*, *illusory disguise*%r%t- **5th** *illusory creature*, *illusory scene*%r%t- **6th** *hallucination*, *mislead*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -2879,6 +3023,7 @@ pf2e_weapons:
         5: [ Illusory Creature, Illusory Scene ]
         6: [ Hallucination, Mislead ]
   Staff of Protection:
+    shortdesc: "This wooden staff is remarkably sturdy and unyielding. While wielding the staff, you gain a +1 circumstance bonus to your DC to avoid being shoved or tripped.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *shield*%r%t- **1st** *alarm*, *mystic armor*%r%t- **2nd** *dispel magic*, *environmental endurance*, *resist energy*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -2908,6 +3053,7 @@ pf2e_weapons:
         1: [ Alarm, Mystic Armor ]
         2: [ Dispel Magic, Environmental Endurance, Resist Energy ]
   Staff of Protection (Greater):
+    shortdesc: "This wooden staff is remarkably sturdy and unyielding. While wielding the staff, you gain a +1 circumstance bonus to your DC to avoid being shoved or tripped.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *shield*%r%t- **1st** *alarm*, *mystic armor*%r%t- **2nd** *dispel magic*, *environmental endurance*, *resist energy*%r%t- **3rd** *alarm*, *safe passage*%r%t- **4th** *dispel magic*, *mystic armor*, *resist energy*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -2936,6 +3082,7 @@ pf2e_weapons:
         3: [ Alarm, Safe Passage ]
         4: [ Dispel Magic, Mystic Armor, Resist Energy ]
   Staff of Protection (Major):
+    shortdesc: "This wooden staff is remarkably sturdy and unyielding. While wielding the staff, you gain a +1 circumstance bonus to your DC to avoid being shoved or tripped.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *shield*%r%t- **1st** *alarm*, *mystic armor*%r%t- **2nd** *dispel magic*, *environmental endurance*, *resist energy*%r%t- **3rd** *alarm*, *safe passage*%r%t- **4th** *dispel magic*, *mystic armor*, *resist energy*%r%t- **5th** *environmental endurance*, *safe passage*%r%t- **6th** *dispel magic*, *mystic armor*, *repulsion*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -2964,6 +3111,7 @@ pf2e_weapons:
         5: [ Environmental Endurance, Safe Passage ]
         6: [ Dispel Magic, Mystic Armor, Repulsion ]
   Staff of Providence:
+    shortdesc: "A large, stylized symbol of an eye adorns the top of this wooden staff, representing the watchful eye of the divine powers. The bearer of the staff can guide and protect, seeing bounties and tragedies that could befall them in the future. When wielding this staff, you gain a +1 item bonus to Survival checks to Sense Direction or Subsist and to Religion checks to Recall Knowledge.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *guidance*%r%t- **1st** *bless*, *create water*%r%t- **2nd** *augury*, *create food*, *see the unseen*, *status*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -2998,6 +3146,7 @@ pf2e_weapons:
         1: [ Bless, Create Water ]
         2: [ Augury, Create Food, See the Unseen, Status ]
   Staff of Providence (Greater):
+    shortdesc: "A large, stylized symbol of an eye adorns the top of this wooden staff, representing the watchful eye of the divine powers. The bearer of the staff can guide and protect, seeing bounties and tragedies that could befall them in the future. When wielding this staff, you gain a +1 item bonus to Survival checks to Sense Direction or Subsist and to Religion checks to Recall Knowledge.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *guidance*%r%t- **1st** *bless*, *create water*%r%t- **2nd** *augury*, *create food*, *see the unseen*, *status*%r%t- **3rd** *safe passage*, *wanderer's guide*%r%t- **4th** *cleanse affliction*, *dispelling globe*, *status*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -3031,6 +3180,7 @@ pf2e_weapons:
         3: [ Safe Passage, "Wanderer's Guide" ]
         4: [ Cleanse Affliction, Dispelling Globe, Status ]
   Staff of Providence (Major):
+    shortdesc: "A large, stylized symbol of an eye adorns the top of this wooden staff, representing the watchful eye of the divine powers. The bearer of the staff can guide and protect, seeing bounties and tragedies that could befall them in the future. When wielding this staff, you gain a +1 item bonus to Survival checks to Sense Direction or Subsist and to Religion checks to Recall Knowledge.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *guidance*%r%t- **1st** *bless*, *create water*%r%t- **2nd** *augury*, *create food*, *see the unseen*, *status*%r%t- **3rd** *safe passage*, *wanderer's guide*%r%t- **4th** *cleanse affliction*, *dispelling globe*, *status*%r%t- **5th** *dispelling globe*, *scouting eye*, *see the unseen*%r%t- **6th** *dispelling globe*, *scintillating safeguard*, *truesight*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -3064,6 +3214,7 @@ pf2e_weapons:
         5: [ Dispelling Globe, Scouting Eye, See the Unseen ]
         6: [ Dispelling Globe, Scintillating Safeguard, Truesight ]
   Staff of Providence (True):
+    shortdesc: "A large, stylized symbol of an eye adorns the top of this wooden staff, representing the watchful eye of the divine powers. The bearer of the staff can guide and protect, seeing bounties and tragedies that could befall them in the future. When wielding this staff, you gain a +1 item bonus to Survival checks to Sense Direction or Subsist and to Religion checks to Recall Knowledge.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *guidance*%r%t- **1st** *bless*, *create water*%r%t- **2nd** *augury*, *create food*, *see the unseen*, *status*%r%t- **3rd** *safe passage*, *wanderer's guide*%r%t- **4th** *cleanse affliction*, *dispelling globe*, *status*%r%t- **5th** *dispelling globe*, *scouting eye*, *see the unseen*%r%t- **6th** *dispelling globe*, *scintillating safeguard*, *truesight*%r%t- **7th** *dispelling globe*, *energy aegis*%r%t- **8th** *dispelling globe*, *divine inspiration*%r%t- **9th** *dispelling globe*, *foresight*, *overwhelming presence*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -3098,6 +3249,7 @@ pf2e_weapons:
         8: [ Dispelling Globe, Divine Inspiration ]
         9: [ Dispelling Globe, Foresight, Overwhelming Presence ]
   Staff of Summoning:
+    shortdesc: "This ash staff is decorated with animals, elementals, and dragons. Creatures summoned using this staff gain a number of temporary Hit Points equal to the rank of the spell used to summon them.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *tangle vine*%r%t- **1st** *summon animal*%r%t- **2nd** *marvelous mount*, *mist*, *summon animal*, *summon elemental*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -3121,6 +3273,7 @@ pf2e_weapons:
         1: [ Summon Animal ]
         2: [ Marvelous Mount, Mist, Summon Animal, Summon Elemental ]
   Staff of Summoning (Greater):
+    shortdesc: "This ash staff is decorated with animals, elementals, and dragons. Creatures summoned using this staff gain a number of temporary Hit Points equal to the rank of the spell used to summon them.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *tangle vine*%r%t- **1st** *summon animal*%r%t- **2nd** *marvelous mount*, *mist*, *summon animal*, *summon elemental*%r%t- **3rd** *summon animal*, *summon elemental*%r%t- **4th** *marvelous mount*, *summon animal*, *summon elemental*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -3143,6 +3296,7 @@ pf2e_weapons:
         3: [ Summon Animal, Summon Elemental ]
         4: [ Marvelous Mount, Summon Animal, Summon Elemental ]
   Staff of Summoning (Major):
+    shortdesc: "This ash staff is decorated with animals, elementals, and dragons. Creatures summoned using this staff gain a number of temporary Hit Points equal to the rank of the spell used to summon them.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *tangle vine*%r%t- **1st** *summon animal*%r%t- **2nd** *marvelous mount*, *mist*, *summon animal*, *summon elemental*%r%t- **3rd** *summon animal*, *summon elemental*%r%t- **4th** *marvelous mount*, *summon animal*, *summon elemental*%r%t- **5th** *summon animal*, *summon dragon*, *summon elemental*%r%t- **6th** *marvelous mount*, *summon animal*, *summon dragon*, *summon elemental*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -3165,6 +3319,7 @@ pf2e_weapons:
         5: [ Summon Animal, Summon Dragon, Summon Elemental ]
         6: [ Marvelous Mount, Summon Animal, Summon Dragon, Summon Elemental ]
   Staff of the Dead:
+    shortdesc: "This twisted and grim-looking staff is adorned with hideous skull and bone motifs. Creatures summoned using this staff gain a number of temporary Hit Points equal to the rank of the spell used to summon them.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *void warp*%r%t- **1st** *grim tendrils*, *summon undead*%r%t- **2nd** *peaceful rest*, *summon undead*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -3188,6 +3343,7 @@ pf2e_weapons:
         1: [ Grim Tendrils, Summon Undead ]
         2: [ Peaceful Rest, Summon Undead ]
   Staff of the Dead (Greater):
+    shortdesc: "This twisted and grim-looking staff is adorned with hideous skull and bone motifs. Creatures summoned using this staff gain a number of temporary Hit Points equal to the rank of the spell used to summon them.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *void warp*%r%t- **1st** *grim tendrils*, *summon undead*%r%t- **2nd** *peaceful rest*, *summon undead*%r%t- **3rd** *summon undead*, *vampiric feast*%r%t- **4th** *summon undead*, *vision of death*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -3210,6 +3366,7 @@ pf2e_weapons:
         3: [ Summon Undead, Vampiric Feast ]
         4: [ Summon Undead, Vision of Death ]
   Staff of the Dead (Major):
+    shortdesc: "This twisted and grim-looking staff is adorned with hideous skull and bone motifs. Creatures summoned using this staff gain a number of temporary Hit Points equal to the rank of the spell used to summon them.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *void warp*%r%t- **1st** *grim tendrils*, *summon undead*%r%t- **2nd** *peaceful rest*, *summon undead*%r%t- **3rd** *summon undead*, *vampiric feast*%r%t- **4th** *summon undead*, *vision of death*%r%t- **5th** *invoke spirits*, *peaceful rest*, *summon undead*%r%t- **6th** *summon undead*, *vampiric exsanguination*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -3232,6 +3389,7 @@ pf2e_weapons:
         5: [ Invoke Spirits, Peaceful Rest, Summon Undead ]
         6: [ Summon Undead, Vampiric Exsanguination ]
   Staff of the Tempest:
+    shortdesc: "A *staff of the tempest* is usually crafted from the wood of a tree struck by lightning. It's often gnarled and blackened with the occasional spark of electricity flashing from its length. While wielding the staff, your vision is less inhibited by stormy weather. While you hold the staff, you ignore the concealed condition from mist, precipitation, and the like.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *electric arc*%r%t- **1st** *hydraulic push*, *thunderstrike*%r%t- **2nd** *mist*, *resist energy* (electricity only), *thunderstrike*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -3256,6 +3414,7 @@ pf2e_weapons:
         2: [ Mist, Resist Energy, Thunderstrike ]
       note: Its 2nd-rank Resist Energy resists electricity only.
   Staff of the Tempest (Greater):
+    shortdesc: "A *staff of the tempest* is usually crafted from the wood of a tree struck by lightning. It's often gnarled and blackened with the occasional spark of electricity flashing from its length. While wielding the staff, your vision is less inhibited by stormy weather. While you hold the staff, you ignore the concealed condition from mist, precipitation, and the like.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *electric arc*%r%t- **1st** *hydraulic push*, *thunderstrike*%r%t- **2nd** *mist*, *resist energy* (electricity only), *thunderstrike*%r%t- **3rd** *lightning bolt*, *wall of wind*%r%t- **4th** *hydraulic torrent*, *lightning bolt*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -3278,6 +3437,7 @@ pf2e_weapons:
         3: [ Lightning Bolt, Wall of Wind ]
         4: [ Hydraulic Torrent, Lightning Bolt ]
   Staff of the Tempest (Major):
+    shortdesc: "A *staff of the tempest* is usually crafted from the wood of a tree struck by lightning. It's often gnarled and blackened with the occasional spark of electricity flashing from its length. While wielding the staff, your vision is less inhibited by stormy weather. While you hold the staff, you ignore the concealed condition from mist, precipitation, and the like.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *electric arc*%r%t- **1st** *hydraulic push*, *thunderstrike*%r%t- **2nd** *mist*, *resist energy* (electricity only), *thunderstrike*%r%t- **3rd** *lightning bolt*, *wall of wind*%r%t- **4th** *hydraulic torrent*, *lightning bolt*%r%t- **5th** *hydraulic torrent*, *lightning storm*%r%t- **6th** *chain lightning*, *hydraulic torrent*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -3300,6 +3460,7 @@ pf2e_weapons:
         5: [ Hydraulic Torrent, Lightning Storm ]
         6: [ Chain Lightning, Hydraulic Torrent ]
   Staff of the Unblinking Eye:
+    shortdesc: "The stone head piece of this smooth wooden staff is carved to look like a lidless eye. While wielding it, you gain a +1 status bonus to Perception checks made for initiative.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *detect magic*%r%t- **1st** *sure strike*%r%t- **2nd** *darkvision*, *see the unseen*, *translate*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -3330,6 +3491,7 @@ pf2e_weapons:
         1: [ Sure Strike ]
         2: [ Darkvision, See the Unseen, Translate ]
   Staff of the Unblinking Eye (Greater):
+    shortdesc: "The stone head piece of this smooth wooden staff is carved to look like a lidless eye. While wielding it, you gain a +1 status bonus to Perception checks made for initiative.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *detect magic*%r%t- **1st** *sure strike*%r%t- **2nd** *darkvision*, *see the unseen*, *translate*%r%t- **3rd** *darkvision*, *mind reading*%r%t- **4th** *clairvoyance*, *detect scrying*, *telepathy*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -3359,6 +3521,7 @@ pf2e_weapons:
         3: [ Darkvision, Mind Reading ]
         4: [ Clairvoyance, Detect Scrying, Telepathy ]
   Staff of the Unblinking Eye (Major):
+    shortdesc: "The stone head piece of this smooth wooden staff is carved to look like a lidless eye. While wielding it, you gain a +1 status bonus to Perception checks made for initiative.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrip** *detect magic*%r%t- **1st** *sure strike*%r%t- **2nd** *darkvision*, *see the unseen*, *translate*%r%t- **3rd** *darkvision*, *mind reading*%r%t- **4th** *clairvoyance*, *detect scrying*, *telepathy*%r%t- **5th** *mind probe*, *scouting eye*%r%t- **6th** *telepathy*, *truesight*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -3388,6 +3551,7 @@ pf2e_weapons:
         5: [ Mind Probe, Scouting Eye ]
         6: [ Telepathy, Truesight ]
   Starknife:
+    shortdesc: "From a central metal ring, four tapering metal blades extend like points on a compass rose. When gripping a starknife from the center, the wielder can use it as a melee weapon. It can also be thrown short distances."
     wp_type: melee
     category: martial
     traits:
@@ -3406,6 +3570,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Knife
   Storm Flash:
+    shortdesc: "This *+2 greater striking shock rapier* has a golden blade, and miniature electric arcs flash across its guard while it's wielded. When out of its sheath under an open sky, the blade causes storm clouds to gather slowly above.%r%r**Activate--Lightning Stab** [2] (concentrate, manipulate); **Frequency** once per day; **Effect** You cast a 6th-rank *lightning bolt* (DC 33).%r%r**Activate--Divert Lightning** [r] (concentrate); **Frequency** once per 10 minutes; **Trigger** An electricity effect targets you or a creature within 10 feet of you, or has you or a creature within 10 feet of you in its area; **Effect** You try to divert the electricity off course, to be absorbed by *storm flash*. Choose one eligible creature to protect and roll a melee attack roll against the DC of the electricity effect. If you succeed, the chosen creature takes no electricity damage from the triggering effect."
     wp_type: melee
     category: martial
     traits:
@@ -3430,6 +3595,7 @@ pf2e_weapons:
       property:
         - Shock
   Storm Flash (Greater):
+    shortdesc: "This *+3 greater striking greater shock rapier* has a golden blade, and miniature electric arcs flash across its guard while it's wielded. When out of its sheath under an open sky, the blade causes storm clouds to gather slowly above.%r%r**Activate--Lightning Stab** [2] (concentrate, manipulate); **Frequency** once per day; **Effect** You cast a 8th-rank *lightning bolt* (DC 38).%r%r**Activate--Divert Lightning** [r] (concentrate); **Frequency** once per 10 minutes; **Trigger** An electricity effect targets you or a creature within 10 feet of you, or has you or a creature within 10 feet of you in its area; **Effect** You try to divert the electricity off course, to be absorbed by *storm flash*. Choose one eligible creature to protect and roll a melee attack roll against the DC of the electricity effect. If you succeed, the chosen creature takes no electricity damage from the triggering effect."
     wp_type: melee
     category: martial
     traits:
@@ -3454,6 +3620,7 @@ pf2e_weapons:
       property:
         - Shock (Greater)
   Sword Cane:
+    shortdesc: "This slender, rapier-like sword is concealed within a wooden or metal cane that serves as a sheath, making it an inconspicuous weapon easy to slip past inspections or into high-society events. A sword cane is typically 4 feet long when sheathed, and its hilt is usually capped with a wooden or metal decoration."
     wp_type: melee
     category: martial
     traits:
@@ -3470,6 +3637,7 @@ pf2e_weapons:
     bulk: 1
     group: Sword
   Temple Sword:
+    shortdesc: "This heavy blade is favored by guardians of religious sites. It has a distinctive, crescent-shaped blade that seems to be a mix of a sickle and sword. It often has holes drilled into the blade or the pommel so that bells or other holy trinkets can be affixed to the weapon."
     wp_type: melee
     category: martial
     traits:
@@ -3486,6 +3654,7 @@ pf2e_weapons:
     bulk: 1
     group: Sword
   Thunder Sling:
+    shortdesc: "Egalrin use these specialized slings to fire darts further and with greater force than when thrown by hand. A thunder sling uses darts as ammunition. It can also hurl blowgun darts as ammunition but deals 1d4 piercing damage instead of 1d6 when used this way."
     wp_type: ranged
     category: martial
     traits:
@@ -3503,6 +3672,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Sling
   Tiger Fork:
+    shortdesc: "The tiger fork is a +1 trident with the disarm and grapple traits. It has wide, flaring prongs that can be used to fend off deadly beasts and entrap opponents during combat. While you have another creature Grabbed with the tiger fork, you gain a +1 circumstance bonus to saves against forced movement effects.%r%r**Activate--Fork Grip** [1] (manipulate) **Requirements** Your last action was a successful Strike against a creature; **Effect** You can activate the tiger fork to attempt to Grapple the creature. This attempt uses the same multiple attack penalty as the required Strike."
     wp_type: melee
     category: martial
     traits:
@@ -3521,6 +3691,7 @@ pf2e_weapons:
     bulk: 1
     group: Spear
   Tricky Pick:
+    shortdesc: "This ingenious pick conceals several hidden traps that the wielder can activate to trick and befuddle foes with a variety of damaging blades and bludgeoning surfaces."
     wp_type: melee
     category: advanced
     traits:
@@ -3538,6 +3709,7 @@ pf2e_weapons:
     bulk: 1
     group: Pick
   Trident:
+    shortdesc: "This three-pronged, spear-like weapon typically has a 4-foot shaft. Like a spear, it can be wielded with one hand or thrown."
     wp_type: melee
     category: martial
     traits:
@@ -3552,6 +3724,7 @@ pf2e_weapons:
     bulk: 1
     group: Spear
   Twining Staff:
+    shortdesc: "Appearing to be just a small, flat disk made of twigs, this item can grow and shrink. Once formed, this oak staff is carved with twisting patterns along its length.%r%r**Activate--Form Staff** [1] (manipulate); **Effect** You cause the twigs to rapidly grow or contract, reshaping into a *+1 striking staff*, a *+1 striking bo staff*, or its disk form. In its disk form, it has negligible Bulk and must be held in one hand to be activated. In the other forms, it has the same Bulk as a normal weapon of its type. You can switch your grip as part of the activation.%r%rWhen you expand the item, you can use the force of the expansion to High Jump or to try to Force Open a door or the like by wedging the disk into a gap before activation. The staff makes the Athletics check with a +15 modifier."
     wp_type: melee
     category: simple
     traits:
@@ -3569,6 +3742,7 @@ pf2e_weapons:
     bulk: 0
     group: Club
   Verdant Staff:
+    shortdesc: "This oak branch grows leaves in spring that change color in autumn and shed in winter. While wielding it, you gain a +2 circumstance bonus to checks to identify plants and fungi.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrips** *tangle vine*%r%t- **1st** *runic body*, *runic weapon*%r%t- **2nd** *entangling flora*, *oaken resilience*, *one with plants*, *shape wood*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -3598,6 +3772,7 @@ pf2e_weapons:
         1: [ Runic Body, Runic Weapon ]
         2: [ Entangling Flora, Oaken Resilience, One with Plants, Shape Wood ]
   Verdant Staff (Greater):
+    shortdesc: "This oak branch grows leaves in spring that change color in autumn and shed in winter. While wielding it, you gain a +2 circumstance bonus to checks to identify plants and fungi.%r%r**Activate** Cast a Spell%r%r**Effect** You expend a number of charges from the staff to cast a spell from its list.%r%r%t- **Cantrips** *tangle vine*%r%t- **1st** *runic body*, *runic weapon*%r%t- **2nd** *entangling flora*, *oaken resilience*, *one with plants*, *shape wood*%r%t- **3rd** *wall of thorns*, *speak with plants*%r%t- **4th** *oaken resilience*, *speak with plants*%r%t- **5th** *plant form*, *wall of thorns*%r%r**Craft Requirements** Supply one casting of all listed ranks of all listed spells."
     wp_type: melee
     category: simple
     traits:
@@ -3627,6 +3802,7 @@ pf2e_weapons:
         4: [ Oaken Resilience, Speak with Plants ]
         5: [ Plant Form, Wall of Thorns ]
   Wakizashi:
+    shortdesc: "This short-bladed, single-edged sword is typically carried as part of a pair alongside a *katana*."
     wp_type: melee
     category: martial
     traits:
@@ -3645,6 +3821,7 @@ pf2e_weapons:
     bulk: 0.1
     group: Sword
   War Flail:
+    shortdesc: "This large flail has a long shaft connected to a shorter piece of stout wood or metal that's sometimes inlaid with spikes."
     wp_type: melee
     category: martial
     traits:
@@ -3661,6 +3838,7 @@ pf2e_weapons:
     bulk: 2
     group: Flail
   Warhammer:
+    shortdesc: "This weapon has a wooden shaft ending in a large, heavy metal head. The head of the hammer might be single-sided or double-sided, but it's always capable of delivering powerful bludgeoning blows."
     wp_type: melee
     category: martial
     traits:
@@ -3675,6 +3853,7 @@ pf2e_weapons:
     bulk: 1
     group: Hammer
   Whip:
+    shortdesc: "This long strand of thick leather, often braided, delivers a painful but nonlethal slash at a distance, usually accompanied by a distinctive cracking sound."
     wp_type: melee
     category: martial
     traits:
@@ -3693,6 +3872,7 @@ pf2e_weapons:
     bulk: 1
     group: Flail
   Whip Claw:
+    shortdesc: "The whip claw is a long tether affixed to claw-like daggers, allowing the wielder to fling and retract them with deadly precision."
     wp_type: melee
     category: advanced
     traits:

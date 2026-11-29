@@ -71,6 +71,9 @@ pf2e:
   # Whether visitors who aren't logged in can see the Pathfinder 2e section of a character's profile on the
   # web portal. False shows it only to logged-in players.
   profile_sheet_anonymous: false
+  # Whether visitors who aren't logged in can use the Pathfinder Compendium and open rules cards on the web
+  # portal. False shows them only to logged-in players.
+  lookup_anonymous: true
   # Turns on the playtest's self-service commands: selfaward/xp, selfaward/gold and selfapprove. Set
   # false on a live game, where staff award XP and approve characters.
   playtest: true

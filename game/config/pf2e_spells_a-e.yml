@@ -1,6 +1,7 @@
 ---
 pf2e_spells:
   Aberrant Whispers:
+    defense: "Will"
     base_level: 3
     bloodline:
       - aberrant
@@ -31,6 +32,7 @@ pf2e_spells:
     duration: 1 minute
     effect: You sift through the multiverse's divine knowledge, seeking out tidbits related to a particular subject. Choose one Lore skill. You temporarily gain the same proficiency rank in that Lore skill as your proficiency rank for your oracle spellcasting.
   Acid Grip:
+    defense: "basic Reflex"
     base_level: 2
     traits:
       - acid
@@ -92,6 +94,7 @@ pf2e_spells:
     duration: until the end of the current turn
     effect: The blessings of your god make your feet faster and your movements more fluid. You gain a +5-foot status bonus to your Speed and ignore difficult terrain. As part of casting agile feet, you can Stride, Step, or Tumble Through; you can instead Burrow, Climb, Fly, or Swim if you have the appropriate Speed.
   Agitate:
+    defense: "Will"
     base_level: 1
     traits:
       - concentrate
@@ -194,6 +197,7 @@ pf2e_spells:
     effect: The memories of long-dead spellcasters grant you their knowledge, making your spells more formidable. You gain either a +1 status bonus to the next spell attack roll you attempt before the end of your turn or an enemy within 60 feet takes a –1 status penalty to the next saving throw they attempt against a spell you cast before the end of your turn.
     heighten: "**5th:** The bonus increases to +2 or the penalty increases to –2.%r**8th:** The bonus increases to +3 or the penalty increases to –3"
   Ancestral Touch:
+    defense: "Will"
     base_level: 1
     mystery:
       - ancestors
@@ -291,6 +295,7 @@ pf2e_spells:
     duration: 1 hour
     effect: You tap into the target's senses, allowing you to sense whatever it senses for the spell's duration. If the target wishes to prevent you from doing so, it can attempt a Will save, negating the spell on a success, but most animals don't bother to do so. While tapping into the target's senses, you can't use your own body's senses, but you can change back and forth from your body's senses to the target's senses using a Sustain action.
   Animated Assault:
+    defense: "basic Reflex"
     base_level: 2
     traits:
       - concentrate
@@ -330,6 +335,7 @@ pf2e_spells:
     duration: 8 hours
     effect: You reinforce the target's musculoskeletal system to bear more weight. The target can carry 3 more Bulk than normal before becoming encumbered and up to a maximum of 6 more Bulk.
   Appearance of Wealth:
+    defense: "Will"
     base_level: 1
     traits:
       - cleric
@@ -344,6 +350,7 @@ pf2e_spells:
     duration: sustained up to 1 minute
     effect: "You create a brief vision of immense wealth filling the spell's area. Each creature within 20 feet of the area that could be enticed by material wealth must attempt a Will saving throw. A creature that enters the area automatically disbelieves the illusion, and disbelieving the illusion ends any Fascinated condition imposed by the spell. As long as you Sustain the Spell, other creatures react to the treasure like they would any other illusion, but they are not at risk of becoming Fascinated.%r%r**Critical Success** The creature disbelieves the illusion and is unaffected by it.%r**Success** The creature is Fascinated by the wealth until it has completed its first action on its next turn.%r**Failure** The creature is Fascinated by the illusion."
   Aqueous Orb:
+    defense: "Reflex"
     base_level: 3
     traits:
       - concentrate
@@ -371,6 +378,7 @@ pf2e_spells:
     trigger: A creature within range that you can see Casts a Spell
     effect: "You undermine the target spell, making it easier to defend against. You reduce the spell's rank by 1, and targets of the spell gain a +2 status bonus to any saving throws, skill checks, AC, or DC against it.%r%rYou can't reduce the spell's rank below its minimum. For example, a 5th-rank *howling blizzard* would remain 5th-rank, but a 5th-rank *fireball* would become 4th-rank. Targets still gain all the other benefits, even if you don't reduce the spell's rank."
   Arctic Rift:
+    defense: "Fortitude"
     base_level: 8
     traits:
       - cold
@@ -411,6 +419,7 @@ pf2e_spells:
     effect: You transform the target into a form that more closes matches your creative vision. It's clearly the same item, but with aesthetic details you choose. The target is a beautiful and impressive piece for its new quality, but the effect is obviously magical and temporary, so its monetary value doesn't change. If you're an expert in Crafting, the item grants a +1 item bonus to attack rolls if it's a weapon or skill checks if it's a skill tool. When you Cast this Spell, any previous casting ends.
     heighten: "**7th:** If you're a master in Crafting, the item grants a +2 item bonus.%r**10th:** If you're legendary in Crafting, the item grants a +3 item bonus."
   Asterism:
+    defense: "basic reflex"
     base_level: 4
     traits:
       - cleric
@@ -459,6 +468,7 @@ pf2e_spells:
     duration: 1 minute
     effect: "You transform into an avatar of your deity, assuming a Huge battle form. You have hands in this battle form and can take manipulate actions. You can Dismiss this spell. You gain the following statistics and abilities regardless of which deity's battle form you assume:%r%rYou also gain the specific abilities listed for your deity below:"
   Bane:
+    defense: "Will"
     base_level: 1
     traits:
       - aura
@@ -474,6 +484,7 @@ pf2e_spells:
     duration: 1 minute
     effect: "You fill the minds of your enemies with doubt. Enemies in the area must succeed at a Will save or take a –1 status penalty to attack rolls as long as they are in the area. Once per round on subsequent turns, you can Sustain the spell to increase the emanation's radius by 10 feet and force enemies in the area that weren't yet affected to attempt another saving throw.%r%rBane can counteract *bless*."
   Banishment:
+    defense: "Will"
     base_level: 5
     traits:
       - concentrate
@@ -516,6 +527,7 @@ pf2e_spells:
     effect: "You enter a magical trance that allows you to perceive through the senses of the target companion. You attempt Perception checks using your own Perception, but you have any special senses the target has, such as low-light vision or darkvision.%r%rThis spell grants no special method of communication with the chosen animal, so it follows any instructions you gave it before you entered the trance and, failing that, it does as it wishes.%r%rFor the duration of the trance, your own senses are muted, though you can still communicate. This lack of awareness makes you off-guard. You can't take actions with the attack or move traits."
     heighten: "**6th:** Increase the range to 100 miles and the duration to sustained up to 10 minutes. The target can hear you through the spell, allowing you to Command the Animal or use other actions that have the auditory trait.%r**8th:** Increase the range to planetary and the duration to sustained up to 1 hour. You can communicate telepathically with the target for the duration of the trance."
   Bestial Curse:
+    defense: "Fortitude"
     base_level: 4
     traits:
       - concentrate
@@ -560,6 +572,7 @@ pf2e_spells:
     duration: 1 minute
     effect: "You tilt the scales of luck slightly to protect a creature from disaster. When the target would attempt a saving throw, it can roll twice and use the better result. Once it does this, the spell ends.%r%rIf you cast *bit of luck* again, any previous *bit of luck* you cast that's still in effect ends. After a creature has been targeted with *bit of luck*, it becomes temporarily immune for 24 hours."
   Blanket of Stars:
+    defense: "Will"
     base_level: 6
     traits:
       - concentrate
@@ -572,6 +585,7 @@ pf2e_spells:
     duration: 10 minutes
     effect: "A flowing cloak of utter darkness drapes over you, filled with pinpricks of light like distant stars. It imparts the stillness of the cosmos to you, granting you a +2 status bonus to Stealth checks to Hide and Sneak.%r%rWhile outside under a starry night sky, you're also invisible as long as you remain still. When moving under a starry night sky, you're concealed instead.%r%rGazing too closely into the stars is disorienting. Any creature that ends its turn adjacent to you must attempt a Will save; this is a mental, visual effect.%r%r**Success** The creature is unaffected.%r**Failure** The creature is dazzled until the end of its next turn.%r**Critical Failure** The creature is confused and dazzled until the end of its next turn."
   Blazing Bolt:
+    defense: "AC"
     base_level: 2
     mystery:
       - flames
@@ -604,6 +618,7 @@ pf2e_spells:
     duration: 1 minute
     effect: "Blessings from beyond help your companions strike true. You and your allies gain a +1 status bonus to attack rolls while within the emanation. Once per round on subsequent turns, you can Sustain the spell to increase the emanation's radius by 10 feet.%r%rBless can counteract *bane*."
   Blessed Boundary:
+    defense: "basic Reflex"
     base_level: 6
     bloodline:
       - angelic
@@ -621,6 +636,7 @@ pf2e_spells:
     effect: "Manifestations of divine force appear in the hundreds, swirling in a massive, protective sphere. These typically look like spiky fragments, but often take on an appearance themed to the deity of the caster. The sphere is hollow, with the manifestations forming a shell 2 inches deep on the outer edge. You can choose to make the burst smaller, in 5-foot increments, when you cast it. The shell provides cover and can intersect solid terrain without affecting it. The shell deals 7d8 force damage to each creature who intersects with the shell when the sphere's created, or who attempts to move through the shell. The creature also takes the damage at the end of its turn, but only if it didn't already take damage from the shell that turn. The effects are determined by a creature's Reflex save.%r%r**Critical Success** The creature is unaffected.%r**Success** The creature takes half damage.%r**Failure** The creature takes full damage, is pushed up to 10 feet in the direction of your choice, and ends its movement.%r**Critical Failure** The creature takes double damage, is pushed up to 20 feet in the direction of your choice, and ends its movement."
     heighten: "**+1:** The damage increases by 1d8."
   Blinding Fury:
+    defense: "Will"
     base_level: 6
     traits:
       - concentrate
@@ -639,6 +655,7 @@ pf2e_spells:
     trigger: A creature damages you.
     effect: "You curse the target with your outrage at being attacked. The effect is determined by the target's Will save.%r%r**Critical Success** The target is unaffected.%r**Success** The target can't observe you until the end of its turn, and if you're currently observed by it, you become hidden to it.%r**Failure** As success, and for 1 minute, every time the target damages you, it can't observe you until the end of its turn.%r**Critical Failure** As success, and for an unlimited duration, the first time each round the target damages a creature, it can't observe that creature until the end of its turn. If it damages several creatures at once, the creature it can't perceive is chosen randomly among those creatures."
   Blindness:
+    defense: "Fortitude"
     base_level: 3
     bloodline:
       - hag
@@ -656,6 +673,7 @@ pf2e_spells:
     target: 1 creature
     effect: "You blind the target. The effect is determined by the target's Fortitude save. The target then becomes temporarily immune for 1 minute.%r%r**Critical Success** The target is unaffected.%r**Success** The target is blinded until its next turn begins.%r**Failure** The target is Blinded for 1 minute.%r**Critical Failure** The target is Blinded permanently."
   Blister:
+    defense: "Fortitude"
     base_level: 5
     bloodline:
       - demonic
@@ -673,6 +691,7 @@ pf2e_spells:
     effect: "You point at a target in range, and its skin grows searing blisters filled with caustic fluid. The target must attempt a Fortitude save.%r%r**Critical Success** The target is unaffected.%r**Success** The target grows one blister. You can spend a single action, which has the concentrate trait, to pop a blister. The target and each creature in a 15-ft cone originating from the target takes 7d6 acid damage (basic Fortitude save). You choose the direction of the cone, which can't include the target. When no blisters are left, the spell ends.%r**Failure** As success, but the target grows two blisters.%r**Critical Failure** As success, but the target grows four blisters."
     heighten: "**+1:** The damage of a popped blister increases by 1d6."
   Blistering Invective:
+    defense: "Will"
     base_level: 2
     traits:
       - auditory
@@ -689,6 +708,7 @@ pf2e_spells:
     effect: "A heap of insults and invectives spew from your mouth-words so devastating your foes burn from the intensity of your diatribe. Your words deal 2d6 persistent fire damage, and the target must attempt a Will save. If the target doesn't understand the language or you're not speaking a language, it gains a +4 circumstance bonus to its save.%r%r**Critical Success** The target is unaffected.%r**Success** The target takes half the persistent fire damage.%r**Failure** The target becomes frightened 1 and takes the full persistent fire damage.%r**Critical Failure** The target becomes frightened 2 and takes double the persistent fire damage."
     heighten: "**+2:** You can target two additional creatures, and the persistent damage increases by 2d6."
   Blood Vendetta:
+    defense: "Will"
     base_level: 2
     traits:
       - curse
@@ -746,6 +766,7 @@ pf2e_spells:
     effect: "When lightning is turned against you, you store the charge safely within yourself, unleashing it when the time is right. You gain electricity resistance 10 against the triggering effect. If you successfully prevent damage in this way, at any time during the spell's duration, you can spend a single action, which has the attack trait, to expend the charge and make a spell attack against the AC of a target within 60 feet. This attack deals electricity damage equal to the damage prevented by *bottle the storm*. If you Cast *bottle the storm* a second time before the original duration elapses, or if you do not make this attack within 1 minute, the stored charge dissipates harmlessly."
     heighten: "**7th:** The resistance increases to 15, and you can immediately make the spell attack granted by *bottle the storm* as part of the reaction used to Cast the Spell.%r**10th:** The resistance increases to 20, and you can immediately make the spell attack granted by *bottle the storm* as part of the reaction used to Cast the Spell."
   Brain Drain:
+    defense: "basic Will"
     base_level: 1
     mystery:
       - lore
@@ -776,6 +797,7 @@ pf2e_spells:
     effect: "Your blessing revives a creature at the moment of its death. You prevent the target from dying and restore 5d8 Hit Points to the target. You can't use breath of life if the triggering effect was a death effect or an effect that leaves no remains, such as *disintegrate*"
     heighten: "**+2:** The healing increases by 1d8."
   Breathe Fire:
+    defense: "basic Reflex"
     base_level: 1
     mystery:
       - flames
@@ -817,6 +839,7 @@ pf2e_spells:
     actions: free
     effect: With a quick burst of laughter, you prolong a magical effect you created. You Sustain a spell.
   Calm:
+    defense: "Will"
     base_level: 2
     traits:
       - concentrate
@@ -833,6 +856,7 @@ pf2e_spells:
     duration: 1 minute
     effect: "You forcibly calm creatures in the area, soothing them into a nonviolent state; each creature must attempt a Will save.%r%r**Critical Success** The creature is unaffected.%r**Success** Calming urges impose a -1 status penalty to the creature's attack rolls.%r**Failure** Any emotion effects that would affect the creature are suppressed and the creature can't use hostile actions. If the target is subject to hostility from any other creature, it ceases to be affected by *calm*.%r**Critical Failure** As failure, but hostility doesn't end the effect."
   Canticle of Everlasting Grief:
+    defense: "Will"
     base_level: 8
     bloodline:
       - demonic
@@ -854,6 +878,7 @@ pf2e_spells:
     duration: varies
     effect: "You create a melody distilled from pure grief, conveying the inevitable loss of everything your target cherishes, audible to only them. The target takes 10d6 mental damage depending on its Will save. A creature cursed by this spell can't benefit from circumstance or status bonuses, for the duration noted in the degree of success.%r%r**Critical Success** The target is unaffected.%r**Success** The target takes half damage, is frightened 1, and is cursed for 1 round.%r**Failure** The target takes full damage, is frightened 3, and is cursed for 1 week.%r**Critical Failure** The target takes double damage, is frightened 4, and is cursed for an unlimited duration. While the curse remains, the target's allies are also affected by the curse while within 15 feet of the creature."
   Captivating Adoration:
+    defense: "Will"
     base_level: 4
     traits:
       - aura
@@ -884,6 +909,7 @@ pf2e_spells:
     effect: A small platform of magical force materializes adjacent to you to carry cargo. It is invisible or has a ghostly appearance, is 2 feet in diameter, and follows 5 feet behind you, floating just above the ground. It holds up to 5 Bulk of objects (if they can fit on it). Any objects atop the platform fall to the ground when the spell ends. You can Sustain the spell to move the platform up to 30 feet along the ground, to make it stay in place, or to have it return to you and resume following you. The spell ends if a creature tries to ride atop the platform, if the platform is overloaded, if anyone tries to lift or force the platform higher above the ground, or if you move more than 60 feet away from the platform.
     heighten: "**4th:** The platform can carry 10 Bulk, creatures can ride atop it, and it can hover in the air, not just on the ground"
   Cataclysm:
+    defense: "basic Reflex"
     base_level: 10
     traits:
       - acid
@@ -903,6 +929,7 @@ pf2e_spells:
     range: 1,000 feet
     effect: You call upon the unimaginable power of world-ending cataclysms, ripping a small piece of each cataclysm and combining them together into one horrifically powerful attack. The following effects come down upon all creatures in the area. Treat the resistances of creatures in the area as if they were 10 lower for the purpose of determining the cataclysm's damage. Each creature attempts one basic Reflex save that applies to all five types of damage.
   Caustic Blast:
+    defense: "basic Reflex"
     base_level: cantrip
     bloodline:
       - demonic
@@ -936,6 +963,7 @@ pf2e_spells:
     effect: "A blazing symbol appears on the target, cursing it to face divine justice. You and your allies receive a +1 status bonus to your attack rolls and skill checks against it.%r%rAnytime a holy creature damages it, the holy creature deals an additional 1d4 spirit damage. The target is then temporarily immune for 1 minute."
     heighten: "**+2:** The spirit damage increases by 1."
   Chain Lightning:
+    defense: "basic Reflex"
     base_level: 6
     mystery:
       - tempest
@@ -978,6 +1006,7 @@ pf2e_spells:
     trigger: An ally is hit by a Strike, or an ally fails a saving throw against an effect that doesn't affect you
     effect: "You form a link with an ally, allowing you to take harm in their stead. All the effects of the hit or failed save are applied to you instead of the target. For example, if the target critically fails a saving throw against a fireball, you would take double damage. These effects ignore any resistances, immunities, or other abilities you have that might mitigate them in any way, although those of the target apply before you take the effect"
   Charged Javelin:
+    defense: "AC"
     base_level: 1
     traits:
       - attack
@@ -993,6 +1022,7 @@ pf2e_spells:
     effect: "You fire a javelin of electricity that leaves a charged field around its target. Make a spell attack against the target's AC. The javelin deals 1d6 electricity damage and 1 persistent electricity damage. As long as the target is taking persistent damage from this spell, creatures gain a +1 status bonus to attack rolls with metal weapons or electricity effects against the target, and the target takes a –1 status penalty to saves against electricity effects.%r%r**Critical Success** The javelin deals double damage, both initial and persistent.%r**Success** The javelin deals full damage."
     heighten: "**+1:** The initial damage increases by 1d6, and the persistent damage increases by 1."
   Charitable Urge:
+    defense: "Will"
     base_level: 2
     traits:
       - concentrate
@@ -1009,6 +1039,7 @@ pf2e_spells:
     duration: varies
     effect: "You speak on the virtue of charity, compelling the target to give away its possessions. The target must attempt a Will save. If the target has no items on its person, the spell fails.%r%r**Critical Success** The target is unaffected.%r**Success** The target is stunned 1 as it wrestles with the urge.%r**Failure** On its next turn, before it does anything else, the target must present the nearest creature with an item in its possession; the target chooses which item to give, and if the only item it has is one that it's currently using to defend itself, such as a weapon during a combat encounter, it can choose to be stunned for 1 round instead of giving up the item. This might require the target to Interact to retrieve an item or move to reach the nearest creature, and passing the item off requires an Interact action as normal.%r**Critical Failure** As failure, except the duration is 4 rounds, and the target must repeat the effects of a failure on each of its turns. At the end of each of its turns, the target can attempt a new Will save to reduce the remaining duration by 1 round, ending the effects entirely on a critical success."
   Charm:
+    defense: "Will"
     base_level: 1
     bloodline:
       - diabolic
@@ -1031,6 +1062,7 @@ pf2e_spells:
     effect: "To the target, your words are honey and your visage seems bathed in a dreamy haze. It must attempt a Will save, with a +4 circumstance bonus if you or your allies recently threatened it or used hostile actions against it.%r%rYou can Dismiss the spell. If you use hostile actions against the target, the spell ends. When the spell ends, the target doesn't necessarily realize it was charmed unless its friendship with you or the actions you convinced it to take clash with its expectations, meaning you could potentially convince the target to continue being your friend via mundane means.%r%r**Critical Success** The target is unaffected and aware you tried to charm it.%r**Success** The target is unaffected but thinks your spell was something harmless instead of charm, unless it identifies the spell.%r**Failure** The target's attitude becomes friendly toward you. If it was Friendly, it becomes helpful. It can't use hostile actions against you.%r**Critical Failure** The target's attitude becomes Helpful toward you, and it can't use hostile actions against you."
     heighten: "**4th:** The duration lasts until the next time you make your daily preparations.%r**8th:** The duration lasts until the next time you make your daily preparations, and you can target up to 10 creatures."
   Charming Push:
+    defense: "Will"
     base_level: 1
     traits:
       - concentrate
@@ -1045,6 +1077,7 @@ pf2e_spells:
     duration: until the start of your next turn
     effect: "You push at the target's mind to deflect their ire. The target must attempt a Will save.%r%r**Critical Success** The target is unaffected.%r**Success** The target takes a –1 circumstance penalty to attack rolls and damage rolls against you.%r%r**Failure** The target can't use hostile actions against you.%r**Critical Failure** The target is stunned 1 and can't use hostile actions against you."
   Charming Touch:
+    defense: "Will"
     base_level: 1
     traits:
       - cleric
@@ -1061,6 +1094,7 @@ pf2e_spells:
     duration: 10 minutes
     effect: "You infuse your target with attraction, causing it to act friendlier toward you. The target attempts a Will save. It gains a +4 circumstance bonus to this save if you or your allies recently threatened or were hostile to it.%r%r**Critical Success** The target is unaffected and aware you tried to charm it.%r**Success** The target is unaffected but thinks your spell was something harmless instead of *charming touch*, unless it identifies the spell.%r**Failure** The target's attitude becomes friendly toward you. If it was Friendly, it becomes helpful. It can't use hostile actions against you. If you use a hostile action against the target, the spell ends. You can Dismiss the spell. After the spell ends, the target doesn't necessarily realize it was charmed unless its friendship with you or the actions you convinced it to take clash with its expectations. If it doesn't realize you charmed it, you could potentially convince it to continue being your friend via mundane means.%r**Critical Failure** As failure, but the target is helpful."
   Chilling Darkness:
+    defense: "AC"
     base_level: 3
     traits:
       - attack
@@ -1077,6 +1111,7 @@ pf2e_spells:
     effect: "You shoot an utterly cold ray of darkness tinged with unholy energy. Make a ranged spell attack. The ray deals 5d6 cold damage. If the target has the holy trait, you deal an extra 5d6 spirit damage.%r%r**Critical Success** The target takes double damage.%r**Success** The target takes full damage.%r%rIf the ray passes through an area of magical light or targets a creature affected by magical light, *chilling darkness* attempts to counteract the light. If you need to determine whether the ray passes through an area of light, draw a line between yourself and the spell's target."
     heighten: "**+1:** The cold damage increases by 2d6, and the spirit damage against holy creatures increases by 2d6."
   Chilling Spray:
+    defense: "Reflex"
     base_level: 1
     traits:
       - cold
@@ -1090,6 +1125,7 @@ pf2e_spells:
     effect: "A cone of icy shards bursts from your spread hands and coats the targets in a layer of frost. You deal 2d4 cold damage to creatures in the area; they must each attempt a Reflex save.%r%r**Critical Success** The creature is unaffected.%r**Success** The creature takes half damage.%r**Failure** The creature takes full damage and takes a –5-foot status penalty to its Speeds for 2 rounds.%r**Critical Failure** The creature takes double damage and takes a –10-foot status penalty to its Speeds for 2 rounds."
     heighten: "**+1:** The damage increases by 2d4."
   Chroma Leach:
+    defense: "Fortitude"
     base_level: 4
     traits:
       - concentrate
@@ -1101,6 +1137,7 @@ pf2e_spells:
     target: 1 living creature
     effect: "Your hand glows with impossible colors from beyond the stars, and your touch saps both color and vitality from the living. The target must attempt a Fortitude save; creatures with the gnome trait take a –2 circumstance penalty to this save.%r%r**Critical Success** The target is unaffected.%r**Success** The target is enfeebled 2 for 1 round.%r**Failure** The target is enfeebled 2 for 1 minute and drained 1. The target is also filled with listlessness and ennui. For 1 round, if the target tries to use a move action, it must succeed at a Will save against your spell DC or the action is lost; this effect has the mental and emotion traits.%r**Critical Failure** As failure, but the creature is permanently enfeebled 2 and drained 2 (although magic such as *sound body* can remove these conditions)."
   Chthonian Wrath:
+    defense: "basic Reflex"
     base_level: 5
     bloodline:
       - demonic
@@ -1115,6 +1152,7 @@ pf2e_spells:
     effect: You evoke the energy of a part of the Shadow Planes. The damage types of the spell (one energy and one physical) are based on the result of rolling on the table below. You deal 4d6 damage of each of the corresponding damage types to each creature in the cone (8d6 total damage).
     heighten: "**+1:** The damage for each type increases by 1d6"
   Claim Undead:
+    defense: "Will"
     base_level: 6
     mystery:
       - bones
@@ -1201,6 +1239,7 @@ pf2e_spells:
     effect: "You drive mental contamination from the target's mind. Attempt to counteract an effect of your choice imposing one of these conditions on the target: fleeing, frightened, and stupefied. If you failed to counteract the effect but you would have if its counteract rank were 2 lower, instead suppress the effect until the beginning of your next turn. The effect's duration doesn't elapse while it's suppressed. This spell can't counteract or suppress conditions that are part of curses, diseases, or a natural state of the target."
     heighten: "**4th:** Add confused, controlled, and slowed to the list of conditions.%r**6th:** As 4th rank, plus add doomed.%r**8th:** As 4th rank, plus add doomed and stunned."
   Clinging Ice:
+    defense: "Reflex"
     base_level: cantrip
     traits:
       - cantrip
@@ -1257,6 +1296,7 @@ pf2e_spells:
     duration: 1 minute
     effect: "You drape the target in a mantle of swirling shadows that make it harder to see. The cloak reduces bright light within a 20-foot emanation to dim light. This is a form of magical darkness and can therefore overcome non-magical light or attempt to counteract magical light.%r%rThe target can use concealed condition gained from the shadows to Hide, though observant creatures can still follow the moving aura of shadow, making it difficult for the target to become completely undetected. The target can use an Interact action to remove the cloak and leave it behind as a decoy, where it remains, reducing light for the rest of the spell's duration. If anyone picks up the cloak after it's been removed by the original target, the cloak evaporates and the spell ends."
   Clouded Focus:
+    defense: "Will"
     base_level: 1
     traits:
       - cleric
@@ -1271,6 +1311,7 @@ pf2e_spells:
     effect: "You sharpen a creature's senses, though more distant objects become hazy, indistinct, or muted to it. The target gains a +1 status bonus to Perception checks attempted with any of its precise senses. Furthermore, any imprecise senses the target has are sharpened to precise senses (though they don't receive the status bonus). However, the target can't perceive anything beyond a range of 20 feet with any of its senses. The duration is determined by the target's Will save. You can allow allies to choose the outcome instead of attempting a saving throw.%r%r**Critical Success** The target is unaffected.%r**Success** The target is affected for 1 round.%r**Failure** The target is affected for 1 minute.%r**Critical Failure** As failure, but the target can't perceive anything beyond a range of 10 feet."
     heighten: "**3rd:** You can target up to 2 creatures.%r**6th:** You can target up to 4 creatures."
   Collective Transposition:
+    defense: "Will"
     base_level: 6
     traits:
       - concentrate
@@ -1285,6 +1326,7 @@ pf2e_spells:
     effect: "You teleport the targets to new positions within the area. The creatures must each be able to fit in their new space, and their positions must be unoccupied, entirely within the area, and in your line of sight. Unwilling creatures can attempt a Will save.%r%r**Critical Success** The target can teleport if it wants, but it chooses the destination within range.%r**Success** The target is unaffected.%r**Failure** You teleport the target and choose its destination."
     heighten: "**+1:** The number of targets increases by 1."
   Command:
+    defense: "Will"
     base_level: 1
     traits:
       - auditory
@@ -1303,6 +1345,7 @@ pf2e_spells:
     effect: "You shout a command that's hard to ignore. You can command the target to approach you, run away (as if it had the fleeing condition), release what it's holding, drop prone, or stand in place. It can't Delay or take any reactions until it has obeyed your command. The effects depend on the target's Will save.%r%r**Success** The creature is unaffected.%r**Failure** For the first action on its next turn, the creature must use a single action to do as you command.%r**Critical Failure** The target must use all its actions on its next turn to obey your command."
     heighten: "**5th:** You can target up to 10 creatures."
   Commanding Lash:
+    defense: "Will"
     base_level: 4
     traits:
       - cleric
@@ -1342,6 +1385,7 @@ pf2e_spells:
     effect: Your competitiveness drives you to prove yourself against the opposition. You gain a +1 status bonus to attack rolls and skill checks. If an enemy within 20 feet critically succeeds at an attack roll or skill check, your status bonus increases to +3 for attack rolls or that specific skill check (whichever the foe critically succeeded at) for 1 round.
     heighten: "**7th:** Increase the base bonus to +2 and the increased bonus after an enemy critically succeeds to +4."
   Concordant Choir:
+    defense: "basic Fortitude"
     base_level: 1
     traits:
       - concentrate
@@ -1355,6 +1399,7 @@ pf2e_spells:
     effect: "You unleash a dangerous consonance of reverberating sound, focusing on a single target or spreading out to damage many foes. The number of actions you spend Casting this Spell determines its targets, range, area, and other parameters.%r%r1 The spell deals 1d4 sonic damage to a single enemy, with a basic Fortitude save.%r%r2 (manipulate) The spell deals 2d4 sonic damage to all creatures in a 10-ft burst, with a basic Fortitude save.%r%r3 (manipulate) The spell deals 2d4 sonic damage to all creatures in a 30-ft emanation, with a basic Fortitude save."
     heighten: "**+1:** The damage increases by 1d4 for the 1-action version, or 2d4 for the other versions."
   Confusing Colors:
+    defense: "Will"
     base_level: 8
     traits:
       - illusion
@@ -1371,6 +1416,7 @@ pf2e_spells:
     duration: 1 minute
     effect: "A cloud of cascading, ever-changing colors manifests in the air. Creatures are dazzled while inside the cloud, as are those within 20 feet of the cloud's area. A creature must attempt a Will save if it is inside the cloud when you cast it, enters the cloud, ends its turn within the cloud, or uses a Seek or Interact action on the cloud. A creature currently affected by the cloud doesn't need to attempt new saves.%r%r**Success** The creature is unaffected.%r**Failure** The creature is confused for 1d4 rounds.%r**Critical Failure** The creature is stunned for 1d4 rounds. After the stunned condition ends, the creature is confused for the remaining duration of the spell."
   Confusion:
+    defense: "Will"
     base_level: 4
     bloodline:
       - aberrant
@@ -1389,6 +1435,7 @@ pf2e_spells:
     effect: "You befuddle your target with strange impulses, causing it to act randomly. The effects are determined by the target's Will save. You can Dismiss the spell.%r%r**Critical Success** The target is unaffected.%r**Success** The target babbles incoherently and is stunned 1.%r**Failure** The target is confused for 1 minute. It can attempt a new save at the end of each of its turns to end the confusion.%r**Critical Failure** The target is Confused for 1 minute, with no save to end early."
     heighten: "**8th:** You can target up to 10 creatures."
   Containment:
+    defense: "Reflex"
     base_level: 4
     traits:
       - concentrate
@@ -1415,6 +1462,7 @@ pf2e_spells:
     effect: You prepare a spell that will trigger later. While casting contingency, you also cast another spell of 4th rank or lower with a casting time of no more than 3 actions. This companion spell must be one that can affect you. You must make any decisions for the spell when you cast contingency, such as choosing a damage type for resist energy. During the casting, choose a trigger under which the spell will be cast, using the same restrictions as for the trigger of a Ready action. Once contingency is cast, you can cause the companion spell to come into effect as a reaction with that trigger. It affects only you, even if it would affect more creatures. If you define complicated conditions, as determined by the GM, the trigger might fail. If you cast contingency again, the newer casting supersedes the older.
     heighten: "**8th:** You can choose a spell of 5th rank or lower.%r**9th:** You can choose a spell of 6th rank or lower.%r**10th:** You can choose a spell of 7th rank or lower."
   Control Water:
+    defense: "Fortitude (see text)"
     base_level: 5
     traits:
       - concentrate
@@ -1513,6 +1561,7 @@ pf2e_spells:
     duration: 12 hours
     effect: "You shape a cabin 20 feet on each side and 10 feet high. This cabin has the structure trait and the same restrictions as magic items that create structures. The walls of the hut are simple and wooden, with small, square glass windows, and it has one wooden door. It doesn't include its own lock, but it has a fastener to which a lock can be applied.%r%rThe interior contains three cots, one chamber pot, and a small fireplace holding a magical fire. The interior is lit with a small magical light that you can light or extinguish at will using a Sustain action. The climate inside the hut is comfortable and allows creatures inside it to withstand most hostile weather conditions, but incredible heat or cold, powerful storms, and winds of hurricane force or greater destroy the hut. Other creatures can freely enter and exit the hut without damaging it, but if you exit the hut, the spell ends. You can Dismiss the spell."
   Crashing Wave:
+    defense: "basic Reflex"
     base_level: 3
     traits:
       - concentrate
@@ -1565,6 +1614,7 @@ pf2e_spells:
     effect: You conjure a temporary object from magical energy. It must consist of earthen or plant-derived matter (such as wood, paper, brick, or stone) and be 5 cubic feet or smaller. It can't rely on intricate artistry or complex moving parts, never fulfills a cost or the like, and can't be made of precious materials or materials with a rarity of uncommon or higher. It is obviously temporarily conjured, and thus can't be sold or passed off as a genuine item. The spell gains the appropriate trait for the item created, typically earth, plant, or wood.
     heighten: "**5th:** The item is metal and can include common minerals, like feldspar or quartz. The spell gains the metal trait if used to create a metal object"
   Creative Splash:
+    defense: "Will"
     base_level: 1
     traits:
       - cleric
@@ -1580,6 +1630,7 @@ pf2e_spells:
     duration: varies
     effect: A deluge of paint or colorful illusions descend on the area, reflecting your personal creative specialty. Roll 1d4 to determine the color of the illusion. Each creature in the area must succeed at a Will save or take the effect listed on the table for the color.
   Crisis of Faith:
+    defense: "Will"
     base_level: 3
     traits:
       - concentrate
@@ -1593,6 +1644,7 @@ pf2e_spells:
     effect: "You assault the target's faith, riddling the creature with doubt and mental turmoil that deal 6d6 mental damage, or 6d8 mental damage if it can cast divine spells. The effects are determined by its Will save.%r%rTo many deities, casting this spell on a follower of your own deity without significant cause is anathema.%r%r**Critical Success** The target is unaffected.%r**Success** The target takes half damage.%r**Failure** The target takes full damage; if the target can cast divine spells, it's stupefied 1 for 1 round.%r**Critical Failure** The target takes double damage, is stupefied 1 for 1 round, and can't cast divine spells for 1 round."
     heighten: "**+1:** The damage increases by 2d6 (or by 2d8 if the target is a divine spellcaster)."
   Cry of Destruction:
+    defense: "basic Fortitude"
     base_level: 1
     traits:
       - cleric
@@ -1606,6 +1658,7 @@ pf2e_spells:
     effect: Your voice booms, smashing what's in front of you. Each creature and unattended object in the area takes 1d8 sonic damage. If you already dealt damage to an enemy this turn with a Strike or spell, increase the damage dice from this spell to d12s.
     heighten: "**+1:** The damage increases by 1d8."
   Curse of Death:
+    defense: "Fortitude"
     base_level: 5
     traits:
       - concentrate
@@ -1624,6 +1677,7 @@ pf2e_spells:
     effect: "Your patron wraps a hand around your target's heart. The target must attempt a Fortitude saving throw. Regardless of the result, the target is temporarily immune to all *curses of death* for 1 day.%r%r**Critical Success** The target is unaffected.%r**Success** The target is afflicted with the *curse of death* at stage 1, and the stage of the curse can't increase beyond stage 1.%r**Failure** The target is afflicted with the *curse of death* at stage 1.%r**Critical Failure** The target is afflicted with the *curse of death* at stage 2%r%r**Curse of Death** (curse, death, void) This curse ends when the spell ends%r%r**Stage 1** 4d6 void damage and fatigued (1 round); **Stage 2** 8d6 void damage and fatigued (1 round); **Stage 3** 12d6 void damage and fatigued (1 round); **Stage 4** death"
     heighten: "**+1:** Increase the void damage taken on a success and during the first three stages of the curse by 1d6."
   Curse of Lost Time:
+    defense: "Fortitude"
     base_level: 3
     traits:
       - concentrate
@@ -1641,6 +1695,7 @@ pf2e_spells:
     effect: You curse the target with rapid aging or erosion. The effect depends on whether the target is an object, a construct, or a living creature. Artifacts, along with objects and constructs made of precious materials (as determined by the GM), are immune.
     heighten: "**+1:** The damage increases by 1d6."
   Cursed Metamorphosis:
+    defense: "Fortitude"
     base_level: 6
     bloodline:
       - hag
@@ -1707,6 +1762,7 @@ pf2e_spells:
     effect: You grant yourself supernatural sight in areas of darkness. You gain Darkvision.
     heighten: "**3rd:** The spell's range is touch and it targets 1 willing creature.%r**5th:** The spell's range is touch and it targets 1 willing creature. The duration is until the next time you make your daily preparations."
   Daze:
+    defense: "basic Will"
     base_level: cantrip
     bloodline:
       - aberrant
@@ -1727,6 +1783,7 @@ pf2e_spells:
     effect: You push into the target's mind and daze it with a mental jolt. The jolt deals 1d6 mental damage, with a basic Will save. If the target critically fails the save, it is also stunned 1.
     heighten: "**+2:** The damage increases by 1d6."
   Dazzling Flash:
+    defense: "Fortitude"
     base_level: 1
     traits:
       - cleric
@@ -1741,6 +1798,7 @@ pf2e_spells:
     effect: "You raise your religious symbol and create a blinding flash of light. Each creature in the area must attempt a Fortitude save.%r%r**Critical Success** The creature is unaffected.%r**Success** The creature is dazzled for 1 round.%r**Failure** The creature is blinded for 1 round and Dazzled for 1 minute. The creature can spend an Interact action rubbing its eyes to end the Blinded condition.%r**Critical Failure** The creature is Blinded for 1 round and Dazzled for 1 hour."
     heighten: "**3rd:** The area increases to a 30-foot cone."
   Deafness:
+    defense: "Fortitude"
     base_level: 2
     traits:
       - concentrate
@@ -1810,6 +1868,7 @@ pf2e_spells:
     duration: "1 round"
     effect: "You transpose the moment that the target would be injured to a point later in its timestream. Roll damage normally, but do not reduce Hit Points or apply any other effects of the attack until the spell's duration has elapsed. When the spell ends, the target is immediately affected by the attack, taking damage and being affected by any additional effects. You can Dismiss this spell."
   Delusional Pride:
+    defense: "Will"
     base_level: 4
     traits:
       - cleric
@@ -1825,6 +1884,7 @@ pf2e_spells:
     duration: varies
     effect: "You make the target overconfident, leading it to ascribe failure to external factors. The target attempts a Will save to determine the spell's duration and is temporarily immune for 24 hours regardless of the save's result.%r%r**Critical Success** The target is unaffected.%r**Success** The duration is 1 round. If the target fails at an attack roll or skill check, it takes a –1 status penalty to attack rolls and skill checks until the end of its turn (or the end of its next turn, if it attempted the roll outside its turn). If the creature fails a second time while taking this penalty, the penalty increases to –2.%r**Failure** As success, but the duration is 10 minutes.%r**Critical Failure** As success, but the duration is 24 hours."
   Desiccate:
+    defense: "basic Fortitude"
     base_level: 8
     traits:
       - concentrate
@@ -1901,6 +1961,7 @@ pf2e_spells:
     effect: By reading trace auras, you detect the presence of scrying effects in the area. If detect scrying is higher rank than a scrying effect, you gain a glimpse of the scrying creature and learn its approximate distance and direction.
     heighten: "**6th:** The duration is until the next time you make your daily preparations."
   Detonate Magic:
+    defense: "basic Reflex (see text)"
     base_level: 9
     traits:
       - concentrate
@@ -1929,6 +1990,7 @@ pf2e_spells:
     duration: 1 round
     effect: You issue a diabolic edict, demanding the target perform a particular task and offering rewards for its fulfillment. It gains a +1 status bonus to attack rolls and skill checks related to performing the task. If it refuses to perform the task you proclaimed, it instead takes a -1 status penalty to all its attack rolls and skill checks.
   Diamond Dust:
+    defense: "basic fortitude"
     base_level: 4
     traits:
       - aura
@@ -2014,6 +2076,7 @@ pf2e_spells:
     effect: You alter how an item's or spell's magical aura appears to effects like detect magic. You can hide the auras entirely, have an item register as a common item of lower level, or make a spell register as a common spell of the same or lower rank. You can Dismiss the spell. A caster using *detect magic* or *read aura* of a higher rank than disguise magic can attempt to disbelieve the illusion using the skill matching the tradition of the spell (Arcana for arcane, Religion for divine, Occultism for occult, or Nature for primal). Further attempts by the same caster get the same result as the initial check to disbelieve.
     heighten: "**2nd:** You can Cast this Spell on a creature, disguising all items and spell effects on it."
   Disintegrate:
+    defense: "AC and basic Fortitude"
     base_level: 6
     bloodline:
       - demonic
@@ -2086,6 +2149,7 @@ pf2e_spells:
     trigger: You take damage from an enemy or a hazard
     effect: "After taking the triggering damage, you transform into air. Until the end of the current turn, you can't be attacked or targeted, you don't take up space, you can't act, and any auras or emanations you have are suppressed. At the end of the turn, you re-form in any space you can occupy within 15 feet of where you were when you dispersed. Any auras or emanations you had are restored as long as their duration didn't run out while you were dispersed."
   Divine Decree:
+    defense: "Fortitude"
     base_level: 7
     bloodline:
       - angelic
@@ -2104,6 +2168,7 @@ pf2e_spells:
     effect: "You utter a potent litany from your faith, a mandate that harms those who oppose your ideals. You deal 7d10 spirit damage to your enemies in the area; each enemy must attempt a Fortitude save.%r%r**Critical Success** The creature is unaffected.%r**Success** The creature takes half damage.%r**Failure** The creature takes full damage and is enfeebled 2 for 1 minute.%r**Critical Failure** The creature takes double damage and is enfeebled 2 for 1 minute. If you're on your home plane and the creature is not, the creature is sent back to its home plane. A creature of 10th level or lower must also succeed at a Will save or be paralyzed for 1 minute; if it critically fails, it dies (this is a death effect)."
     heighten: "**+1:** The damage increases by 1d10, and the level of creatures that must attempt a second save on a critical failure increases by 2."
   Divine Immolation:
+    defense: "basic Reflex"
     base_level: 5
     bloodline:
       - angelic
@@ -2135,6 +2200,7 @@ pf2e_spells:
     target: 1 willing creature
     effect: You infuse a target with spiritual energy, refreshing its magic. If it prepares spells, it recovers one 6th-rank or lower spell it previously cast today and can cast that spell again. If it spontaneously casts spells, it recovers one of its 6th-rank or lower spell slots. If it has a focus pool, it regains its Focus Points, as if it had Refocused.
   Divine Lance:
+    defense: "AC"
     base_level: cantrip
     traits:
       - attack
@@ -2151,6 +2217,7 @@ pf2e_spells:
     effect: You unleash a beam of divine energy. Make a ranged spell attack against the target's AC. On a hit, the target takes 2d4 spirit damage (double damage on a critical hit).
     heighten: "**+1:** The damage increases by 1d4."
   Divine Wrath:
+    defense: "Fortitude"
     base_level: 4
     bloodline:
       - angelic
@@ -2168,6 +2235,7 @@ pf2e_spells:
     effect: "You channel the fury of divinity against your foes. You deal 4d10 spirit damage to enemies in the area, depending on their Fortitude save.%r%r**Critical Success** The creature is unaffected.%r**Success** The creature takes half damage.%r**Failure** The creature takes full damage and is sickened 1.%r**Critical Failure** The creature takes full damage and is sickened 2; while it's sickened, it's also slowed 1."
     heighten: "**+1:** The damage increases by 1d10."
   Dizzying Colors:
+    defense: "Will"
     base_level: 1
     mystery:
       - cosmos
@@ -2185,6 +2253,7 @@ pf2e_spells:
     duration: 1 or more rounds (see below)
     effect: "You unleash a swirling multitude of colors that overwhelms creatures based on their Will saves.%r%r**Critical Success** The creature is unaffected.%r**Success** The creature is dazzled for 1 round.%r**Failure** The creature is stunned 1, blinded for 1 round, and dazzled for 1 minute.%r**Critical Failure** The creature is stunned for 1 round and blinded for 1 minute."
   Dominate:
+    defense: "Will"
     base_level: 6
     traits:
       - concentrate
@@ -2203,6 +2272,7 @@ pf2e_spells:
     effect: "You take command of the target, forcing it to obey your orders. If you issue an obviously self-destructive order, the target doesn't act until you issue a new order. The effect depends on its Will save.%r%r**Critical Success** The target is unaffected.%r**Success** The target is stunned 1 as it fights off your commands.%r**Failure** You control the target. It gains the controlled condition, but it can attempt a Will save at the end of each of its turns. On a success, the spell ends.%r**Critical Failure** As a failure, but the target receives a new save only if you give it a new order that is against its nature, such as killing its allies."
     heighten: "**10th:** The duration is unlimited."
   Door to Beyond:
+    defense: "Fortitude"
     base_level: 4
     traits:
       - cleric
@@ -2243,6 +2313,7 @@ pf2e_spells:
     effect: "You shape energy into a small group of tiny dragons (or other serpentine creatures) that flit around you. Choose fire, force, mental, or spirit damage when you Cast the Spell. For the duration of the spell, your Strikes with weapons or unarmed attacks deal 1 additional damage of the chosen type, as the dragons add their energy to your attacks. You can Sustain the spell to change the damage type.%r%rIn addition, you can Sustain the spell to have the dragons fly off to bombard a creature within 60 feet. That creature takes 2d4 damage of the chosen type (basic Reflex save). Once the dragons have been used in this way, they wink out of existence and the spell ends."
     heighten: "**+1:** The additional amount of damage from the dragons increases by 1 and the damage dealt by the dragons' bombardment increases by 2d4."
   Dragon Breath:
+    defense: "basic Reflex"
     base_level: 3
     bloodline:
       - draconic
@@ -2289,6 +2360,7 @@ pf2e_spells:
     effect: Leathery wings sprout from your back, giving you a fly Speed of 60 feet or your Speed, whichever is faster. If you're still flying when this spell's duration would end, you float to the ground, as with the effects of *gentle landing*.
     heighten: "**8th:** The duration increases to 10 minutes."
   Drain Life:
+    defense: "basic Fortitude"
     base_level: 3
     bloodline:
       - undead
@@ -2304,6 +2376,7 @@ pf2e_spells:
     effect: "You close your hand and pull life energy from another creature into yourself. This deals 3d4 void damage; the target must attempt a basic Fortitude save.%r%rYou gain temporary Hit Points equal to the damage the target takes, after resolving its save and applying a blood magic effect if applicable. If the target's Hit Points were lower than the damage you dealt, you gain temporary Hit Points equal to their remaining Hit Points instead. The temporary Hit Points last for 1 minute."
     heighten: "**+1:** The damage increases by 1d4."
   Dread Secret:
+    defense: "Will"
     base_level: 6
     mystery:
       - lore
@@ -2354,6 +2427,7 @@ pf2e_spells:
     effect: You send a message to your target's dream. The message is one-way, up to 1 minute of speech (roughly 150 words). If the target is asleep, they receive the message instantly. If not, they receive it the next time they sleep. As soon as they receive it, the spell ends, and you know the message was sent.
     heighten: "**4th:** You can target up to 10 creatures you know by name and have met in person. You must send the same message to all of them; the spell ends for each creature individually"
   Dreamer's Call:
+    defense: "Will"
     base_level: 4
     traits:
       - cleric
@@ -2404,6 +2478,7 @@ pf2e_spells:
     effect: "The target appears to fall down dead, though it actually turns invisible. Its illusory corpse remains where it fell, complete with a believable fatal wound. This illusion looks and feels like a dead body. If the target's death seems absurd—for instance, a barbarian at full health appears to be slain by 2 damage—the GM can grant the attacker an immediate Perception check to disbelieve the illusion. If the target uses hostile actions, the spell ends. This ends the entire spell, so the illusory corpse disappears too."
     heighten: "**7th:** The spell doesn't end if the target uses a hostile action."
   Dull Ambition:
+    defense: "Will"
     base_level: 4
     traits:
       - concentrate
@@ -2421,6 +2496,7 @@ pf2e_spells:
     duration: varies
     effect: "You curse the target to fail in all avenues of its life that require drive and ambition, as it inadvertently undermines its own goals at every turn. The effect is based on the target's Will save.%r%r**Critical Success** The target is unaffected.%r**Success** For 1 hour, the target rolls twice and uses the lower result on initiative rolls.%r**Failure** For 1 day, the target rolls twice and uses the lower result on initiative rolls and any check to determine the success of a downtime activity.%r**Critical Failure** As failure, but the duration is unlimited."
   Duplicate Foe:
+    defense: "Fortitude"
     base_level: 7
     traits:
       - concentrate
@@ -2451,6 +2527,7 @@ pf2e_spells:
     effect: "You call forth a swirling storm of dust. The dust storm obscures vision, as the effects of *mist*. The dust also makes the air unbreathable; creatures in the area must hold their breath, though wearing a scarf or similar clothing over the mouth increases the time the creature can hold its breath by 5 rounds. Creatures entering or starting their turn in the dust storm take 1d6 slashing damage. Creatures that have the water trait or that are made primarily of liquid take double damage."
     heighten: "**+2:** The damage increases by 1d6."
   Dutiful Challenge:
+    defense: "Will"
     base_level: 4
     traits:
       - cleric
@@ -2465,6 +2542,7 @@ pf2e_spells:
     effect: "As you challenge an enemy, you take some of its attention away from your allies. The target takes a -1 status penalty to attack rolls, damage rolls, and skill checks against creatures other than you, and you take a -1 status penalty to attack rolls, damage rolls, and skill checks against creatures other than the target.%r%rEach time a creature other than you uses a hostile action that affects the challenged enemy, the enemy can attempt a Will save. On a success, the enemy no longer takes the penalty against that creature. You can Dismiss the spell, and it ends automatically if you or the target is defeated."
     heighten: "**+3:** The status penalties increase by 1."
   Déjà Vu:
+    defense: "Will"
     base_level: 1
     traits:
       - concentrate
@@ -2480,6 +2558,7 @@ pf2e_spells:
     duration: 2 rounds
     effect: "You loop a thought process in the target's mind, forcing it to repeat a moment's worth of actions. The target must attempt a Will save. If the target fails, whatever actions the target uses on its next turn, it must repeat on its following turn. The actions must be repeated in the same order and as close to the same specifics as possible. For example, if the target makes an attack, it must repeat the attack against the same creature, if possible, and if the target moves, it must move the same distance and direction, if possible, on its next turn.%r%rIf the target can't repeat an action, such as Casting a Spell that has been exhausted or needing to target a creature that has died, it can act as it chooses for that action but becomes stupefied 1 until the end of its turn."
   Earthbind:
+    defense: "Fortitude"
     base_level: 3
     traits:
       - concentrate
@@ -2525,6 +2604,7 @@ pf2e_spells:
     effect: With a ripple of earth, you raise small barriers from the ground. The ground in the area becomes difficult terrain. The spell's area is a 5-ft burst if you spent 1 action to cast it, a 10-ft burst if you spent 2 actions, or a 15-ft burst if you spent 3 actions. A creature can Interact to clear the barriers from one 5-foot square adjacent to it.
     heighten: "**4th:** You pull the barriers to float in the air, causing the spell to function as difficult terrain for flying creatures"
   Eclipse Burst:
+    defense: "Reflex"
     base_level: 7
     traits:
       - cold
@@ -2555,6 +2635,7 @@ pf2e_spells:
     duration: sustained up to 1 minute
     effect: "You force the mortal Universe and Ethereal Planes to partially merge, creating a zone that causes incorporeal and spiritual entities to take on many of the aspects of corporeal creatures. Within the area of effect, incorporeal creatures can't pass through solid objects or corporeal creatures, and they can manipulate and attempt Strength-based checks against physical creatures and objects. An incorporeal PC or other creature with a normal Strength modifier simply uses that modifier, but if the creature had a Strength modifier of –5, like most incorporeal monsters, it uses a +4 modifier instead, increasing its Athletics modifier by 9 accordingly. Attacks against creatures that are within the area overcome resistances as if they were by ghost touch weapons."
   Eject Soul:
+    defense: "Fortitude"
     base_level: 1
     traits:
       - cleric
@@ -2569,6 +2650,7 @@ pf2e_spells:
     effect: "Your touch disrupts the connection between body and soul, possibly forcing the soul out of the body altogether. The target must attempt a Fortitude save. You can allow allies to choose the degree of success instead of rolling a saving throw.%r%r**Success** The target is unaffected.%r**Failure** The target is stunned 1 as its soul briefly loses its connection to their body.%r**Critical Failure** The target's soul exits its body and the target's body becomes stunned for 1 round. While their body is stunned in this way, the target remains fully aware in soul form; they simply can't consciously move their body (though the body makes basic instinctual defensive movements). The target's soul has the incorporeal trait, is invisible, and has a fly Speed of 60 feet. It can't attack, cast spells, or attempt any skill checks that require a physical body, and it must always maintain line of effect to the target's body. When the target's body ceases being stunned, the target's soul instantly returns to their body as the target wakes."
     heighten: "**+3:** If a willing ally chooses to critically fail, they can stay in soul form for 1 additional round."
   Electric Arc:
+    defense: "basic Reflex"
     base_level: cantrip
     mystery:
       - tempest
@@ -2600,6 +2682,7 @@ pf2e_spells:
     effect: Your patron uses its superior command of the elements, empowering them to undermine your foe. When you Cast this Spell, choose air, earth, metal, fire, water, or wood. The target gains weakness 2 to that trait.
     heighten: "**+2:** Increase the weakness by 1."
   Elemental Blast:
+    defense: "basic Reflex"
     base_level: 5
     bloodline:
       - elemental
@@ -2643,6 +2726,7 @@ pf2e_spells:
     effect: You call upon your element to propel you, improving your Speed depending on your element. This spell has your element's trait.
     heighten: "**6th:** You also gain a +10-foot status bonus to your Speeds.%r**9th:** The status bonus increases to +20 feet."
   Elemental Toss:
+    defense: "AC"
     base_level: 1
     bloodline:
       - elemental
@@ -2748,6 +2832,7 @@ pf2e_spells:
     effect: You protect the target with a powerful, long-lasting energy barrier. The target gains resistance 5 to acid, cold, electricity, fire, force, sonic, vitality, and void damage.
     heighten: "**9th:** The resistances increase to 10."
   Enfeeble:
+    defense: "Fortitude"
     base_level: 1
     traits:
       - concentrate
@@ -2809,6 +2894,7 @@ pf2e_spells:
     duration: 1 minute
     effect: Plants and fungi burst out or quickly grow, entangling creatures. All surfaces in the area are difficult terrain. Each round that a creature starts its turn in the area, it must attempt a Reflex save. On a failure, it takes a –10-foot circumstance penalty to its Speeds until it leaves the area, and on a critical failure, it's also immobilized for 1 round. Creatures can attempt to Escape to remove these effects.
   Enthrall:
+    defense: "Will"
     base_level: 3
     bloodline:
       - diabolic
@@ -2869,6 +2955,7 @@ pf2e_spells:
     duration: 1 hour
     effect: "You can look at currents in the air and water and see tracks that you can follow just as you would on land. You can use Survival to Track through both air and water, noticing aerial or aquatic 'tracks' of all creatures who passed nearby in the last hour. It's more difficult to Track in this way: the DC to Track through air or water is always at least 30, or higher after precipitation or wind (in the air) or heavy tides or currents (in the water). It's possible to Cover Tracks against this spell, but creatures might not realize they need to do so."
   Eradicate Undeath:
+    defense: "basic Fortitude"
     base_level: 4
     traits:
       - cleric
@@ -2898,6 +2985,7 @@ pf2e_spells:
     duration: unlimited
     effect: The gemstone you touch glows, spreading bright light with a color of your choice in a 20-foot radius (and dim light for the next 20 feet). The spell ends immediately if the gemstone is broken.
   Evil Eye:
+    defense: "Will"
     base_level: cantrip
     traits:
       - cantrip
@@ -2912,6 +3000,7 @@ pf2e_spells:
     duration: 1 minute
     effect: Your patron's resentment manifests in a baleful, envious gaze. The target becomes sickened 1 if it fails a Will save (or sickened 2 on a critical failure). This condition value can't be reduced below 1 while the spell is active and you can see the target.
   Execute:
+    defense: "basic Fortitude"
     base_level: 7
     bloodline:
       - undead

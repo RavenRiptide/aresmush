@@ -218,7 +218,7 @@ nav.navbar.navbar-expand-lg.navbar-dark div.container-fluid {
 }
 
 li.nav-item.dropdown {
-    padding-right: 5px;
+    padding-right: 0px;
 }
 
 button.navbar-toggler {
@@ -979,7 +979,7 @@ div.icon-gallery-item p.text-center {
     border-image: radial-gradient(ellipse farthest-corner at top left, #466671 45%, transparent 100%) 1; /* Deep Space Sparkle */ 
 }
 
-a.nav-link.active {
+.nav-link.active {
     border-image: radial-gradient(ellipse farthest-corner at top left, #E1B07E 15%, transparent 80%) 1; /* Tumbleweed */
 }
   
@@ -988,7 +988,7 @@ a.nav-link.active {
     height: auto;
 }
 
-.nav-link.nav-link:hover, a.nav-link.active:hover {
+.nav-link.nav-link:hover, .nav-link.active:hover {
     border-radius: 0px;
 }
 
@@ -1365,6 +1365,13 @@ td.trait-alignment, td.trait-size, td.trait-uncommon, td.trait-rare, td.trait-un
 
 td.trait-alignment:last-child, td.trait-size:last-child, td.trait-uncommon:last-child, td.trait-rare:last-child, td.trait-unique:last-child, td.trait-keyword:last-child {
     border-right: none;
+}
+
+/* Stock Ares bolds every link on hover, which widens a trait cell. Keep the weight and underline instead. */
+table.trait-table td a:hover,
+table.trait-table td a:focus {
+    font-weight: inherit;
+    text-decoration: underline;
 }
 
 td.trait-alignment {
@@ -1847,4 +1854,171 @@ div.footer-tos a {
     background-color: #201a1a; /* Eerie Black */
     border: 1px solid #E1B07E;
     border-image: linear-gradient(to bottom right, #E1B07E, #E1B07E61, #E1B07E) 1; /* Tumbleweed */
+}
+
+/* Pathfinder Compendium rules cards: on the sheet, the compendium, and wiki pages. Set apart by border and
+   background only, with no shadow. */
+
+.pf2-card {
+    border: 1px solid #CBC0AD;
+    border-image: radial-gradient(ellipse farthest-corner at top left, #CBC0AD 60%, transparent 100%) 1;
+    background-color: #00000070;
+    color: #CBC0AD; /* Dark Vanilla */
+    padding: 0.5em 1em 0.75em;
+}
+
+.pf2-card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1em;
+    border-bottom: 2px solid #CBC0AD;
+    border-image: linear-gradient(to right, #CBC0AD, transparent) 1;
+}
+
+.pf2-card-name {
+    margin: 0;
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #CBC0AD;
+}
+
+.pf2-card-label {
+    font-size: 1.3em;
+    font-weight: bold;
+    white-space: nowrap;
+    color: #CBC0AD; /* Dark Vanilla, matching .pf2-card-name */
+}
+
+.pf2-card img.pf2-action {
+    height: 1.2em;
+    padding-bottom: 0.15em;
+    vertical-align: middle;
+}
+
+.pf2-card-traits {
+    margin-top: 0.5em;
+}
+
+table.trait-table.pf2-card-traits {
+    display: inline-block;
+    max-width: 100%;
+    border: none;
+}
+
+.pf2-card-traits tbody {
+    display: block;
+}
+
+.pf2-card-traits tr {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 1px 0 0 1px; /* room for the cells' -1px pull on the top and left edges */
+}
+
+/* Every cell gets all four borders and is pulled up and left by 1px, so its
+   left border covers its neighbour's right border and its top border covers
+   the bottom border of the wrapped row above it. A cell that wraps to the
+   start of a line keeps its own left border. */
+table.trait-table.pf2-card-traits td,
+table.trait-table.pf2-card-traits td:last-child {
+    border: 1px solid #CBC0AD; /* Dark Vanilla */
+    border-image: none;
+    margin: -1px 0 0 -1px;
+}
+
+.pf2-card-traits a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.pf2-card-traits a:hover,
+.pf2-card-traits a:focus {
+    text-decoration: underline;
+}
+
+.pf2-card-stats {
+    margin: 0 0 0;
+}
+
+.pf2-card-stat {
+    margin: 0.1em 0;
+}
+
+.pf2-card-stat dt {
+    display: inline;
+    color: #E1B07E;
+}
+
+.pf2-card-stat dt::after {
+    content: " ";
+}
+
+.pf2-card-stat dd {
+    display: inline;
+    margin: 0;
+}
+
+.pf2-card-body {
+    margin-top: 0.6em;
+    padding-top: 0.6em;
+    border-top: 1px solid #594f4f; /* Dark Liver */
+}
+
+.pf2-card-body p,
+.pf2-card-after p {
+    margin-bottom: 0.5em;
+}
+
+.pf2-card strong {
+    color: #E1B07E;
+}
+
+.pf2-card-after {
+    margin-top: 0.4em;
+    padding-top: 0.4em;
+    border-top: 1px solid #594f4f;
+}
+
+.pf2-card-after h5 {
+    font-size: 1em;
+    font-weight: bold;
+    color: #df8f84;
+    margin-bottom: 0.3em;
+}
+
+.pf2-card-ranks th,
+.pf2-card-ranks td {
+    padding: 0.15em 1em 0.15em 0;
+}
+
+.pf2-card-link {
+    color: #E1B07E;
+    text-decoration: underline;
+}
+
+.pf2-card-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75em;
+    margin-top: 0.75em;
+}
+
+.pf2-card-close {
+    margin-left: auto;
+}
+
+.pf2-name-open.pf2-chip {
+    background-color: #4b2b31; /* Brown Coffee */
+    border-color: #E1B07E;
+    color: #f3d3b0;
+}
+
+.pf2-name-plain {
+    color: #E1B07E;
+}
+
+.pf2-compendium-selected td {
+    background-color: #302727; /* Dark Pine */
 }

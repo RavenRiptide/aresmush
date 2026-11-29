@@ -1,6 +1,7 @@
 ---
 pf2e_runes:
   Animated:
+    shortdesc: "An *animated* weapon flies autonomously and strikes your foes.%r%r**Activate--Set Free** [2] (concentrate, manipulate); **Effect** You Release the weapon and it flutters through the air, fighting on its own against the last enemy you attacked, or the nearest enemy to it if your target has been defeated. At the end of your turn each round, the weapon can Fly up to its fly Speed of 40 feet, and then can either Fly again or Strike one creature within its reach.%r%rThe weapon has a space of 5 feet, but it doesn't block or impede enemies attempting to move though that space, nor does it benefit from or provide flanking. The weapon can't move through an enemy's space. The weapon can't use reactions, and its Fly actions don't trigger reactions.%r%rWhile it's activated, an *animated* weapon makes Strikes with an attack modifier of +24 plus its item bonus to attack rolls. It uses the weapon's normal damage but has a +0 Strength modifier. The weapon's abilities that automatically trigger on a hit or critical hit still function, but the weapon can't be activated or benefit from any of your abilities while animated.%r%rEach round, when the weapon finishes using its actions, attempt a DC 6 flat check. On a failure, the activation ends. The weapon falls to the ground and can't be Set Free again for 10 minutes."
     slug: "animated"
     kind: "weapon"
     usage: "melee-weapon"
@@ -10,6 +11,7 @@ pf2e_runes:
     traits:
       - "magical"
   Antimagic:
+    shortdesc: "This intricate rune displaces spell energy, granting you a +1 status bonus to saving throws against magical effects.%r%r**Activate--Antimagic Armor** [r] (concentrate); **Frequency** once per day; **Trigger** A spell targets you or includes you in its area; **Effect** The armor attempts to counteract the triggering spell with the effect of a 7th-rank *dispel magic* spell and a counteract modifier of +26.%r%r**Craft Requirements** Supply one casting of *dispel magic*."
     slug: "antimagic"
     kind: "armor"
     usage: "armor"
@@ -19,6 +21,7 @@ pf2e_runes:
     traits:
       - "magical"
   Astral:
+    shortdesc: "*Astral* weapons command powerful spiritual energy from the Astral Plane. This rune has the same effects as a *ghost touch* rune, plus Strikes with it deal an extra 1d6 spirit damage. If used to attack a creature that's possessing another creature, this weapon deals no damage to the possessed creature. On a critical hit against a creature possessing another creature, the possessing creature must succeed at a DC 26 Will save or be expelled and unable to possess a creature for 1d4 rounds."
     slug: "astral"
     kind: "weapon"
     usage: "weapon"
@@ -36,6 +39,7 @@ pf2e_runes:
         dieSize: "d6"
         damageType: "spirit"
   Brilliant:
+    shortdesc: "This rune causes a weapon to transform into pure, brilliant energy. The weapon deals an additional 1d4 fire damage on a successful Strike, as well as 1d4 spirit damage to fiends and 1d4 vitality damage to undead.%r%rOn a critical hit, the target must succeed at a DC 29 Fortitude save or be blinded for 1 round.%r%r**Activate--Shine Bright!** [1] (concentrate, light); **Effect** You plunge your weapon into darkness to return the light. Attempt a counteract check with a counteract rank of 5 and a +19 counteract modifier to end a magical darkness effect whose area is within reach of the weapon."
     slug: "brilliant"
     kind: "weapon"
     usage: "weapon"
@@ -72,6 +76,7 @@ pf2e_runes:
         title: "Brilliant"
         text: "On a critical hit, the target must succeed at a DC 29 Fortitude save or be Blinded for 1 round."
   Corrosive:
+    shortdesc: "Acid sizzles across the surface of the weapon. When you hit with the weapon, add 1d6 acid damage to the damage dealt. In addition, on a critical hit, the target's armor (if any) takes 3d6 acid damage (before applying Hardness); if the target has a shield raised, the shield takes this damage instead."
     slug: "corrosive"
     kind: "weapon"
     usage: "weapon"
@@ -95,6 +100,7 @@ pf2e_runes:
         title: "Corrosive"
         text: "On a critical hit, the target's armor (if any) takes 3d6 acid damage (before applying Hardness); if the target has a shield raised, the shield takes this damage instead."
   Decaying:
+    shortdesc: "Eerie waves of purplish energy dance across the surface of a weapon etched with this rune. When you hit with the weapon, add 1d4 void damage to the damage dealt. In addition, on a critical hit, the target takes 2d4 persistent void damage; if the target has a shield raised, the shield takes the same amount of persistent damage (its wielder rolls the flat check to see if the persistent damage ends, or the GM rolls if the shield is no longer in someone's possession). Unlike normal void damage, the void damage from a *decaying* rune damages objects, constructs, and the like by eroding them away."
     slug: "decaying"
     kind: "weapon"
     usage: "weapon"
@@ -121,6 +127,7 @@ pf2e_runes:
         category: "persistent"
         critical: true
   Energy Resistant:
+    shortdesc: "These symbols convey protective forces from the Elemental Planes. You gain resistance 5 to acid, cold, electricity, or fire. The crafter chooses the damage type when creating the rune. Multiple *energy-resistant* runes can be etched onto a suit of armor; rather than using only the strongest effect, each must provide resistance to a different damage type. For instance, a *+2 acid-resistant greater fire-resistant breastplate* would give you acid resistance 5 and fire resistance 10."
     slug: "energyResistant"
     kind: "armor"
     usage: "armor"
@@ -130,6 +137,7 @@ pf2e_runes:
     traits:
       - "magical"
   Extending:
+    shortdesc: "An *extending* rune allows you to extend your weapon to impossible lengths.%r%r**Activate--Extend** [2] (manipulate); **Effect** You extend your weapon, giving you an impossible reach. You Strike with the weapon, and you have reach 60 feet for the Strike."
     slug: "extending"
     kind: "weapon"
     usage: "melee-weapon"
@@ -139,6 +147,7 @@ pf2e_runes:
     traits:
       - "magical"
   Fearsome:
+    shortdesc: "When you critically hit with this weapon, the target becomes frightened 1."
     slug: "fearsome"
     kind: "weapon"
     usage: "weapon"
@@ -158,6 +167,7 @@ pf2e_runes:
         title: "Fearsome"
         text: "When you critically hit with this weapon, the target becomes Frightened 1."
   Flaming:
+    shortdesc: "A weapon with this rune is empowered by flickering flame. The weapon deals an additional 1d6 fire damage on a successful Strike, plus 1d10 persistent fire damage on a critical hit."
     slug: "flaming"
     kind: "weapon"
     usage: "weapon"
@@ -182,17 +192,8 @@ pf2e_runes:
         damageType: "fire"
         category: "persistent"
         critical: true
-  Forgefathers Seal:
-    slug: "forgefathersSeal"
-    kind: "armor"
-    usage: "armor"
-    level: 24
-    price: 0
-    rarity: "rare"
-    traits:
-      - "artifact"
-      - "divine"
   Fortification:
+    shortdesc: "A *fortification* rune wards against the most deadly attacks. Each time you're critically hit while wearing the etched armor, attempt a DC 17 flat check. On a success, it becomes a normal hit. This property thickens the armor, increasing its Bulk by 1 and the Strength required to reduce its penalties by 1."
     slug: "fortification"
     kind: "armor"
     usage: "medium-or-heavy-armor"
@@ -202,6 +203,7 @@ pf2e_runes:
     traits:
       - "magical"
   Frost:
+    shortdesc: "This weapon is empowered with freezing ice. It deals an additional 1d6 cold damage on a successful Strike. On a critical hit, the target is also slowed 1 until the end of your next turn unless it succeeds at a DC 24 Fortitude save."
     slug: "frost"
     kind: "weapon"
     usage: "weapon"
@@ -225,6 +227,7 @@ pf2e_runes:
         title: "Frost"
         text: "On a critical hit, the target is also Slowed 1 until the end of your next turn unless it succeeds at a DC 24 Fortitude save."
   Ghost Touch:
+    shortdesc: "A weapon etched with this rune can harm creatures without physical form. A *ghost touch* weapon is particularly effective against incorporeal creatures, which almost always have a specific vulnerability to *ghost touch* weapons.%r%rIncorporeal creatures can touch, hold, and wield *ghost touch* weapons (unlike most physical objects)."
     slug: "ghostTouch"
     kind: "weapon"
     usage: "weapon"
@@ -234,6 +237,7 @@ pf2e_runes:
     traits:
       - "magical"
   Greater Astral:
+    shortdesc: "*Astral* weapons command powerful spiritual energy from the Astral Plane. This rune has the same effects as a *ghost touch* rune, plus Strikes with it deal an extra 1d6 spirit damage. If used to attack a creature that's possessing another creature, this weapon deals no damage to the possessed creature. On a critical hit against a creature possessing another creature, the possessing creature must succeed at a DC 36 Will save or be expelled and unable to possess a creature for 1d4 rounds.%r%rSpirit damage dealt by this weapon ignores the target's spirit resistance."
     slug: "greaterAstral"
     kind: "weapon"
     usage: "weapon"
@@ -251,6 +255,7 @@ pf2e_runes:
         dieSize: "d6"
         damageType: "spirit"
   Greater Brilliant:
+    shortdesc: "This rune causes a weapon to transform into pure, brilliant energy. The weapon deals an additional 1d4 fire damage on a successful Strike, as well as 1d4 spirit damage to fiends and 1d4 vitality damage to undead.%r%rOn a critical hit, the target must succeed at a DC 41 Fortitude save or be blinded for 1 round.%r%r**Activate--Shine Bright!** [1] (concentrate, light); **Effect** You plunge your weapon into darkness to return the light. Attempt a counteract check with a counteract rank of 9 and a +31 counteract modifier to end a magical darkness effect whose area is within reach of the weapon.%r%rDamage dealt by this weapon ignores the target's resistances to fire, spirit, and vitality."
     slug: "greaterBrilliant"
     kind: "weapon"
     usage: "weapon"
@@ -293,6 +298,7 @@ pf2e_runes:
         title: "Greater Brilliant"
         text: "Damage dealt by this weapon ignores the target's resistances to fire, spirit, and vitality."
   Greater Corrosive:
+    shortdesc: "Acid sizzles across the surface of the weapon. When you hit with the weapon, add 1d6 acid damage to the damage dealt. In addition, on a critical hit, the target's armor (if any) takes 6d6 acid damage (before applying Hardness); if the target has a shield raised, the shield takes this damage instead.%r%rThe acid damage dealt by this weapon ignores the target's acid resistance."
     slug: "greaterCorrosive"
     kind: "weapon"
     usage: "weapon"
@@ -322,6 +328,7 @@ pf2e_runes:
         title: "Greater Corrosive"
         text: "The acid damage dealt by this weapon ignores the target's acid resistance."
   Greater Decaying:
+    shortdesc: "Eerie waves of purplish energy dance across the surface of a weapon etched with this rune. When you hit with the weapon, add 1d4 void damage to the damage dealt. In addition, on a critical hit, the target takes 4d4 persistent void damage; if the target has a shield raised, the shield takes the same amount of persistent damage (its wielder rolls the flat check to see if the persistent damage ends, or the GM rolls if the shield is no longer in someone's possession). Unlike normal void damage, the void damage from a *decaying* rune damages objects, constructs, and the like by eroding them away.%r%rThe void damage dealt by this weapon ignores the target's void resistance or immunity."
     slug: "greaterDecaying"
     kind: "weapon"
     usage: "weapon"
@@ -348,6 +355,7 @@ pf2e_runes:
         category: "persistent"
         critical: true
   Greater Energy Resistant:
+    shortdesc: "These symbols convey protective forces from the Elemental Planes. You gain resistance 10 to acid, cold, electricity, or fire. The crafter chooses the damage type when creating the rune. Multiple *energy-resistant* runes can be etched onto a suit of armor; rather than using only the strongest effect, each must provide resistance to a different damage type. For instance, a *+2 acid-resistant greater fire-resistant breastplate* would give you acid resistance 5 and fire resistance 10."
     slug: "greaterEnergyResistant"
     kind: "armor"
     usage: "armor"
@@ -357,6 +365,7 @@ pf2e_runes:
     traits:
       - "magical"
   Greater Extending:
+    shortdesc: "An *extending* rune allows you to extend your weapon to impossible lengths.%r%r**Activate--Extend** [2] (manipulate); **Effect** You extend your weapon, giving you an impossible reach. You Strike with the weapon, and you have reach 120 feet for the Strike."
     slug: "greaterExtending"
     kind: "weapon"
     usage: "melee-weapon"
@@ -366,6 +375,7 @@ pf2e_runes:
     traits:
       - "magical"
   Greater Fearsome:
+    shortdesc: "When you critically hit with this weapon, the target becomes frightened 2."
     slug: "greaterFearsome"
     kind: "weapon"
     usage: "weapon"
@@ -385,6 +395,7 @@ pf2e_runes:
         title: "Greater Fearsome"
         text: "When you critically hit with this weapon, the target becomes Frightened 2."
   Greater Flaming:
+    shortdesc: "A weapon with this rune is empowered by flickering flame. The weapon deals an additional 1d6 fire damage on a successful Strike, plus 2d10 persistent fire damage on a critical hit.%r%rFire damage dealt by this weapon (including the persistent fire damage) ignores the target's fire resistance."
     slug: "greaterFlaming"
     kind: "weapon"
     usage: "weapon"
@@ -410,6 +421,7 @@ pf2e_runes:
         category: "persistent"
         critical: true
   Greater Fortification:
+    shortdesc: "A *greater fortification* rune wards against the most deadly attacks. Each time you're critically hit while wearing the etched armor, attempt a DC 14 flat check. On a success, it becomes a normal hit. This property thickens the armor, increasing its Bulk by 1 and the Strength required to reduce its penalties by 1."
     slug: "greaterFortification"
     kind: "armor"
     usage: "medium-or-heavy-armor"
@@ -419,6 +431,7 @@ pf2e_runes:
     traits:
       - "magical"
   Greater Frost:
+    shortdesc: "This weapon is empowered with freezing ice. It deals an additional 1d6 cold damage on a successful Strike. On a critical hit, the target is also slowed 1 until the end of your next turn unless it succeeds at a DC 34 Fortitude save.%r%rCold damage dealt by this weapon ignores the target's cold resistance."
     slug: "greaterFrost"
     kind: "weapon"
     usage: "weapon"
@@ -448,6 +461,7 @@ pf2e_runes:
         title: "Greater Frost"
         text: "Cold damage dealt by this weapon ignores the target's cold resistance."
   Greater Invisibility:
+    shortdesc: "Light seems to partially penetrate this armor.%r%r**Activate--Go Invisible** [1] (concentrate); **Frequency** three times per day; **Effect** With a thought, you become invisible for 1 minute, gaining the effects of a 2nd-rank *invisibility* spell.%r%r**Craft Requirements** Supply one casting of *invisibility*."
     slug: "greaterInvisibility"
     kind: "armor"
     usage: "light-armor"
@@ -458,6 +472,7 @@ pf2e_runes:
       - "illusion"
       - "magical"
   Greater Ready:
+    shortdesc: "A *ready* rune draws component pieces of a suit of armor toward one another, making it extremely fast to get into. You can don any armor with this rune as a single action."
     slug: "greaterReady"
     kind: "armor"
     usage: "armor"
@@ -467,6 +482,7 @@ pf2e_runes:
     traits:
       - "magical"
   Greater Shadow:
+    shortdesc: "Armor etched with this rune takes on a hazy black appearance. You gain a +2 item bonus to Stealth checks while wearing the armor."
     slug: "greaterShadow"
     kind: "armor"
     usage: "light-or-medium-nonmetal-armor"
@@ -482,6 +498,7 @@ pf2e_runes:
         type: "item"
         value: 2
   Greater Shock:
+    shortdesc: "Electric arcs crisscross *shock* weapons, dealing an extra 1d6 electricity damage on a hit. On a critical hit, electricity arcs out to deal an equal amount of electricity damage to up to two other creatures of your choice within 10 feet of the target.%r%rElectricity damage dealt by this weapon ignores the target's electricity resistance (and the other creatures' on a critical hit)."
     slug: "greaterShock"
     kind: "weapon"
     usage: "weapon"
@@ -511,6 +528,7 @@ pf2e_runes:
         title: "Greater Shock"
         text: "Electricity damage dealt by this weapon ignores the target's electricity resistance."
   Greater Slick:
+    shortdesc: "This property makes armor slippery, as though it were coated with a thin film of oil. You gain a +2 item bonus to Acrobatics checks to Escape and Squeeze."
     slug: "greaterSlick"
     kind: "armor"
     usage: "armor"
@@ -527,6 +545,7 @@ pf2e_runes:
         value: 2
         predicate: [{"or": ["action:escape", "action:squeeze"]}]
   Greater Thundering:
+    shortdesc: "A *thundering* weapon lets out a peal of thunder when it hits, dealing an extra 1d6 sonic damage on a successful Strike. On a critical hit, the target must succeed at a DC 34 Fortitude save or be deafened permanently.%r%rSonic damage dealt by this weapon ignores the target's sonic resistance."
     slug: "greaterThundering"
     kind: "weapon"
     usage: "weapon"
@@ -556,6 +575,7 @@ pf2e_runes:
         title: "Greater Thundering"
         text: "Sonic damage dealt by this weapon ignores the target's sonic resistance."
   Greater Vitalizing:
+    shortdesc: "A *greater vitalizing* weapon pulses with vital energy, dealing an extra 2d6 persistent vitality damage to undead.%r%rOn a critical hit, the undead creature is enfeebled 1 and stupefied 1 as long as it has the persistent damage from this rune."
     slug: "greaterVitalizing"
     kind: "weapon"
     usage: "melee-weapon"
@@ -565,6 +585,7 @@ pf2e_runes:
     traits:
       - "magical"
   Greater Winged:
+    shortdesc: "This rune is a swirling glyph on the front of the armor. A large pair of transparent, ephemeral wings floats out from the back of the armor.%r%r**Activate--Take to the Skies** [2] (concentrate, manipulate); **Effect** You trace the rune on the front of the breastplate and the armor's ephemeral wings grow tangible, granting you a fly Speed of 25 feet or your land Speed, whichever is slower.%r%rOnce activated, the wings remain tangible indefinitely. You can Dismiss the activation if you choose, and you don't have to wait an hour to activate the rune again. Once the effect ends, the wings return to their ephemeral form."
     slug: "greaterWinged"
     kind: "armor"
     usage: "armor"
@@ -574,6 +595,7 @@ pf2e_runes:
     traits:
       - "magical"
   Grievous:
+    shortdesc: "When your attack roll with this weapon is a critical hit and gains the critical specialization effect, you gain an additional benefit depending on the weapon group.%r%r**Axe** You can damage a third creature, with the same restrictions.%r%r**Bow** The Athletics check to pull the missile free is DC 20.%r%r**Brawling** The target takes a -4 circumstance penalty to its save.%r%r**Club** You can knock the target up to 15 feet away.%r%r**Crossbow** If the target of the critical hit is adjacent to a surface, it gets stuck to that surface by the missile, as the bow critical specialization.%r%r**Dart** The base persistent bleed damage increases to 2d6.%r%r**Firearm** The target takes a -4 circumstance penalty to its save.%r%r**Flail** You move the target 5 feet. You can't move it away from you, but you can move it in another direction of your choice.%r%r**Hammer** You can also knock the target 5 feet away from you.%r%r**Knife** The target takes a -5-foot status penalty to its Speed while it has the persistent bleed damage.%r%r**Pick** The extra damage from the critical specialization effect increases to 4 per weapon damage die.%r%r**Polearm** You can move the target up to 10 feet.%r%r**Shield** You can knock the target up to 10 feet away.%r%r**Sling** The target also takes a -10-foot status penalty to its Speed for 1 round if it fails the save.%r%r**Spear** The clumsy condition lasts for 2 rounds.%r%r**Sword** The target is off-guard until the end of your next turn."
     slug: "grievous"
     kind: "weapon"
     usage: "weapon"
@@ -683,6 +705,7 @@ pf2e_runes:
         title: "Grievous"
         text: "The target is off-guard until the end of your next turn."
   Holy:
+    shortdesc: "A holy weapon commands powerful celestial energy. Strikes made with it gain the holy trait and deal an extra 1d4 spirit damage, or an extra 2d4 against an unholy target. If you are unholy, you are enfeebled 2 while carrying or wielding this weapon.%r%r**Activate--Holy Healing** [r] (concentrate, healing, vitality); **Frequency** once per day; **Trigger** You critically succeed at a Strike against an unholy creature with the weapon; **Effect** You regain HP equal to double the unholy creature's level.%r%r**Craft Requirements** You are holy."
     slug: "holy"
     kind: "weapon"
     usage: "weapon"
@@ -710,6 +733,7 @@ pf2e_runes:
         damageType: "spirit"
         predicate: ["target:trait:unholy"]
   Invisibility:
+    shortdesc: "Light seems to partially penetrate this armor.%r%r**Activate--Go Invisible** [1] (concentrate); **Frequency** once per day; **Effect** With a thought, you become invisible for 1 minute, gaining the effects of a 2nd-rank *invisibility* spell.%r%r**Craft Requirements** Supply one casting of *invisibility*."
     slug: "invisibility"
     kind: "armor"
     usage: "light-armor"
@@ -720,6 +744,7 @@ pf2e_runes:
       - "illusion"
       - "magical"
   Keen:
+    shortdesc: "The edges of a *keen* weapon are preternaturally sharp. Attacks with this weapon are a critical hit on a 19 on the die as long as that result is a success. This property has no effect on a 19 if the result would be a failure."
     slug: "keen"
     kind: "weapon"
     usage: "piercing-or-slashing-melee-weapon"
@@ -735,6 +760,7 @@ pf2e_runes:
         adjustment: {"success": "to-critical-success"}
         predicate: ["check:total:natural:19", {"or": ["item:damage:type:slashing", "item:damage:type:piercing"]}]
   Major Shadow:
+    shortdesc: "Armor etched with this rune takes on a hazy black appearance. You gain a +3 item bonus to Stealth checks while wearing the armor."
     slug: "majorShadow"
     kind: "armor"
     usage: "light-or-medium-nonmetal-armor"
@@ -750,6 +776,7 @@ pf2e_runes:
         type: "item"
         value: 3
   Major Slick:
+    shortdesc: "This property makes armor slippery, as though it were coated with a thin film of oil. You gain a +3 item bonus to Acrobatics checks to Escape and Squeeze."
     slug: "majorSlick"
     kind: "armor"
     usage: "armor"
@@ -766,6 +793,7 @@ pf2e_runes:
         value: 3
         predicate: [{"or": ["action:escape", "action:squeeze"]}]
   Quickstrike:
+    shortdesc: "Attacks with a *quickstrike* weapon are supernaturally swift. While wielding a *quickstrike* weapon, you gain the quickened condition, but you can use the additional action granted only to make a Strike with the etched weapon."
     slug: "quickstrike"
     kind: "weapon"
     usage: "weapon"
@@ -775,6 +803,7 @@ pf2e_runes:
     traits:
       - "magical"
   Raiment:
+    shortdesc: "This armor can be disguised with a mere thought.%r%r**Activate--Costume Change** [1] (concentrate); **Effect** You change the shape and appearance of this armor to appear as ordinary or fine clothes of your imagining. The armor's statistics don't change. Only a creature that's benefiting from truesight or a similar effect can attempt to disbelieve this illusion, with a DC of 25."
     slug: "raiment"
     kind: "armor"
     usage: "armor"
@@ -785,6 +814,7 @@ pf2e_runes:
       - "illusion"
       - "magical"
   Ready:
+    shortdesc: "A *ready* rune draws component pieces of a suit of armor toward one another, making it extremely fast to get into. You can don light armor with a *ready* rune as a single action, or medium or heavy armor with a ready rune as a 2-action activity."
     slug: "ready"
     kind: "armor"
     usage: "armor"
@@ -794,6 +824,7 @@ pf2e_runes:
     traits:
       - "magical"
   Returning:
+    shortdesc: "When you make a thrown Strike with this weapon, it flies back to your hand after the Strike is complete. If your hands are full when the weapon returns, it falls to the ground in your space."
     slug: "returning"
     kind: "weapon"
     usage: "thrown-weapon"
@@ -809,6 +840,7 @@ pf2e_runes:
         title: "Returning"
         text: "When you make a thrown Strike with this weapon, it flies back to your hand after the Strike is complete. If your hands are full when the weapon returns, it falls to the ground in your space."
   Shadow:
+    shortdesc: "Armor etched with this rune takes on a hazy black appearance. You gain a +1 item bonus to Stealth checks while wearing the armor."
     slug: "shadow"
     kind: "armor"
     usage: "light-or-medium-nonmetal-armor"
@@ -824,6 +856,7 @@ pf2e_runes:
         type: "item"
         value: 1
   Shifting:
+    shortdesc: "With a moment of manipulation, you can shift this weapon into a different weapon with a similar form.%r%r**Activate--Shift Weapon** [1] (manipulate); **Effect** The weapon takes the shape of another melee weapon that requires the same number of hands to wield. The weapon's runes and any precious material it's made of apply to the weapon's new shape. Any property runes that can't apply to the new form are suppressed until the item takes a shape to which they can apply.%r%rThe weapons a *shifting* weapon can turn into are based on the base attributes of the weapon, so reference the weapon's Hands entry in the weapons table to see what it can turn into. For example, a bastard sword requires one hand, even though it gets a benefit in two hands from the two-hand trait. Therefore, a *shifting bastard sword* could turn into a longsword, but not a greatsword. Activating this rune doesn't change how many hands you're currently using to hold the weapon."
     slug: "shifting"
     kind: "weapon"
     usage: "melee-weapon"
@@ -833,6 +866,7 @@ pf2e_runes:
     traits:
       - "magical"
   Shock:
+    shortdesc: "Electric arcs crisscross *shock* weapons, dealing an extra 1d6 electricity damage on a hit. On a critical hit, electricity arcs out to deal an equal amount of electricity damage to up to two other creatures of your choice within 10 feet of the target."
     slug: "shock"
     kind: "weapon"
     usage: "weapon"
@@ -856,6 +890,7 @@ pf2e_runes:
         title: "Shock"
         text: "On a critical hit, electricity arcs out to deal an equal amount of electricity damage to up to two other creatures of your choice within 10 feet of the target."
   Shockwave:
+    shortdesc: "*Shockwave* weapons magically increase their density and momentum when swung, creating a thudding impact on those nearby. Strikes with this weapon deal bludgeoning splash damage equal to the number of weapon damage dice. You're immune to this splash damage."
     slug: "shockwave"
     kind: "weapon"
     usage: "bludgeoning-weapon"
@@ -881,6 +916,7 @@ pf2e_runes:
         title: "Shockwave"
         text: "The attacker is immune to the splash damage."
   Size Changing:
+    shortdesc: "This armor can make itself and its wearer quickly change size.%r%r**Activate--Change Size** [1] (concentrate); **Frequency** once per day; **Effect** The armor casts your choice of *enlarge* or *shrink* on you."
     slug: "sizeChanging"
     kind: "armor"
     usage: "armor"
@@ -890,6 +926,7 @@ pf2e_runes:
     traits:
       - "magical"
   Slick:
+    shortdesc: "This property makes armor slippery, as though it were coated with a thin film of oil. You gain a +1 item bonus to Acrobatics checks to Escape and Squeeze."
     slug: "slick"
     kind: "armor"
     usage: "armor"
@@ -906,6 +943,7 @@ pf2e_runes:
         value: 1
         predicate: [{"or": ["action:escape", "action:squeeze"]}]
   Spell Reservoir:
+    shortdesc: "A *spell reservoir* rune creates a pool of eldritch energy within the etched weapon. A spellcaster can spend 1 minute to cast a spell of 3rd rank or lower into the weapon. The spell must require 2 actions or fewer to cast and must be able to target a creature other than the caster. The spell has no immediate effect--it is instead stored for later.%r%rWhen you wield a *spell reservoir* weapon, you immediately know the name and rank of the stored spell. A *spell reservoir* weapon found as treasure has a 50% chance of having a spell of the GM's choice stored in it.%r%r**Activate--Channeled Release** [2] (concentrate); **Requirements** A spell is stored in the weapon; **Effect** Make a Strike with the weapon. You expend the stored spell as part of this Strike; this empties the spell from the weapon and allows a spell to be cast into it again. If the Strike hits, the spell targets the target of the attack. If the spell requires a spell attack roll, the result of your attack roll with the weapon determines the degree of success of the spell, and if the spell requires a saving throw, the DC is 30.%r%r**Activate--Safe Release** [1] (concentrate); **Effect** Harmlessly expend the stored spell. This frees the weapon to have a new spell cast into it."
     slug: "spellReservoir"
     kind: "weapon"
     usage: "melee-weapon"
@@ -915,6 +953,7 @@ pf2e_runes:
     traits:
       - "magical"
   Thundering:
+    shortdesc: "A *thundering* weapon lets out a peal of thunder when it hits, dealing an extra 1d6 sonic damage on a successful Strike. On a critical hit, the target must succeed at a DC 24 Fortitude save or be deafened for 1 minute (or 1 hour on a critical failure)."
     slug: "thundering"
     kind: "weapon"
     usage: "weapon"
@@ -938,6 +977,7 @@ pf2e_runes:
         title: "Thundering"
         text: "On a critical hit, the target has to succeed at a DC 24 Fortitude save or be Deafened for 1 minute (or 1 hour on a critical failure)."
   Unholy:
+    shortdesc: "An *unholy* rune instills fiendish power into the etched weapon. Strikes made with it gain the unholy trait and deal an extra 1d4 spirit damage, or an extra 2d4 against a holy target. If you are holy, you are enfeebled 2 while carrying or wielding this weapon.%r%r**Activate--Unholy Bloodshed** [r] (concentrate); **Frequency** once per day; **Trigger** You critically succeed at an attack roll against a holy creature with the weapon; **Effect** The target takes persistent bleed damage equal to 1d8 per weapon damage die of the etched weapon.%r%r**Craft Requirements** You are unholy."
     slug: "unholy"
     kind: "weapon"
     usage: "weapon"
@@ -965,6 +1005,7 @@ pf2e_runes:
         damageType: "spirit"
         predicate: ["target:trait:holy"]
   Vitalizing:
+    shortdesc: "A *vitalizing* weapon pulses with vital energy, dealing an extra 1d6 persistent vitality damage to undead. On a critical hit, the undead is also enfeebled 1 until the end of your next turn."
     slug: "vitalizing"
     kind: "weapon"
     usage: "weapon"
@@ -974,6 +1015,7 @@ pf2e_runes:
     traits:
       - "magical"
   Vorpal:
+    shortdesc: "Originally created as a means of slaying the legendary jabberwock, *vorpal* weapons prove equally effective against nearly any foe with a head.%r%r**Activate--Snicker-Snack** [r] (concentrate, death, incapacitation); **Trigger** You roll a natural 20 on a Strike with the weapon against a creature that has a head, critically succeed, and deal slashing damage; **Effect** The target must succeed at a DC 37 Fortitude save or be decapitated. This kills any creature except ones that don't require a head to live. For creatures with multiple heads, this usually kills the creature only if you sever its last head."
     slug: "vorpal"
     kind: "weapon"
     usage: "slashing-melee-weapon"
@@ -983,6 +1025,7 @@ pf2e_runes:
     traits:
       - "magical"
   Winged:
+    shortdesc: "This rune is a swirling glyph on the front of the armor. A large pair of transparent, ephemeral wings floats out from the back of the armor.%r%r**Activate--Take to the Skies** [2] (concentrate, manipulate); **Frequency** once per hour; **Effect** You trace the rune on the front of the breastplate, and the armor's ephemeral wings grow tangible, granting you a fly Speed of 25 feet or your land Speed, whichever is slower. This effect lasts for 5 minutes or until you Dismiss it. Once the effect ends, the wings disappear completely, reappearing in their ephemeral form 1 hour later"
     slug: "winged"
     kind: "armor"
     usage: "armor"
@@ -992,6 +1035,7 @@ pf2e_runes:
     traits:
       - "magical"
   Wounding:
+    shortdesc: "Weapons with *wounding* runes are said to thirst for blood. When you hit a creature with a *wounding* weapon, you deal an extra 1d6 persistent bleed damage."
     slug: "wounding"
     kind: "weapon"
     usage: "piercing-or-slashing-melee-weapon"

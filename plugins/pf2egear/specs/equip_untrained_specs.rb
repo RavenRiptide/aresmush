@@ -68,7 +68,7 @@ module AresMUSH
       end
 
       it "should say nothing more of what they are trained in" do
-        equip('armor', 'Leather')
+        equip('armor', 'Leather Armor')
         equip('weapons', 'Mace')
 
         expect(@client.said.count).to eq 2

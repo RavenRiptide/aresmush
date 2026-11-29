@@ -3,7 +3,9 @@
 
 `game/config/pf2e_dragons.yml` says which of Pathfinder's dragons Ea keeps and what each becomes. Dragon Form's
 and Dragon Instinct's choices and the bestiary's names are generated files, so the importers call this on what
-they write, and running this script applies it to the files as they stand. Running it twice changes nothing.
+they write, and running this script applies it to the files as they stand. It also copies each kept dragon's
+tradition, breath damage type, save and breath shape from Dragon Form back into `pf2e_dragons.yml`, where the
+Pathfinder Compendium reads them. Running it twice changes nothing.
 
 Usage: scripts/ea_dragons.py [--write]
 """
@@ -107,6 +109,49 @@ def dragon_instinct(text):
     return in_entry(text, '  "Dragon Instinct":', change)
 
 
+# The facts about a dragon a rules card shows, in the order the table writes them: "Avarice: occult, poison, Fortitude,
+# cone". Copied from Dragon Form's choices, so the dragons have one home that the Pathfinder Compendium reads.
+BREATH_KEYS = ('tradition', 'damage', 'save', 'breath')
+
+
+def breath_table(effects_text):
+    """Each Ea dragon's tradition, breath damage type, save and breath shape, by its Ea name, from Dragon Form's choices
+    as this script leaves them."""
+    entry = effects_text.split('"Spell Effect: Dragon Form":', 1)[1]
+    forms = json.loads(entry.split('choices: ', 1)[1].split('\n', 1)[0])
+
+    out = {}
+
+    for form in forms:
+        value = form['value']
+        name = form['label'].replace(' Dragon', '')
+        out[name] = {'tradition': value['tradition'], 'damage': value['damageType'],
+                     'save': value['saveType'].capitalize(), 'breath': value['breathShape']}
+
+    return out
+
+
+def flow(mapping):
+    """A row as the table writes it: `{ name: Avarice, tradition: occult, ... }`, its name first and the breath next."""
+    order = ['name', *BREATH_KEYS]
+    keys = order + [key for key in mapping if key not in order]
+
+    return '{ ' + ', '.join(f'{key}: {mapping[key]}' for key in keys if key in mapping) + ' }'
+
+
+def dragon_rows(text, breath):
+    """`pf2e_dragons.yml` with each kept dragon's row carrying its breath. A row's own `damage` stays: it is what the
+    game uses for that dragon."""
+    def change(found):
+        indent, golarion, held = found.group(1), found.group(2), yaml.safe_load(found.group(3))
+        facts = breath.get(held.get('name'), {})
+        merged = {**held, **{key: value for key, value in facts.items() if key not in held}}
+
+        return f'{indent}{golarion}: {flow(merged)}'
+
+    return re.sub(r'^( {4})(\w[\w ]*): (\{[^}\n]*\})', change, text, flags=re.M)
+
+
 def creature_name(name):
     """What a creature in the bestiary is called in Ea."""
     found = re.match(r'(\w+) (Dragon|Archdragon)\b(.*)', name, re.S)
@@ -137,6 +182,11 @@ def main():
 
     changed = [rewrite(os.path.join(CONFIG, 'pf2e_effects.yml'), dragon_form, args.write) and 'pf2e_effects.yml',
                rewrite(os.path.join(CONFIG, 'pf2e_class_features.yml'), dragon_instinct, args.write) and 'pf2e_class_features.yml']
+
+    effects = open(os.path.join(CONFIG, 'pf2e_effects.yml'), encoding='utf-8', newline='').read()
+    breath = breath_table(dragon_form(effects))
+    changed.append(rewrite(os.path.join(CONFIG, 'pf2e_dragons.yml'), lambda text: dragon_rows(text, breath), args.write)
+                   and 'pf2e_dragons.yml')
 
     for path in sorted(glob.glob(os.path.join(BESTIARY, '*.yml'))):
         if os.path.basename(path) != HOUSE:

@@ -540,6 +540,8 @@ module AresMUSH
       case event_name
       when "CharApprovedEvent"
         return CharApprovedHandler
+      when "ConfigUpdatedEvent"
+        return LookupConfigHandler
       end
 
       nil
@@ -547,16 +549,6 @@ module AresMUSH
 
     def self.web_request_handler(request)
       case request.cmd
-      when "pf2CharclassFeats"
-        return PF2CharclassFeatsHandler
-      when "pf2AncestryFeats"
-        return PF2AncestryFeatsHandler
-      when "pf2GeneralFeats"
-        return PF2GeneralFeatsHandler
-      when "pf2SkillFeats"
-        return PF2SkillFeatsHandler
-      when "pf2DedicationFeats"
-        return PF2DedicationFeatsHandler
       when "pf2SceneEncounter"
         return PF2SceneEncounterHandler
       when "pf2Encounter"
@@ -595,6 +587,10 @@ module AresMUSH
         return PF2ProfileFamiliarHandler
       when "pf2ProfileCompanion"
         return PF2ProfileCompanionHandler
+      when "pf2Lookup"
+        return PF2LookupHandler
+      when "pf2Card"
+        return PF2CardHandler
       end
 
       nil

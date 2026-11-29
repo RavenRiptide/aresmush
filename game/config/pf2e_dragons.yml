@@ -3,30 +3,33 @@
 # dragons that aren't in the setting: their stat blocks stay in the bestiary files, and the game doesn't list them.
 # To add one, move it to `replaces`.
 #
+# Each kept dragon's `tradition`, breath `damage` type, `save` and `breath` shape come from Dragon Form, copied here by
+# `scripts/ea_dragons.py` for the Pathfinder Compendium's cards. A row's own `damage` is what the game uses for it.
+#
 # `scripts/ea_dragons.py` applies `replaces` to what the Foundry importers write, so run it after changing this
 # file: Dragon Form's and Dragon Instinct's choices, and the bestiary's names.
 pf2e_dragons:
   replaces:
-    Adamantine: { name: Terra }
-    Brine: { name: Brine }
-    Cloud: { name: Cloud }
-    Conspirator: { name: Avarice }
-    Crystal: { name: Crystal }
-    Delight: { name: Delight }
-    Diabolic: { name: Diabolic }
-    Empyreal: { name: Empyreal }
-    Executor: { name: Executor }
-    Forest: { name: Forest }
-    Fortune: { name: Fortune }
-    Horned: { name: Bestial }
-    Magma: { name: Magma }
-    Mocking: { name: Mocking }
-    Resurrection: { name: Ossuary }
-    Rune: { name: Rune }
-    Sovereign: { name: Madness }
-    Time: { name: Time }
-    Umbral: { name: Umbral }
-    Whisper: { name: Whisper }
+    Adamantine: { name: Terra, tradition: primal, damage: bludgeoning, save: Reflex, breath: cone }
+    Brine: { name: Brine, tradition: primal, damage: bludgeoning, save: Reflex, breath: line }
+    Cloud: { name: Cloud, tradition: primal, damage: electricity, save: Reflex, breath: cone }
+    Conspirator: { name: Avarice, tradition: occult, damage: poison, save: Fortitude, breath: cone }
+    Crystal: { name: Crystal, tradition: primal, damage: piercing, save: Reflex, breath: cone }
+    Delight: { name: Delight, tradition: divine, damage: spirit, save: Reflex, breath: cone }
+    Diabolic: { name: Diabolic, tradition: divine, damage: fire, save: Reflex, breath: cone }
+    Empyreal: { name: Empyreal, tradition: divine, damage: spirit, save: Reflex, breath: cone }
+    Executor: { name: Executor, tradition: divine, damage: sonic, save: Reflex, breath: cone }
+    Forest: { name: Forest, tradition: primal, damage: piercing, save: Reflex, breath: cone }
+    Fortune: { name: Fortune, tradition: arcane, damage: force, save: Reflex, breath: cone }
+    Horned: { name: Bestial, tradition: primal, damage: poison, save: Fortitude, breath: cone }
+    Magma: { name: Magma, tradition: primal, damage: fire, save: Reflex, breath: cone }
+    Mocking: { name: Mocking, tradition: occult, damage: bludgeoning, save: Reflex, breath: cone }
+    Resurrection: { name: Ossuary, tradition: divine, damage: void, save: Fortitude, breath: cone }
+    Rune: { name: Rune, tradition: arcane, damage: fire, save: Reflex, breath: cone }
+    Sovereign: { name: Madness, tradition: occult, damage: mental, save: Will, breath: cone }
+    Time: { name: Time, tradition: arcane, damage: force, save: Will, breath: cone }
+    Umbral: { name: Umbral, tradition: occult, damage: void, save: Reflex, breath: cone }
+    Whisper: { name: Whisper, tradition: occult, damage: mental, save: Will, breath: cone }
   left_out:
     - Barrage
     - Bog

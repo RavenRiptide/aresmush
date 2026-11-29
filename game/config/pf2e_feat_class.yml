@@ -3719,6 +3719,7 @@ pf2e_feats:
         label: "Lie Detector (against a known liar)"
         predicate: ["known-liar"]
   Linked Focus:
+    frequency: "once per day"
     # A Focus Point back, once a day, for draining to cast a curriculum spell (BondedItem).
     drain_bonded:
       focus_point: curriculum
@@ -3871,6 +3872,7 @@ pf2e_feats:
     traits:
       - fighter
   Poison Weapon:
+    frequency: "once per day"
     assoc_charclass:
       - Rogue
     feat_type:
@@ -7332,6 +7334,7 @@ pf2e_feats:
       - rogue
       - stance
   Sanctify Armament:
+    frequency: "once per round"
     assoc_charclass:
       - Cleric
     feat_type:
@@ -11589,6 +11592,7 @@ pf2e_feats:
         subclass: other
         focus_type: revelation
   Dragon Transformation:
+    frequency: "once per 10 minutes"
     assoc_charclass:
       - Barbarian
     feat_type:

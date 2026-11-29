@@ -127,6 +127,8 @@ website:
     - title: Playtest Overview
       route: wiki-page
       id: playtest-overview
+    - title: Pathfinder Compendium
+      route: pf2-compendium
     - divider: true
     - title: Mechanics & Player Options
       route: wiki-page
@@ -364,6 +366,8 @@ website:
       route: search-locations
     - title: Search Wiki
       route: search-wiki
+    - title: Search Pathfinder Rules
+      route: pf2-compendium
     - title: Search Help
       route: search-help
     - title: Search Forum

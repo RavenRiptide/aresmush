@@ -17,6 +17,7 @@ pf2e_spells:
     duration: 8 hours
     effect: You move partially into the Netherworld, using its warped nature to speed your travels. Each hour, you cover roughly as much ground as you normally would in 3 days. The landmarks are vague and symbolic rather than concrete, leaving you within a mile of your intended destination when you Dismiss the spell or its duration ends.
   Uncontrollable Dance:
+    defense: "Will"
     base_level: 8
     bloodline:
       - aberrant
@@ -35,6 +36,7 @@ pf2e_spells:
     duration: varies
     effect: "The target is overcome with an all-consuming urge to dance. For the duration of the spell, the target is off-guard and can't use reactions. While affected, the creature can't use move actions except to dance, using the Stride action to move up to half its Speed.%r%r**Critical Success** The target is unaffected.%r**Success** The spell's duration is 3 rounds, and the target must spend at least 1 action each turn dancing.%r**Failure** The spell's duration is 1 minute, and the target must spend at least 2 actions each turn dancing.%r**Critical Failure** The spell's duration is 1 minute, and the target must spend all its actions each turn dancing."
   Undeath's Blessing:
+    defense: "Will"
     base_level: 1
     bloodline:
       - undead
@@ -51,6 +53,7 @@ pf2e_spells:
     effect: "You instill within a creature the touch of the grave. For the duration, *harm* and *heal* spells treat the creature as undead. In addition, *harm* spells gain a +2 status bonus to the Hit Points restored to the target. An unwilling target can attempt a Will save to reduce the effects.%r%r**Critical Success** The target is unaffected.%r**Success** The target heals half as much from *heal* and takes half as much damage from *harm* for 1 round.%r**Failure** Effects as described above."
     heighten: "**+1:** The status bonus to the Hit Points restored increases by 2."
   Unfathomable Song:
+    defense: "Will"
     base_level: 9
     bloodline:
       - aberrant
@@ -191,6 +194,7 @@ pf2e_spells:
     duration: 1 round
     effect: "Your performance makes allies feel they can succeed at anything. This counts as having prepared to Aid your ally on a skill check of your choice. When you later use the Aid reaction, you can roll Performance instead of the normal skill check, and if you roll a failure, you get a success instead. If you are legendary in Performance, you automatically critically succeed.%r%rThe GM might rule that you can't use this ability if the act of encouraging your ally would interfere with the skill check (such as a check to Sneak quietly or maintain a disguise)."
   Vampiric Exsanguination:
+    defense: "basic Fortitude"
     base_level: 6
     bloodline:
       - undead
@@ -208,6 +212,7 @@ pf2e_spells:
     effect: "You draw in the blood and life force of other creatures through your outstretched arms. You deal 12d6 void damage to living creatures in the area with a basic Fortitude save.%r%rYou gain temporary Hit Points equal to half the damage a single creature takes from this spell; calculate these temporary Hit Points using the creature that took the most damage. You lose any remaining temporary Hit Points after 1 minute."
     heighten: "**+1:** The damage increases by 2d6."
   Vampiric Feast:
+    defense: "basic Fortitude"
     base_level: 3
     bloodline:
       - aberrant
@@ -226,6 +231,7 @@ pf2e_spells:
     effect: Your touch leeches the lifeblood out of a target to empower yourself. You deal 6d6 void damage to the target. You gain temporary Hit Points equal to half the void damage the target takes (after applying resistances and the like). You lose any remaining temporary Hit Points after 1 minute.
     heighten: "**+1:** The damage increases by 2d6."
   Vampiric Maiden:
+    defense: "Fortitude"
     base_level: 4
     traits:
       - concentrate
@@ -279,6 +285,7 @@ pf2e_spells:
     duration: 1 minute
     effect: You surround yourself in a veil of confidence. You reduce your current frightened condition by 1, and whenever you would become Frightened during the duration, reduce the amount by 1. If you critically fail a save against fear, *veil of confidence* reduces your frightened value from that effect, and then ends.
   Veil of Dreams:
+    defense: "Will"
     base_level: 1
     traits:
       - focus
@@ -324,6 +331,7 @@ pf2e_spells:
     effect: Whenever you speak or make any other sound vocally, you can make your vocalization seem to originate from somewhere else within 60 feet, and you can change that apparent location freely as you vocalize. Any creature that hears the sound can attempt to disbelieve your illusion.
     heighten: "**2nd:** The spell's duration increases to 1 hour, and you can also change the tone, quality, and other aspects of your voice. Before a creature can attempt to disbelieve your illusion, it must actively attempt a Perception check or otherwise use actions to interact with the sound."
   Vibrant Pattern:
+    defense: "Will"
     base_level: 6
     traits:
       - illusion
@@ -354,6 +362,7 @@ pf2e_spells:
     effect: Your body sprouts a coat of brambly thorns that thrive on life magic. Adjacent creatures that hit you with a melee attack, as well as creatures that hit you with unarmed attacks, take 1 piercing damage each time they do. Anytime you cast a vitality spell, the thorns' damage increases to 1d6 until the start of your next turn.
     heighten: "**+1:** The damage increases by 1, or 1d6 after you cast a vitality spell."
   Vision of Death:
+    defense: "Will"
     base_level: 4
     traits:
       - concentrate
@@ -371,6 +380,7 @@ pf2e_spells:
     effect: "You force the target to see a vision of its own death. It takes 8d6 mental damage with a Will save. If the target is reduced to 0 HP by this spell, its vision becomes reality and kills it instantly.%r%r**Critical Success** The target is unaffected.%r**Success** The target takes half damage and is frightened 1.%r**Failure** The target takes full damage and is frightened 2.%r**Critical Failure** The target takes double damage, is frightened 4 and is fleeing for as long as it's frightened."
     heighten: "**+1:** The damage increases by 2d6."
   Visions of Danger:
+    defense: "basic Will"
     base_level: 7
     bloodline:
       - fey
@@ -417,6 +427,7 @@ pf2e_spells:
     effect: "Drawing life force into yourself, you become a beacon of vitality. You glow with bright light in a 30-foot emanation (and dim light to the next 30 feet), and you gain an internal pool of light called a luminance reservoir, which begins with a value of 4. At the start of each of your turns, increase your reservoir by 4.%r%rIf an undead creature damages you with an attack or spell while it's within the bright light of your aura, that creature takes vitality damage equal to half your luminance reservoir value. It takes this damage only the first time it damages you in a round.%r%rYou can Dismiss this Spell. When you do, you can target a creature within your light and direct the vital energy into it. The target must be a willing living creature or an undead creature. This heals a living target or deals vitality damage to an undead target equal to your luminance reservoir's value.%r%rIf you Cast this Spell again, any previous casting ends."
     heighten: "**+1:** Both the initial value of your luminance reservoir and the amount you gain each turn increase by 1."
   Vitality Lash:
+    defense: "basic Fortitude"
     base_level: cantrip
     mystery:
       - life
@@ -434,6 +445,7 @@ pf2e_spells:
     effect: You demolish the target's corrupted essence with energy from Creation's Forge. You deal 2d6 vitality damage with a basic Fortitude save. If the creature critically fails the save, it is also enfeebled 1 until the start of your next turn.
     heighten: "**+1:** The damage increases by 1d6."
   Void Warp:
+    defense: "basic Fortitude"
     base_level: cantrip
     bloodline:
       - undead
@@ -454,6 +466,7 @@ pf2e_spells:
     effect: You call upon the Void to harm life force. The target takes 2d4 void damage with a basic Fortitude save. On a critical failure, the target is also enfeebled 1 until the start of your next turn.
     heighten: "**+1:** The damage increases by 1d4."
   Volcanic Eruption:
+    defense: "Reflex"
     base_level: 7
     traits:
       - concentrate
@@ -467,6 +480,7 @@ pf2e_spells:
     effect: "**Area** 5-foot radius, 80-foot-tall cylinder%r%rThe ground opens up, spraying a column of lava high into the air in a vertical cylinder, dealing 14d6 fire damage to creatures in the area. The lava rapidly cools and encases creatures in the area. A creature encased in rock is clumsy 1 and takes a –10-foot status penalty to its Speeds. All normal terrain is difficult terrain to a flying creature, and such creatures immediately descend 20 feet the moment they're encased, but they don't take damage from this fall. A creature encased in rock can attempt to Escape against your spell DC to end the effect. Otherwise, the creature remains encased until it takes a total of 50 damage, freeing it from the rock. Additionally, creatures in the area and those within 5 feet of the lava column automatically take 3d6 fire damage from the intense heat, regardless of the results of their saving throws.%r%r**Critical Success** The creature is unaffected.%r**Success** The creature takes half damage.%r**Failure** The creature takes full damage and is encased.%r**Critical Failure** The creature takes double damage and is encased."
     heighten: "**+1:** The damage in the area increases by 2d6, and the damage from the intense heat increases by 1d6."
   Vomit Swarm:
+    defense: "basic Reflex"
     base_level: 2
     traits:
       - concentrate
@@ -480,6 +494,7 @@ pf2e_spells:
     effect: You belch forth a swarm of magical vermin. You evoke and shape the creatures from your own imagination, allowing you to change the appearance of the creatures (typically a mix of centipedes, roaches, wasps, and worms), but this doesn't change the effect of the spell. The vermin swarm over anyone in the area, their bites and stings dealing 2d8 piercing damage (basic Reflex save). A creature that fails its saving throw also becomes sickened 1. Once the spell ends, the swarm disappears.
     heighten: "**+1:** The damage increases by 1d8."
   Wails of the Damned:
+    defense: "Fortitude"
     base_level: 9
     bloodline:
       - undead
@@ -496,6 +511,7 @@ pf2e_spells:
     area: 40-foot emanation
     effect: "You howl a lament of damned souls. Each living enemy in the area takes 8d10 void damage and must attempt a Fortitude save.%r%r**Critical Success** The creature is unaffected.%r**Success** The creature takes full damage.%r**Failure** The creature takes full damage and is drained 1d4.%r**Critical Failure** The creature takes double damage and is drained 4."
   Waking Nightmare:
+    defense: "Will"
     base_level: 1
     traits:
       - cleric
@@ -622,6 +638,7 @@ pf2e_spells:
     duration: until your next daily preparations
     effect: You call upon the beyond to guide your route. When you Cast this Spell, choose a destination; you receive an inspired route to that destination, allowing you and allies who travel overland with you to reduce the movement penalty from difficult terrain by half for the duration, as long as you don't deviate from the inspired route. This doesn't have any effect on movement during encounters. If you use this ability again before the duration is over, this effect ends and is replaced by that of the new route.
   Warp Mind:
+    defense: "Will"
     base_level: 7
     bloodline:
       - aberrant
@@ -672,6 +689,7 @@ pf2e_spells:
     effect: The target can walk on the surface of water and other liquids without falling through. It can go underwater if it wishes, but in that case it must Swim normally. This spell doesn't grant the ability to breathe underwater.
     heighten: "**4th:** The spell's range increases to 30 feet, the duration increases to 1 hour, and you can target up to 10 creatures."
   Wave of Despair:
+    defense: "Will"
     base_level: 5
     bloodline:
       - diabolic
@@ -689,6 +707,7 @@ pf2e_spells:
     effect: "You inflict despair on creatures in the area. The effects for each creature are determined by its Will save.%r%r**Critical Success** The creature is unaffected.%r**Success** For 1 round, the creature can't use reactions and must attempt another save at the start of its turn; on a failure, it is slowed 1 for that turn as it sobs uncontrollably.%r**Failure** As success, but the duration is 1 minute.%r**Critical Failure** As failure, and the creature is automatically slowed 1 for 1 minute."
     heighten: "**7th:** The area increases to a 60-foot cone."
   Weapon Storm:
+    defense: "Reflex"
     base_level: 4
     mystery:
       - battle
@@ -757,6 +776,7 @@ pf2e_spells:
     effect: "You create a sticky web in the area that impedes creatures' movement. Squares filled with the web are difficult terrain. Each time a creature in the web begins to use a move action or enters the web during a move action it's using, it must attempt an Athletics check or Reflex save against your spell DC to avoid taking a circumstance penalty to its Speeds or becoming immobilized. A creature that gets out of the web ceases to take a circumstance penalty to its Speed from the web. Each square can be cleared of the web by a single attack or effect that deals at least 5 slashing damage or 1 fire damage. A square has AC 5, and it automatically fails its saving throws.%r%r**Critical Success** The creature is unaffected, and it doesn't need to attempt further Athletics checks or saving throws against the web this turn. If it used an Athletics check, it clears the web from every square it leaves during its movement.%r**Success** The creature is unaffected during its action. If it used an Athletics check, it clears the web from every square it leaves during its movement.%r**Failure** The creature takes a –10-foot circumstance penalty to its Speeds until the start of its next turn.%r**Critical Failure** The creature is immobilized until the start of its next turn, after which it takes a –10-foot circumstance penalty to its Speeds for 1 round. It can attempt to Escape to remove its immobilized condition."
     heighten: "**4th:** The spell's area increases to a 20-ft burst, and its range increases to 60 feet."
   Whirling Flames:
+    defense: "basic Reflex"
     base_level: 3
     mystery:
       - flames
@@ -786,6 +806,7 @@ pf2e_spells:
     duration: 1 minute
     effect: You suppress sound in an area, preventing anyone from giving away valuable secrets. This doesn't prevent those in the area from talking or Casting a Spell, but no creature more than 5 feet away can hear its voice without succeeding at a Perception check against your spell DC, which might interfere with auditory or linguistic effects as well as communication. Other sounds created in the area are muffled to a similar volume unless that sound is created by an effect with the sonic trait
   Whispers of the Void:
+    defense: "Fortitude"
     base_level: 4
     traits:
       - auditory
@@ -813,6 +834,7 @@ pf2e_spells:
     duration: until you leave the stance
     effect: "You take on the stance of the flowing winds, sending out waves of energy at a distance. You can make wind crash unarmed Strikes as ranged Strikes against targets within 30 feet. These deal 1d6 bludgeoning damage; are in the brawling group; and have the agile, nonlethal, propulsive, and unarmed traits. Wind crash Strikes ignore concealment and all cover.%r%rWhile in *wild winds stance*, you gain a +2 circumstance bonus to AC against ranged attacks."
   Wilding Word:
+    defense: "Will"
     base_level: cantrip
     traits:
       - cantrip
@@ -838,6 +860,7 @@ pf2e_spells:
     effect: You gain a fly Speed equal to your Speed. You must end your turn on solid ground, or you fall.
     heighten: "**6th:** At the end of your turn, you can attempt a DC 30 Acrobatics check to find purchase in midair. If you succeed, you don't fall."
   Winter Bolt:
+    defense: "AC"
     base_level: 1
     traits:
       - attack
@@ -853,6 +876,7 @@ pf2e_spells:
     effect: "You fling a hollow icicle filled with winter's wrath. Make a spell attack against the target's AC. The bolt deals 1d8 piercing damage and lodges in the target. At the end of the target's next turn, the bolt shatters, releasing a whirl of snow and ice that deals 1d12 cold damage to the target and all adjacent creatures. The bolt can be removed with an Interact action, which causes it to melt harmlessly without detonating.%r%r**Critical Success** The initial bolt deals full damage and is especially well anchored, taking 2 Interact actions to remove. The bolt's explosion deals double damage.%r**Success** The bolt and its explosion deal full damage."
     heighten: "**+1:** The bolt's initial damage increases by 1d8 and the explosion damage increases by 1d12."
   Withering Grasp:
+    defense: "AC"
     base_level: 1
     traits:
       - attack
@@ -909,6 +933,7 @@ pf2e_spells:
     effect: A massive storm cloud forms in the air above the area, spreading rain and gales. The wind imposes a –4 circumstance penalty to physical ranged attacks. The air in the area is greater difficult terrain for flying creatures. When you Cast this Spell and the first time each round you Sustain it on subsequent rounds, you can choose one of the following storm effects. You can't choose the same effect twice in a row.
     heighten: "**10th:** The range increases to 2,000 feet and the cloud is a 1,000-foot burst."
   You're Mine:
+    defense: "Will"
     base_level: 5
     bloodline:
       - hag
@@ -959,6 +984,7 @@ pf2e_spells:
     effect: You bypass your targets' rational minds, instilling them with unshakable conviction and zeal. The targets each gain 12 temporary Hit Points and a +2 status bonus to Will saves against mental effects, as their faith overrides the signals from their own bodies and minds. If you tell a target to do something, it must comply with your request, though if it would normally find the task repugnant, it can attempt a Will save at the end of its turn each round due to the cognitive dissonance. On a success, it ends the spell's effects on itself entirely.
     heighten: "**9th:** The temporary Hit Points increase to 18, and the status bonus to Will saves increases to +3."
   Zenith Star:
+    defense: "Fortitude"
     base_level: 1
     traits:
       - cleric

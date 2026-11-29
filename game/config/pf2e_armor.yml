@@ -1,6 +1,7 @@
 ---
 pf2e_armor:
   Breastplate:
+    shortdesc: "Though referred to as a breastplate, this type of armor consists of several pieces of plate or *half plate* armor that protect the torso, chest, neck, and sometimes the hips and lower legs. It strategically grants some of the protection of plate while allowing greater flexibility and speed."
     category: medium
     traits: []
     level: 0
@@ -13,6 +14,7 @@ pf2e_armor:
     bulk: 2
     group: Plate
   Chain Mail:
+    shortdesc: "A suit of chain mail consists of several pieces of armor composed of small metal rings linked together in a protective mesh. It typically includes a chain shirt, leggings, a pair of arms, and a coif, collectively protecting most of the body."
     category: medium
     traits:
       - flexible
@@ -27,6 +29,7 @@ pf2e_armor:
     bulk: 2
     group: Chain
   Chain Shirt:
+    shortdesc: "Sometimes called a hauberk, this is a long shirt constructed of the same metal rings as chain mail. However, it is much lighter than chain mail and protects only the torso, upper arms, and upper legs of its wearer."
     category: light
     traits:
       - flexible
@@ -41,6 +44,7 @@ pf2e_armor:
     bulk: 1
     group: Chain
   Dragonplate (Avarice):
+    shortdesc: "This suit of +2 *greater resilient dragonhide full plate* makes you look like a fearsome dragon. The armor comes in many different varieties depending on the type of dragon from which it's made, though they usually conform to the four magical traditions.%r%r**Activate--Dragon Breath** [2] (manipulate); **Frequency** once per day; **Effect** You unleash a 15-ft cone of energy with a damage type and saving throw corresponding to the tradition of the dragon used to make the armor (shown on the table below). The cone deals 14d6 damage; each creature in the area must attempt a DC 36 basic saving throw.%r%r**Craft Requirements** The initial raw materials must include 1,250 gp of dragonhide.%r%rFor the Dragonplate table, see the wiki."
     category: heavy
     traits:
       - uncommon
@@ -61,6 +65,7 @@ pf2e_armor:
         potency: 2
         power: 2
   Dragonplate (Bestial):
+    shortdesc: "This suit of +2 *greater resilient dragonhide full plate* makes you look like a fearsome dragon. The armor comes in many different varieties depending on the type of dragon from which it's made, though they usually conform to the four magical traditions.%r%r**Activate--Dragon Breath** [2] (manipulate); **Frequency** once per day; **Effect** You unleash a 15-ft cone of energy with a damage type and saving throw corresponding to the tradition of the dragon used to make the armor (shown on the table below). The cone deals 14d6 damage; each creature in the area must attempt a DC 36 basic saving throw.%r%r**Craft Requirements** The initial raw materials must include 1,250 gp of dragonhide.%r%rFor the Dragonplate table, see the wiki."
     category: heavy
     traits:
       - uncommon
@@ -81,6 +86,7 @@ pf2e_armor:
         potency: 2
         power: 2
   Dragonplate (Brine):
+    shortdesc: "This suit of +2 *greater resilient dragonhide full plate* makes you look like a fearsome dragon. The armor comes in many different varieties depending on the type of dragon from which it's made, though they usually conform to the four magical traditions.%r%r**Activate--Dragon Breath** [2] (manipulate); **Frequency** once per day; **Effect** You unleash a 15-ft cone of energy with a damage type and saving throw corresponding to the tradition of the dragon used to make the armor (shown on the table below). The cone deals 14d6 damage; each creature in the area must attempt a DC 36 basic saving throw.%r%r**Craft Requirements** The initial raw materials must include 1,250 gp of dragonhide.%r%rFor the Dragonplate table, see the wiki."
     category: heavy
     traits:
       - uncommon
@@ -101,6 +107,7 @@ pf2e_armor:
         potency: 2
         power: 2
   Dragonplate (Cloud):
+    shortdesc: "This suit of +2 *greater resilient dragonhide full plate* makes you look like a fearsome dragon. The armor comes in many different varieties depending on the type of dragon from which it's made, though they usually conform to the four magical traditions.%r%r**Activate--Dragon Breath** [2] (manipulate); **Frequency** once per day; **Effect** You unleash a 15-ft cone of energy with a damage type and saving throw corresponding to the tradition of the dragon used to make the armor (shown on the table below). The cone deals 14d6 damage; each creature in the area must attempt a DC 36 basic saving throw.%r%r**Craft Requirements** The initial raw materials must include 1,250 gp of dragonhide.%r%rFor the Dragonplate table, see the wiki."
     category: heavy
     traits:
       - uncommon
@@ -121,6 +128,7 @@ pf2e_armor:
         potency: 2
         power: 2
   Dragonplate (Crystal):
+    shortdesc: "This suit of +2 *greater resilient dragonhide full plate* makes you look like a fearsome dragon. The armor comes in many different varieties depending on the type of dragon from which it's made, though they usually conform to the four magical traditions.%r%r**Activate--Dragon Breath** [2] (manipulate); **Frequency** once per day; **Effect** You unleash a 15-ft cone of energy with a damage type and saving throw corresponding to the tradition of the dragon used to make the armor (shown on the table below). The cone deals 14d6 damage; each creature in the area must attempt a DC 36 basic saving throw.%r%r**Craft Requirements** The initial raw materials must include 1,250 gp of dragonhide.%r%rFor the Dragonplate table, see the wiki."
     category: heavy
     traits:
       - uncommon
@@ -141,6 +149,7 @@ pf2e_armor:
         potency: 2
         power: 2
   Dragonplate (Delight):
+    shortdesc: "This suit of +2 *greater resilient dragonhide full plate* makes you look like a fearsome dragon. The armor comes in many different varieties depending on the type of dragon from which it's made, though they usually conform to the four magical traditions.%r%r**Activate--Dragon Breath** [2] (manipulate); **Frequency** once per day; **Effect** You unleash a 15-ft cone of energy with a damage type and saving throw corresponding to the tradition of the dragon used to make the armor (shown on the table below). The cone deals 14d6 damage; each creature in the area must attempt a DC 36 basic saving throw.%r%r**Craft Requirements** The initial raw materials must include 1,250 gp of dragonhide.%r%rFor the Dragonplate table, see the wiki."
     category: heavy
     traits:
       - uncommon
@@ -161,6 +170,7 @@ pf2e_armor:
         potency: 2
         power: 2
   Dragonplate (Diabolic):
+    shortdesc: "This suit of +2 *greater resilient dragonhide full plate* makes you look like a fearsome dragon. The armor comes in many different varieties depending on the type of dragon from which it's made, though they usually conform to the four magical traditions.%r%r**Activate--Dragon Breath** [2] (manipulate); **Frequency** once per day; **Effect** You unleash a 15-ft cone of energy with a damage type and saving throw corresponding to the tradition of the dragon used to make the armor (shown on the table below). The cone deals 14d6 damage; each creature in the area must attempt a DC 36 basic saving throw.%r%r**Craft Requirements** The initial raw materials must include 1,250 gp of dragonhide.%r%rFor the Dragonplate table, see the wiki."
     category: heavy
     traits:
       - uncommon
@@ -181,6 +191,7 @@ pf2e_armor:
         potency: 2
         power: 2
   Dragonplate (Empyreal):
+    shortdesc: "This suit of +2 *greater resilient dragonhide full plate* makes you look like a fearsome dragon. The armor comes in many different varieties depending on the type of dragon from which it's made, though they usually conform to the four magical traditions.%r%r**Activate--Dragon Breath** [2] (manipulate); **Frequency** once per day; **Effect** You unleash a 15-ft cone of energy with a damage type and saving throw corresponding to the tradition of the dragon used to make the armor (shown on the table below). The cone deals 14d6 damage; each creature in the area must attempt a DC 36 basic saving throw.%r%r**Craft Requirements** The initial raw materials must include 1,250 gp of dragonhide.%r%rFor the Dragonplate table, see the wiki."
     category: heavy
     traits:
       - uncommon
@@ -201,6 +212,7 @@ pf2e_armor:
         potency: 2
         power: 2
   Dragonplate (Executor):
+    shortdesc: "This suit of +2 *greater resilient dragonhide full plate* makes you look like a fearsome dragon. The armor comes in many different varieties depending on the type of dragon from which it's made, though they usually conform to the four magical traditions.%r%r**Activate--Dragon Breath** [2] (manipulate); **Frequency** once per day; **Effect** You unleash a 15-ft cone of energy with a damage type and saving throw corresponding to the tradition of the dragon used to make the armor (shown on the table below). The cone deals 14d6 damage; each creature in the area must attempt a DC 36 basic saving throw.%r%r**Craft Requirements** The initial raw materials must include 1,250 gp of dragonhide.%r%rFor the Dragonplate table, see the wiki."
     category: heavy
     traits:
       - uncommon
@@ -221,6 +233,7 @@ pf2e_armor:
         potency: 2
         power: 2
   Dragonplate (Forest):
+    shortdesc: "This suit of +2 *greater resilient dragonhide full plate* makes you look like a fearsome dragon. The armor comes in many different varieties depending on the type of dragon from which it's made, though they usually conform to the four magical traditions.%r%r**Activate--Dragon Breath** [2] (manipulate); **Frequency** once per day; **Effect** You unleash a 15-ft cone of energy with a damage type and saving throw corresponding to the tradition of the dragon used to make the armor (shown on the table below). The cone deals 14d6 damage; each creature in the area must attempt a DC 36 basic saving throw.%r%r**Craft Requirements** The initial raw materials must include 1,250 gp of dragonhide.%r%rFor the Dragonplate table, see the wiki."
     category: heavy
     traits:
       - uncommon
@@ -241,6 +254,7 @@ pf2e_armor:
         potency: 2
         power: 2
   Dragonplate (Fortune):
+    shortdesc: "This suit of +2 *greater resilient dragonhide full plate* makes you look like a fearsome dragon. The armor comes in many different varieties depending on the type of dragon from which it's made, though they usually conform to the four magical traditions.%r%r**Activate--Dragon Breath** [2] (manipulate); **Frequency** once per day; **Effect** You unleash a 15-ft cone of energy with a damage type and saving throw corresponding to the tradition of the dragon used to make the armor (shown on the table below). The cone deals 14d6 damage; each creature in the area must attempt a DC 36 basic saving throw.%r%r**Craft Requirements** The initial raw materials must include 1,250 gp of dragonhide.%r%rFor the Dragonplate table, see the wiki."
     category: heavy
     traits:
       - uncommon
@@ -261,6 +275,7 @@ pf2e_armor:
         potency: 2
         power: 2
   Dragonplate (Madness):
+    shortdesc: "This suit of +2 *greater resilient dragonhide full plate* makes you look like a fearsome dragon. The armor comes in many different varieties depending on the type of dragon from which it's made, though they usually conform to the four magical traditions.%r%r**Activate--Dragon Breath** [2] (manipulate); **Frequency** once per day; **Effect** You unleash a 15-ft cone of energy with a damage type and saving throw corresponding to the tradition of the dragon used to make the armor (shown on the table below). The cone deals 14d6 damage; each creature in the area must attempt a DC 36 basic saving throw.%r%r**Craft Requirements** The initial raw materials must include 1,250 gp of dragonhide.%r%rFor the Dragonplate table, see the wiki."
     category: heavy
     traits:
       - uncommon
@@ -281,6 +296,7 @@ pf2e_armor:
         potency: 2
         power: 2
   Dragonplate (Magma):
+    shortdesc: "This suit of +2 *greater resilient dragonhide full plate* makes you look like a fearsome dragon. The armor comes in many different varieties depending on the type of dragon from which it's made, though they usually conform to the four magical traditions.%r%r**Activate--Dragon Breath** [2] (manipulate); **Frequency** once per day; **Effect** You unleash a 15-ft cone of energy with a damage type and saving throw corresponding to the tradition of the dragon used to make the armor (shown on the table below). The cone deals 14d6 damage; each creature in the area must attempt a DC 36 basic saving throw.%r%r**Craft Requirements** The initial raw materials must include 1,250 gp of dragonhide.%r%rFor the Dragonplate table, see the wiki."
     category: heavy
     traits:
       - uncommon
@@ -301,6 +317,7 @@ pf2e_armor:
         potency: 2
         power: 2
   Dragonplate (Mocking):
+    shortdesc: "This suit of +2 *greater resilient dragonhide full plate* makes you look like a fearsome dragon. The armor comes in many different varieties depending on the type of dragon from which it's made, though they usually conform to the four magical traditions.%r%r**Activate--Dragon Breath** [2] (manipulate); **Frequency** once per day; **Effect** You unleash a 15-ft cone of energy with a damage type and saving throw corresponding to the tradition of the dragon used to make the armor (shown on the table below). The cone deals 14d6 damage; each creature in the area must attempt a DC 36 basic saving throw.%r%r**Craft Requirements** The initial raw materials must include 1,250 gp of dragonhide.%r%rFor the Dragonplate table, see the wiki."
     category: heavy
     traits:
       - uncommon
@@ -321,6 +338,7 @@ pf2e_armor:
         potency: 2
         power: 2
   Dragonplate (Ossuary):
+    shortdesc: "This suit of +2 *greater resilient dragonhide full plate* makes you look like a fearsome dragon. The armor comes in many different varieties depending on the type of dragon from which it's made, though they usually conform to the four magical traditions.%r%r**Activate--Dragon Breath** [2] (manipulate); **Frequency** once per day; **Effect** You unleash a 15-ft cone of energy with a damage type and saving throw corresponding to the tradition of the dragon used to make the armor (shown on the table below). The cone deals 14d6 damage; each creature in the area must attempt a DC 36 basic saving throw.%r%r**Craft Requirements** The initial raw materials must include 1,250 gp of dragonhide.%r%rFor the Dragonplate table, see the wiki."
     category: heavy
     traits:
       - uncommon
@@ -341,6 +359,7 @@ pf2e_armor:
         potency: 2
         power: 2
   Dragonplate (Rune):
+    shortdesc: "This suit of +2 *greater resilient dragonhide full plate* makes you look like a fearsome dragon. The armor comes in many different varieties depending on the type of dragon from which it's made, though they usually conform to the four magical traditions.%r%r**Activate--Dragon Breath** [2] (manipulate); **Frequency** once per day; **Effect** You unleash a 15-ft cone of energy with a damage type and saving throw corresponding to the tradition of the dragon used to make the armor (shown on the table below). The cone deals 14d6 damage; each creature in the area must attempt a DC 36 basic saving throw.%r%r**Craft Requirements** The initial raw materials must include 1,250 gp of dragonhide.%r%rFor the Dragonplate table, see the wiki."
     category: heavy
     traits:
       - uncommon
@@ -361,6 +380,7 @@ pf2e_armor:
         potency: 2
         power: 2
   Dragonplate (Terra):
+    shortdesc: "This suit of +2 *greater resilient dragonhide full plate* makes you look like a fearsome dragon. The armor comes in many different varieties depending on the type of dragon from which it's made, though they usually conform to the four magical traditions.%r%r**Activate--Dragon Breath** [2] (manipulate); **Frequency** once per day; **Effect** You unleash a 15-ft cone of energy with a damage type and saving throw corresponding to the tradition of the dragon used to make the armor (shown on the table below). The cone deals 14d6 damage; each creature in the area must attempt a DC 36 basic saving throw.%r%r**Craft Requirements** The initial raw materials must include 1,250 gp of dragonhide.%r%rFor the Dragonplate table, see the wiki."
     category: heavy
     traits:
       - uncommon
@@ -381,6 +401,7 @@ pf2e_armor:
         potency: 2
         power: 2
   Dragonplate (Time):
+    shortdesc: "This suit of +2 *greater resilient dragonhide full plate* makes you look like a fearsome dragon. The armor comes in many different varieties depending on the type of dragon from which it's made, though they usually conform to the four magical traditions.%r%r**Activate--Dragon Breath** [2] (manipulate); **Frequency** once per day; **Effect** You unleash a 15-ft cone of energy with a damage type and saving throw corresponding to the tradition of the dragon used to make the armor (shown on the table below). The cone deals 14d6 damage; each creature in the area must attempt a DC 36 basic saving throw.%r%r**Craft Requirements** The initial raw materials must include 1,250 gp of dragonhide.%r%rFor the Dragonplate table, see the wiki."
     category: heavy
     traits:
       - uncommon
@@ -401,6 +422,7 @@ pf2e_armor:
         potency: 2
         power: 2
   Dragonplate (Umbral):
+    shortdesc: "This suit of +2 *greater resilient dragonhide full plate* makes you look like a fearsome dragon. The armor comes in many different varieties depending on the type of dragon from which it's made, though they usually conform to the four magical traditions.%r%r**Activate--Dragon Breath** [2] (manipulate); **Frequency** once per day; **Effect** You unleash a 15-ft cone of energy with a damage type and saving throw corresponding to the tradition of the dragon used to make the armor (shown on the table below). The cone deals 14d6 damage; each creature in the area must attempt a DC 36 basic saving throw.%r%r**Craft Requirements** The initial raw materials must include 1,250 gp of dragonhide.%r%rFor the Dragonplate table, see the wiki."
     category: heavy
     traits:
       - uncommon
@@ -421,6 +443,7 @@ pf2e_armor:
         potency: 2
         power: 2
   Dragonplate (Whisper):
+    shortdesc: "This suit of +2 *greater resilient dragonhide full plate* makes you look like a fearsome dragon. The armor comes in many different varieties depending on the type of dragon from which it's made, though they usually conform to the four magical traditions.%r%r**Activate--Dragon Breath** [2] (manipulate); **Frequency** once per day; **Effect** You unleash a 15-ft cone of energy with a damage type and saving throw corresponding to the tradition of the dragon used to make the armor (shown on the table below). The cone deals 14d6 damage; each creature in the area must attempt a DC 36 basic saving throw.%r%r**Craft Requirements** The initial raw materials must include 1,250 gp of dragonhide.%r%rFor the Dragonplate table, see the wiki."
     category: heavy
     traits:
       - uncommon
@@ -441,6 +464,7 @@ pf2e_armor:
         potency: 2
         power: 2
   Electric Eelskin:
+    shortdesc: "Shining, slippery eelskin covers the plates of this +1 *resilient greater slick leather armor*. The armor gives you the ability to breathe water and grants you a +2 item bonus to Athletics checks to Swim and Stealth checks you attempt in the water.%r%r**Activate--Unleash Charge** [2] (manipulate); **Frequency** once per hour; **Effect** You cast a 2nd-rank *thunderstrike* with a DC 29 basic Reflex save.%r%r**Craft Requirements** Supply one casting of *thunderstrike*."
     category: light
     traits:
       - invested
@@ -474,6 +498,7 @@ pf2e_armor:
         label: "Electric Eelskin (Water)"
         predicate: ["terrain:water"]
   Explorer's Clothing:
+    shortdesc: "Adventurers who don't wear armor travel in durable clothing. Though it's not armor and uses your unarmored defense proficiency, it still has a Dex Cap and can grant an item bonus to AC if etched with potency runes."
     category: unarmored
     traits:
       - comfort
@@ -487,6 +512,7 @@ pf2e_armor:
     bulk: 0.1
     group: Cloth
   Full Plate:
+    shortdesc: "Plate mail consists of interlocking plates that encase nearly the entire body in a carapace of steel. It is costly and heavy, and the wearer often requires help to don it correctly, but it provides some of the best defense armor can supply. A suit of this armor comes with an undercoat of *padded armor* and a pair of gauntlets."
     category: heavy
     traits:
       - bulwark
@@ -500,6 +526,7 @@ pf2e_armor:
     bulk: 4
     group: Plate
   Ghoul Hide:
+    shortdesc: "Stitched together from pieces of ghoul skin, this suit of *+1 hide armor* grants you a +1 item bonus to saving throws against curses and makes you immune to the stench of ghouls. Ghoul hide with a resilient rune increases the resilient rune's item bonus to saving throws against curses by 1 (maximum +4)."
     category: medium
     traits:
       - uncommon
@@ -530,6 +557,7 @@ pf2e_armor:
         slug: "resilient"
         predicate: ["item:trait:curse"]
   Half Plate:
+    shortdesc: "Half plate consists of most of the upper body plates used in full plate, with lighter or sparser steel plate protection for the arms and legs. This provides some of the protection of full plate with greater flexibility and speed. A suit of this armor comes with an undercoat of *padded armor* and a pair of gauntlets."
     category: heavy
     traits: []
     level: 1
@@ -541,7 +569,8 @@ pf2e_armor:
     min_str: 16
     bulk: 3
     group: Plate
-  Hide:
+  Hide Armor:
+    shortdesc: "A mix of furs, sturdy hide, and sometimes molded boiled leather, this armor provides protection due to its layers of leather, though its bulkiness slows the wearer down and decreases mobility."
     category: medium
     traits: []
     level: 0
@@ -554,6 +583,7 @@ pf2e_armor:
     bulk: 2
     group: Leather
   Holy Chain:
+    shortdesc: "This suit of *+2 resilient chain mail* is made of fine white links of a strange and slightly translucent pale metal, and the sleeves and skirt are fashioned into smaller trails that resemble feathers. Unlike normal chain mail, holy chain has no Speed reduction, its armor check penalty is 0, and its Bulk is 1.%r%rYou gain a +1 circumstance bonus to AC and saving throws against fiends. You appear radiant while you wear the armor, giving you a +2 item bonus to Diplomacy checks against all creatures except fiends.%r%rIf you're unholy, you're drained 2 while wearing holy chain. You can't recover from this condition while wearing the armor.%r%r**Activate--Celestial Flight** [1] (concentrate) **Frequency** once per day; **Effect** The armor sprouts glowing wings that grant you a fly Speed of 30 feet. The wings shed bright light in a 40-foot radius (and dim light to the next 40 feet). The wings fade away after 10 minutes.%r%r**Craft Requirements** You're holy."
     category: medium
     traits:
       - divine
@@ -590,6 +620,7 @@ pf2e_armor:
         alterations: [{"mode": "override", "property": "badge-value", "value": 2}]
         predicate: ["self:trait:unholy"]
   Impenetrable Scale:
+    shortdesc: "Made of overlapping, lustrous black scales of standard-grade adamantine, this +2 *greater resilient fortification adamantine scale mail* seems to momentarily thicken at the point of impact when hit.%r%rWhenever the armor's *fortification* rune successfully turns a significant foe's critical hit into a normal hit, one of the scales on the armor turns violet. You gain resistance to physical damage equal to the number of violet scales, to a maximum of 8.%r%rAt dawn each day, all the violet scales return to normal.%r%r**Craft Requirements** The initial raw materials must include 1,600 gp of adamantine."
     category: medium
     traits:
       - uncommon
@@ -610,7 +641,8 @@ pf2e_armor:
         power: 2
       property:
         - Fortification
-  Leather:
+  Leather Armor:
+    shortdesc: "A mix of flexible and molded boiled leather, a suit of this type of armor provides some protection with maximum flexibility."
     category: light
     traits: []
     level: 0
@@ -623,6 +655,7 @@ pf2e_armor:
     bulk: 1
     group: Leather
   Life-Saver Mail:
+    shortdesc: "This suit of *+2 resilient fortification splint mail* has a large, green gemstone inset in a prominent location. While wearing the armor, you feel at ease knowing the armor can protect you in even dire circumstances. The gemstone glows with life essence, casting green light as brightly as a torch. You can suppress or resume this light by using a single action, which has the concentrate trait.%r%r**Activate--Second Chance** [r] (concentration); **Frequency** once per day; **Trigger** You would die; **Effect** The armor's gemstone turns gray as it shares life energy with you. The armor casts *breath of life* on you.%r%r**Activate--Shielding Light** [2] (concentration, manipulate); **Effect** You tap on the gemstone, producing a protective screen of green light. You cast a 5th-rank *shield* spell. As normal with the spell, you can't cast *shield* again (using this activation or other means) for 10 minutes if you use it to Shield Block."
     category: heavy
     traits:
       - magical
@@ -648,6 +681,7 @@ pf2e_armor:
         value: true
         label: "{item} is lit"
   Life-Saver Mail (Greater):
+    shortdesc: "This suit of *+3 greater resilient greater fortification splint mail* has a large, green gemstone inset in a prominent location. While wearing the armor, you feel at ease knowing the armor can protect you in even dire circumstances. The gemstone glows with life essence, casting green light as brightly as a torch. You can suppress or resume this light by using a single action, which has the concentrate trait.%r%r**Activate--Second Chance** [r] (concentration); **Frequency** once per day; **Trigger** You would die; **Effect** The armor's gemstone turns gray as it shares life energy with you. The armor casts *breath of life* on you.%r%r**Activate--Shielding Light** [2] (concentration, manipulate); **Effect** You tap on the gemstone, producing a protective screen of green light. You cast a 9th-rank *shield* spell. As normal with the spell, you can't cast *shield* again (using this activation or other means) for 10 minutes if you use it to Shield Block."
     category: heavy
     traits:
       - magical
@@ -673,6 +707,7 @@ pf2e_armor:
         value: true
         label: "{item} is lit"
   Lion's Armor:
+    shortdesc: "Various parts of this +2 *resilient half plate* are forged into the shape of a lion's head. The golden lion heads grant you a commanding presence and seem to actively growl at your enemies, granting you a +2 item bonus to Intimidation.%r%rThe lions on the armor work in tandem with the lion on a *lion's shield*. If you critically hit with the *lion's shield* using Lion Bite, the lions on the armor roar in support of the shield, causing the target of the shield's Strike to become frightened 1.%r%r**Activate--Roar of the Pride** [2] (concentrate); **Frequency** once per day; **Effect** The lions on your armor roar, attempting to cow your enemies. Attempt a check to Demoralize each enemy within 30 feet of you. On a critical success, the target is also fleeing for 1 round."
     category: heavy
     traits:
       - invested
@@ -696,6 +731,7 @@ pf2e_armor:
         type: "item"
         value: 2
   Lion's Armor (Greater):
+    shortdesc: "Various parts of this +3 *greater resilient half plate* are forged into the shape of a lion's head. The golden lion heads grant you a commanding presence and seem to actively growl at your enemies, granting you a +3 item bonus to Intimidation.%r%rThe lions on the armor work in tandem with the lion on a *lion's shield*. If you critically hit with the *lion's shield* using Lion Bite, the lions on the armor roar in support of the shield, causing the target of the shield's Strike to become frightened 1.%r%r**Activate--Roar of the Pride** [2] (concentrate); **Frequency** once per hour; **Effect** The lions on your armor roar, attempting to cow your enemies. Attempt a check to Demoralize each enemy within 30 feet of you. On a critical success, the target is also fleeing for 1 round."
     category: heavy
     traits:
       - invested
@@ -719,6 +755,7 @@ pf2e_armor:
         type: "item"
         value: 3
   Mariner's Splint:
+    shortdesc: "This suit of *+1 splint mail* is worn by veteran sailors aboard warships who want as much protection as possible but still need to remain mobile enough to climb up rigging or swim should the need arise. The plates are arranged for maximum flexibility and the undercoat of padded armor is often no more than a cotton shrift. The armor grants you a +1 item bonus to Athletics checks to Climb or Swim and increases the distance you move when you successfully Climb or Swim by 5 feet."
     category: heavy
     traits:
       - uncommon
@@ -743,6 +780,7 @@ pf2e_armor:
         value: 1
         predicate: [{"or": ["action:swim", "action:climb"]}]
   Moonlit Chain:
+    shortdesc: "This *+1 silver chain* shirt has a collar adorned with stitched images of the phases of the moon. You can see in moonlight as though you had low-light vision.%r%r**Activate--Dim Sight** [1] (manipulate); **Frequency** one per day; **Effect** You touch the stitched image of the new moon on the armor's collar and suppress the dazzled condition for 1 minute.%r%r**Craft Requirements** The initial raw materials must include 33 gp of silver."
     category: light
     traits:
       - flexible
@@ -770,6 +808,7 @@ pf2e_armor:
         selector: "low-light-vision"
         predicate: ["terrain:moonlight"]
   Onslaught Hide:
+    shortdesc: "This *+1 resilient hide armor* is decorated with the horns of many slain beasts. It has an armor check penalty of -1 instead of -2. When you use the Sudden Charge class feat while wearing this armor, your Strike deals an additional 1d8 damage."
     category: medium
     traits:
       - invested
@@ -799,7 +838,8 @@ pf2e_armor:
         diceNumber: 1
         dieSize: "d8"
         predicate: ["action:sudden-charge"]
-  Padded:
+  Padded Armor:
+    shortdesc: "This armor is simply a layer of heavy, quilted cloth, but it is sometimes used because it's so inexpensive. Padded armor is easier to damage and destroy than other types of armor. Heavy armor comes with a padded armor undercoat included in its Price, though it loses the comfort trait when worn under heavy armor. You can wear just that padded armor undercoat to sleep in, if your heavy armor is destroyed, or when otherwise not wearing the full heavy armor. This allows you to keep magic armor invested and benefit from the power of any runes on the associated heavy armor, but no one else can wear your heavy armor without the padded undercoat."
     category: light
     traits:
       - comfort
@@ -813,6 +853,7 @@ pf2e_armor:
     bulk: 0.1
     group: Cloth
   Scale Mail:
+    shortdesc: "Scale mail consists of many metal scales sewn onto a reinforced leather backing, often in the form of a long shirt that protects the torso, arms, and legs."
     category: medium
     traits: []
     level: 0
@@ -827,6 +868,7 @@ pf2e_armor:
   # Elven chain in GM Core: a dawnsilver chain shirt with no check penalty and without the noisy trait. Its
   # material is part of the item, so it's never made of another one (`Pf2egear::Materials`).
   Sildanyari Chain (Standard-Grade):
+    shortdesc: "Sildanyari chain is a chain shirt made of dawnsilver that glitters in even the faintest light. Because it's constructed with small, supple rings, it has no check penalty.%r%rCreated by sildanyari artisans employing ancient crafting techniques, sildanyari chain is exceptionally quiet. Unlike other chain shirts--even other dawnsilver chain shirts--sildanyari chain doesn't have the noisy trait. This suit of armor can be etched with runes like any other dawnsilver chain shirt.%r%rThe initial raw materials must include dawnsilver worth at least 3,125 sp."
     category: light
     traits:
       - uncommon
@@ -842,6 +884,7 @@ pf2e_armor:
     group: Chain
     material: { name: Dawnsilver, grade: standard }
   Sildanyari Chain (High-Grade):
+    shortdesc: "Sildanyari chain is a chain shirt made of dawnsilver that glitters in even the faintest light. Because it's constructed with small, supple rings, it has no check penalty.%r%rCreated by sildanyari artisans employing ancient crafting techniques, sildanyari chain is exceptionally quiet. Unlike other chain shirts--even other dawnsilver chain shirts--sildanyari chain doesn't have the noisy trait. This suit of armor can be etched with runes like any other dawnsilver chain shirt.%r%rThe initial raw materials must include dawnsilver worth at least 26,000 gp."
     category: light
     traits:
       - uncommon
@@ -857,6 +900,7 @@ pf2e_armor:
     group: Chain
     material: { name: Dawnsilver, grade: high }
   Splint Mail:
+    shortdesc: "This type of armor is chain mail reinforced with flexible, interlocking metal plates, typically located on the wearer's torso, upper arms, and legs. A suit of this armor comes with an undercoat of *padded armor* and a pair of gauntlets."
     category: heavy
     traits: []
     level: 1
@@ -868,7 +912,8 @@ pf2e_armor:
     min_str: 16
     bulk: 3
     group: Composite
-  Studded Leather:
+  Studded Leather Armor:
+    shortdesc: "This leather armor is reinforced with metal studs and sometimes small metal plates, providing most of the flexibility of leather armor with more robust protection."
     category: light
     traits: []
     level: 0
@@ -881,6 +926,7 @@ pf2e_armor:
     bulk: 1
     group: Leather
   Tideplate:
+    shortdesc: "Rippling water motifs decorate this simple suit of +1 *resilient full plate*. The plate has been altered for underwater use, so it's check penalty doesn't apply to Acrobatics or Athletics checks in water or similar liquids. While wearing the armor, you gain a +2 item bonus to Athletics checks to Swim, and you can breathe underwater.%r%r**Activate--Ride the Waves** [2] (concentrate, manipulate); **Frequency** once per hour; **Effect** The ripples on the armor begin to undulate, matching the movement of any nearby water. The armor casts *water walk* on you.%r%r**Activate--Submerge** [2] (concentrate, manipulate, polymorph); **Frequency** once per day; **Requirements** You're in water that covers at least half of your body.; **Effect** You merge with the water for 10 minutes. While merged, you can't move, you can see through the water if it's clear enough, and you can hear what's going on outside of the water. Water typically can't take damage, but if the water you're merged in is subject to electricity damage or an ability or effect that destroys or dries water, you're expelled from the water and take 10d6 damage. *Control water* expels you without dealing damage."
     category: heavy
     traits: []
     level: 10
@@ -904,6 +950,7 @@ pf2e_armor:
         label: "Tideplate (Swim)"
         predicate: ["action:swim"]
   Unholy Plate:
+    shortdesc: "Crafted from black iron, this crude suit of *+2 resilient full plate* is designed to make you look like a horned demon with your face peering out of the screaming maw of the beast.%r%rWhile wearing the armor, you can attack with the helmet's horns. They're a martial melee weapon with the effects of a *+2 weapon potency rune*. They deal 2d8 piercing damage and have the deadly d12 and unholy traits. On a critical hit with the horns, the target must succeed at a DC 30 Fortitude or become drained 1 (or drained 2 on a critical failure). The horns can't be etched with any runes.%r%rIf you're holy, you're drained 2 and can't recover from this condition while wearing unholy plate.%r%r**Activate--Demonic Slip** [2] (concentrate) **Frequency** once per day; **Effect** You cast *translocate*.%r%r**Craft Requirements** You're unholy; supply one casting of *translocate*."
     category: heavy
     traits:
       - bulwark
@@ -946,6 +993,7 @@ pf2e_armor:
         alterations: [{"mode": "override", "property": "badge-value", "value": 2}]
         predicate: ["self:trait:holy"]
   Warleader's Bulwark:
+    shortdesc: "This *+1 resilient breastplate* is made from shining bronze overlaid with reinforcing golden panels emblazoned with images of loyal soldiers. Wearing this breastplate grants you a commanding aura. You gain a +2 item bonus to Diplomacy checks, but you take a -2 item penalty to Stealth checks to Hide and Sneak and Deception checks to Impersonate.%r%r**Activate--Command Bravery** [1] (concentrate) **Frequency** once per day; **Effect** You grant allies within 100 feet a +2 status bonus to saves against fear effects for 1 minute. When you activate this ability, each affected ally who's frightened reduces their frightened value by 1."
     category: medium
     traits:
       - invested
@@ -974,6 +1022,7 @@ pf2e_armor:
         value: -2
         predicate: [{"or": ["action:hide", "action:sneak", "action:impersonate"]}]
   Warleader's Bulwark (Greater):
+    shortdesc: "This *+1 resilient breastplate* is made from shining bronze overlaid with reinforcing golden panels emblazoned with images of loyal soldiers. Wearing this breastplate grants you a commanding aura. You gain a +2 item bonus to Diplomacy checks, but you take a -2 item penalty to Stealth checks to Hide and Sneak and Deception checks to Impersonate.%r%r**Activate--Command Bravery** [1] (concentrate) **Frequency** once per day; **Effect** You grant allies within 100 feet a +2 status bonus to saves against fear effects for 1 minute. When you activate this ability, each affected ally who's frightened reduces their frightened value by 1.%r%rThe armor is a *+2 greater resilient breastplate*. The item bonus and penalty increase to +3 and -3, respectively."
     category: medium
     traits:
       - invested

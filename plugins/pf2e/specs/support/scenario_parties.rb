@@ -39,19 +39,19 @@ module AresMUSH
           Seat.new(charclass: 'Cleric', ancestry: 'Human', heritage: 'Versatile', background: 'Acolyte',
                    kit: kit(1, weapons: [ 'Mace' ], armor: "Explorer's Clothing", shields: 'Wooden Shield')),
           Seat.new(charclass: 'Rogue', ancestry: 'Goblin', heritage: 'Unbreakable', background: 'Criminal',
-                   kit: kit(1, weapons: [ 'Rapier', 'Shortbow' ], armor: 'Studded Leather')),
+                   kit: kit(1, weapons: [ 'Rapier', 'Shortbow' ], armor: 'Studded Leather Armor')),
           Seat.new(charclass: 'Wizard', ancestry: 'Sildanyar', heritage: 'Seer', background: 'Scholar',
                    kit: kit(1, weapons: [ 'Staff' ], armor: "Explorer's Clothing"))
         ],
         6 => [
           Seat.new(charclass: 'Barbarian', ancestry: 'Oruch', heritage: 'Battle-ready', background: 'Gladiator',
-                   kit: kit(6, weapons: [ 'Greataxe' ], armor: 'Hide')),
+                   kit: kit(6, weapons: [ 'Greataxe' ], armor: 'Hide Armor')),
           Seat.new(charclass: 'Bard', ancestry: 'Bassin', heritage: 'Gutsy', background: 'Entertainer',
-                   kit: kit(6, weapons: [ 'Rapier' ], armor: 'Leather')),
+                   kit: kit(6, weapons: [ 'Rapier' ], armor: 'Leather Armor')),
           Seat.new(charclass: 'Ranger', ancestry: 'Egalrin', heritage: 'Skyborn', background: 'Hunter',
-                   kit: kit(6, weapons: [ 'Longbow', 'Shortsword' ], armor: 'Leather')),
+                   kit: kit(6, weapons: [ 'Longbow', 'Shortsword' ], armor: 'Leather Armor')),
           Seat.new(charclass: 'Druid', ancestry: 'Kailli', heritage: 'Tunnel Kailli', background: 'Herbalist',
-                   kit: kit(6, weapons: [ 'Sickle' ], armor: 'Hide', shields: 'Wooden Shield'))
+                   kit: kit(6, weapons: [ 'Sickle' ], armor: 'Hide Armor', shields: 'Wooden Shield'))
         ],
         11 => [
           Seat.new(charclass: 'Champion', ancestry: 'Human', heritage: 'Skilled', background: 'Squire',
@@ -61,15 +61,15 @@ module AresMUSH
           Seat.new(charclass: 'Monk', ancestry: 'Sildanyar', heritage: 'Woodland', background: 'Martial Disciple',
                    kit: kit(11, weapons: [ 'Staff' ])),
           Seat.new(charclass: 'Investigator', ancestry: 'Arvek', heritage: 'Shortshanks', background: 'Detective',
-                   kit: kit(11, weapons: [ 'Rapier', 'Hand Crossbow' ], armor: 'Leather'))
+                   kit: kit(11, weapons: [ 'Rapier', 'Hand Crossbow' ], armor: 'Leather Armor'))
         ],
         16 => [
           Seat.new(charclass: 'Swashbuckler', ancestry: 'Egalrin', heritage: 'Stormtossed', background: 'Acrobat',
-                   kit: kit(16, weapons: [ 'Rapier', 'Whip' ], armor: 'Leather')),
+                   kit: kit(16, weapons: [ 'Rapier', 'Whip' ], armor: 'Leather Armor')),
           Seat.new(charclass: 'Oracle', ancestry: 'Gnome', heritage: 'Sensate', background: 'Haunted',
-                   kit: kit(16, weapons: [ 'Spear' ], armor: 'Studded Leather')),
+                   kit: kit(16, weapons: [ 'Spear' ], armor: 'Studded Leather Armor')),
           Seat.new(charclass: 'Alchemist', ancestry: 'Goblin', heritage: 'Irongut', background: 'Artisan',
-                   kit: kit(16, weapons: [ 'Dagger' ], armor: 'Leather',
+                   kit: kit(16, weapons: [ 'Dagger' ], armor: 'Leather Armor',
                             extra: [ [ "Alchemist's Fire (Greater)", 2 ], [ 'Elixir of Life (Greater)', 1 ] ],
                             alchemy: [ "Alchemist's Fire (Greater)", 'Elixir of Life (Greater)' ])),
           Seat.new(charclass: 'Witch', ancestry: 'Kailli', heritage: 'Shadow Kailli', background: 'Hermit (Occultism)',
@@ -83,7 +83,7 @@ module AresMUSH
           Seat.new(charclass: 'Cleric', ancestry: 'Khazad', heritage: 'Death Warden', background: 'Blessed',
                    kit: kit(20, weapons: [ 'Mace' ], armor: "Explorer's Clothing", shields: 'Steel Shield')),
           Seat.new(charclass: 'Rogue', ancestry: 'Bassin', heritage: 'Twilight', background: 'Charlatan',
-                   kit: kit(20, weapons: [ 'Shortsword', 'Shortbow' ], armor: 'Studded Leather'))
+                   kit: kit(20, weapons: [ 'Shortsword', 'Shortbow' ], armor: 'Studded Leather Armor'))
         ]
       }.freeze
 

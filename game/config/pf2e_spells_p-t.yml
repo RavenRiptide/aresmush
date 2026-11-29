@@ -1,6 +1,7 @@
 ---
 pf2e_spells:
   Paralyze:
+    defense: "Will"
     base_level: 3
     traits:
       - concentrate
@@ -17,6 +18,7 @@ pf2e_spells:
     effect: "You block the target's motor impulses before they can leave its mind, threatening to freeze the target in place. The target must attempt a Will save.%r%r**Critical Success** The target is unaffected.%r**Success** The target is stunned 1.%r**Failure** The target is paralyzed for 1 round.%r**Critical Failure** The target is Paralyzed for 4 rounds. At the end of each of its turns, it can attempt a new Will save to reduce the remaining duration by 1 round, or end it entirely on a critical success."
     heighten: "**7th:** You can target up to 10 creatures."
   Paranoia:
+    defense: "Will"
     base_level: 2
     traits:
       - concentrate
@@ -32,6 +34,7 @@ pf2e_spells:
     effect: "You cause the target to see all other creatures as dire threats. The target is stricken by intense paranoia toward all creatures around it and must attempt a Will save.%r%r**Critical Success** The target is unaffected.%r**Success** The target believes everyone it sees is a potential threat. It becomes unfriendly to all creatures to which it wasn't already hostile, even those that were previously allies. It treats no one as an ally. The spell ends after 1 round.%r**Failure** As success, but the effect lasts 1 minute.%r**Critical Failure** As failure, except the target believes that everyone it sees is a mortal enemy. It uses its reactions and free actions against everyone, regardless of whether they were previously its allies, as determined by the GM. It otherwise acts as rationally as it normally does and likely prefers to attack creatures that are actively attacking or hindering it over those leaving it alone."
     heighten: "**6th:** You can target up to 5 creatures."
   Parch:
+    defense: "basic Fortitude"
     base_level: 1
     traits:
       - air
@@ -106,6 +109,7 @@ pf2e_spells:
     actions: 1
     effect: You meditate upon perfection to remove all distractions from your mind. Attempt a new Will save against one mental effect currently affecting you that required a Will save. Use the result of this new save to determine the outcome of the mental effect, unless the new save would have a worse result than the original save, in which case nothing happens. You can use *perfected mind* against a given effect only once.
   Personal Blizzard:
+    defense: "Fortitude"
     base_level: 3
     traits:
       - cold
@@ -148,6 +152,7 @@ pf2e_spells:
     duration: 8 hours
     effect: "You open your cloak or create a gap with your hands, drawing the target into a pocket dimension just large enough for its basic comfort. No other creature can enter this extradimensional space, and the target can bring along objects only if they were designed to be worn by a creature of its kind. The space has enough air, food, and water to sustain the target for the duration.%r%rYou can Dismiss the spell. The spell also ends if you die or enter an extradimensional space. When the spell ends, the target reappears in the nearest unoccupied space (outside of any extradimensional space you may have entered)."
   Petrify:
+    defense: "Fortitude"
     base_level: 6
     traits:
       - concentrate
@@ -162,6 +167,7 @@ pf2e_spells:
     duration: varies
     effect: "The target's body slowly turns into a stone statue. The target must attempt a Fortitude save.%r%r**Critical Success** The target is unaffected.%r**Success** The target is slowed 1 for 1 round as stone begins to form on their body.%r**Failure** The target is slowed 1 and must attempt a Fortitude save at the end of each of its turns; this ongoing save has the incapacitation trait. On a failed save, the slowed condition increases by 1 (or 2 on a critical failure) as stone growths creep across their body. A successful save reduces the slowed condition by 1. When a creature becomes fully unable to act due to the slowed condition from *petrify*, the spell then ends in a flash of gray light, leaving the target petrified permanently as they become a statue. The spell also ends if the slowed condition is removed, which causes the stone to break off harmlessly.%r**Critical Failure** As failure, but the target is initially slowed 2."
   Phantasmagoria:
+    defense: "Will"
     base_level: 9
     bloodline:
       - hag
@@ -179,6 +185,7 @@ pf2e_spells:
     target: any number of creatures
     effect: "You fill the targets' minds with endless images, like countless dreams and lives colliding with each other. The onrushing information deals 16d6 mental damage to each target, depending on its Will save.%r%r**Critical Success** The target is unaffected.%r**Success** The target takes half damage and can't use reactions until the start of your next turn.%r**Failure** The target takes full damage and is confused until the start of your next turn.%r**Critical Failure** The target takes double damage and is confused for 1 minute."
   Phantasmal Calamity:
+    defense: "basic Will"
     base_level: 6
     traits:
       - concentrate
@@ -206,6 +213,7 @@ pf2e_spells:
     range: 60 feet
     effect: You summon a phantasmal minion. (See Archives of Nethys for the phantasmal minion statblock.) The minion is roughly the shape of a humanoid. You can choose to have it be invisible or have an ephemeral appearance, but it's obviously a magical effect, not a real creature.
   Phantasmal Treasure:
+    defense: "Will"
     base_level: 2
     traits:
       - concentrate
@@ -222,6 +230,7 @@ pf2e_spells:
     duration: varies
     effect: "A phantasmal image of the most precious thing imaginable to the target appears in a location of your choice within the spell's range. Only the spell's target can see the treasure, though you can see the vague shape of the treasure-be it a pile of items, a deific avatar, or a cherished loved one or hero. The target's response to the treasure is based on the outcome of the target's Will save.%r%r**Critical Success** The target is unaffected.%r**Success** The target becomes Fascinated with the treasure, and the duration is until the end of its turn. The target can also try to disbelieve the illusion if it touches the treasure, Seeks to examine it, or speaks to it if the illusion appears to be a person or the like. If the target disbelieves the illusion, the spell ends.%r**Failure** As success, but the duration is 1 minute.%r**Critical Failure** As success, but the duration is 1 minute. The target finds the treasure so appealing that until the spell ends, it must spend each action focused on it. This can include moving toward the treasure if the target isn't next to it, and Interacting with the treasure if the target is next to it. (If the illusion appears to be a person or the like, the target can also Interact to converse with it.)"
   Phantom Pain:
+    defense: "Will"
     base_level: 1
     bloodline:
       - aberrant
@@ -254,6 +263,7 @@ pf2e_spells:
     effect: "Your patron momentarily recalls your familiar to the ether, shifting it from its solid, physical form into a ghostly version of itself. Against the triggering damage, your familiar gains resistance 5 to all damage and is immune to precision damage."
     heighten: "**+1:** Increase the resistance by 2."
   Pied Piping:
+    defense: "Will"
     base_level: 10
     traits:
       - bard
@@ -312,6 +322,7 @@ pf2e_spells:
     duration: until your next daily preparations
     effect: You create a visible magical barrier that attempts to counteract teleportation effects and planar travel into or out of the area, including items that allow access to extradimensional spaces. *Planar seal* tries to counteract any attempt to summon a creature into the area but doesn't stop the creature from departing when the summoning ends.
   Planar Tether:
+    defense: "Will"
     base_level: 4
     traits:
       - concentrate
@@ -340,6 +351,7 @@ pf2e_spells:
     effect: "Taking inspiration from verdant creatures, you transform into a Large plant battle form. When you Cast this Spell, choose a listed battle form. You can substitute a similar specific plant to turn into (such as a pitcher plant instead of a flytrap), but this has no effect on the form's Size or statistics. While in this form, you gain the plant trait. You can Dismiss the spell.%r%rYou gain the following statistics and abilities regardless of which battle form you choose:%r%rYou also gain specific abilities based on the type of plant you choose:"
     heighten: "**6th:** Your battle form is Huge, and the reach of your attacks increases by 5 feet. You instead gain AC = 22 + your level, 24 temporary HP, attack modifier +21, damage bonus +16, and Athletics +22."
   Possession:
+    defense: "Will"
     base_level: 7
     traits:
       - concentrate
@@ -501,6 +513,7 @@ pf2e_spells:
     effect: A protective aura emanates out from you, safeguarding you and your allies. You gain resistance 3 to all damage. Your allies also gain this resistance while in the area.
     heighten: "**+1:** The resistance increases by 1."
   Puff of Poison:
+    defense: "Fortitude"
     base_level: cantrip
     traits:
       - cantrip
@@ -530,6 +543,7 @@ pf2e_spells:
     effect: You tap into the zeitgeist of any settlements in range. You learn the names of the settlements. On all Lore checks to Recall Knowledge about those settlements or to Gather Information in or about those settlements, you gain a +2 status bonus and use your level as your proficiency bonus even if you're untrained. When you Cast the Spell, you can immediately Recall Knowledge about one of the settlements using its Lore skill (such as Absalom Lore), which benefits from the bonus. If you cast pulse of civilization again, any previous casting ends.
     heighten: "**5th:** The range is 100 miles.%r**7th:** The range is 500 miles and the bonus is +3"
   Pummeling Rubble:
+    defense: "Reflex"
     base_level: 1
     traits:
       - concentrate
@@ -556,6 +570,7 @@ pf2e_spells:
     duration: 1 minute
     effect: "**Area** (continued) 30-foot-radius, 100-foot-tall cylinder%r%rViolent winds and a powerful downdraft fill the area, forming a cyclone. All flying creatures in the area descend 40 feet. The entire area is greater difficult terrain for Flying creatures, and difficult terrain for creatures on the ground or Climbing. Any creature that ends its turn Flying within the area descends 20 feet. Any creature pushed into a surface by this spell's winds takes bludgeoning damage as though it had fallen.%r%rThe squares at the outside vertical edges of the cylinder prevent creatures from leaving. These squares are greater difficult terrain, and a creature attempting to push through must succeed at an Athletics check or Acrobatics check to Maneuver in Flight against your spell DC to get through. A creature that fails ends its current action but can try again."
   Pushing Gust:
+    defense: "Fortitude"
     base_level: 1
     traits:
       - air
@@ -569,6 +584,7 @@ pf2e_spells:
     target: 1 creature
     effect: "Giving the air a push, you buffet the target with a powerful gust of wind; it must attempt a Fortitude save.%r%r**Critical Success** The target is unaffected.%r**Success** The target is pushed 5 feet away from you.%r**Failure** The target is pushed 10 feet away from you.%r**Critical Failure** The target is pushed 10 feet away from you and knocked prone."
   Qi Blast:
+    defense: "Fortitude"
     base_level: 3
     traits:
       - concentrate
@@ -619,6 +635,7 @@ pf2e_spells:
     target: 1 creature
     effect: "You transport the target into an extraplanar puzzle room of mysterious origin, locking them there. Once each turn as a single action, the target can attempt an Occultism check, Perception check, or Thievery check against your spell DC to solve the puzzle. Teleportation effects can't carry the target outside the puzzle room unless they can also traverse the planes, such as *interplanar teleport*. When the spell ends, the target returns to the space it occupied when it was banished, or to the nearest space if the original is now filled.%r%r**Critical Success** The target solves the puzzle and escapes.%r**Success** The target is on the right path to the solution. If it was already on the right path, it solves the puzzle and escapes.%r**Failure** The target makes no progress toward a solution.%r**Critical Failure** The target makes no progress and, if it was on the right path, it no longer is."
   Rainbow Fumarole:
+    defense: "basic Reflex"
     base_level: 8
     traits:
       - concentrate
@@ -722,6 +739,7 @@ pf2e_spells:
     actions: 10 minutes
     effect: You peek into the future. Choose a particular goal or activity you plan to engage in within 1 week, or an event you expect might happen within 1 week. You learn a cryptic clue or piece of advice that could help with the chosen event, often in the form of a rhyme or omen.
   Reaper's Lantern:
+    defense: "Fortitude"
     base_level: 2
     traits:
       - aura
@@ -810,6 +828,7 @@ pf2e_spells:
     effect: "You call upon the lost and forgotten, assailing your foes' minds with the memories of those who died with a grievance toward them. Enemies in the area take 6d6 mental damage (basic Will save) and are frightened 1 on a critical failure. If you know the names of anyone murdered or grievously wronged by an enemy in the area, you can chant those victims' names when you Cast the Spell to improve the clarity of the visions, increasing the damage to the corresponding enemy from 6d6 to 6d10; you can do so for multiple enemies if you know specific victims of each enemy. The visions are personal to each foe in the area, and you can't use this spell to discern a murderer by guessing a name. A creature that truly knows no one who died with any sort of grievance to that creature is immune to this effect."
     heighten: "**+1:** The damage increases by 2d6 (or 2d10 to an enemy when you name a specific victim)."
   Repulsion:
+    defense: "Will"
     base_level: 6
     traits:
       - aura
@@ -869,6 +888,7 @@ pf2e_spells:
     target: 1 creature
     effect: Your patron weaves the threads of time around the target, giving them some of the benefits of a day's passage. The target decreases the values of any doomed and drained conditions it has by 1 and can immediately attempt one saving throw against each affliction it has with a stage length of 1 day or less. The target is then temporarily immune for 1 day.
   Retributive Pain:
+    defense: "basic Fortitude"
     base_level: 4
     traits:
       - cleric
@@ -895,6 +915,7 @@ pf2e_spells:
     effect: Opening your mind to mental echoes, you gain impressions from past events that occurred in your current location. *Retrocognition* reveals psychic impressions from events that occurred over the course of the last day throughout the first minute of the duration, followed by impressions from the next day back the next minute, and so on. These echoes don't play out like a vision but instead reveal impressions of emotions and metaphors that provide cryptic clues and details of the past. If you witness a traumatic or turbulent event through an impression, the spell ends unless you succeed at a Will save with a DC of at least 30 and possibly as much as 50, depending on the severity of the event. The GM determines whether an event is traumatic and chooses the DC.
     heighten: "**8th:** You gain impressions of events that occurred over the previous year for each minute you concentrate, instead of the previous day, though the details diminish, making it harder to distinguish impressions from all but the most major events.%r**9th:** You gain impressions of events that occurred over the previous century for each minute you concentrate, instead of the previous day, though the details diminish, making it almost impossible to distinguish impressions from all but the most major events."
   Revealing Light:
+    defense: "Reflex"
     base_level: 2
     traits:
       - concentrate
@@ -941,6 +962,7 @@ pf2e_spells:
     duration: 1 minute
     effect: "A burst of healing energy soothes living creatures and temporarily rouses those recently slain. All living targets regain 10d8+40 Hit Points.%r%rIn addition, you return any number of dead targets to life temporarily, with the same effects and limitations as *raise dead*. The raised creatures have a number of temporary Hit Points equal to the Hit Points you gave living creatures, but no normal Hit Points. The raised creatures can't regain Hit Points or gain temporary Hit Points in other ways, and once *revival*'s duration ends, they lose all temporary Hit Points and die.%r%r*Revival* can't resurrect creatures killed by *disintegrate* or a death effect. It has no effect on undead."
   Rewrite Memory:
+    defense: "Will"
     base_level: 4
     traits:
       - concentrate
@@ -956,6 +978,7 @@ pf2e_spells:
     effect: "You alter the target's memories by erasing a memory, enhancing a memory's clarity, altering a memory, or adding a false memory. The target can attempt a Will save to resist the spell.%r%r**Critical Success** The target is unaffected and realizes you tried to alter its memory.%r**Success** The target is unaffected but thinks your spell was something harmless instead of *rewrite memory*, unless it identifies the spell.%r**Failure** During the first 5 minutes of the spell's duration, you can Sustain the spell to modify a memory once each round. When you do, you imagine up to 6 seconds of memory to modify, to a maximum of 5 continuous minutes of memory.%r%rAny memories you've altered remain changed as long as the spell is active. If the target moves out of range before the 5 minutes is up, you can't alter any further memories."
     heighten: "**6th:** You can Cast the Spell on a willing target to suppress all memory of a particular topic, detailed in 50 words or fewer. The effect is permanent, and it patches these omissions with an indistinct haze."
   Ring of Truth:
+    defense: "Will"
     base_level: 3
     traits:
       - concentrate
@@ -972,6 +995,7 @@ pf2e_spells:
     duration: 10 minutes
     effect: "You designate an area in which lies are revealed. Creatures in the area also take a –2 status penalty to Deception checks. Each time a creature in the area speaks a true statement, the soft ring of a bell sounds in the area. Creatures are aware of the magic; therefore, they can avoid answering questions to which they would normally respond with a lie, or they can be evasive as long as they remain within the boundaries of the truth. If a creature is in the area when the spell is cast or later enters the area, that creature attempts a Will save. It uses the results of this initial save if it leaves and reenters the area.%r%r**Critical Success** The target is so convincing that the bell rings even if they lie.%r**Success** If the target lies and succeeds at their Deception check against all targets, the bell still rings.%r**Failure** The bell accurately sees through their deception and will never ring if they lie."
   Roar of the Dragon:
+    defense: "Will"
     base_level: 4
     traits:
       - auditory
@@ -987,6 +1011,7 @@ pf2e_spells:
     duration: "varies"
     effect: "You channel the might of dragons into your voice, letting out a roar that engenders respect in dragonkind but that instills fear in most other creatures. The impressive roar grants you a +2 circumstance bonus to Diplomacy checks for 10 minutes against dragons that were in the area at the time of casting.%r%rRoar of the dragon affects non-dragon creatures with deep ties to dragonkind (such as a barbarian with the draconic instinct, a sorcerer with the draconic bloodline, or a member of a culture that reveres dragons) as if they had the dragon trait. The GM decides if a creature is aligned enough with dragonkind to be affected in this way. All enemies within the area other than dragons must attempt a Will save; to these enemies, roar of the dragon is a fear effect.%r%r**Critical Success** The creature is unaffected.%r**Success** The creature is frightened 1.%r**Failure** The creature is frightened 2.%r**Critical Failure** The creature is frightened 3 and fleeing for 1 round."
   Rouse Skeletons:
+    defense: "basic Reflex"
     base_level: 3
     traits:
       - concentrate
@@ -1098,6 +1123,7 @@ pf2e_spells:
     duration: 1 minute
     effect: "You ward a creature with protective energy that deters attacks. Creatures attempting to attack the target must attempt a Will save each time. If the target uses a hostile action, the spell ends.%r%r**Critical Success** *Sanctuary* ends.%r**Success** The creature can attempt its attack and any other attacks against the target this turn.%r**Failure** The creature can't attack the target and wastes the action. It can't attempt further attacks against the target this turn.%r**Critical Failure** The creature wastes the action and can't attempt to attack the target for the rest of *sanctuary*'s duration."
   Savor the Sting:
+    defense: "Will"
     base_level: 1
     traits:
       - cleric
@@ -1112,6 +1138,7 @@ pf2e_spells:
     effect: "You inflict pain upon the target and revel in their anguish. This deals 1d4 mental damage and 1d4 persistent mental damage; the target must attempt a Will save. As long as the target is taking persistent damage from this spell, you gain a +1 status bonus to attack rolls and skill checks against the target.%r%r**Critical Success** The target is unaffected.%r**Success** The target takes half damage and no persistent damage.%r**Failure** The target takes full initial and persistent damage.%r**Critical Failure** The target takes double initial and persistent damage."
     heighten: "**+1:** The initial damage increases by 1d4 and the persistent damage increases by 1d4."
   Scatter Scree:
+    defense: "basic Reflex"
     base_level: cantrip
     traits:
       - cantrip
@@ -1128,6 +1155,7 @@ pf2e_spells:
     effect: "A jumble of rocks cascades into the area. The scattering rocks deal 2d4 bludgeoning damage (basic Reflex save). The ground in the area becomes difficult terrain for the duration of the spell. A creature can Interact to clear a square of this scree.%r%rIf you cast this spell again, any previous *scatter scree* you've cast ends."
     heighten: "**+1:** The damage increases by 1d4."
   Schadenfreude:
+    defense: "Will"
     base_level: 1
     traits:
       - concentrate
@@ -1182,6 +1210,7 @@ pf2e_spells:
     range: see text
     effect: "You create an invisible, floating eye, 1 inch in diameter, at a location you can see within 500 feet. It sees in all directions with your normal visual senses and continuously transmits what it sees to you.%r%rThe first time you Sustain the spell each round, you can either move the eye up to 30 feet, seeing only things in front of the eye, or move it up to 10 feet, seeing everything in all directions around it. There is no limit to how far from you the eye can move, but the spell ends immediately if you and the eye ever cease to be on the same plane of existence. You can attempt Seek actions through the eye if you want to attempt Perception checks with it. Any damage dealt to the eye destroys it and ends the spell."
   Scramble Body:
+    defense: "Fortitude"
     base_level: 1
     traits:
       - concentrate
@@ -1194,6 +1223,7 @@ pf2e_spells:
     target: 1 living creature
     effect: "Your magic throws the creature's biology into disarray, inducing nausea, fever, and other unpleasant conditions.%r%r**Success** The target is unaffected.%r**Failure** The target becomes sickened 1.%r**Critical Failure** The target becomes sickened 2 and slowed 1 as long as it's sickened."
   Scrying:
+    defense: "Will"
     base_level: 6
     traits:
       - concentrate
@@ -1209,6 +1239,7 @@ pf2e_spells:
     duration: 10 minutes
     effect: "You magically spy on a creature of your choice. *Scrying* works like *clairvoyance*, except that the image you receive is less precise, insufficient for *teleport* and similar spells. Instead of creating an eye in a set location within 500 feet, you instead create an eye that manifests just above the target. You can choose a target either by name or by touching one of its possessions or a piece of its body. If you haven't met the target in person, *scrying*'s DC is 2 lower, and if you are unaware of the target's identity (perhaps because you found an unknown creature's fang at a crime scene), the DC is instead 10 lower.%r%rThe effect of *scrying* depends on the target's Will save.%r%r**Critical Success** The spell fails and the target is temporarily immune for 1 week. The target also gains a glimpse of you and learns its rough distance and direction from you.%r**Success** The spell fails and the target is temporarily immune for 1 day.%r**Failure** The spell succeeds.%r**Critical Failure** The spell succeeds, and the eye follows the target if it moves, traveling up to 60 feet per round."
   Seal Fate:
+    defense: "Fortitude"
     base_level: 4
     traits:
       - concentrate
@@ -1271,6 +1302,7 @@ pf2e_spells:
     target: 1 creature you know well
     effect: You send the creature a mental message of 25 words or fewer, and it can respond immediately with its own message of 25 words or fewer.
   Shadow Blast:
+    defense: "basic Reflex or Will (target's choice)"
     base_level: 5
     traits:
       - concentrate
@@ -1284,6 +1316,7 @@ pf2e_spells:
     effect: "**Area** varies%r%r**Defense** basic Reflex or Will (target's choice)%r%rYou shape the shadow substance of the Netherworld into a blast. Choose acid, bludgeoning, cold, electricity, fire, force, piercing, slashing, sonic, or spirit damage, and choose a 30-ft cone, a 15-ft burst within 120 feet, or a 50-ft line. The blast deals 6d8 damage of the type you chose to each creature in the area."
     heighten: "**+1:** The damage increases by 1d8."
   Shadow's Web:
+    defense: "Fortitude"
     base_level: 7
     traits:
       - concentrate
@@ -1364,6 +1397,7 @@ pf2e_spells:
     effect: You and all targets are invisible except to each other as long as the targets remain within the emanation. If a creature made invisible by this spell leaves the spell's area, it becomes visible and remains so even if it returns to the spell's area. If any creature made invisible by this spell uses a hostile action, the spell ends after the hostile action is completed.
     heighten: "**5th:** The targets increase to you and up to 10 willing creatures. The duration increases to 1 hour."
   Shared Nightmare:
+    defense: "Will"
     base_level: 4
     traits:
       - cleric
@@ -1422,7 +1456,7 @@ pf2e_spells:
       - uncommon
     actions: 1
     requirements: You are wielding a shield
-    effect: "**You Raise your Shield, causing ephemeral spirit shields to float within your champion's aura. The shields last until the start of your next turn or until you're no longer raising your shield, whichever comes first. While one of your allies is in your champion's aura, the shields grant them a +1 status bonus to AC, and each time an enemy makes an attack against the ally, the enemy takes 1d4 spirit damage (even if it misses).%r%rThe benefit applies only while an ally is in your aura, ending for any ally that leaves and applying to any that enters later. As normal, you don't count as your own ally and therefore don't get the benefits of the spirit shields yourself."
+    effect: "You Raise your Shield, causing ephemeral spirit shields to float within your champion's aura. The shields last until the start of your next turn or until you're no longer raising your shield, whichever comes first. While one of your allies is in your champion's aura, the shields grant them a +1 status bonus to AC, and each time an enemy makes an attack against the ally, the enemy takes 1d4 spirit damage (even if it misses).%r%rThe benefit applies only while an ally is in your aura, ending for any ally that leaves and applying to any that enters later. As normal, you don't count as your own ally and therefore don't get the benefits of the spirit shields yourself."
     heighten: "**+2:** The damage increases by 1d4."
   Shifting Form:
     base_level: 4
@@ -1475,6 +1509,7 @@ pf2e_spells:
     range: see text
     effect: You move so fast you blur across planar boundaries. You teleport up to a distance equal to your Speed within your line of sight.
   Shroud of Night:
+    defense: "Will"
     base_level: cantrip
     traits:
       - cantrip
@@ -1521,6 +1556,7 @@ pf2e_spells:
     effect: The target makes no sound, preventing creatures from noticing it using hearing alone. The target can't use sonic attacks, nor can it use actions with the auditory trait. This prevents it from casting spells due to the magical words involved in casting, with the exception of subtle spells.
     heighten: "**4th:** The spell creates an aura in a 10-foot emanation around the touched creature, silencing all sound in or passing through it. While within the aura, creatures are subject to the same effects as the target. Depending upon the position of the effect, a creature might notice the lack of sound reaching it (blocking off the noise coming from a party, for example)."
   Sleep:
+    defense: "Will"
     base_level: 1
     traits:
       - concentrate
@@ -1537,6 +1573,7 @@ pf2e_spells:
     effect: "Each creature in the area becomes drowsy, possibly nodding off. A creature that falls unconscious from this spell doesn't fall prone or release what it's holding. This spell doesn't prevent creatures from waking up due to a successful Perception check, limiting its utility in combat.%r%r**Critical Success** The creature is unaffected.%r**Success** The creature takes a –1 status penalty to Perception checks for 1 round.%r**Failure** The creature falls unconscious. If it's still unconscious after 1 minute, it wakes up automatically.%r**Critical Failure** The creature falls unconscious. If it's still unconscious after 1 hour, it wakes up automatically."
     heighten: "**4th:** The creatures fall unconscious for 1 round on a failure or 1 minute on a critical failure. They fall prone and release what they're holding, and they can't attempt Perception checks to wake up. When the duration ends, the creature is sleeping normally instead of automatically waking up."
   Slither:
+    defense: "Reflex"
     base_level: 5
     traits:
       - concentrate
@@ -1552,6 +1589,7 @@ pf2e_spells:
     effect: "A mass of snakes made of shadow rise up to capture creatures in the area. Each creature in the area when you Cast the Spell takes 3d6 piercing damage and 1d6 persistent poison damage from a biting snake, and it's grabbed or restrained depending on its Reflex save. A creature that ends its turn in the area must also attempt this save, even if it's already grabbed or restrained by the snakes. You can Dismiss the spell.%r%r**Success** The creature is unaffected.%r**Failure** The creature takes full damage and is grabbed by a snake. The snakes' Escape DC is equal to your spell DC. A creature can attack a snake to release the creature. A snake's AC is equal to your spell DC, and it's destroyed if it takes 12 or more damage at once. New snakes continually regrow as long as the spell lasts, so destroying snakes doesn't prevent slither from capturing more creatures.%r**Critical Failure** As failure, but the creature takes double damage and is restrained by a snake."
     heighten: "**+2:** The persistent poison damage increases by 1d6 and snake HP increases by 6."
   Slow:
+    defense: "Fortitude"
     base_level: 3
     bloodline:
       - demonic
@@ -1662,6 +1700,7 @@ pf2e_spells:
     effect: "You attempt to calm the target by uttering soothing words in a calm and even tone. The target gains a +1 status bonus to Will saving throws. This bonus increases to +2 against emotion effects.%r%rIn addition, when you Cast this Spell, you can attempt to counteract one emotion effect on the target."
     heighten: "**5th:** The bonus to saves increases to +2, or +3 against emotion effects."
   Soul Siphon:
+    defense: "Fortitude"
     base_level: 1
     mystery:
       - bones
@@ -1755,6 +1794,7 @@ pf2e_spells:
     trigger: You're the target of a spell you're aware of
     effect: "You attempt to counteract the triggering spell. If the spell would be counteracted, it instead continues with the caster as a target instead of you. *Spell riposte* can't affect spells that aren't targeted (such as area spells)."
   Spellwrack:
+    defense: "Will"
     base_level: 6
     traits:
       - concentrate
@@ -1770,6 +1810,7 @@ pf2e_spells:
     target: 1 creature
     effect: "You cause any spells cast on the target to spill out their energy in harmful surges. The target must attempt a Will save.%r%r**Critical Success** The target is unaffected.%r**Success** Whenever the target becomes affected by a spell with a duration, the target takes 2d12 persistent force damage. Each time it takes persistent force damage from *spellwrack*, it reduces the remaining duration of spells affecting it by 1 round. Only a successful Arcana check against your spell DC can help the target recover from the persistent damage; the curse and the persistent damage end after 1 minute.%r**Failure** As success, but the curse and persistent damage do not end on their own.%r**Critical Failure** As failure, but the persistent force damage is 4d12."
   Spider Sting:
+    defense: "Fortitude"
     base_level: 1
     traits:
       - concentrate
@@ -1799,6 +1840,7 @@ pf2e_spells:
     duration: 1 minute
     effect: Shades and spirits howl and whirl around you in a display that strikes fear into the hearts of all who witness it. Enemies in the area are frightened 1 and can't reduce their frightened value below 1 for the spell's duration.
   Spirit Blast:
+    defense: "basic Fortitude"
     base_level: 6
     traits:
       - concentrate
@@ -1844,6 +1886,7 @@ pf2e_spells:
     effect: "You open your mind to the metaphysical, enabling you to sense nearby spirits. Even if you aren't Searching, you get a check to find haunts and spirits in the area. You gain a +1 status bonus to the following checks regarding haunts or spirits: Perception checks to Seek, attempts to Recall Knowledge, skill checks to determine the reason for their existence, and skill checks to disable a haunt. You also gain a +1 status bonus to AC and saving throws against haunts and spirits."
     heighten: "**6th:** The spell's duration lasts until the next time you make your daily preparations."
   Spirit Song:
+    defense: "basic Fortitude"
     base_level: 8
     traits:
       - concentrate
@@ -1857,6 +1900,7 @@ pf2e_spells:
     effect: "Your eldritch song sends pulsing waves of ethereal energy to attack creatures' spirits in the area, dealing 14d6 spirit damage that causes their bodies to momentarily freeze up from the hypnotic nature of the tune, depending on the result of their Fortitude save. The vibrating waves of spirit song penetrate into, but not through, solid barriers, damaging incorporeal creatures hiding in solid objects in the area but not passing onward to damage creatures in other rooms.%r%r**Critical Success** The creature takes no damage.%r**Success** The creature takes half damage and can't use reactions until the beginning of its turn.%r**Failure** The creature takes full damage, can't use reactions until the beginning of its turn, and is stunned 1.%r**Critical Failure** The creature takes double damage, can't use reactions until the beginning of its turn, and is stunned 2."
     heighten: "**+1:** The damage increases by 2d6."
   Spiritual Armament:
+    defense: "AC"
     base_level: 2
     bloodline:
       - angelic
@@ -1876,6 +1920,7 @@ pf2e_spells:
     effect: You create a ghostly, magical echo of one weapon you're wielding or wearing and fling it. Attempt a spell attack roll against the target's AC, dealing 2d8 damage on a hit (or double damage on a critical hit). The damage type is the same as the chosen weapon (or any of its types for a versatile weapon). The attack deals spirit damage instead if that would be more detrimental to the creature (as determined by the GM). This attack uses and contributes to your multiple attack penalty. After the attack, the weapon returns to your side. If you sanctify the spell, the attacks are sanctified as well. Each time you Sustain the spell, you can repeat the attack against any creature within 120 feet.
     heighten: "**+2:** The damage increases by 1d8."
   Spiritual Epidemic:
+    defense: "Will"
     base_level: 8
     traits:
       - concentrate
@@ -1905,6 +1950,7 @@ pf2e_spells:
     effect: "A Medium guardian made of magical force appears in an unoccupied space in range. The spiritual guardian is translucent and wields a ghostly echo of one weapon you're wielding or wearing. If you have a deity, the guardian takes the form of one of your deity's attendants or servitors. If you sanctify the spell, the guardian's attacks are sanctified as well.%r%rCreatures can move through the guardian's space but can't end their movement in it. You and your allies can flank with the guardian. The guardian doesn't have any other attributes a creature would normally have, aside from 50 Hit Points that it can't recover by any means and that it can lose only when protecting a creature (see below).%r%rWhen you Cast the Spell and each time you Sustain it, you can have the guardian move to any unoccupied space within 120 feet of you and either attack or protect."
     heighten: "**+2:** The guardian's damage increases by 1d8, and its Hit Points increase by 20."
   Spout:
+    defense: "basic Reflex"
     base_level: cantrip
     traits:
       - cantrip
@@ -1920,6 +1966,7 @@ pf2e_spells:
     effect: "Water blasts upward, coming out of the ground, rising from a pool, or even manifesting from thin air. Any creatures in the area take 2d4 bludgeoning damage, with a basic Reflex saving throw. A creature that critically fails its save is disoriented by the explosion of water, becoming off-guard until the end of your next turn.%r%rYou can change this spell's area to a 5-ft burst, provided you center the burst in a body of water. This body of water can be as small as a pond or creek, but not as small as a puddle or bathtub."
     heighten: "**+1:** The damage increases by 1d4."
   Spray of Stars:
+    defense: "Reflex"
     base_level: 1
     mystery:
       - cosmos
@@ -1951,6 +1998,7 @@ pf2e_spells:
     target: 1 dying creature
     effect: Life energy shuts death's door. The target loses the dying condition, though it remains unconscious at 0 Hit Points.
   Stasis:
+    defense: "Will"
     base_level: 4
     traits:
       - cleric
@@ -2023,6 +2071,7 @@ pf2e_spells:
     effect: Powerful winds carry you smoothly through the air, giving you a fly Speed equal to your Speed. When this spell's duration would end, if you're still flying, you float to the ground, as *gentle landing*.
     heighten: "**6th:** When you fly using *stormwind flight*, you ignore difficult terrain from wind."
   Strange Geometry:
+    defense: "Will"
     base_level: 5
     traits:
       - concentrate
@@ -2036,6 +2085,7 @@ pf2e_spells:
     duration: 1 minute
     effect: "**Area** 4 cubes, each 10 feet on a side%r%rYou cause the areas to appear to swell, bend, and break, twisting together in a bizarre spatial geometry. The cubes of the spell's area can't be adjacent to one another. A creature must attempt a Will save if it's in one of the cubes when you Cast the Spell, or if it later enters one of the areas, with the following effects. A creature interacting with the illusion can also attempt a Will save to disbelieve the illusion, as normal.%r%r**Success** The creature disbelieves the illusion.%r**Failure** All terrain in the cubes is difficult terrain for the creature, including the air if the creature is flying, walls if it's climbing, and so on. When the creature would exit one of the cubes, it exits from one randomly determined by the GM. This is a teleportation effect. It can exit from any edge of that cube it chooses. When selecting a random cube, the GM excludes any that don't match the creature's terrain; for instance, if the creature were exiting along the ground, the GM would exclude any cube that didn't have an exit on the ground."
   Stupefy:
+    defense: "Will"
     base_level: 2
     bloodline:
       - aberrant
@@ -2053,6 +2103,7 @@ pf2e_spells:
     duration: varies
     effect: "You dull the target's mind, depending on its Will save.%r%r**Critical Success** The target is unaffected.%r**Success** The target is stupefied 1 until the start of your next turn.%r**Failure** The target is stupefied 2 for 1 minute.%r**Critical Failure** The target is stupefied 3 for 1 minute."
   Subconscious Suggestion:
+    defense: "Will"
     base_level: 5
     traits:
       - concentrate
@@ -2071,6 +2122,7 @@ pf2e_spells:
     effect: "You implant a subconscious suggestion deep within the target's mind for them to follow when a trigger you specify occurs. You suggest a course of action to the target. Your directive must be phrased in such a way as to seem like a logical course of action to the target, and it can't be self-destructive or obviously against the target's self-interest. The target must attempt a Will save.%r%r**Critical Success** The target is unaffected and knows you tried to control it.%r**Success** The target is unaffected and thinks you were talking to them normally, not casting a spell on them.%r**Failure** The suggestion remains in the target's subconscious until the next time you prepare. If the trigger occurs before then, the target immediately follows your suggestion. The effect has a duration of 1 minute, or until the target has completed a finite suggestion or the suggestion becomes self-destructive or has other obvious negative effects.%r**Critical Failure** As failure, but the duration is 1 hour."
     heighten: "**9th:** You can target up to 10 creatures."
   Sudden Blight:
+    defense: "basic Fortitude"
     base_level: 2
     traits:
       - concentrate
@@ -2096,6 +2148,7 @@ pf2e_spells:
     trigger: An enemy misses you with a melee attack
     effect: "You swiftly move from a dangerous spot and veil yourself. You Step and become concealed."
   Suggestion:
+    defense: "Will"
     base_level: 4
     bloodline:
       - diabolic
@@ -2297,6 +2350,7 @@ pf2e_spells:
     duration: 1 minute
     effect: "You summon a creature that has the undead trait and whose level is -1 to fight for you.%r%r**Heightened** See the wiki for more information."
   Sunburst:
+    defense: "Reflex"
     base_level: 7
     traits:
       - concentrate
@@ -2341,6 +2395,7 @@ pf2e_spells:
     duration: until the end of your turn
     effect: The next time you make an attack roll before the end of your turn, roll it twice and use the better result. The attack ignores circumstance penalties to the attack roll and any flat check required due to the target being concealed or hidden. You are then temporarily immune to *sure strike* for 10 minutes.
   Swamp of Sloth:
+    defense: "basic Fortitude"
     base_level: 3
     bloodline:
       - demonic
@@ -2425,6 +2480,7 @@ pf2e_spells:
     effect: "Your symphony lifts listeners from their worldly concerns. Attempt a Performance check to counteract an effect applying one of the following conditions to the target: grabbed, immobilized, paralyzed, restrained, slowed, or stunned. If you fail, you can't target the same effect on the target for 1 day. Use the condition's source to determine the counteract DC (for example, the Escape DC for grabbed)."
     heighten: "**9th:** You can target up to four creatures."
   Synaptic Pulse:
+    defense: "Will"
     base_level: 5
     traits:
       - concentrate
@@ -2438,6 +2494,7 @@ pf2e_spells:
     duration: 1 round
     effect: "You emit a pulsating mental blast that penetrates the minds of all enemies in the area. Each enemy in the area must attempt a Will save.%r%r**Critical Success** The creature is unaffected.%r**Success** The creature is stunned 1.%r**Failure** The creature is stunned 2.%r**Critical Failure** The creature is Stunned for 1 round."
   Synesthesia:
+    defense: "Will"
     base_level: 5
     traits:
       - concentrate
@@ -2465,6 +2522,7 @@ pf2e_spells:
     effect: The wind at your back pushes you to find new horizons. You gain a +10-foot status bonus to your Speed.
     heighten: "**2nd:** The duration increases to 8 hours."
   Take its Course:
+    defense: "Will"
     base_level: 4
     traits:
       - cleric
@@ -2478,6 +2536,7 @@ pf2e_spells:
     effect: "When someone has overindulged, you can hasten them past the worst of their affliction or intensify their misery. This spell attempts to progress a disease affliction, a poison affliction, or persistent poison damage affecting the target. If the target is affected by more than one of these, you can choose from among those you are aware of; otherwise the GM chooses randomly. An unwilling target can attempt a Will save to negate *take its course*.%r%rThe effect of this spell depends on whether you're attempting to end an affliction or persistent poison damage, and whether you are attempting to help or hinder the target's recovery."
     heighten: "**7th:** You can attempt to progress any number of the target's eligible afflictions and persistent poison damage."
   Talking Corpse:
+    defense: "Will"
     base_level: 4
     bloodline:
       - undead
@@ -2494,6 +2553,7 @@ pf2e_spells:
     duration: 10 minutes
     effect: "You grant the target corpse a semblance of life, which it uses to speak the answers to three questions posed to it. This spell calls on the physical body's latent memories rather than summoning back the deceased's spirit, so the corpse must be mostly intact for the spell to function. The more damage the corpse has taken, the more inaccurate or patchwork its answers are, and it must have a throat and mouth to speak at all. If anyone has previously cast this spell on the corpse in the last week, the spell automatically fails. The corpse can attempt a Will save to resist answering the questions using the statistics of the original creature at its time of death, with the following effects.%r%r**Critical Success** The target can lie or refuse to answer your questions, and the target's spirit haunts you for 24 hours, bothering you and causing you to be unable to gain any rest for that time.%r**Success** The target can provide false information or refuse to answer your questions.%r**Failure** The target must answer truthfully, but its answers can be brief, cryptic, and repetitive. It can still mislead you or attempt to stall so that the spell's duration runs out before you can ask all your questions.%r**Critical Failure** As failure, but the target's answers are more direct and less repetitive, though still cryptic. It takes a -2 status penalty to Deception checks to deceive or mislead you."
   Tangle Vine:
+    defense: "AC"
     base_level: cantrip
     traits:
       - attack
@@ -2569,6 +2629,7 @@ pf2e_spells:
     target: 1 creature
     effect: With a rush of telekinetic power, you move a foe or something they carry. You can attempt to Disarm, Shove, Reposition, or Trip the target using a spell attack roll instead of an Athletics check.
   Telekinetic Projectile:
+    defense: "AC"
     base_level: cantrip
     traits:
       - attack
@@ -2584,6 +2645,7 @@ pf2e_spells:
     effect: "You hurl a loose, unattended object that is within range and that has 1 Bulk or less at the target. Make a spell attack roll against the target. If you hit, you deal 2d6 bludgeoning, piercing, or slashing damage—as appropriate for the object you hurled. No specific traits or magic properties of the hurled item affect the attack or the damage.%r%r**Critical Success** You deal double damage.%r**Success** You deal full damage."
     heighten: "**+1:** The damage increases by 1d6."
   Telepathic Demand:
+    defense: "Will"
     base_level: 9
     traits:
       - concentrate
@@ -2645,6 +2707,7 @@ pf2e_spells:
     effect: Your body becomes fluid to better suit your surroundings. Choose whether to become air, water, or mist. The spell gains the air trait if you choose air or mist, and the water trait if you choose water or mist. You become amorphous, as does your armor. You lose any item bonus to AC and use your proficiency bonus for unarmored defense to determine your AC. You also gain resistance 10 to physical damage and become immune to precision damage. You can slip through tiny cracks and don't need to breathe. You can't cast spells, activate items, or use actions that have the attack or manipulate trait, except those granted by this spell. You also gain the following effects based on your form.
     heighten: "**+2:** Increase the resistance by 5 and the electricity damage from the charged water form by 1."
   Tempest Surge:
+    defense: "basic Reflex"
     base_level: 1
     traits:
       - air
@@ -2660,6 +2723,7 @@ pf2e_spells:
     effect: You surround a foe in a swirling storm of violent winds, roiling clouds, and crackling lightning. The storm deals 1d12 electricity damage to the target with a basic Reflex save. On a failure, the target also is clumsy 2 for 1 round.
     heighten: "**+1:** The initial damage increases by 1d12."
   Tempest Touch:
+    defense: "Fortitude"
     base_level: 1
     mystery:
       - tempest
@@ -2742,6 +2806,7 @@ pf2e_spells:
     duration: until the next time you make your daily preparations
     effect: "This spell allows you to change between three versions of yourself of different ages: a maiden (young adult), a mother (adult), or a matriarch (elderly). Choose one when you Cast the Spell. While the spell lasts, you can change the age to any of the three or to your natural age by Sustaining the spell. Your form always looks like you regardless of the age, and creatures who know you still recognize you and can tell your age is different.%r%r*Threefold aspect* alters your physical appearance and personality to present an authentic version of yourself at various ages. This grants you a +4 status bonus to Deception checks to pass as the chosen age, and you can add your level as a proficiency bonus to these checks even if you're untrained. Furthermore, unless a creature specifically uses a Seek action or otherwise carefully examines you, it doesn't get a chance to notice that you aren't at your true age. You can Dismiss this spell."
   Thunderburst:
+    defense: "Fortitude"
     base_level: 3
     mystery:
       - tempest
@@ -2759,6 +2824,7 @@ pf2e_spells:
     effect: "You create a powerful blast of air and a loud peal of thunder, dealing 2d6 bludgeoning damage and 2d6 sonic damage. Each creature in the area must attempt a Fortitude save.%r%r**Critical Success** The creature is unaffected.%r**Success** The creature takes half damage.%r**Failure** The creature takes full damage and is deafened for 1 minute.%r**Critical Failure** The creature takes double damage and is deafened for 1 hour."
     heighten: "**+2:** Each type of damage increases by 2d6, and the area increases by 5 feet."
   Thunderstrike:
+    defense: "basic Reflex"
     base_level: 1
     mystery:
       - tempest
@@ -2802,6 +2868,7 @@ pf2e_spells:
     duration: sustained up to 1 minute
     effect: "You suppress your choice of one of the following conditions that's affecting the target: clumsy, encumbered, enfeebled, or fatigued. The duration of the condition doesn't elapse while it is suppressed, so if you don't remove the effect that caused the condition, the condition returns after the spell's duration expires."
   Touch of Death:
+    defense: "Fortitude"
     base_level: 8
     traits:
       - concentrate
@@ -2815,6 +2882,7 @@ pf2e_spells:
     effect: "Make a melee unarmed Strike. If you hit and the target is alive, anytime during the duration, you can spend a single action, which has the auditory and concentrate traits, to speak a word of death that could instantly slay it. The target must attempt a Fortitude save.%r%r**Critical Success** The target survives, the spell ends, and the target is then temporarily immune for 24 hours.%r**Success** The target is stunned 1 and takes 40 damage, the spell ends, and the target is then temporarily immune for 24 hours.%r**Failure** The target is stunned 3 and takes 80 damage. The spell's duration continues, but the target is then temporarily immune for 24 hours against being killed by touch of death.%r**Critical Failure** The target dies.%r%rIf you cast touch of death again, the effects of any *touch of death* you had previously cast end."
     heighten: "**+1:** The damage increases by 10 on a failure, or 5 on a success."
   Touch of Obedience:
+    defense: "Will"
     base_level: 1
     traits:
       - cleric
@@ -2828,6 +2896,7 @@ pf2e_spells:
     duration: varies
     effect: "Your imperious touch erodes the target's willpower, making it easier to control. The target attempts a Will save. Regardless of the result, it's then temporarily immune for 1 hour.%r%r**Critical Success** The target is unaffected.%r**Success** The target is stupefied 1 until the end of your next turn.%r**Failure** The target is stupefied 2 until the end of your next turn.%r**Critical Failure** The target is stupefied 2 for 1 minute and is forced to its knees, becoming prone."
   Touch of Undeath:
+    defense: "Fortitude"
     base_level: 1
     traits:
       - cleric
@@ -2868,6 +2937,7 @@ pf2e_spells:
     effect: "You infuse the target with void energy, healing undead or damaging a living creature.%r%r**Living Creature** The target takes 1d6 void damage with a basic Fortitude save; on a failure, the target also takes a –2 status penalty to AC for 1 round."
     heighten: "**+1:** The amount of healing increases by 6, and the damage to a living target increases by 1d6."
   Toxic Cloud:
+    defense: "basic Fortitude"
     base_level: 5
     traits:
       - concentrate
@@ -2940,6 +3010,7 @@ pf2e_spells:
     effect: "You cause a Small tree to instantly sprout in an unoccupied space on the ground. Four seedpods grow from the tree, each filled with the magic of a different one of the four seasons. A creature can Interact to pluck one of the pods, and can then either throw it up to 30 feet as part of the same action or do so with a separate Interact action later. When thrown, a pod explodes in a 5-ft burst, dealing 6d6 damage with a basic Reflex save against your spell DC. The damage type depends on the season of the pod: electricity for spring, fire for summer, poison for autumn, or cold for winter. When the spell ends, the tree withers away and any remaining pods rot, leaving behind non-magical seeds."
     heighten: "**+1:** The burst's damage increases by 1d6."
   Trickster's Twin:
+    defense: "Will"
     base_level: 4
     traits:
       - cleric

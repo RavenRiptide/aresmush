@@ -1,46 +1,55 @@
 ---
 pf2e_gear:
   Adventurer's Pack:
+    shortdesc: "This item is the starter kit for an adventurer, containing the essential items for exploration and survival. The Bulk value is for the entire pack together, but see the descriptions of individual items as necessary.%r%rThe pack contains the following items: a backpack, a bedroll, 10 pieces of chalk, flint and steel, 50 feet of rope, 2 weeks' rations, soap, 5 torches, and a waterskin."
     bulk: 0
     level: 0
     price: 150
     traits: []
   Alchemist's Lab:
+    shortdesc: "You need an alchemist's lab to Craft alchemical items during downtime."
     bulk: 6
     level: 0
     price: 500
     traits: []
   Alchemist's Toolkit:
+    shortdesc: "This mobile collection of vials and chemicals can be used for simple alchemical tasks. If you wear your alchemist's toolkit, you can draw and replace it as part of the action that uses it."
     bulk: 1
     level: 0
     price: 300
     traits: []
   Artisan's Toolkit:
+    shortdesc: "You need these tools to create items from raw materials with the Craft skill. Different sets are needed for different work, as determined by the GM; for example, a blacksmith's toolkit differs from a woodworker's toolkit. If you wear your artisan's toolkit, you can draw and replace it as part of the action that uses it."
     bulk: 2
     level: 0
     price: 400
     traits: []
   Basic Crafter's Book:
+    shortdesc: "This book contains the formulas for Crafting the 0-level common items in Chapter 6 of the Pathfinder Player Core."
     bulk: 0.1
     level: 0
     price: 10
     traits: []
   Bedroll:
+    shortdesc: "A rolled up bed."
     bulk: 0.1
     level: 0
     price: 2
     traits: []
   Brass Ear:
+    shortdesc: "A brass ear is a short, flared tube with one end narrow enough to comfortably fit against the ear canal. When using a brass ear to listen through a door, window, thin wall, or similar barrier, if the barrier would normally increase the DC of your Perception check to hear sounds on the other side, the DC increases by only half as much as normal. It's not suitable for improving your hearing in general, a role better served by a hearing aid."
     bulk: 0
     level: 0
     price: 100
     traits: []
   Caltrops:
+    shortdesc: "These four-pronged metal spikes can damage a creature's feet. You can scatter caltrops in an empty square adjacent to you with an Interact action. The first creature that moves into that square must succeed at a DC 14 Acrobatics check or take 1d4 piercing damage and 1 persistent bleed damage. A creature taking persistent bleed damage from caltrops takes a -5-foot penalty to its Speed. Spending an Interact action to pluck the caltrops free reduces the DC to stop the bleeding. Once a creature takes damage from caltrops, enough are ruined that other creatures moving into the square are safe. Deployed caltrops can be salvaged and reused if no creatures took damage from them. Otherwise, enough are ruined that they can't be salvaged."
     bulk: 0.1
     level: 0
     price: 30
     traits: []
   Candle:
+    shortdesc: "A lit candle sheds dim light in a 10‐foot radius for 8 hours."
     bulk: 0
     level: 0
     price: 1
@@ -51,6 +60,7 @@ pf2e_gear:
         toggleable: true
         label: "Candle is lit"
   Chain:
+    shortdesc: "10 feet of chain."
     bulk: 1
     level: 0
     price: 400
@@ -61,6 +71,7 @@ pf2e_gear:
     price: 1
     traits: []
   Climbing Kit:
+    shortdesc: "This satchel includes 50 feet of rope, pulleys, a dozen pitons, a hammer, a grappling hook, and one set of crampons. Climbing kits allow you to attach yourself to the wall you're Climbing, moving half as quickly as usual (minimum 5 feet) but letting you attempt a DC 5 flat check whenever you critically fail to prevent a fall. A single kit has only enough materials for one climber; each climber needs their own kit. If you wear your climbing kit, you can access it as part of a Climb action."
     bulk: 1
     level: 0
     price: 50
@@ -71,16 +82,19 @@ pf2e_gear:
     price: 40
     traits: []
   Clothing (Fine):
+    shortdesc: "Fine clothing, suitable for a noble or royal, is made with expensive fabrics, precious metals, and intricate patterns."
     bulk: 0.1
     level: 0
     price: 200
     traits: []
   Clothing (Ordinary):
+    shortdesc: "Ordinary clothing is functional with basic tailoring, such as peasant garb, monk's robes, or work clothes."
     bulk: 0
     level: 0
     price: 10
     traits: []
   Compass:
+    shortdesc: "A compass helps you Sense Direction or navigate, provided you're in a location with uniform magnetic fields. Without a compass, you take a -2 item penalty to these checks (similar to using a shoddy item)."
     bulk: 0
     level: 0
     price: 100
@@ -97,6 +111,7 @@ pf2e_gear:
     price: 100
     traits: []
   Crowbar:
+    shortdesc: "When Forcing Open an object that doesn't have an easy grip, a crowbar makes it easier to gain the necessary leverage. Without a crowbar, prying something open takes a -2 item penalty to the Athletics check to Force Open."
     bulk: 0.1
     level: 0
     price: 50
@@ -107,36 +122,43 @@ pf2e_gear:
         suppress: true
         slug: "no-crowbar"
   Disguise Kit:
+    shortdesc: "This small wooden box contains cosmetics, false facial hair, spirit gum, and a few simple wigs. You usually need a disguise kit to set up a disguise in order to Impersonate someone using the Deception skill. If you've crafted a large number of disguises, you can replenish your cosmetics supply with replacement cosmetics suitable for the type of your disguise kit. You can draw and replace a worn disguise kit as part of the action that uses it."
     bulk: 0.1
     level: 0
     price: 200
     traits: []
   Disguise Kit (Replacement Cosmetics):
+    shortdesc: "This small wooden box contains cosmetics, false facial hair, spirit gum, and a few simple wigs. You usually need a disguise kit to set up a disguise in order to Impersonate someone using the Deception skill. If you've crafted a large number of disguises, you can replenish your cosmetics supply with replacement cosmetics suitable for the type of your disguise kit."
     bulk: 0
     level: 0
     price: 10
     traits: []
   Dueling Cape:
+    shortdesc: "You can pull a dueling cape you're wearing from your shoulder and wrap it around your arm with an Interact action. While wielding the dueling cape this way, the cape uses that arm and hand, and you can't hold anything else in that hand.%r%rWhile you do so, you can spend an action to hold it in a protective position, giving you a +1 circumstance bonus to AC and to Deception checks to Feint until the start of your next turn."
     bulk: 0.1
     level: 0
     price: 50
     traits: []
   Fishing Tackle:
+    shortdesc: "This kit include a collapsible fishing pole, fishhooks, line, lures, and a fishing net."
     bulk: 1
     level: 0
     price: 80
     traits: []
   Flint and Steel:
+    shortdesc: "Flint and steel are useful in creating a fire if you have the time to catch a spark, though using them is typically too time-consuming to be practical during an encounter. Even in ideal conditions, using flint and steel to light a flame requires using at least 3 actions, and often significantly longer."
     bulk: 0
     level: 0
     price: 5
     traits: []
   Formula Book (Blank):
+    shortdesc: "A formula book holds the formulas necessary to make items other than the common equipment from Pathfinder Player Core; characters of the alchemist class typically get one for free. Each formula book can hold the formulas for up to 100 different items. Formulas can also appear on parchment sheets, tablets, and almost any other medium; there's no need for you to copy them into a specific book as long as you can keep them on hand to reference them."
     bulk: 0.1
     level: 0
     price: 100
     traits: []
   Grappling Hook:
+    shortdesc: "You can throw a grappling hook with a rope tied to it to make a climb easier. To anchor a grappling hook, make a ranged attack roll using your simple weapon proficiency against a DC depending on the target, typically at least DC 20. This attack has the secret trait. On a success, your hook has a firm hold, but on a critical failure, the hook seems like it will hold but actually falls when you're partway up"
     bulk: 0.1
     level: 0
     price: 10
@@ -147,6 +169,7 @@ pf2e_gear:
     price: 10
     traits: []
   Healer's Toolkit:
+    shortdesc: "This kit of bandages, herbs, and suturing tools is necessary for Medicine checks to Administer First Aid, Treat Disease, Treat Poison, or Treat Wounds. If you wear your healer's toolkit, you can draw and replace its tools as part of the action that uses them."
     bulk: 1
     level: 0
     price: 10
@@ -162,11 +185,13 @@ pf2e_gear:
     price: 3
     traits: []
   Lantern (Bull's Eye):
+    shortdesc: "A lantern sheds bright light and requires 1 pint of oil to function for 6 hours. A bull's-eye lantern emits its light in a 60-foot cone (and dim light in the next 60 feet)."
     bulk: 1
     level: 0
     price: 100
     traits: []
   Lantern (Hooded):
+    shortdesc: "A lantern sheds bright light and requires 1 pint of oil to function for 6 hours. A hooded lantern sheds light in a 30-foot radius (and dim light in the next 30 feet) and is equipped with shutters, which you can close to block the light. Closing or opening the shutters takes an Interact action."
     bulk: 0.1
     level: 0
     price: 70
@@ -180,6 +205,7 @@ pf2e_gear:
   # and GM Core values), read by Pf2e::Companion::Stats while the companion wears it. `sizes` are the
   # companion sizes it fits; barding without `sizes` adjusts to fit any companion.
   Barding of the Zephyr:
+    shortdesc: "This light barding is covered in stylized wind motifs. When you suit up your animal companion, the barding adjusts to fit your animal companion regardless of its shape.%r%rWhen your companion falls, wind picks it up from below; it gains the effects of *gentle landing*.%r%r**Activate--Take Flight** [2] (manipulate) **Frequency** once per day; **Effect** You trace a finger along the wind motifs on the barding, granting your companion wearing the barding a fly Speed of 30 feet for 10 minutes. Even if the companion doesn't have the mount special ability, it can still Fly while being ridden."
     bulk: 0.1
     level: 10
     price: 90000
@@ -206,11 +232,13 @@ pf2e_gear:
       - companion
     companion_armor: { category: light-barding, ac_bonus: 1, dex_cap: 5, check_penalty: -1, speed_penalty: -5, strength: 3, sizes: [ Small, Medium ] }
   Lock (Poor):
+    shortdesc: "Picking a poor lock requires two successful DC 15 Thievery checks."
     bulk: 0
     level: 0
     price: 20
     traits: []
   Manacles (Poor):
+    shortdesc: "You can manacle someone who is willing or otherwise at your mercy as an exploration activity taking 10-30 seconds depending on the creature's size and how many manacles you apply. A two-legged creature with its legs bound takes a -15-foot circumstance penalty to its Speeds, and a two-handed creature with its wrists bound has to succeed at a DC 5 flat check any time it uses a manipulate action or else that action fails. This DC may be higher depending on how tightly the manacles constrain the hands. A creature bound to a stationary object is immobilized. For creatures with more or fewer limbs, the GM determines what effect manacles have, if any. Freeing a creature from poor manacles requires two successful DC 17 Thievery checks."
     bulk: 0
     level: 0
     price: 30
@@ -231,36 +259,43 @@ pf2e_gear:
     price: 1
     traits: []
   Musical Instrument (Handheld):
+    shortdesc: "Handheld instruments include bagpipes, a small set of chimes, small drums, fiddles and viols, flutes and recorders, small harps, lutes, trumpets, and similarly sized instruments. The GM might rule that an especially large handheld instrument (like a tuba) has greater Bulk. Heavy instruments such as large drums, a full set of chimes, and keyboard instruments are less portable and generally need to be stationary while played."
     bulk: 1
     level: 0
     price: 80
     traits: []
   Musical Instrument (Heavy):
+    shortdesc: "Handheld instruments include bagpipes, a small set of chimes, small drums, fiddles and viols, flutes and recorders, small harps, lutes, trumpets, and similarly sized instruments. The GM might rule that an especially large handheld instrument (like a tuba) has greater Bulk. Heavy instruments such as large drums, a full set of chimes, and keyboard instruments are less portable and generally need to be stationary while played."
     bulk: 16
     level: 0
     price: 200
     traits: []
   Net:
+    shortdesc: "You can use a net either on its own or attached to a rope. When attached to a rope, you can use the net to Grapple a Medium or smaller creature up to 10 feet away (instead of only adjacent creatures). You can continue to Grapple to keep your hold on the target so long as the target remains within 10 feet and you continue to hold the net. The grabbed creature gains a +2 circumstance bonus to Escape unless you are adjacent to them, and it can attempt a DC 16 Athletics check to Force Open the net entirely. Once the target is no longer grabbed, the net is unwieldy until refolded with an Interact action with the concentrate trait that requires two hands; if used without being refolded, Grapple checks made with the net take a -2 penalty.%r%rWhen the net is unattached, you can attempt a ranged attack roll using your simple weapon proficiency against a Medium or smaller creature within 20 feet. On a hit, the target is off-guard and takes a -10-foot circumstance penalty to its Speeds until it Escapes, and on a critical hit, it's also immobilized until it Escapes. The Escape DC is 16. A creature adjacent to the target can Interact to remove the net."
     bulk: 1
     level: 0
     price: 100
     traits: []
   Oil:
+    shortdesc: "You can use oil to fuel lanterns, but you can also set a pint of oil aflame and throw it. You must first spend an Interact action preparing the oil, then throw it with another action as a ranged attack. If you hit, it splatters on the creature or in a single 5-foot square you target. You must succeed at a DC 10 flat check for the oil to ignite successfully when it hits. If the oil ignites, the target takes 1d6 fire damage."
     bulk: 0
     level: 0
     price: 1
     traits: []
   Parrying Scabbard:
+    shortdesc: "You can draw this reinforced sheath during the same Interact action you use to draw the weapon it holds, wielding the weapon in one hand and the scabbard in your other. A parrying scabbard can be used for your defense much like a weapon with the parry trait: you can spend an action to position it defensively, gaining a +1 circumstance bonus to AC until the start of your next turn. Parrying scabbards are available for any sword that can be wielded in one hand."
     bulk: 0.1
     level: 0
     price: 50
     traits: []
   Piton:
+    shortdesc: "These small spikes can be used as anchors to make climbing easier. To affix a piton, you must hold it in one hand and use a hammer to drive it in with your other hand. You can attach a rope to the hammered piton so that you don't fall all the way to the ground on a critical failure while Climbing."
     bulk: 0
     level: 0
     price: 1
     traits: []
   Primal Symbol:
+    shortdesc: "Primal spellcasters, especially druids, often wear adornments of natural materials to symbolize their connection to nature, such as rings of woven plants, tokens made from animal parts, or other symbols related to a druidic order or nature philosophy."
     bulk: 0
     level: 0
     price: 0
@@ -271,6 +306,7 @@ pf2e_gear:
     price: 40
     traits: []
   Religious Symbol (Silver):
+    shortdesc: "This piece of wood or silver is emblazoned with an image representing a deity. Some divine spellcasters, such as clerics, can use a religious symbol of their deity to use certain abilities and cast some spells. A religious symbol can be worn on the body on a chain or pin, or can be held."
     bulk: 0.1
     level: 0
     price: 200
@@ -280,6 +316,7 @@ pf2e_gear:
         option: "has-religious-symbol"
         requiresEquipped: false
   Religious Symbol (Wooden):
+    shortdesc: "This piece of wood or silver is emblazoned with an image representing a deity. Some divine spellcasters, such as clerics, can use a religious symbol of their deity to use certain abilities and cast some spells. A religious symbol can be worn on the body on a chain or pin, or can be held."
     bulk: 0.1
     level: 0
     price: 10
@@ -301,51 +338,61 @@ pf2e_gear:
         option: "has-pilgrims-token"
         requiresEquipped: false
   Religious Text:
+    shortdesc: "This manuscript contains scripture of a particular religion. Some divine spellcasters, such as clerics, can use a religious text to use certain abilities. A religious text must be held in one hand to use it."
     bulk: 0.1
     level: 0
     price: 100
     traits: []
   Repair Toolkit:
+    shortdesc: "A repair kit allows you to perform simple repairs while traveling. It contains a portable anvil, tongs, woodworking tools, a whetstone, and oils for conditioning leather and wood. You can use a repair kit to Repair items using the Crafting skill. You can draw and replace a worn repair toolkit as part of the action that uses it."
     bulk: 1
     level: 0
     price: 200
     traits: []
   Rope:
+    shortdesc: "50 feet of rope."
     bulk: 0.1
     level: 0
     price: 50
     traits: []
   Saddlebags:
+    shortdesc: "Saddlebags come in a pair. Each can hold up to 3 Bulk of items, and the first 1 Bulk of items in each doesn't count against your mount's Bulk limit. The Bulk value given is for saddlebags worn by a mount. If you are carrying or stowing saddlebags, they count as 1 Bulk instead of light Bulk."
     bulk: 0.1
     level: 0
     price: 20
     traits: []
   Signal Whistle:
+    shortdesc: "When sounded, a signal whistle can be heard clearly up to half a mile away across open terrain."
     bulk: 0
     level: 0
     price: 8
     traits: []
   Soap:
+    shortdesc: "Bar of soap."
     bulk: 0
     level: 0
     price: 2
     traits: []
   Spellbook (Blank):
+    shortdesc: "A spellbook holds the written knowledge necessary to learn and prepare various spells, a necessity for wizards (who typically get one for free) and a useful luxury for other spellcasters looking to learn additional spells. Each spellbook can hold up to 100 spells. The Price listed is for a blank spellbook."
     bulk: 0.1
     level: 0
     price: 100
     traits: []
   Spyglass:
+    shortdesc: "A typical spyglass lets you see eight times farther than normal."
     bulk: 0.1
     level: 0
     price: 2000
     traits: []
   Tack:
+    shortdesc: "Tack includes all the gear required to outfit a riding animal, including a saddle, bit and bridle, and stirrups if necessary. Especially large or oddly shaped animals might require specialty saddles. These can be more expensive or hard to find, as determined by the GM. The Bulk value given is for tack worn by a creature. If carried, the Bulk increases to 2."
     bulk: 2
     level: 0
     price: 400
     traits: []
   Ten-Foot Pole:
+    shortdesc: "When wielding this long pole, you can use Seek to search a square up to 10 feet away. The pole is not sturdy enough to use as a weapon."
     bulk: 1
     level: 0
     price: 1
@@ -361,26 +408,31 @@ pf2e_gear:
     price: 80
     traits: []
   Thieves' Toolkit:
+    shortdesc: "You need a thieves' toolkit to Pick Locks or Disable Devices (of some types) using the Thievery skill.%r%rIf your thieves' toolkit is broken, you can repair it by replacing the lock picks with replacement picks appropriate to your toolkit; this doesn't require using the Repair action. If you wear your thieves' toolkit, you can draw and replace it as part of the action that uses it."
     bulk: 0.1
     level: 0
     price: 300
     traits: []
   Thieves' Toolkit (Replacement Picks):
+    shortdesc: "These are replacement picks for a *thieves' toolkit*."
     bulk: 0
     level: 0
     price: 30
     traits: []
   Tool (Long):
+    shortdesc: "This entry is a catchall for basic hand tools that don't have a specific adventuring purpose. A hoe, shovel, or sledgehammer is a long tool, and a hand drill, ice hook, or trowel is a short tool. A tool can usually be used as an improvised weapon, dealing 1d6 damage. The GM determines the damage type that's appropriate or adjusts the damage if needed."
     bulk: 1
     level: 0
     price: 100
     traits: []
   Tool (Short):
+    shortdesc: "This entry is a catchall for basic hand tools that don't have a specific adventuring purpose. A hoe, shovel, or sledgehammer is a long tool, and a hand drill, ice hook, or trowel is a short tool. A tool can usually be used as an improvised weapon, dealing 1d4 damage. The GM determines the damage type that's appropriate or adjusts the damage if needed."
     bulk: 0.1
     level: 0
     price: 40
     traits: []
   Torch:
+    shortdesc: "A torch sheds bright light in a 20-foot radius (and dim light to the next 20 feet) for 1 hour. It can be used as an improvised weapon that deals 1d4 bludgeoning damage plus 1 fire damage."
     bulk: 0.1
     level: 0
     price: 1
@@ -406,26 +458,31 @@ pf2e_gear:
         toggleable: true
         label: "Torch is lit"
   Waterskin:
+    shortdesc: "When it's full, a waterskin contains roughly 1 day's worth of water for a Small or Medium creature."
     bulk: 0.1
     level: 0
     price: 5
     traits: []
   Writing Set:
+    shortdesc: "Using a writing set, you can draft correspondence and scribe scrolls. A set includes stationery, including a variety of paper and parchment, as well as ink, a quill or inkpen, sealing wax, and a simple seal. If you've written a large amount, you can refill your kit with extra ink and paper."
     bulk: 0.1
     level: 0
     price: 100
     traits: []
   Writing Set (Extra Ink and Paper):
+    shortdesc: "Extra ink and paper to refill your writing set."
     bulk: 0
     level: 0
     price: 10
     traits: []
   Lock (Simple):
+    shortdesc: "Picking a simple lock requires three successful DC 20 Thievery checks."
     bulk: 0
     level: 1
     price: 200
     traits: []
   Manacles (Simple):
+    shortdesc: "You can manacle someone who is willing or otherwise at your mercy as an exploration activity taking 10-30 seconds depending on the creature's size and how many manacles you apply. A two-legged creature with its legs bound takes a -15-foot circumstance penalty to its Speeds, and a two-handed creature with its wrists bound has to succeed at a DC 5 flat check any time it uses a manipulate action or else that action fails. This DC may be higher depending on how tightly the manacles constrain the hands. A creature bound to a stationary object is immobilized. For creatures with more or fewer limbs, the GM determines what effect manacles have, if any. Freeing a creature from simple manacles requires three successful DC 22 Thievery checks."
     bulk: 0
     level: 1
     price: 300
@@ -439,6 +496,7 @@ pf2e_gear:
       - companion
     companion_armor: { category: heavy-barding, ac_bonus: 3, dex_cap: 3, check_penalty: -3, speed_penalty: -10, strength: 5, sizes: [ Small, Medium ] }
   Periscope:
+    shortdesc: "This is a 2-foot-long tube with two angled mirrors, one at each end. When the mirrors are aligned correctly, you can look around obstacles while remaining behind cover. This doesn't provide a sufficient line of effect to target creatures around corners."
     bulk: 0.1
     level: 2
     price: 2500
@@ -449,6 +507,7 @@ pf2e_gear:
     price: 4000
     traits: []
   Alchemist's Lab (Expanded):
+    shortdesc: "You need an alchemist's lab to Craft alchemical items during downtime.%r%rAn expanded alchemist's lab gives a +1 item bonus to Crafting checks to create alchemical items."
     bulk: 6
     level: 3
     price: 5500
@@ -461,6 +520,7 @@ pf2e_gear:
         label: "Alchemist's Lab, Expanded (craft alchemical items)"
         predicate: ["alchemical", "action:craft"]
   Artisan's Toolkit (Sterling):
+    shortdesc: "You need these tools to create items from raw materials with the Craft skill. Sterling artisan's tools give you a +1 item bonus to the check.%r%rDifferent sets are needed for different work, as determined by the GM; for example, a blacksmith's toolkit differs from a woodworker's toolkit. If you wear your artisan's toolkit, you can draw and replace it as part of the action that uses it."
     bulk: 2
     level: 3
     price: 5000
@@ -473,6 +533,7 @@ pf2e_gear:
         label: "Artisan's Tools, Sterling (craft items)"
         predicate: ["action:craft"]
   Climbing Kit (Extreme):
+    shortdesc: "This satchel includes 50 feet of rope, pulleys, a dozen pitons, a hammer, a grappling hook, and one set of crampons. Climbing kits allow you to attach yourself to the wall you're Climbing, moving half as quickly as usual (minimum 5 feet) but letting you attempt a DC 5 flat check whenever you critically fail to prevent a fall.%r%rYou gain a +1 item bonus to Athletics checks to Climb while using an extreme climbing kit. A single kit has only enough materials for one climber; each climber needs their own kit. If you wear your climbing kit, you can access it as part of a Climb action."
     bulk: 1
     level: 3
     price: 4000
@@ -484,6 +545,7 @@ pf2e_gear:
         value: 1
         predicate: ["action:climb"]
   Clothing (High-Fashion Fine):
+    shortdesc: "Fine clothing, suitable for a noble or royal, is made with expensive fabrics, precious metals, and intricate patterns. You gain a +1 item bonus to checks to Make an Impression on nobility or other upper-class folk while wearing high-fashion fine clothing."
     bulk: 0.1
     level: 3
     price: 5500
@@ -496,6 +558,7 @@ pf2e_gear:
         label: "High-Fashion Clothes (Make an Impression on nobility)"
         predicate: ["action:make-an-impression"]
   Compass (Lensatic):
+    shortdesc: "A compass helps you Sense Direction or navigate, provided you're in a location with uniform magnetic fields. Without a compass, you take a -2 item penalty to these checks (similar to using a shoddy item).%r%rA lensatic compass gives you a +1 item bonus to these checks."
     bulk: 0
     level: 3
     price: 2000
@@ -513,6 +576,7 @@ pf2e_gear:
         label: "Lensatic Compass (Sense Direction or navigate)"
         predicate: [{"or": ["action:sense-direction", "action:navigate"]}]
   Concealed Sheath:
+    shortdesc: "This leather sheath is large enough to hold an item of up to light Bulk and is typically used for daggers, wands, thieves' tools, and similar objects.%r%rYou can affix it to the inside of a boot, under a bracer or sleeve, or in other inconspicuous locations to gain a +1 item bonus to Stealth checks and DCs to hide or conceal the item within."
     bulk: 0
     level: 3
     price: 2500
@@ -525,6 +589,7 @@ pf2e_gear:
         label: "Concealed Sheath (hide or conceal contents)"
         predicate: ["action:conceal-an-object", "target:contents"]
   Crowbar (Levered):
+    shortdesc: "When Forcing Open an object that doesn't have an easy grip, a crowbar makes it easier to gain the necessary leverage. Without a crowbar, prying something open takes a -2 item penalty to the Athletics check to Force Open.%r%rA levered crowbar grants you a +1 item bonus to Athletics checks to Force Open anything that can be pried open."
     bulk: 0.1
     level: 3
     price: 2000
@@ -541,6 +606,7 @@ pf2e_gear:
         suppress: true
         slug: "no-crowbar"
   Detective's Kit:
+    shortdesc: "This leather satchel contains empty vials, a pair of tweezers, a supply of small linen cloths, a set of brass calipers and a knotted string for measuring distances, several pieces of chalk, a pen, and a blank notebook for keeping notes. Every component of a detective's kit is of exceeding quality, and thus a detective's kit adds a +1 item bonus to checks to investigate a crime scene, a clue, or similar details. Like other tool kits, a detective's kit uses one hand if wearing the kit and two hands otherwise."
     bulk: 1
     level: 3
     price: 2500
@@ -552,11 +618,13 @@ pf2e_gear:
         value: 1
         predicate: ["action:investigate"]
   Disguise Kit (Elite Cosmetics):
+    shortdesc: "This small wooden box contains cosmetics, false facial hair, spirit gum, and a few simple wigs. You usually need a disguise kit to set up a disguise in order to Impersonate someone using the Deception skill. An elite disguise kit adds a +1 item bonus to relevant checks. If you've crafted a large number of disguises, you can replenish your cosmetics supply with replacement cosmetics suitable for the type of your disguise kit."
     bulk: 0.1
     level: 3
     price: 50
     traits: []
   Disguise Kit (Elite):
+    shortdesc: "This small wooden box contains cosmetics, false facial hair, spirit gum, and a few simple wigs. You usually need a disguise kit to set up a disguise in order to Impersonate someone using the Deception skill. An elite disguise kit adds a +1 item bonus to relevant checks. If you've crafted a large number of disguises, you can replenish your cosmetics supply with replacement cosmetics suitable for the type of your disguise kit. You can draw and replace a worn disguise kit as part of the action that uses it."
     bulk: 0.1
     level: 3
     price: 4000
@@ -569,11 +637,13 @@ pf2e_gear:
         label: "Elite Disguise Kit (Impersonate)"
         predicate: ["action:impersonate"]
   Fishing Tackle (Professional):
+    shortdesc: "This kit include a collapsible fishing pole, fishhooks, line, lures, and a fishing net. Professional fishing tackle grants a +1 item bonus to checks to fish."
     bulk: 1
     level: 3
     price: 2000
     traits: []
   Healer's Toolkit (Expanded):
+    shortdesc: "This kit of bandages, herbs, and suturing tools is necessary for Medicine checks to Administer First Aid, Treat Disease, Treat Poison, or Treat Wounds. Expanded healer's toolkits provide a +1 item bonus to such checks. If you wear your healer's toolkit, you can draw and replace its tools as part of the action that uses them."
     bulk: 1
     level: 3
     price: 5000
@@ -593,11 +663,13 @@ pf2e_gear:
       - companion
     companion_armor: { category: heavy-barding, ac_bonus: 3, dex_cap: 3, check_penalty: -3, speed_penalty: -10, strength: 5, sizes: [ Large ] }
   Lock (Average):
+    shortdesc: "Picking an average lock requires four successful DC 25 Thievery checks."
     bulk: 0
     level: 3
     price: 1500
     traits: []
   Magnifying Glass:
+    shortdesc: "This quality handheld lens gives you a +1 item bonus to Perception checks to notice minute details of documents, fabric, and the like."
     bulk: 0
     level: 3
     price: 4000
@@ -610,11 +682,13 @@ pf2e_gear:
         label: "Magnifying Glass (minute details)"
         predicate: ["minute-details"]
   Manacles (Average):
+    shortdesc: "You can manacle someone who is willing or otherwise at your mercy as an exploration activity taking 10-30 seconds depending on the creature's size and how many manacles you apply. A two-legged creature with its legs bound takes a -15-foot circumstance penalty to its Speeds, and a two-handed creature with its wrists bound has to succeed at a DC 5 flat check any time it uses a manipulate action or else that action fails. This DC may be higher depending on how tightly the manacles constrain the hands. A creature bound to a stationary object is immobilized. For creatures with more or fewer limbs, the GM determines what effect manacles have, if any. Freeing a creature from average manacles requires four successful DC 27 Thievery checks."
     bulk: 0
     level: 3
     price: 2000
     traits: []
   Musical Instrument (Virtuoso handheld):
+    shortdesc: "Handheld instruments include bagpipes, a small set of chimes, small drums, fiddles and viols, flutes and recorders, small harps, lutes, trumpets, and similarly sized instruments. The GM might rule that an especially large handheld instrument (like a tuba) has greater Bulk. Heavy instruments such as large drums, a full set of chimes, and keyboard instruments are less portable and generally need to be stationary while played.%r%rA virtuoso instrument is more finely made and gives a +1 item bonus to Performance checks using that instrument."
     bulk: 1
     level: 3
     price: 5000
@@ -631,6 +705,7 @@ pf2e_gear:
         value: 1
         predicate: ["playing"]
   Musical Instrument (Virtuoso heavy):
+    shortdesc: "Handheld instruments include bagpipes, a small set of chimes, small drums, fiddles and viols, flutes and recorders, small harps, lutes, trumpets, and similarly sized instruments. The GM might rule that an especially large handheld instrument (like a tuba) has greater Bulk. Heavy instruments such as large drums, a full set of chimes, and keyboard instruments are less portable and generally need to be stationary while played.%r%rA virtuoso instrument is more finely made and gives a +1 item bonus to Performance checks using that instrument."
     bulk: 16
     level: 3
     price: 10000
@@ -647,6 +722,7 @@ pf2e_gear:
         value: 1
         predicate: ["playing"]
   Repair Toolkit (Superb):
+    shortdesc: "A repair kit allows you to perform simple repairs while traveling. It contains a portable anvil, tongs, woodworking tools, a whetstone, and oils for conditioning leather and wood. You can use a repair kit to Repair items using the Crafting skill. A superb repair kit gives you a +1 item bonus to the check. You can draw and replace a worn repair toolkit as part of the action that uses it."
     bulk: 1
     level: 3
     price: 2500
@@ -659,18 +735,21 @@ pf2e_gear:
         label: "Repair Kit, Superb (Repair)"
         predicate: ["action:repair"]
   Scholarly Journal:
+    shortdesc: "Scholarly journals are uncommon. Each scholarly journal is a folio on a very specific topic, such as vampires or the history of a single town or neighborhood of a city. If you spend 1 minute referencing an academic journal before attempting a skill check to Recall Knowledge about the subject, you gain a +1 item bonus to the check. A compendium of journals costs five times as much as a single journal and requires both hands to use; each compendium contains several journals and grants its bonus on a broader topic, such as all undead or a whole city. The GM determines what scholarly journals are available in any location."
     bulk: 0.1
     level: 3
     price: 600
     traits:
       - uncommon
   Scholarly Journal Compendium:
+    shortdesc: "Scholarly journals are uncommon. Each scholarly journal is a folio on a very specific topic, such as vampires or the history of a single town or neighborhood of a city. If you spend 1 minute referencing an academic journal before attempting a skill check to Recall Knowledge about the subject, you gain a +1 item bonus to the check. A compendium of journals costs five times as much as a single journal and requires both hands to use; each compendium contains several journals and grants its bonus on a broader topic, such as all undead or a whole city. The GM determines what scholarly journals are available in any location."
     bulk: 0.1
     level: 3
     price: 3000
     traits:
       - uncommon
   Survey Map:
+    shortdesc: "Maps are uncommon. Most maps you can find are simple and functional. A survey map details a single location in excellent detail. One of these maps gives you a +1 item bonus to Survival checks and any skill checks to Recall Knowledge, provided the checks are related to the location detailed on the map. The GM determines what maps are available in any location."
     bulk: 0.1
     level: 3
     price: 1000
@@ -690,6 +769,7 @@ pf2e_gear:
         label: "Survey Map (Recall knowledge on mapped area)"
         predicate: ["mapped-area", "action:recall-knowledge"]
   Survey Map (Atlas):
+    shortdesc: "Maps are uncommon. Most maps you can find are simple and functional. A survey map details a single location in excellent detail.%r%rOne of these maps gives you a +1 item bonus to Survival checks and any skill checks to Recall Knowledge, provided the checks are related to the location detailed on the map.%r%rMaps sometimes come in atlases, containing a number of maps of the same quality, often on similar topics. An atlas costs five times as much as a single map and requires both hands to use.%r%rThe GM determines what maps are available in any location."
     bulk: 0.1
     level: 3
     price: 5000
@@ -709,11 +789,13 @@ pf2e_gear:
         label: "Survey Map (Recall knowledge on mapped area)"
         predicate: ["mapped-area", "action:recall-knowledge"]
   Thieves' Toolkit (Infiltrator Picks):
+    shortdesc: "These are replacement picks for *thieves' toolkit (infiltrator)*."
     bulk: 0
     level: 3
     price: 300
     traits: []
   Thieves' Toolkit (Infiltrator):
+    shortdesc: "You need a thieves' toolkit to Pick Locks or Disable Devices (of some types) using the Thievery skill. An infiltrator thieves' toolkit add a +1 item bonus to checks to Pick Locks and Disable Devices.%r%rIf your thieves' toolkit is broken, you can repair it by replacing the lock picks with replacement picks appropriate to your tools; this doesn't require using the Repair action. If you wear your thieves' toolkit, you can draw and replace it as part of the action that uses it."
     bulk: 0.1
     level: 3
     price: 5000
@@ -725,6 +807,7 @@ pf2e_gear:
         value: 1
         predicate: [{"or": ["action:disable-a-device", "action:pick-a-lock"]}]
   Spyglass (Fine):
+    shortdesc: "A typical spyglass lets you see eight times farther than normal. A fine spyglass adds a +1 item bonus to Perception checks to notice details at a distance."
     bulk: 0.1
     level: 4
     price: 8000
@@ -737,21 +820,25 @@ pf2e_gear:
         label: "Fine Spyglass (Notice details at distance)"
         predicate: ["distance"]
   Lock (Good):
+    shortdesc: "Picking a good lock requires five successful DC 30 Thievery checks."
     bulk: 0
     level: 9
     price: 20000
     traits: []
   Manacles (Good):
+    shortdesc: "You can manacle someone who is willing or otherwise at your mercy as an exploration activity taking 10-30 seconds depending on the creature's size and how many manacles you apply. A two-legged creature with its legs bound takes a -15-foot circumstance penalty to its Speeds, and a two-handed creature with its wrists bound has to succeed at a DC 5 flat check any time it uses a manipulate action or else that action fails. This DC may be higher depending on how tightly the manacles constrain the hands. A creature bound to a stationary object is immobilized. For creatures with more or fewer limbs, the GM determines what effect manacles have, if any. Freeing a creature from good manacles requires five successful DC 32 Thievery checks."
     bulk: 0
     level: 9
     price: 25000
     traits: []
   Lock (Superior):
+    shortdesc: "Picking a superior lock requires six successful DC 40 Thievery checks."
     bulk: 0
     level: 17
     price: 450000
     traits: []
   Manacles (Superior):
+    shortdesc: "You can manacle someone who is willing or otherwise at your mercy as an exploration activity taking 10-30 seconds depending on the creature's size and how many manacles you apply. A two-legged creature with its legs bound takes a -15-foot circumstance penalty to its Speeds, and a two-handed creature with its wrists bound has to succeed at a DC 5 flat check any time it uses a manipulate action or else that action fails. This DC may be higher depending on how tightly the manacles constrain the hands. A creature bound to a stationary object is immobilized. For creatures with more or fewer limbs, the GM determines what effect manacles have, if any. Freeing a creature from superior manacles requires six successful DC 42 Thievery checks."
     bulk: 0
     level: 17
     price: 500000

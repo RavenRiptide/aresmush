@@ -1,0 +1,182 @@
+---
+# Golarion words and their Emblem of Ea equivalents, from the wiki's Ea Conversion page
+# (resource:ea-conversion). scripts/harvest_wiki_item_text.py applies it to item text taken from the
+# wiki or from Archives of Nethys, and lists every replacement and flag for staff to review.
+#
+# - swaps: made automatically, whole words only. A capitalized term is a proper noun and matches only
+#   as written ("Hell", not "hell"). A lower-case term matches either way, and its replacement is
+#   capitalized where the word it replaces was. Longer phrases are tried first.
+# - flags: never swapped, because the word has more than one meaning. Each one found is listed with
+#   its note.
+# - allowed: left as written and never flagged (Britt kept these in item text).
+# - no_corollary: Ea has no equivalent. Each one found is flagged.
+# - golarion_gods: Ea has its own pantheon, so a Golarion god is always flagged. Where the text speaks
+#   of a favored weapon, the review suggests the Ea god in pf2e_deities.yml with that weapon.
+pf2e_setting_terms:
+  swaps:
+    # Languages
+    Taldane: Kamin
+    Sylvan: Sylhart
+    Jotun: Jhokunn
+    Undercommon: Valgaeg
+    Sakvroth: Valgaeg
+    Chthonian: Abyssal
+    Cthonian: Abyssal
+    Aquan: Thalassic
+    Auran: Sussuran
+    Empyrean: Aesyian
+    Ignan: Pyric
+    Infernal: Nassian
+    Necril: Ranix
+    Terran: Petran
+    gnoll: kholo
+    gnolls: kholo
+    # Ancestries
+    dwarf: khazad
+    dwarves: khazadi
+    elf: sildanyar
+    elves: sildanyari
+    halflings: bassians
+    hobgoblin: arvek
+    hobgoblins: arveks
+    lizardfolk: ciith
+    orc: oruch
+    orcs: oruch
+    tengus: egalrin
+    # Heritages
+    dhampir: dar
+    dhampirs: dar
+    duskwalker: Ashen One
+    duskwalkers: Ashen Ones
+    half-elf: silyara
+    half-elves: silyari
+    aiuvarin: silyara
+    aiuvarins: silyari
+    half-orc: ghaluch
+    half-orcs: ghaluch
+    half-orcish: ghaluch
+    dromaar: ghaluch
+    dromaars: ghaluch
+    # Planes
+    Hell: the Iron Hells
+    the Netherworld: Reflection
+    Netherworld: Reflection
+    the Shadow Plane: Reflection
+    Shadow Plane: Reflection
+    Axis: Symphony
+    the First World: Quelynos
+    First World: Quelynos
+    the Negative Energy Plane: the Void
+    Negative Energy Plane: the Void
+    the Plane of Air: Sussurus
+    Plane of Air: Sussurus
+    the Endless Sky: Sussurus
+    the Plane of Earth: Petros
+    Plane of Earth: Petros
+    the Eternal Delve: Petros
+    the Plane of Fire: Pyria
+    Plane of Fire: Pyria
+    the Eternal Furnace: Pyria
+    the Plane of Water: Thalassa
+    Plane of Water: Thalassa
+    the Boundless Sea: Thalassa
+    the Boneyard: the Gray Halls
+    Boneyard: Gray Halls
+    the Maelstrom: the Convergence
+    Maelstrom: Convergence
+    Abaddon: the Null
+    the Outer Rifts: the Abyss
+    Outer Rifts: the Abyss
+    the Dreamlands: the Dreamscape
+    Dreamlands: Dreamscape
+    # Dragons
+    sovereign dragon: madness dragon
+    sovereign dragons: madness dragons
+    conspirator dragon: avarice dragon
+    conspirator dragons: avarice dragons
+    resurrection dragon: ossuary dragon
+    resurrection dragons: ossuary dragons
+    horned dragon: bestial dragon
+    horned dragons: bestial dragons
+    adamantine dragon: terra dragon
+    adamantine dragons: terra dragons
+
+  flags:
+    Common: "Kamin when it names a language; otherwise a rarity or an ordinary word."
+    Draconic: "Am'sheran Draconic or Kimitatui Draconic when it names a language; also a trait."
+    Dwarven: "the language (Khazdul) or the adjective (khazadi)."
+    Elven: "the language (Silya or Sildanyari) or the adjective (sildanyari)."
+    Orcish: "the language (Yrch) or the adjective (oruch)."
+    Halfling: "the language (Bassini) or the people (bassin)."
+    Tengu: "the language (Kaminean) or the people (egalrin)."
+    Iruxi: "the language (Am'sheran Draconic) or the people (ciith)."
+    Ysoki: "the language (Kaillin) or the people (kailli; adjective Kaillin)."
+    Ratfolk: "the people (kailli) or the adjective (Kaillin)."
+    Fey: "the language (Sylhart) or the creatures (fey, unchanged)."
+    Celestial: "the language (Aesyian) or a trait."
+    Diabolic: "the language (Nassian), a trait, or the diabolic dragon (unchanged)."
+    Nephilim: "Aesa (celestial-born) or Niasa (fiend-born)."
+    Heaven: "the Shining Peak of the Dome of Heaven, if it names the plane."
+    Elysium: "the Elysian Fields of the Dome of Heaven."
+    Nirvana: "the City of Bells of the Dome of Heaven."
+
+  allowed:
+    - Astral Plane
+    - Ethereal Plane
+    - Material Plane
+    - Celestial Flight
+
+  no_corollary:
+    - Positive Energy Plane
+    - Creation's Forge
+    - Dimension of Time
+
+  golarion_gods:
+    - Abadar
+    - Achaekek
+    - Alseta
+    - Arazni
+    - Asmodeus
+    - Baalzebul
+    - Belial
+    - Besmara
+    - Brigh
+    - Calistria
+    - Casandalee
+    - Cayden Cailean
+    - Dahak
+    - Desna
+    - Dispater
+    - Droskar
+    - Erastil
+    - Findeladlara
+    - Geryon
+    - Gorum
+    - Gozreh
+    - Groetus
+    - Gruhastha
+    - Hanspur
+    - Iomedae
+    - Irori
+    - Kazutal
+    - Ketephys
+    - Lamashtu
+    - Mammon
+    - Mephistopheles
+    - Milani
+    - Moloch
+    - Nethys
+    - Norgorber
+    - Pharasma
+    - Ragathiel
+    - Rovagug
+    - Sarenrae
+    - Shelyn
+    - Sivanah
+    - Szuriel
+    - Torag
+    - Tsukiyo
+    - Urgathoa
+    - Vildeis
+    - Zon-Kuthon
+    - Zyphus

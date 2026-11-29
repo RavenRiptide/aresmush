@@ -52,11 +52,11 @@ module AresMUSH
           'piercing or slashing melee weapon, on a bludgeoning one' => [ 'Keen', 'weapons', 'Mace', :wrong_usage ],
           'piercing or slashing melee weapon, on a ranged one' => [ 'Keen', 'weapons', 'Longbow', :wrong_usage ],
           'armor, on clothing' => [ 'Slick', 'armor', "Explorer's Clothing", :ok ],
-          'light armor' => [ 'Invisibility', 'armor', 'Leather', :ok ],
-          'light armor, on medium' => [ 'Invisibility', 'armor', 'Hide', :wrong_usage ],
+          'light armor' => [ 'Invisibility', 'armor', 'Leather Armor', :ok ],
+          'light armor, on medium' => [ 'Invisibility', 'armor', 'Hide Armor', :wrong_usage ],
           'medium or heavy armor' => [ 'Fortification', 'armor', 'Full Plate', :ok ],
-          'medium or heavy armor, on light' => [ 'Fortification', 'armor', 'Leather', :wrong_usage ],
-          'light or medium armor that is not metal' => [ 'Shadow', 'armor', 'Hide', :ok ],
+          'medium or heavy armor, on light' => [ 'Fortification', 'armor', 'Leather Armor', :wrong_usage ],
+          'light or medium armor that is not metal' => [ 'Shadow', 'armor', 'Hide Armor', :ok ],
           'light or medium armor that is not metal, on chain' => [ 'Shadow', 'armor', 'Chain Shirt', :wrong_usage ],
           'light or medium armor that is not metal, on heavy' => [ 'Shadow', 'armor', 'Full Plate', :wrong_usage ]
         }.each_pair do |what, (rune, category, name, expected)|
@@ -78,7 +78,7 @@ module AresMUSH
       describe "the kind of item" do
         it "should refuse an armor rune on a weapon, and a weapon rune on armor" do
           expect(code('weapons', 'Longsword', 'Slick')).to eq :wrong_kind
-          expect(code('armor', 'Leather', 'Flaming')).to eq :wrong_kind
+          expect(code('armor', 'Leather Armor', 'Flaming')).to eq :wrong_kind
         end
 
         it "should refuse a property rune on a shield" do
@@ -128,28 +128,28 @@ module AresMUSH
 
       describe "an energy-resistant rune" do
         it "should need its damage type" do
-          found = fit('armor', 'Leather', 'Energy Resistant')
+          found = fit('armor', 'Leather Armor', 'Energy Resistant')
 
           expect(found.code).to eq :needs_choice
           expect(found.args['choices']).to eq 'acid, cold, electricity, fire'
         end
 
         it "should store the type with the rune" do
-          expect(fit('armor', 'Leather', 'energy resistant (fire)').state['rune']).to eq 'Energy Resistant (Fire)'
+          expect(fit('armor', 'Leather Armor', 'energy resistant (fire)').state['rune']).to eq 'Energy Resistant (Fire)'
         end
 
         it "should take one of each damage type" do
-          expect(code('armor', 'Leather', 'Energy Resistant (Acid)', runes: [ 'Energy Resistant (Fire)' ])).to eq :ok
+          expect(code('armor', 'Leather Armor', 'Energy Resistant (Acid)', runes: [ 'Energy Resistant (Fire)' ])).to eq :ok
         end
 
         it "should let a greater one replace a lesser of the same type" do
-          found = fit('armor', 'Leather', 'Greater Energy Resistant (Fire)', potency: 1, runes: [ 'Energy Resistant (Fire)' ])
+          found = fit('armor', 'Leather Armor', 'Greater Energy Resistant (Fire)', potency: 1, runes: [ 'Energy Resistant (Fire)' ])
 
           expect(found.state['replaces']).to eq 'Energy Resistant (Fire)'
         end
 
         it "should refuse a lesser one beside a greater of the same type" do
-          expect(code('armor', 'Leather', 'Energy Resistant (Fire)', runes: [ 'Greater Energy Resistant (Fire)' ]))
+          expect(code('armor', 'Leather Armor', 'Energy Resistant (Fire)', runes: [ 'Greater Energy Resistant (Fire)' ]))
             .to eq :has_stronger
         end
       end

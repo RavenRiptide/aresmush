@@ -111,6 +111,7 @@ pf2e_feats:
         suppress: true
         predicate: ["substitute:assurance", {"not": "bonus:type:proficiency"}]
   Battle Medicine:
+    requirements: "You're holding or wearing a healer's toolkit."
     feat_type:
       - Skill
       - General
@@ -208,6 +209,7 @@ pf2e_feats:
       level: 1
       skill: Occultism/trained
   Dirty Trick:
+    requirements: "You have a hand free and are within melee reach of an opponent."
     feat_type:
       - Skill
       - General
@@ -622,6 +624,7 @@ pf2e_feats:
       level: 1
       skill: Society/trained
   Recognize Spell:
+    trigger: "A creature within line of sight casts a spell that you don't have prepared or in your spell repertoire, or a trap or similar object casts such a spell. You must be aware of the casting."
     feat_type:
       - Skill
       - General
@@ -1636,6 +1639,7 @@ pf2e_feats:
         - Occultism/master
         - Religion/master
   Consult the Spirits:
+    frequency: "once per day"
     feat_type:
       - Skill
       - General

@@ -4,32 +4,38 @@ pf2e_fundamental_runes:
     potency:
       1:
         name: "+1 Weapon Potency"
+        shortdesc: "Magical enhancements make this weapon strike true. Attack rolls with this weapon gain a +1 item bonus, and the weapon can be etched with one property rune.%r%rYou can upgrade the *weapon potency* rune already etched on a weapon to a stronger version, increasing the values of the existing rune to those of the new rune. You must have the formula of the stronger rune to do so, and the Price of the upgrade is the difference between the two runes' Prices.%r%r**Craft Requirements** You are an expert in Crafting."
         level: 2
         price: 3500
         rarity: "common"
       2:
         name: "+2 Weapon Potency"
+        shortdesc: "Magical enhancements make this weapon strike true. Attack rolls with this weapon gain a +2 item bonus, and the weapon can be etched with two property rune.%r%rYou can upgrade the *weapon potency* rune already etched on a weapon to a stronger version, increasing the values of the existing rune to those of the new rune. You must have the formula of the stronger rune to do so, and the Price of the upgrade is the difference between the two runes' Prices.%r%r**Craft Requirements** You are a master in Crafting."
         level: 10
         price: 93500
         rarity: "common"
       3:
         name: "+3 Weapon Potency"
+        shortdesc: "Magical enhancements make this weapon strike true. Attack rolls with this weapon gain a +3 item bonus, and the weapon can be etched with three property rune.%r%rYou can upgrade the *weapon potency* rune already etched on a weapon to a stronger version, increasing the values of the existing rune to those of the new rune. You must have the formula of the stronger rune to do so, and the Price of the upgrade is the difference between the two runes' Prices.%r%r**Craft Requirements** You are legendary in Crafting."
         level: 16
         price: 893500
         rarity: "common"
     striking:
       1:
         name: "Striking"
+        shortdesc: "A *striking* rune stores destructive magic in the weapon, increasing the weapon damage dice it deals to two instead of one. For instance, a *+1 striking dagger* would deal 2d4 damage instead of 1d4 damage.%r%rYou can upgrade the *striking* rune already etched on a weapon to a stronger version, increasing the values of the existing rune to those of the new rune. You must have the formula of the stronger rune to do so, and the Price of the upgrade is the difference between the two runes' Prices."
         level: 4
         price: 6500
         rarity: "common"
       2:
         name: "Greater Striking"
+        shortdesc: "A *striking* rune stores destructive magic in the weapon, increasing the weapon damage dice it deals to two instead of one. For instance, a *+1 striking dagger* would deal 2d4 damage instead of 1d4 damage.%r%rYou can upgrade the *striking* rune already etched on a weapon to a stronger version, increasing the values of the existing rune to those of the new rune. You must have the formula of the stronger rune to do so, and the Price of the upgrade is the difference between the two runes' Prices.%r%rThe weapon deals three weapon damage dice."
         level: 12
         price: 106500
         rarity: "common"
       3:
         name: "Major Striking"
+        shortdesc: "A *striking* rune stores destructive magic in the weapon, increasing the weapon damage dice it deals to two instead of one. For instance, a *+1 striking dagger* would deal 2d4 damage instead of 1d4 damage.%r%rYou can upgrade the *striking* rune already etched on a weapon to a stronger version, increasing the values of the existing rune to those of the new rune. You must have the formula of the stronger rune to do so, and the Price of the upgrade is the difference between the two runes' Prices.%r%rThe weapon deals four weapon damage dice."
         level: 19
         price: 3106500
         rarity: "common"
@@ -37,32 +43,38 @@ pf2e_fundamental_runes:
     potency:
       1:
         name: "+1 Armor Potency"
+        shortdesc: "Magic wards deflect attacks. Increase the armor's item bonus to AC by 1. The armor can be etched with one property rune.%r%rYou can upgrade the *armor potency* rune already etched on a suit of armor using the normal process for upgrading items and runes.%r%r**Craft Requirements** You are an expert in Crafting."
         level: 5
         price: 16000
         rarity: "common"
       2:
         name: "+2 Armor Potency"
+        shortdesc: "Magic wards deflect attacks. Increase the armor's item bonus to AC by 2. The armor can be etched with two property runes.%r%rYou can upgrade the *armor potency* rune already etched on a suit of armor using the normal process for upgrading items and runes.%r%r**Craft Requirements** You are an master in Crafting."
         level: 11
         price: 106000
         rarity: "common"
       3:
         name: "+3 Armor Potency"
+        shortdesc: "Magic wards deflect attacks. Increase the armor's item bonus to AC by 3. The armor can be etched with three property runes.%r%rYou can upgrade the *armor potency* rune already etched on a suit of armor using the normal process for upgrading items and runes.%r%r**Craft Requirements** You are an legendary in Crafting."
         level: 18
         price: 2056000
         rarity: "common"
     resilient:
       1:
         name: "Resilient"
+        shortdesc: "*Resilient* runes imbue armor with additional protective magic. This grants the wearer a +1 item bonus to saving throws.%r%rYou can upgrade the *resilient* rune already etched on a suit of armor using the normal process for upgrading items and runes."
         level: 8
         price: 34000
         rarity: "common"
       2:
         name: "Greater Resilient"
+        shortdesc: "*Resilient* runes imbue armor with additional protective magic. This grants the wearer a +2 item bonus to saving throws.%r%rYou can upgrade the *resilient* rune already etched on a suit of armor using the normal process for upgrading items and runes."
         level: 14
         price: 344000
         rarity: "common"
       3:
         name: "Major Resilient"
+        shortdesc: "*Resilient* runes imbue armor with additional protective magic. This grants the wearer a +3 item bonus to saving throws.%r%rYou can upgrade the *resilient* rune already etched on a suit of armor using the normal process for upgrading items and runes."
         level: 20
         price: 4944000
         rarity: "common"
@@ -70,6 +82,7 @@ pf2e_fundamental_runes:
     reinforcing:
       1:
         name: "Minor Reinforcing"
+        shortdesc: "Reinforcing runes make a shield significantly more durable, allowing it to effectively block more powerful attacks.%r%rThe shield's Hardness increases by 3, it gains an additional 44 Hit Points, and its BT increases by 22 (maximum 8 Hardness, 64 HP, and 32 BT)."
         level: 4
         price: 7500
         rarity: "common"
@@ -77,6 +90,7 @@ pf2e_fundamental_runes:
         hp: {"increase": 44, "max": 64}
       2:
         name: "Lesser Reinforcing"
+        shortdesc: "Reinforcing runes make a shield significantly more durable, allowing it to effectively block more powerful attacks.%r%rThe shield's Hardness increases by 3, it gains an additional 52 Hit Points, and its BT increases by 26 (maximum 10 Hardness, 80 HP, and 40 BT)."
         level: 7
         price: 30000
         rarity: "common"
@@ -84,6 +98,7 @@ pf2e_fundamental_runes:
         hp: {"increase": 52, "max": 80}
       3:
         name: "Moderate Reinforcing"
+        shortdesc: "Reinforcing runes make a shield significantly more durable, allowing it to effectively block more powerful attacks.%r%rThe shield's Hardness increases by 3, it gains an additional 64 Hit Points, and its BT increases by 32 (maximum 13 Hardness, 104 HP, and 52 BT)."
         level: 10
         price: 90000
         rarity: "common"
@@ -91,6 +106,7 @@ pf2e_fundamental_runes:
         hp: {"increase": 64, "max": 104}
       4:
         name: "Greater Reinforcing"
+        shortdesc: "Reinforcing runes make a shield significantly more durable, allowing it to effectively block more powerful attacks.%r%rThe shield's Hardness increases by 5, it gains an additional 80 Hit Points, and its BT increases by 40 (maximum 15 Hardness, 120 HP, and 60 BT)."
         level: 13
         price: 250000
         rarity: "common"
@@ -98,6 +114,7 @@ pf2e_fundamental_runes:
         hp: {"increase": 80, "max": 120}
       5:
         name: "Major Reinforcing"
+        shortdesc: "Reinforcing runes make a shield significantly more durable, allowing it to effectively block more powerful attacks.%r%rThe shield's Hardness increases by 5, it gains an additional 84 Hit Points, and its BT increases by 42 (maximum 17 Hardness, 136 HP, and 68 BT)."
         level: 16
         price: 800000
         rarity: "common"
@@ -105,6 +122,7 @@ pf2e_fundamental_runes:
         hp: {"increase": 84, "max": 136}
       6:
         name: "Supreme Reinforcing"
+        shortdesc: "Reinforcing runes make a shield significantly more durable, allowing it to effectively block more powerful attacks.%r%rThe shield's Hardness increases by 7, it gains an additional 108 Hit Points, and its BT increases by 54 (maximum 20 Hardness, 160 HP, and 80 BT)."
         level: 19
         price: 3200000
         rarity: "common"

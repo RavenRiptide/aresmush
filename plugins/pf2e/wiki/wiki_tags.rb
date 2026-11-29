@@ -1,0 +1,215 @@
+module AresMUSH
+  module Pf2e
+
+    # Wiki tags that draw from the Pathfinder Compendium, so a wiki page shows the rules the game plays by:
+    #
+    #   [[pf2 spell=Fireball]]                                      the full card
+    #   [[pf2link spell=Haste]], [[pf2link spell=Haste text=hasted]] a link that opens the card in the page
+    #   [[pf2list kind=spell tradition=arcane rank=3 style=cards]]  every match, as cards or a table of links
+    #   [[pf2compendium kind=spell tradition=arcane text="..."]]    a link to the compendium with those filters
+    #
+    # Each is a wiki markdown extension (`regex` and `parse`), run after the Markdown, so the HTML it gives is kept as
+    # it is. A mistake in a tag shows on the page as a box, so it gets noticed and fixed.
+    module WikiTags
+
+      KINDS = %w{spell feat item action condition}.freeze
+
+      NOUNS = { 'spell' => 'spells', 'feat' => 'feats', 'item' => 'items', 'action' => 'actions',
+                'condition' => 'conditions' }.freeze
+
+      # The filters a pf2list tag takes, besides kind and style. `tradition` is each kind's tag, as in the compendium.
+      LIST_FILTERS = %w{tradition rank level trait rarity action}.freeze
+
+      # The filters a pf2compendium tag passes on, as the compendium's query string names them.
+      COMPENDIUM_FILTERS = %w{kind q lmin lmax trait tradition action rarity}.freeze
+
+      # `key=value` pairs. A value runs to the next ` key=`, or is written in quotes. The wiki has already turned
+      # some characters into entities (an apostrophe, a quote), so they're turned back.
+      def self.args(text)
+        text = CGI.unescapeHTML(text.to_s)
+
+        text.scan(/(\w+)=(?:"([^"]*)"|(.*?))(?=\s+\w+=|\s*\z)/).to_h do |key, quoted, plain|
+          [ key.downcase, (quoted || plain).to_s.strip ]
+        end
+      end
+
+      def self.error(key, args = {}, inline: false)
+        tag = inline ? 'span' : 'div'
+
+        "<#{tag} class=\"alert alert-danger pf2-wiki-error\">#{CGI.escapeHTML(t(key, **args))}</#{tag}>"
+      end
+
+      # The kind and name a pf2 or pf2link tag names, or nil.
+      def self.named(args)
+        kind = KINDS.find { |one| args.key?(one) }
+
+        kind ? [ kind, args[kind] ] : nil
+      end
+
+      # The card for a pf2 or pf2link tag, or the box saying why there isn't one.
+      def self.card_or_error(args, tag, inline: false)
+        kind, name = named(args)
+        return [ nil, error('pf2e.wiki_no_name', { :tag => tag }, inline: inline) ] unless kind && !name.to_s.empty?
+
+        card = Lookup.card(kind, name)
+
+        if card[:renamed_to]
+          return [ nil, error('pf2e.wiki_renamed', { :old => card[:old], :new => card[:name] }, inline: inline) ]
+        end
+
+        return [ nil, error('pf2e.wiki_missing', { :kind => kind, :name => name }, inline: inline) ] if card[:missing]
+
+        [ card, nil ]
+      end
+
+      # "3", "1-3", or "cantrip" to a range, or nil when it isn't one. Cantrips are listed at 0, before rank 1.
+      def self.range(text)
+        case text.to_s.strip
+        when /\Acantrips?\z/i then (0..0)
+        when /\A(\d+)\z/ then ($1.to_i..$1.to_i)
+        when /\A(\d+)\s*-\s*(\d+)\z/ then ($1.to_i..$2.to_i)
+        end
+      end
+
+      # A range like "1-3" includes each cost inside it, and a choice like "1/2" each of its two.
+      def self.cost_matches?(code, wanted)
+        return false if code.nil?
+
+        span = code.match(/\A(\d)[-\/](\d)\z/)
+        return wanted.to_i.between?(span[1].to_i, span[2].to_i) if span && wanted =~ /\A\d\z/
+
+        code == wanted
+      end
+
+      # The index rows a pf2list tag's filters match, by level and then name.
+      def self.list_rows(kind, filters)
+        levels = range(filters['rank'] || filters['level'])
+
+        rows = Lookup.index['rows'].select do |row|
+          next false unless row[0] == kind
+          next false if levels && !(row[2] && levels.include?(row[2]))
+          next false if filters['tradition'] && !Array(row[6]).include?(filters['tradition'].downcase)
+          next false if filters['trait'] && !Array(row[5]).include?(filters['trait'].downcase)
+          next false if filters['rarity'] && row[4] != filters['rarity'].downcase
+          next false if filters['action'] && !cost_matches?(row[3], filters['action'].downcase)
+
+          true
+        end
+
+        rows.sort_by { |row| [ row[2] || 0, row[1].downcase ] }
+      end
+
+      # A condition has no level, action cost, or traits, so its table is its names alone. An action has no level.
+      # A cantrip's rank shows as "Cantrip".
+      def self.list_table(kind, rows)
+        level = kind == 'spell' ? 'Rank' : 'Level'
+        levels = ![ 'action', 'condition' ].include?(kind)
+        costs_and_traits = kind != 'condition'
+
+        body = rows.map do |row|
+          cells = [ "<td>#{Lookup.link(kind, row[1])}</td>" ]
+          cells << "<td>#{kind == 'spell' && row[2] == 0 ? 'Cantrip' : row[2]}</td>" if levels
+          cells << "<td>#{Lookup::Html.code_icons(row[3])}</td>" if costs_and_traits
+          cells << "<td>#{CGI.escapeHTML(Array(row[5]).join(', '))}</td>" if costs_and_traits
+          "<tr>#{cells.join}</tr>"
+        end
+
+        head = [ '<th>Name</th>', levels ? "<th>#{level}</th>" : nil, costs_and_traits ? '<th>Actions</th>' : nil,
+                 costs_and_traits ? '<th>Traits</th>' : nil ].compact.join
+
+        "<table class=\"pf2-table pf2-wiki-list\"><thead><tr>#{head}</tr></thead><tbody>#{body.join}</tbody></table>"
+      end
+    end
+
+    # [[pf2 spell=Fireball]]: the full card. On a line of its own it takes the paragraph around it.
+    class WikiCardTag
+      def self.regex
+        /(<p>)?\[\[pf2 ([^\]]*)\]\](?(1)<\/p>)/i
+      end
+
+      def self.parse(matches)
+        card, error = WikiTags.card_or_error(WikiTags.args(matches[2]), 'pf2')
+
+        error || Lookup::Html.card(card)
+      end
+    end
+
+    # [[pf2link spell=Haste]]: a link the portal opens as a card in the page. Its address is the card's own page, so it
+    # works in a new tab too.
+    class WikiLinkTag
+      def self.regex
+        /\[\[pf2link ([^\]]*)\]\]/i
+      end
+
+      def self.parse(matches)
+        args = WikiTags.args(matches[1])
+        card, error = WikiTags.card_or_error(args, 'pf2link', inline: true)
+        return error if error
+
+        Lookup.link(card[:kind], card[:name], args['text'].to_s.empty? ? WikiTags.named(args).last : args['text'])
+      end
+    end
+
+    # [[pf2list kind=spell tradition=arcane rank=3]]: every match, as a table of links, or as full cards with
+    # style=cards.
+    class WikiListTag
+      def self.regex
+        /(<p>)?\[\[pf2list ([^\]]*)\]\](?(1)<\/p>)/i
+      end
+
+      def self.parse(matches)
+        args = WikiTags.args(matches[2])
+        kind = args['kind'].to_s.downcase
+
+        return WikiTags.error('pf2e.wiki_bad_kind', { :kind => args['kind'].to_s }) unless WikiTags::KINDS.include?(kind)
+
+        unknown = args.keys - [ 'kind', 'style' ] - WikiTags::LIST_FILTERS
+        return WikiTags.error('pf2e.wiki_bad_filter', { :tag => 'pf2list', :filter => unknown.first }) if unknown.any?
+
+        style = args['style'].to_s.downcase
+        return WikiTags.error('pf2e.wiki_bad_style', { :style => args['style'] }) unless [ '', 'cards', 'table' ].include?(style)
+
+        if args['rank'] || args['level']
+          wanted = args['rank'] || args['level']
+          return WikiTags.error('pf2e.wiki_bad_level', { :level => wanted }) unless WikiTags.range(wanted)
+        end
+
+        rows = WikiTags.list_rows(kind, args.reject { |_key, value| value.to_s.empty? })
+
+        return "<p>#{CGI.escapeHTML(t('pf2e.wiki_list_none', :kinds => WikiTags::NOUNS[kind]))}</p>" if rows.empty?
+
+        if style == 'cards'
+          rows.map { |row| Lookup::Html.card(Lookup.card(kind, row[1])) }.join
+        else
+          WikiTags.list_table(kind, rows)
+        end
+      end
+    end
+
+    # [[pf2compendium kind=spell tradition=arcane text="arcane spells in the Pathfinder Compendium"]]: a link to the
+    # compendium with those filters.
+    class WikiCompendiumTag
+      def self.regex
+        /\[\[pf2compendium ?([^\]]*)\]\]/i
+      end
+
+      def self.parse(matches)
+        args = WikiTags.args(matches[1])
+
+        unknown = args.keys - [ 'text' ] - WikiTags::COMPENDIUM_FILTERS
+        return WikiTags.error('pf2e.wiki_bad_filter', { :tag => 'pf2compendium', :filter => unknown.first }, inline: true) if unknown.any?
+
+        filters = args.slice(*WikiTags::COMPENDIUM_FILTERS).transform_values { |value| value.downcase }
+        filters['q'] = args['q'] if args['q']
+        text = args['text'].to_s.empty? ? t('pf2e.wiki_compendium_link') : args['text']
+
+        "<a href=\"#{CGI.escapeHTML(Lookup::Html.compendium_url(filters))}\">#{CGI.escapeHTML(text)}</a>"
+      end
+    end
+
+    module WikiTags
+      # The tags the wiki runs. Each regex needs its own tag name followed by a space, so their order doesn't matter.
+      EXTENSIONS = [ WikiCardTag, WikiLinkTag, WikiListTag, WikiCompendiumTag ].freeze
+    end
+  end
+end

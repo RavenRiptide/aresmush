@@ -132,5 +132,21 @@ class Rendering(unittest.TestCase):
                          {'increase': 3, 'max': 8})
 
 
+
+class LeavingOutUniqueItems(unittest.TestCase):
+
+    def test_a_unique_rune_is_left_out(self):
+        self.assertFalse(runes.allowed({'system': {'traits': {'rarity': 'unique', 'value': ['magical']}}}))
+
+    def test_an_artifact_is_left_out(self):
+        self.assertFalse(runes.allowed({'system': {'traits': {'rarity': 'rare', 'value': ['artifact', 'magical']}}}))
+
+    def test_a_rare_rune_is_kept(self):
+        self.assertTrue(runes.allowed({'system': {'traits': {'rarity': 'rare', 'value': ['magical']}}}))
+
+    def test_a_rune_with_no_traits_is_kept(self):
+        self.assertTrue(runes.allowed({'system': {}}))
+
+
 if __name__ == '__main__':
     unittest.main()

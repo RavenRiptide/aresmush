@@ -1,6 +1,7 @@
 ---
 pf2e_spells:
   Fabricated Truth:
+    defense: "Will"
     base_level: 10
     traits:
       - concentrate
@@ -27,6 +28,7 @@ pf2e_spells:
     effect: While in a crowd of roughly similar creatures, your appearance becomes bland and nondescript. You gain a +2 status bonus to Deception and Stealth checks to go incognito among the crowd, and you ignore difficult terrain caused by the crowd. This counts as setting up a disguise for the Impersonate use of Deception and you add your level even if you're untrained.
     heighten: "**3rd:** The spell gains a range of 10 feet and can target up to 10 creatures."
   Faerie Dust:
+    defense: "Will"
     base_level: 1
     bloodline:
       - fey
@@ -44,6 +46,7 @@ pf2e_spells:
     effect: "You sprinkle magical dust in the spell's area, making those within easier to trick. Each creature in the area must attempt a Will save. For each additional action you use when Casting the Spell, increase the burst's radius by 5 feet.%r%r**Success** The creature is unaffected.%r**Failure** The creature can't use reactions and takes a -2 status penalty to Perception checks and Will saves.%r%r**Critical Failure** As failure, and the creature also takes a -1 status penalty to Perception checks and Will saves for 1 minute."
     heighten: "**+3:** The initial radius increases by 5 feet."
   Falling Stars:
+    defense: "basic Reflex"
     base_level: 9
     bloodline:
       - diabolic
@@ -58,6 +61,7 @@ pf2e_spells:
     effect: "**Area** 4 40-foot bursts%r%rYou reach into the skies and call down an array of falling stars that explode upon colliding with the ground. Choose for the falling stars to be airbursts (sonic), asteroids (fire), comets (cold), or plasma (electricity). The spell gains the trait of the falling star type you chose. The four stars' central 10-foot bursts can't overlap. Each falling star deals 6d10 bludgeoning damage to each creature in the 10-ft burst at the center of its area of effect before exploding, dealing 14d6 energy damage of the type you chose to each creature in its 40-ft burst. A creature in any of the areas attempts one basic Reflex save against the spell no matter how many overlapping explosions it's caught in and can take each type of damage only once."
     heighten: "**+1:** The bludgeoning damage increases by 1d10, and the energy damage increases by 2d6."
   Fallow Field:
+    defense: "Will"
     base_level: 4
     traits:
       - cleric
@@ -132,6 +136,7 @@ pf2e_spells:
     target: 1 creature
     effect: "You perform music so perfect that the target may die of joy or sorrow. Once targeted, the creature becomes temporarily immune for 1 minute. The effect of the spell depends on the target's level and current Hit Points.%r%r**16th or Lower** The target dies instantly.%r%r**17th** If the target has 50 Hit Points or fewer, it dies instantly; otherwise, it drops to 0 Hit Points and becomes dying 1.%r%r**18th or Higher** The target takes 50 damage. If this brings it to 0 Hit Points, it dies instantly."
   Fear:
+    defense: "Will"
     base_level: 1
     bloodline:
       - demonic
@@ -245,6 +250,7 @@ pf2e_spells:
     range: 30 feet
     effect: You create a simple illusory sound or vision. A sound adds the auditory trait to the spell and the sound can't include intelligible words or elaborate music. A vision adds the visual trait, can be no larger than a 5-foot cube, and is clearly crude and undetailed if viewed from within 15 feet. When you Cast or Sustain the Spell, you can attempt to Create a Diversion with the illusion, gaining a +2 circumstance bonus to your Deception check. If the attempt fails against a creature, that creature disbelieves the *figment*.
   Final Sacrifice:
+    defense: "basic Reflex"
     base_level: 2
     traits:
       - concentrate
@@ -262,6 +268,7 @@ pf2e_spells:
     effect: You channel disruptive energies through the bond between you and your minion, causing it to violently explode. The target is immediately slain, and the explosion deals 6d6 fire damage to creatures within 20 feet of it with a basic Reflex save. If the target has the cold or water trait, the spell deals cold damage and has the cold trait instead of the fire trait. Attempting to cast this spell targeting a creature that you temporarily seized control of, such as an undead commanded by bind undead, automatically fails and breaks the controlling effect.
     heighten: "**+1:** The damage increases by 2d6."
   Fire Ray:
+    defense: "AC"
     base_level: 1
     traits:
       - attack
@@ -291,6 +298,7 @@ pf2e_spells:
     effect: You create a hovering shield made of fire. As long as the shield persists, its heat grants you cold resistance 5 and makes you immune to mild and severe environmental cold. You can Raise a Shield with the *fire shield* as a normal shield to gain a +1 circumstance bonus to AC. You can use the Shield Block reaction with the *fire shield*, which has Hardness 10, is immune to fire, and has 40 HP (with no Broken Threshold), and its Hardness is halved against effects that have the water trait. If you Shield Block a melee attack that is either an unarmed attack or made by an adjacent attacker, the attacker takes 2d6 fire damage.
     heighten: "**+2:** The cold resistance increases by 5, the HP increase by 10, and the fire damage increases by 1d6."
   Fireball:
+    defense: "basic Reflex"
     base_level: 3
     mystery:
       - flames
@@ -359,6 +367,7 @@ pf2e_spells:
     effect: You flicker quickly between your current plane and another. You gain resistance 5 to all damage, except force. At the end of each of your turns, you automatically teleport 10 feet in a random direction, as determined by the GM. You can Sustain the spell to teleport in this way.
     heighten: "**+2:** The resistance increases by 3."
   Floating Flame:
+    defense: "basic Reflex"
     base_level: 2
     bloodline:
       - diabolic
@@ -376,6 +385,7 @@ pf2e_spells:
     effect: You create a fire that burns without fuel and moves to your commands. The flame deals 3d6 fire damage to each creature in the square in which it appears, with a basic Reflex save. When you Sustain this spell, you can levitate the flame up to 10 feet. It then deals damage to each creature whose space it shared at any point during its flight. This uses the same damage and save, and you roll the damage once each time you Sustain. A given creature can take damage from floating flame only once per round.
     heighten: "**+1:** The damage increases by 1d6."
   Flurry of Claws:
+    defense: "AC"
     base_level: 1
     bloodline:
       - draconic
@@ -519,6 +529,7 @@ pf2e_spells:
     actions: 3
     effect: "You temporarily stop time for everything but yourself, allowing you to use several actions in what appears to others to be no time at all. Immediately after casting *freeze time*, you can use up to 9 actions in 3 sets of up to 3 actions each.%r%rAfter each set of actions, 1 round passes, but for only you, effects specifically targeting or affecting you, and effects that you create during the stoppage. All other creatures and objects are invulnerable to your attacks, and you can't target or affect them with anything.%r%rOnce you have finished your actions, time begins to flow again for the rest of the world. If you created an effect with a duration that extends beyond *freeze time*'s duration, such as *wall of fire*, it immediately affects others again, but it doesn't have any of the effects that happen only when you first Cast the Spell."
   Frostbite:
+    defense: "basic Fortitude"
     base_level: cantrip
     traits:
       - cantrip
@@ -534,6 +545,7 @@ pf2e_spells:
     effect: An orb of biting cold coalesces around your target, freezing its body. The target takes 2d4 cold damage with a basic Fortitude save. On a critical failure, the target also gains weakness 1 to bludgeoning until the start of your next turn.
     heighten: "**+1:** The damage increases by 1d4 and the weakness on a critical failure increases by 1."
   Fungal Infestation:
+    defense: "Fortitude"
     base_level: 2
     traits:
       - concentrate
@@ -548,6 +560,7 @@ pf2e_spells:
     effect: "Toxic spores swarm over creatures in the area, causing them to erupt in grotesque fungal growths. These noxious growths deal 2d6 persistent poison damage, and each creature must attempt a Fortitude save.%r%r**Critical Success** The creature is unaffected.%r**Success** The target takes half the persistent poison damage.%r**Failure** The target takes the full persistent poison damage. While it's taking this persistent poison damage, it has weakness 1 to fire and weakness 1 to slashing.%r**Critical Failure** As failure, but double the persistent poison damage. While it's taking this persistent poison damage, it has weakness 2 to fire and weakness 2 to slashing."
     heighten: "**+2:** The persistent damage increases by 2d6, and the weakness increases by 1, or by 2 on a critical failure."
   Gale Blast:
+    defense: "Fortitude"
     base_level: cantrip
     traits:
       - air
@@ -662,6 +675,7 @@ pf2e_spells:
     duration: 5 minutes
     effect: The target weapon becomes translucent and ghostly, and it can affect material and incorporeal creatures and objects. It gains the effects of the **ghost touch** property rune, meaning it is magical if it wasn't already, is especially effective against incorporeal creatures, and can be wielded by a corporeal or incorporeal creature.
   Ghoulish Cravings:
+    defense: "Will"
     base_level: 2
     traits:
       - concentrate
@@ -691,6 +705,7 @@ pf2e_spells:
     effect: Divine insight lets you see things as they are, unveiled by attempts to magically cloak the truth. The GM attempts a secret counteract check against each illusion that is at least partially within the area. Instead of counteracting the illusion, you see through it (for instance, if the check succeeds against an *illusory disguise* spell, you see the creature's true form but *illusory disguise* doesn't end). Each time a new illusion comes into the aura during the duration of the spell, the GM attempts a secret counteract check for that illusion.
     heighten: "**7th:** You can allow everyone within range of the emanation to see through illusions you succeed against, not just yourself."
   Glutton's Jaws:
+    defense: "AC"
     base_level: 1
     bloodline:
       - demonic
@@ -707,6 +722,7 @@ pf2e_spells:
     effect: A slavering maw opens beneath a target and tries to take a bite out of them. Make a spell attack roll. On a hit, the mouth deals 2d6 piercing damage, and you gain 1d4 temporary Hit Points that last until the beginning of your next turn.
     heighten: "**+1:** The damage increases by 2d6, and the temporary Hit Points increase by 1d4."
   Goblin Pox:
+    defense: "Fortitude"
     base_level: 1
     traits:
       - concentrate
@@ -720,6 +736,7 @@ pf2e_spells:
     target: 1 creature
     effect: "Your touch afflicts the target with goblin pox, an irritating allergenic rash. The target must attempt a Fortitude save.%r%r**Goblin Pox** (disease) **Level** 1; Creatures that have the goblin trait and goblin dogs are immune%r%r**Stage 1** sickened 1 (1 round); **Stage 2** sickened 1 and slowed 1 (1 round); **Stage 3** sickened 1 and the creature can't reduce its Sickened value below 1 (1 day)%r%r**Critical Success** The target is unaffected.%r**Success** The target is sickened 1.%r**Failure** The target is afflicted with goblin pox at stage 1.%r**Critical Failure** The target is afflicted with goblin pox at stage 2."
   Gouging Claw:
+    defense: "AC"
     base_level: cantrip
     traits:
       - attack
@@ -736,6 +753,7 @@ pf2e_spells:
     effect: You temporarily morph your limb into a clawed appendage. Make a melee spell attack roll against your target's AC. If you hit, you deal your choice of 2d6 slashing damage or 2d6 piercing damage, plus 2 persistent bleed damage. On a critical success, you deal double damage and double bleed damage.
     heighten: "**+1:** The damage increases by 1d6 and the persistent bleed damage increases by 1."
   Grasping Grave:
+    defense: "Reflex"
     base_level: 5
     bloodline:
       - undead
@@ -760,6 +778,7 @@ pf2e_spells:
     duration: 1 minute
     effect: You build up gravitational force and funnel it into your blows, leading to more powerful attacks with blade and bow alike. On your first weapon Strike each round, you gain a status bonus to damage equal to twice the number of weapon damage dice.
   Gravity Well:
+    defense: "Reflex"
     base_level: 3
     traits:
       - concentrate
@@ -785,6 +804,7 @@ pf2e_spells:
     duration: 1 minute
     effect: You conjure grease, choosing an area or target.
   Grim Tendrils:
+    defense: "Fortitude"
     base_level: 1
     mystery:
       - bones
@@ -800,6 +820,7 @@ pf2e_spells:
     effect: "Tendrils of darkness curl out from your fingertips and race through the air. You deal 2d4 void damage and 1 persistent bleed damage to living creatures in the line. Each living creature in the line must attempt a Fortitude save.%r%r**Critical Success** The creature is unaffected.%r**Success** The creature takes half the void damage and no persistent bleed damage.%r**Failure** The creature takes full damage.%r**Critical Failure** The creature takes double void damage and double persistent bleed damage."
     heighten: "**+1:** The void damage increases by 2d4, and the persistent bleed damage increases by 1."
   Grisly Growths:
+    defense: "basic Fortitude"
     base_level: 5
     mystery:
       - life
@@ -831,6 +852,7 @@ pf2e_spells:
     duration: until the start of your next turn
     effect: You ask for the guidance of supernatural entities, granting the target a +1 status bonus to one attack roll, Perception check, saving throw, or skill check the target attempts before the duration ends. The target chooses which roll to use the bonus on before rolling. If the target uses the bonus, the spell ends. Either way, the target is then temporarily immune for 1 hour.
   Gust of Wind:
+    defense: "Fortitude"
     base_level: 1
     traits:
       - air
@@ -863,6 +885,7 @@ pf2e_spells:
     effect: "The target consistently detects one thing as another, can't detect something that's there, or detects something that's not there, though it doesn't alter their beliefs. You choose which of these effects applies, and you determine the specifics of the hallucination. For example, you could make the target see all elves as humans, be unable to detect the presence of their brother, see their beloved good luck charm on their person even when it isn't, or see a tower in the center of town.%r%rThe target can attempt an initial Will save, with effects below. They also receive a Will save to disbelieve the hallucination every time they Seek or directly interact with the hallucination. For example, the target could attempt to disbelieve the hallucination each time they interacted with an elf, bumped into their brother accidentally, tried to check their charm, or studied the tower. The target can attempt to disbelieve with a large circumstance bonus in situations determined by the GM, such as if the target attempted to climb the nonexistent tower.%r%r**Critical Success** The creature is unaffected.%r**Success** The creature perceives what you chose until it disbelieves, but it knows what the hallucination is.%r**Failure** The creature perceives what you chose until it disbelieves.%r**Critical Failure** The creature perceives what you chose until it disbelieves, and it trusts its false senses, taking a -4 circumstance penalty to saves to disbelieve."
     heighten: "**6th:** Choose to either target up to 10 creatures or change the spell's duration to until your next daily preparations.%r**8th:** Choose to either target any number of creatures or change the spell's duration to unlimited."
   Hand of the Apprentice:
+    defense: "AC"
     base_level: 1
     traits:
       - attack
@@ -919,6 +942,7 @@ pf2e_spells:
     effect: Magic empowers the target to act faster. It gains the quickened condition and can use the extra action each round only for Strike and Stride actions.
     heighten: "**7th:** You can target up to 6 creatures."
   Haunting Hymn:
+    defense: "basic Fortitude"
     base_level: cantrip
     traits:
       - auditory
@@ -990,6 +1014,7 @@ pf2e_spells:
     effect: "Your words bless a creature with an enhanced connection to vital energy. When the target regains Hit Points from a healing vitality spell, it regains 2 additional Hit Points.%r%rThe target regains additional Hit Points from *healer's blessing* only the first time it regains HP from a given healing spell, so a spell that heals the creature repeatedly over a duration would restore additional Hit Points only once, when they are first healed."
     heighten: "**+1:** The additional healing increases by 2 HP."
   Hellfire Plume:
+    defense: "basic Reflex"
     base_level: 5
     bloodline:
       - diabolic
@@ -1048,6 +1073,7 @@ pf2e_spells:
     duration: until the next time you make your daily preparations
     effect: "Powerful wards hide a creature from magic that would spy on it or affect its mind. The target gains a +4 status bonus to saves against mental effects. *Hidden mind* attempts to counteract any detection, revelation, and scrying effects as if its spell rank were 1 higher than its actual rank. On a success, the effect functions normally except that it detects nothing about the target and its possessions. For instance, *detect magic* would still detect other magic in the area, but not any magic on the target."
   Holy Cascade:
+    defense: "basic Reflex"
     base_level: 4
     traits:
       - concentrate
@@ -1062,6 +1088,7 @@ pf2e_spells:
     effect: You call upon sacred energy to amplify a vial of Holy Water, tossing it an incredible distance. It explodes in an enormous burst that deals 3d6 bludgeoning damage to creatures in the area from the cascade of water. The water deals an additional 6d6 spirit damage to creatures with the unholy trait in the area.
     heighten: "**+1:** The bludgeoning damage increases by 1d6, and the additional spirit damage increases by 2d6."
   Holy Light:
+    defense: "AC"
     base_level: 3
     bloodline:
       - angelic
@@ -1092,6 +1119,7 @@ pf2e_spells:
     duration: 10 minutes
     effect: Falsehoods pass your lips as smoothly as silk. You gain a +4 status bonus to Deception checks to Lie and against Perception checks to discern if you are telling the truth, and you add your level even if untrained. If the implausibility of your lies prompts a circumstance penalty or a DC increase, reduce that penalty by half or increase it by half.
   Horrific Visage:
+    defense: "Will"
     base_level: 3
     bloodline:
       - hag
@@ -1125,6 +1153,7 @@ pf2e_spells:
     duration: 1 round
     effect: You mime an invisible 10-foot-by-10-foot wall adjacent to you and within your reach. The wall is solid to those creatures that don't disbelieve it, even incorporeal creatures. You and your allies can voluntarily believe the wall exists to continue to treat it as solid, for instance to climb onto it. A creature that disbelieves the illusion is temporarily immune to your house of imaginary walls for 1 minute. The wall doesn't block creatures that didn't see your visual performance, nor does it block objects. The wall has AC 10, Hardness equal to double the spell's rank, and HP equal to quadruple the spell's rank.
   Howling Blizzard:
+    defense: "basic Reflex"
     base_level: 5
     traits:
       - air
@@ -1176,6 +1205,7 @@ pf2e_spells:
     duration: 10 minutes
     effect: Your target glows with a magical aura visible only to you and those who follow your lead. Your target is visible to you and others sharing your Hunt Prey benefits even if it wouldn't normally be due to lighting or the concealed or invisible conditions, though cover from opaque objects still blocks your sight. You ignore the flat check against the target due to the Concealed condition, and the target isn't automatically hidden from you due to darkness or being Invisible.
   Hurtling Stone:
+    defense: "AC"
     base_level: 1
     traits:
       - attack
@@ -1190,6 +1220,7 @@ pf2e_spells:
     effect: "You evoke a magical stone and throw it, with divine guide to your aim. The stone deals 2d6 bludgeoning damage depending on your spell attack roll against the target's AC.%r%r**Critical Success** The target takes double damage and you can push it up to 10 feet.%r**Success** The target takes full damage and you can push it up to 5 feet."
     heighten: "**+1:** The stone's damage increases by 1d6."
   Hydraulic Push:
+    defense: "AC"
     base_level: 1
     traits:
       - attack
@@ -1205,6 +1236,7 @@ pf2e_spells:
     effect: "You call forth a powerful blast of pressurized water that bludgeons the target and knocks it back. Make a ranged spell attack roll.%r%r**Critical Success** The target takes 6d6 bludgeoning damage and is knocked back 10 feet.%r**Success** The target takes 3d6 bludgeoning damage and is knocked back 5 feet."
     heighten: "**+1:** The bludgeoning damage increases by 2d6."
   Hydraulic Torrent:
+    defense: "basic Fortitude"
     base_level: 4
     mystery:
       - tempest
@@ -1245,6 +1277,7 @@ pf2e_spells:
     actions: 1
     effect: You rapidly catalog and collate information relevant to your current situation. You can instantly use up to 6 Recall Knowledge actions as part of Casting this Spell. For these actions, you can't use any special abilities, reactions, or free actions that trigger when you Recall Knowledge.
   Hypnotize:
+    defense: "Will"
     base_level: 3
     traits:
       - illusion
@@ -1260,6 +1293,7 @@ pf2e_spells:
     duration: 1 minute
     effect: "You create a cloud of mesmerizing patterns and colors that hovers in the air. Creatures are dazzled while inside the cloud. In addition, a creature must attempt a Will saving throw if it is inside the cloud when you cast it, when it enters the cloud, when it ends its turn within the cloud, or if it uses a Seek or Interact action on the cloud. A creature currently Fascinated by hypnotize doesn't attempt new saves.%r%r**Success** The target is unaffected.%r**Failure** The target is fascinated by the cloud.%r**Critical Failure** The target is fascinated by the cloud. While it remains fascinated, it can't use reactions."
   Ice Storm:
+    defense: "basic Reflex"
     base_level: 4
     traits:
       - cold
@@ -1275,6 +1309,7 @@ pf2e_spells:
     effect: You create a gray storm cloud that pelts creatures with an icy deluge. When you Cast the Spell, a burst of magical hail deals 2d8 bludgeoning damage and 2d8 cold damage to each creature in the area below the cloud (basic Reflex save). Snow and sleet continue to rain down in the area for the remainder of the spell's duration, making the area difficult terrain. Any creature that ends its turn in the storm takes 2 cold damage. If you Cast this Spell outdoors, you can create two nonoverlapping clouds instead of one. As normal, if a Large or larger creature is in both clouds, it still only takes the initial damage once and the continuing damage once per turn.
     heighten: "**+2:** The initial bludgeoning damage and cold damage increase by 1d8 each, and the cold damage creatures take at the end of their turns increases by 1."
   Ignite Ambition:
+    defense: "Will"
     base_level: 1
     traits:
       - cleric
@@ -1290,6 +1325,7 @@ pf2e_spells:
     trigger: You or an ally in range attempt to use a mental effect to convince a creature to do something (such as a Coerce, Request, or a *suggestion* spell).
     effect: "You strengthen a target's ambition, increase its resentment of allies, and make its allegiances more susceptible to change. The target must attempt a Will save.%r%r**Critical Success** The target is unaffected and realized you attempted to influence its reaction with magic.%r**Success** The target takes a -1 status penalty to its defenses against the triggering effect. This penalty is -2 if the target is being encouraged to advance its own ambitions.The target doesn't realize you Cast the Spell on it.%r**Failure** As success, but the penalty is -4 if the target is being encouraged to advance its own ambitions.%r**Critical Failure** As success, but the creature automatically follows a suggestion that advances its own ambitions."
   Ignition:
+    defense: "AC"
     base_level: cantrip
     bloodline:
       - diabolic
@@ -1422,6 +1458,7 @@ pf2e_spells:
     duration: 1 minute
     effect: "The ground within the area transforms into a mass of dangerous briars that assault and impede your foes. When you Cast the Supell and the first time you Sustain it each turn on subsequent rounds, select one of the following effects to occur in the area.%r%rIn addition, once per round you can direct the briars to impale any target in the area (or flying up to 20 feet above the area) that you can see by using a single action, which has the concentrate and manipulate traits. Make a spell attack roll. On a success, the target takes 10d6 piercing damage and takes a –10-foot circumstance penalty to all Speeds for 1 round; on a critical success, the target is Immobilized for 1 round unless it Escapes."
   Impaling Spike:
+    defense: "Reflex"
     base_level: 5
     traits:
       - concentrate
@@ -1437,6 +1474,7 @@ pf2e_spells:
     effect: "You conjure a spike that thrusts up from the earth beneath a target creature, potentially impaling it. The spike is made of cold iron and deals 8d6 piercing damage. The target must attempt a Reflex save.%r%r**Critical Success** The target dodges the spike and is unaffected.%r**Success** The target is struck by the spike and takes half damage.%r**Failure** The target is impaled through a leg or another nonvital body part. The creature takes full damage and, if it's standing on solid ground, becomes immobilized. It can attempt to Escape (the DC is your spell DC). While it remains impaled, it takes damage from any weakness to cold iron it has at the end of each of its turns.%r**Critical Failure** As failure, but the creature is impaled through a vital organ or its center of mass, taking double damage, and it is off-guard as long as it's impaled."
     heighten: "**+1:** The damage increases by 2d6."
   Implosion:
+    defense: "basic Fortitude"
     base_level: 9
     bloodline:
       - demonic
@@ -1559,6 +1597,7 @@ pf2e_spells:
     requirements: You have a planar key for the destination plane, used as a locus
     effect: "You and your allies traverse the barriers between planes of existence. The targets move to another plane. You must know the destination plane exists and use a magic planar key created from material from that plane as a locus for the spell. While the planar keys for most prominent planes are uncommon, just like the spell *interplanar teleport*, more obscure planes and demiplanes often have rare or possibly even unique planar keys.%r%rThe spell is highly imprecise, and you appear 1d20×25 miles from the last place one of the targets (of your choice) was located the last time that target traveled to the plane. If it's the first time traveling to a particular plane for all targets, you appear at a random location on the plane. *Interplanar teleport* doesn't provide a means of return travel, though casting *interplanar teleport* again allows you to return to your previous plane unless there are extenuating circumstances."
   Interstellar Void:
+    defense: "basic Fortitude"
     base_level: 3
     mystery:
       - cosmos
@@ -1618,6 +1657,7 @@ pf2e_spells:
     effect: You make the object invisible. This makes it undetected to all creatures, though the creatures can attempt to find the target, making it hidden to them instead if they succeed. If the item is used as part of a hostile action, the spell ends after that hostile action is completed. Making a weapon invisible typically doesn't give any advantage to the attack, except that an invisible thrown weapon or piece of ammunition can be used for an attack without necessarily giving information about the attacker's hiding place unless the weapon returns to the attacker.
     heighten: "**3rd:** The duration is until the next time you make your daily preparations.%r**7th:** The duration is unlimited."
   Invoke Spirits:
+    defense: "basic Will"
     base_level: 5
     bloodline:
       - undead
@@ -1655,6 +1695,7 @@ pf2e_spells:
     effect: You make the target object look and feel as though it were in much better or worse physical condition. When you cast this spell, decide whether you want to make the object look decrepit or perfect. An item made to look decrepit appears broken and shoddy. An intact item made to look better appears as though it's brand new and highly polished or well maintained. A Broken item appears to be intact and functional. Destroyed items can't be affected by this spell. A creature that Interacts with the item can attempt to disbelieve the illusion.
     heighten: "**2nd:** The duration is 24 hours.%r**3rd:** The duration is unlimited."
   Jealous Hex:
+    defense: "Will"
     base_level: 1
     bloodline:
       - hag

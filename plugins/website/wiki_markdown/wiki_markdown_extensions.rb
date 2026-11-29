@@ -42,7 +42,8 @@ module AresMUSH
           StartSpanBlockMarkdownExtension,
           EndDivBlockMarkdownExtension,
           EndSpanBlockMarkdownExtension,
-          CreateWikiPageButton
+          CreateWikiPageButton,
+          *Pf2e::WikiTags::EXTENSIONS # Emblem of Ea: Custom Ares change: Pathfinder Compendium wiki tags (pf2e)
         ]
       end
       

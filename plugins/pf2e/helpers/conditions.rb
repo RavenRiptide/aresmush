@@ -129,13 +129,17 @@ module AresMUSH
 
       return [ DEAD ] if dead?(char)
 
-      held_conditions(char).sort.map do |name, held|
-        value = held['value'] ? " #{held['value']}" : ''
-        from = held['granted_by'] ? " (#{held['granted_by']})" : ''
-        from = " (by #{held['by']})" if held['by']
+      held_conditions(char).sort.map { |name, held| condition_label(name, held, colored ? colors[name].to_s : nil) }
+    end
 
-        "#{colors[name]}#{name}#{value}#{colored ? '%xn' : ''}#{from}"
-      end
+    # One condition as a list shows it: "Frightened 2", "Off-Guard (Grabbed)", "Grabbed (by Grimm)". `held` is its
+    # entry in `held_conditions`. With a `color` (even an empty one), the name is drawn in it and the color reset.
+    def self.condition_label(name, held, color = nil)
+      value = held['value'] ? " #{held['value']}" : ''
+      from = held['granted_by'] ? " (#{held['granted_by']})" : ''
+      from = " (by #{held['by']})" if held['by']
+
+      "#{color}#{name}#{value}#{color ? '%xn' : ''}#{from}"
     end
 
     # Whether they are immune to a condition, which then never lands on them however it came.

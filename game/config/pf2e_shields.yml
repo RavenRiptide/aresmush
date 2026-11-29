@@ -1,6 +1,7 @@
 ---
 pf2e_shields:
   Buckler:
+    shortdesc: "This very small shield is a favorite of duelists and quick, lightly armored warriors. It's typically made of steel and strapped to your forearm. You can Raise a Shield with your buckler as long as you have that hand free or are holding a light object that's not a weapon in that hand.%r%rFor the Buckler table, see the wiki."
     ac_bonus: 1
     bulk: 0.1
     hardness: 3
@@ -10,6 +11,7 @@ pf2e_shields:
     speed_penalty: 0
     traits: []
   Dragonslayer's Shield (Avarice):
+    shortdesc: "A *dragonslayer's shield* is a steel shield covered with dragonhide from a specific dragon, which visually distinguishes each shield from the others. While raised, this steel shield (Hardness 8, HP 32, BT 16) grants its circumstance bonus to Reflex saves against area effects (as well as to AC, as normal).%r%rWhile you hold the shield, it also grants you a +2 circumstance bonus to Will saves against a dragon's frightful presence ability. The shield has resistance 10 against the damage type corresponding to the dragon breath of the dragon whose hide was used in its creation (for example, a *dragonslayer's shield* made with the hide of a diabolic dragon would grant resistance to fire); this applies after reducing the damage for Hardness, so when you use Shield Block, the *dragonslayer's shield* takes 18 less damage from attacks of that damage type. You can use Shield Block against effects that deal damage of that type.%r%r**Craft Requirements** The initial raw materials must include at least 30 gp of dragonhide."
     ac_bonus: 2
     bulk: 1
     hardness: 8
@@ -21,6 +23,7 @@ pf2e_shields:
       - uncommon
       - magical
   Dragonslayer's Shield (Bestial):
+    shortdesc: "A *dragonslayer's shield* is a steel shield covered with dragonhide from a specific dragon, which visually distinguishes each shield from the others. While raised, this steel shield (Hardness 8, HP 32, BT 16) grants its circumstance bonus to Reflex saves against area effects (as well as to AC, as normal).%r%rWhile you hold the shield, it also grants you a +2 circumstance bonus to Will saves against a dragon's frightful presence ability. The shield has resistance 10 against the damage type corresponding to the dragon breath of the dragon whose hide was used in its creation (for example, a *dragonslayer's shield* made with the hide of a diabolic dragon would grant resistance to fire); this applies after reducing the damage for Hardness, so when you use Shield Block, the *dragonslayer's shield* takes 18 less damage from attacks of that damage type. You can use Shield Block against effects that deal damage of that type.%r%r**Craft Requirements** The initial raw materials must include at least 30 gp of dragonhide."
     ac_bonus: 2
     bulk: 1
     hardness: 8
@@ -32,6 +35,7 @@ pf2e_shields:
       - uncommon
       - magical
   Dragonslayer's Shield (Brine):
+    shortdesc: "A *dragonslayer's shield* is a steel shield covered with dragonhide from a specific dragon, which visually distinguishes each shield from the others. While raised, this steel shield (Hardness 8, HP 32, BT 16) grants its circumstance bonus to Reflex saves against area effects (as well as to AC, as normal).%r%rWhile you hold the shield, it also grants you a +2 circumstance bonus to Will saves against a dragon's frightful presence ability. The shield has resistance 10 against the damage type corresponding to the dragon breath of the dragon whose hide was used in its creation (for example, a *dragonslayer's shield* made with the hide of a diabolic dragon would grant resistance to fire); this applies after reducing the damage for Hardness, so when you use Shield Block, the *dragonslayer's shield* takes 18 less damage from attacks of that damage type. You can use Shield Block against effects that deal damage of that type.%r%r**Craft Requirements** The initial raw materials must include at least 30 gp of dragonhide."
     ac_bonus: 2
     bulk: 1
     hardness: 8
@@ -43,6 +47,7 @@ pf2e_shields:
       - uncommon
       - magical
   Dragonslayer's Shield (Cloud):
+    shortdesc: "A *dragonslayer's shield* is a steel shield covered with dragonhide from a specific dragon, which visually distinguishes each shield from the others. While raised, this steel shield (Hardness 8, HP 32, BT 16) grants its circumstance bonus to Reflex saves against area effects (as well as to AC, as normal).%r%rWhile you hold the shield, it also grants you a +2 circumstance bonus to Will saves against a dragon's frightful presence ability. The shield has resistance 10 against the damage type corresponding to the dragon breath of the dragon whose hide was used in its creation (for example, a *dragonslayer's shield* made with the hide of a diabolic dragon would grant resistance to fire); this applies after reducing the damage for Hardness, so when you use Shield Block, the *dragonslayer's shield* takes 18 less damage from attacks of that damage type. You can use Shield Block against effects that deal damage of that type.%r%r**Craft Requirements** The initial raw materials must include at least 30 gp of dragonhide."
     ac_bonus: 2
     bulk: 1
     hardness: 8
@@ -54,6 +59,7 @@ pf2e_shields:
       - uncommon
       - magical
   Dragonslayer's Shield (Crystal):
+    shortdesc: "A *dragonslayer's shield* is a steel shield covered with dragonhide from a specific dragon, which visually distinguishes each shield from the others. While raised, this steel shield (Hardness 8, HP 32, BT 16) grants its circumstance bonus to Reflex saves against area effects (as well as to AC, as normal).%r%rWhile you hold the shield, it also grants you a +2 circumstance bonus to Will saves against a dragon's frightful presence ability. The shield has resistance 10 against the damage type corresponding to the dragon breath of the dragon whose hide was used in its creation (for example, a *dragonslayer's shield* made with the hide of a diabolic dragon would grant resistance to fire); this applies after reducing the damage for Hardness, so when you use Shield Block, the *dragonslayer's shield* takes 18 less damage from attacks of that damage type. You can use Shield Block against effects that deal damage of that type.%r%r**Craft Requirements** The initial raw materials must include at least 30 gp of dragonhide."
     ac_bonus: 2
     bulk: 1
     hardness: 8
@@ -65,6 +71,7 @@ pf2e_shields:
       - uncommon
       - magical
   Dragonslayer's Shield (Delight):
+    shortdesc: "A *dragonslayer's shield* is a steel shield covered with dragonhide from a specific dragon, which visually distinguishes each shield from the others. While raised, this steel shield (Hardness 8, HP 32, BT 16) grants its circumstance bonus to Reflex saves against area effects (as well as to AC, as normal).%r%rWhile you hold the shield, it also grants you a +2 circumstance bonus to Will saves against a dragon's frightful presence ability. The shield has resistance 10 against the damage type corresponding to the dragon breath of the dragon whose hide was used in its creation (for example, a *dragonslayer's shield* made with the hide of a diabolic dragon would grant resistance to fire); this applies after reducing the damage for Hardness, so when you use Shield Block, the *dragonslayer's shield* takes 18 less damage from attacks of that damage type. You can use Shield Block against effects that deal damage of that type.%r%r**Craft Requirements** The initial raw materials must include at least 30 gp of dragonhide."
     ac_bonus: 2
     bulk: 1
     hardness: 8
@@ -76,6 +83,7 @@ pf2e_shields:
       - uncommon
       - magical
   Dragonslayer's Shield (Diabolic):
+    shortdesc: "A *dragonslayer's shield* is a steel shield covered with dragonhide from a specific dragon, which visually distinguishes each shield from the others. While raised, this steel shield (Hardness 8, HP 32, BT 16) grants its circumstance bonus to Reflex saves against area effects (as well as to AC, as normal).%r%rWhile you hold the shield, it also grants you a +2 circumstance bonus to Will saves against a dragon's frightful presence ability. The shield has resistance 10 against the damage type corresponding to the dragon breath of the dragon whose hide was used in its creation (for example, a *dragonslayer's shield* made with the hide of a diabolic dragon would grant resistance to fire); this applies after reducing the damage for Hardness, so when you use Shield Block, the *dragonslayer's shield* takes 18 less damage from attacks of that damage type. You can use Shield Block against effects that deal damage of that type.%r%r**Craft Requirements** The initial raw materials must include at least 30 gp of dragonhide."
     ac_bonus: 2
     bulk: 1
     hardness: 8
@@ -87,6 +95,7 @@ pf2e_shields:
       - uncommon
       - magical
   Dragonslayer's Shield (Empyreal):
+    shortdesc: "A *dragonslayer's shield* is a steel shield covered with dragonhide from a specific dragon, which visually distinguishes each shield from the others. While raised, this steel shield (Hardness 8, HP 32, BT 16) grants its circumstance bonus to Reflex saves against area effects (as well as to AC, as normal).%r%rWhile you hold the shield, it also grants you a +2 circumstance bonus to Will saves against a dragon's frightful presence ability. The shield has resistance 10 against the damage type corresponding to the dragon breath of the dragon whose hide was used in its creation (for example, a *dragonslayer's shield* made with the hide of a diabolic dragon would grant resistance to fire); this applies after reducing the damage for Hardness, so when you use Shield Block, the *dragonslayer's shield* takes 18 less damage from attacks of that damage type. You can use Shield Block against effects that deal damage of that type.%r%r**Craft Requirements** The initial raw materials must include at least 30 gp of dragonhide."
     ac_bonus: 2
     bulk: 1
     hardness: 8
@@ -98,6 +107,7 @@ pf2e_shields:
       - uncommon
       - magical
   Dragonslayer's Shield (Executor):
+    shortdesc: "A *dragonslayer's shield* is a steel shield covered with dragonhide from a specific dragon, which visually distinguishes each shield from the others. While raised, this steel shield (Hardness 8, HP 32, BT 16) grants its circumstance bonus to Reflex saves against area effects (as well as to AC, as normal).%r%rWhile you hold the shield, it also grants you a +2 circumstance bonus to Will saves against a dragon's frightful presence ability. The shield has resistance 10 against the damage type corresponding to the dragon breath of the dragon whose hide was used in its creation (for example, a *dragonslayer's shield* made with the hide of a diabolic dragon would grant resistance to fire); this applies after reducing the damage for Hardness, so when you use Shield Block, the *dragonslayer's shield* takes 18 less damage from attacks of that damage type. You can use Shield Block against effects that deal damage of that type.%r%r**Craft Requirements** The initial raw materials must include at least 30 gp of dragonhide."
     ac_bonus: 2
     bulk: 1
     hardness: 8
@@ -109,6 +119,7 @@ pf2e_shields:
       - uncommon
       - magical
   Dragonslayer's Shield (Forest):
+    shortdesc: "A *dragonslayer's shield* is a steel shield covered with dragonhide from a specific dragon, which visually distinguishes each shield from the others. While raised, this steel shield (Hardness 8, HP 32, BT 16) grants its circumstance bonus to Reflex saves against area effects (as well as to AC, as normal).%r%rWhile you hold the shield, it also grants you a +2 circumstance bonus to Will saves against a dragon's frightful presence ability. The shield has resistance 10 against the damage type corresponding to the dragon breath of the dragon whose hide was used in its creation (for example, a *dragonslayer's shield* made with the hide of a diabolic dragon would grant resistance to fire); this applies after reducing the damage for Hardness, so when you use Shield Block, the *dragonslayer's shield* takes 18 less damage from attacks of that damage type. You can use Shield Block against effects that deal damage of that type.%r%r**Craft Requirements** The initial raw materials must include at least 30 gp of dragonhide."
     ac_bonus: 2
     bulk: 1
     hardness: 8
@@ -120,6 +131,7 @@ pf2e_shields:
       - uncommon
       - magical
   Dragonslayer's Shield (Fortune):
+    shortdesc: "A *dragonslayer's shield* is a steel shield covered with dragonhide from a specific dragon, which visually distinguishes each shield from the others. While raised, this steel shield (Hardness 8, HP 32, BT 16) grants its circumstance bonus to Reflex saves against area effects (as well as to AC, as normal).%r%rWhile you hold the shield, it also grants you a +2 circumstance bonus to Will saves against a dragon's frightful presence ability. The shield has resistance 10 against the damage type corresponding to the dragon breath of the dragon whose hide was used in its creation (for example, a *dragonslayer's shield* made with the hide of a diabolic dragon would grant resistance to fire); this applies after reducing the damage for Hardness, so when you use Shield Block, the *dragonslayer's shield* takes 18 less damage from attacks of that damage type. You can use Shield Block against effects that deal damage of that type.%r%r**Craft Requirements** The initial raw materials must include at least 30 gp of dragonhide."
     ac_bonus: 2
     bulk: 1
     hardness: 8
@@ -131,6 +143,7 @@ pf2e_shields:
       - uncommon
       - magical
   Dragonslayer's Shield (Madness):
+    shortdesc: "A *dragonslayer's shield* is a steel shield covered with dragonhide from a specific dragon, which visually distinguishes each shield from the others. While raised, this steel shield (Hardness 8, HP 32, BT 16) grants its circumstance bonus to Reflex saves against area effects (as well as to AC, as normal).%r%rWhile you hold the shield, it also grants you a +2 circumstance bonus to Will saves against a dragon's frightful presence ability. The shield has resistance 10 against the damage type corresponding to the dragon breath of the dragon whose hide was used in its creation (for example, a *dragonslayer's shield* made with the hide of a diabolic dragon would grant resistance to fire); this applies after reducing the damage for Hardness, so when you use Shield Block, the *dragonslayer's shield* takes 18 less damage from attacks of that damage type. You can use Shield Block against effects that deal damage of that type.%r%r**Craft Requirements** The initial raw materials must include at least 30 gp of dragonhide."
     ac_bonus: 2
     bulk: 1
     hardness: 8
@@ -142,6 +155,7 @@ pf2e_shields:
       - uncommon
       - magical
   Dragonslayer's Shield (Magma):
+    shortdesc: "A *dragonslayer's shield* is a steel shield covered with dragonhide from a specific dragon, which visually distinguishes each shield from the others. While raised, this steel shield (Hardness 8, HP 32, BT 16) grants its circumstance bonus to Reflex saves against area effects (as well as to AC, as normal).%r%rWhile you hold the shield, it also grants you a +2 circumstance bonus to Will saves against a dragon's frightful presence ability. The shield has resistance 10 against the damage type corresponding to the dragon breath of the dragon whose hide was used in its creation (for example, a *dragonslayer's shield* made with the hide of a diabolic dragon would grant resistance to fire); this applies after reducing the damage for Hardness, so when you use Shield Block, the *dragonslayer's shield* takes 18 less damage from attacks of that damage type. You can use Shield Block against effects that deal damage of that type.%r%r**Craft Requirements** The initial raw materials must include at least 30 gp of dragonhide."
     ac_bonus: 2
     bulk: 1
     hardness: 8
@@ -153,6 +167,7 @@ pf2e_shields:
       - uncommon
       - magical
   Dragonslayer's Shield (Mocking):
+    shortdesc: "A *dragonslayer's shield* is a steel shield covered with dragonhide from a specific dragon, which visually distinguishes each shield from the others. While raised, this steel shield (Hardness 8, HP 32, BT 16) grants its circumstance bonus to Reflex saves against area effects (as well as to AC, as normal).%r%rWhile you hold the shield, it also grants you a +2 circumstance bonus to Will saves against a dragon's frightful presence ability. The shield has resistance 10 against the damage type corresponding to the dragon breath of the dragon whose hide was used in its creation (for example, a *dragonslayer's shield* made with the hide of a diabolic dragon would grant resistance to fire); this applies after reducing the damage for Hardness, so when you use Shield Block, the *dragonslayer's shield* takes 18 less damage from attacks of that damage type. You can use Shield Block against effects that deal damage of that type.%r%r**Craft Requirements** The initial raw materials must include at least 30 gp of dragonhide."
     ac_bonus: 2
     bulk: 1
     hardness: 8
@@ -164,6 +179,7 @@ pf2e_shields:
       - uncommon
       - magical
   Dragonslayer's Shield (Ossuary):
+    shortdesc: "A *dragonslayer's shield* is a steel shield covered with dragonhide from a specific dragon, which visually distinguishes each shield from the others. While raised, this steel shield (Hardness 8, HP 32, BT 16) grants its circumstance bonus to Reflex saves against area effects (as well as to AC, as normal).%r%rWhile you hold the shield, it also grants you a +2 circumstance bonus to Will saves against a dragon's frightful presence ability. The shield has resistance 10 against the damage type corresponding to the dragon breath of the dragon whose hide was used in its creation (for example, a *dragonslayer's shield* made with the hide of a diabolic dragon would grant resistance to fire); this applies after reducing the damage for Hardness, so when you use Shield Block, the *dragonslayer's shield* takes 18 less damage from attacks of that damage type. You can use Shield Block against effects that deal damage of that type.%r%r**Craft Requirements** The initial raw materials must include at least 30 gp of dragonhide."
     ac_bonus: 2
     bulk: 1
     hardness: 8
@@ -175,6 +191,7 @@ pf2e_shields:
       - uncommon
       - magical
   Dragonslayer's Shield (Rune):
+    shortdesc: "A *dragonslayer's shield* is a steel shield covered with dragonhide from a specific dragon, which visually distinguishes each shield from the others. While raised, this steel shield (Hardness 8, HP 32, BT 16) grants its circumstance bonus to Reflex saves against area effects (as well as to AC, as normal).%r%rWhile you hold the shield, it also grants you a +2 circumstance bonus to Will saves against a dragon's frightful presence ability. The shield has resistance 10 against the damage type corresponding to the dragon breath of the dragon whose hide was used in its creation (for example, a *dragonslayer's shield* made with the hide of a diabolic dragon would grant resistance to fire); this applies after reducing the damage for Hardness, so when you use Shield Block, the *dragonslayer's shield* takes 18 less damage from attacks of that damage type. You can use Shield Block against effects that deal damage of that type.%r%r**Craft Requirements** The initial raw materials must include at least 30 gp of dragonhide."
     ac_bonus: 2
     bulk: 1
     hardness: 8
@@ -186,6 +203,7 @@ pf2e_shields:
       - uncommon
       - magical
   Dragonslayer's Shield (Terra):
+    shortdesc: "A *dragonslayer's shield* is a steel shield covered with dragonhide from a specific dragon, which visually distinguishes each shield from the others. While raised, this steel shield (Hardness 8, HP 32, BT 16) grants its circumstance bonus to Reflex saves against area effects (as well as to AC, as normal).%r%rWhile you hold the shield, it also grants you a +2 circumstance bonus to Will saves against a dragon's frightful presence ability. The shield has resistance 10 against the damage type corresponding to the dragon breath of the dragon whose hide was used in its creation (for example, a *dragonslayer's shield* made with the hide of a diabolic dragon would grant resistance to fire); this applies after reducing the damage for Hardness, so when you use Shield Block, the *dragonslayer's shield* takes 18 less damage from attacks of that damage type. You can use Shield Block against effects that deal damage of that type.%r%r**Craft Requirements** The initial raw materials must include at least 30 gp of dragonhide."
     ac_bonus: 2
     bulk: 1
     hardness: 8
@@ -197,6 +215,7 @@ pf2e_shields:
       - uncommon
       - magical
   Dragonslayer's Shield (Time):
+    shortdesc: "A *dragonslayer's shield* is a steel shield covered with dragonhide from a specific dragon, which visually distinguishes each shield from the others. While raised, this steel shield (Hardness 8, HP 32, BT 16) grants its circumstance bonus to Reflex saves against area effects (as well as to AC, as normal).%r%rWhile you hold the shield, it also grants you a +2 circumstance bonus to Will saves against a dragon's frightful presence ability. The shield has resistance 10 against the damage type corresponding to the dragon breath of the dragon whose hide was used in its creation (for example, a *dragonslayer's shield* made with the hide of a diabolic dragon would grant resistance to fire); this applies after reducing the damage for Hardness, so when you use Shield Block, the *dragonslayer's shield* takes 18 less damage from attacks of that damage type. You can use Shield Block against effects that deal damage of that type.%r%r**Craft Requirements** The initial raw materials must include at least 30 gp of dragonhide."
     ac_bonus: 2
     bulk: 1
     hardness: 8
@@ -208,6 +227,7 @@ pf2e_shields:
       - uncommon
       - magical
   Dragonslayer's Shield (Umbral):
+    shortdesc: "A *dragonslayer's shield* is a steel shield covered with dragonhide from a specific dragon, which visually distinguishes each shield from the others. While raised, this steel shield (Hardness 8, HP 32, BT 16) grants its circumstance bonus to Reflex saves against area effects (as well as to AC, as normal).%r%rWhile you hold the shield, it also grants you a +2 circumstance bonus to Will saves against a dragon's frightful presence ability. The shield has resistance 10 against the damage type corresponding to the dragon breath of the dragon whose hide was used in its creation (for example, a *dragonslayer's shield* made with the hide of a diabolic dragon would grant resistance to fire); this applies after reducing the damage for Hardness, so when you use Shield Block, the *dragonslayer's shield* takes 18 less damage from attacks of that damage type. You can use Shield Block against effects that deal damage of that type.%r%r**Craft Requirements** The initial raw materials must include at least 30 gp of dragonhide."
     ac_bonus: 2
     bulk: 1
     hardness: 8
@@ -219,6 +239,7 @@ pf2e_shields:
       - uncommon
       - magical
   Dragonslayer's Shield (Whisper):
+    shortdesc: "A *dragonslayer's shield* is a steel shield covered with dragonhide from a specific dragon, which visually distinguishes each shield from the others. While raised, this steel shield (Hardness 8, HP 32, BT 16) grants its circumstance bonus to Reflex saves against area effects (as well as to AC, as normal).%r%rWhile you hold the shield, it also grants you a +2 circumstance bonus to Will saves against a dragon's frightful presence ability. The shield has resistance 10 against the damage type corresponding to the dragon breath of the dragon whose hide was used in its creation (for example, a *dragonslayer's shield* made with the hide of a diabolic dragon would grant resistance to fire); this applies after reducing the damage for Hardness, so when you use Shield Block, the *dragonslayer's shield* takes 18 less damage from attacks of that damage type. You can use Shield Block against effects that deal damage of that type.%r%r**Craft Requirements** The initial raw materials must include at least 30 gp of dragonhide."
     ac_bonus: 2
     bulk: 1
     hardness: 8
@@ -230,6 +251,7 @@ pf2e_shields:
       - uncommon
       - magical
   Exploding Shield:
+    shortdesc: "The magic within this wooden shield lashes out at your foes as the shield is destroyed.%r%r**Activate--Splintering Boom** [f] (manipulate) **Trigger** The exploding shield is destroyed; **Effect** The shield explodes outward, dealing 4d6 piercing damage to each creature in a 15-foot cone (DC 19 basic Reflex save)."
     ac_bonus: 2
     bulk: 1
     hardness: 3
@@ -240,6 +262,7 @@ pf2e_shields:
     traits:
       - magical
   Floating Shield:
+    shortdesc: "A *floating shield* is usually carved with wing motifs. This buckler (Hardness 6, HP 24, BT 12) can protect you on its own.%r%r**Activate--Float** [1] (manipulate); **Frequency** once per day; **Effect** The shield magically releases itself and floats off your arm into the air next to you, granting you its bonus automatically, as if you had Raised the Shield.%r%rBecause you're not wielding the shield, you can't use reactions such as Shield Block with the shield, but you gain its benefits even when using both of your hands.%r%rAfter 1 minute, the shield drops to the ground, ending its floating effect. While the shield is adjacent to you, you can Interact to grasp it, ending its floating effect early."
     ac_bonus: 1
     bulk: 0.1
     hardness: 6
@@ -251,6 +274,7 @@ pf2e_shields:
       - uncommon
       - magical
   Floating Shield (Greater):
+    shortdesc: "A *floating shield* is usually carved with wing motifs. This buckler (Hardness 6, HP 24, BT 12) can protect you on its own.%r%r**Activate--Float** [1] (manipulate); **Frequency** at will; **Effect** The shield magically releases itself and floats off your arm into the air next to you, granting you its bonus automatically, as if you had Raised the Shield.%r%rBecause you're not wielding the shield, you can't use reactions such as Shield Block with the shield, but you gain its benefits even when using both of your hands.%r%rAfter 1 minute, the shield drops to the ground, ending its floating effect. While the shield is adjacent to you, you can Interact to grasp it, ending its floating effect early."
     ac_bonus: 1
     bulk: 0.1
     hardness: 6
@@ -262,6 +286,7 @@ pf2e_shields:
       - uncommon
       - magical
   Force Shield:
+    shortdesc: "The edges of this elaborately engraved steel shield (Hardness 8, HP 32, BT 16) bear tiny glass tiles set in mosaic patterns.%r%r**Activate--Force Bubble** [1] (concentrate, force); **Frequency** once per day; **Effect** The shield surrounds you with a bubble of force that protects you from harm, granting you resistance 5 to physical damage for 1 minute. The activation ends if you cease holding the shield."
     ac_bonus: 2
     bulk: 0.1
     hardness: 8
@@ -274,6 +299,7 @@ pf2e_shields:
       - force
       - magical
   Forge Warden:
+    shortdesc: "The religious symbol of Reos, the forge god-an ornate hammer of khazadi construction-adorns the face of this *lesser reinforcing steel shield* (Hardness 8, HP 72, BT 36). The shield is a religious symbol of Reos.%r%rYou and any adjacent allies have fire resistance 5 while you have the shield raised. When used for a Shield Block, the *forge warden* rings out like the hammer strike of a blacksmith, and the symbol glows as if lit by the fires of a furnace.%r%r**Activate--Forge Fires** [f] (concentrate, fire); **Trigger** You use the *forge warden* to Shield Block an adjacent creature's attack and the shield takes damage; **Effect** The attacking creature takes 2d6 fire damage."
     ac_bonus: 2
     bulk: 1
     hardness: 10
@@ -291,6 +317,7 @@ pf2e_shields:
         slug: "forge-warden"
         predicate: ["self:shield:raised"]
   Glamorous Buckler:
+    shortdesc: "A glamorous buckler (Hardness 3, HP 6, BT 3) is lavishly decorated with gilding and inset gemstones that glitter in the light. While you have it raised, the glamorous buckler grants you a +1 item bonus to Deception checks to Feint.%r%r**Activate--Dazzling Feint** [f] (concentrate); **Frequency** once per day; **Trigger** You Feint; **Requirements** You have the glamorous buckler raised; **Effect** As you Feint, the glamorous buckler sparkles mightily. On a successful Feint, the target is dazzled for 1 round."
     ac_bonus: 1
     bulk: 0.1
     hardness: 3
@@ -307,6 +334,7 @@ pf2e_shields:
         value: 1
         predicate: ["action:feint", "self:shield:raised"]
   Indestructible Shield:
+    shortdesc: "An *indestructible shield* is a *high-grade greater reinforcing adamantine shield* (Hardness 17, HP 136) that can withstand just about any damage. It can be damaged only by a *disintegrate* spell (roll damage as if against a creature that failed its save) or by an artifact tied to destruction.%r%r**Craft Requirements** The raw materials must include at least 4,400 gp of adamantine."
     ac_bonus: 2
     bulk: 1
     hardness: 17
@@ -318,6 +346,7 @@ pf2e_shields:
       - rare
       - magical
   Lion's Shield:
+    shortdesc: "This steel shield (Hardness 6, HP 36, BT 18) is forged into the shape of a roaring lion's head. The lion's head functions as *+1 striking shield boss* that can't be removed from the shield.%r%r**Activate--Lion's Bite** [f] (manipulate); **Frequency** once per day; **Requirements** Your shield is raised; **Effect** You animate the lion's head, making a melee Strike with it. The shield's biting maw is a martial melee weapon that deals 2d6 piercing damage and has the deadly d6 trait; it can't be enhanced by runes.%r%rThe shield remains animated for 1 minute, during which time you can Strike with it each time you Raise the Shield, as well as with a Strike action."
     ac_bonus: 2
     bulk: 1
     hardness: 6
@@ -348,6 +377,7 @@ pf2e_shields:
         value: 1
         predicate: ["item:slug:lions-head"]
   Lodestone Shield:
+    shortdesc: "This *moderate reinforcing cold iron shield* (Hardness 10, HP 92, BT 46) is inset with lodestones that draw ammunition toward it.%r%r**Activate--Attract Projectile** [r] (manipulate); **Frequency** once per minute; **Trigger** A ranged weapon Strike targets a creature within 15 feet of you when you have this shield raised, and the attacker hasn't yet rolled their attack; **Effect** The triggering Strike targets you instead of its normal target. If it hits, you gain the effects of the Shield Block reaction."
     ac_bonus: 2
     bulk: 1
     hardness: 10
@@ -358,6 +388,7 @@ pf2e_shields:
     traits:
       - magical
   Martyr's Shield:
+    shortdesc: "**Perception** +12; precise vision 30 feet, imprecise hearing 30 feet%r%r**Communication** speech (Kamin and Aesyian)%r%r**Skills** Diplomacy +15, Religion +13%r%r**Int** +0, **Wis** +2, **Cha** +4%r%r**Will** +15%r%rA *martyr's shield* is a *lesser sturdy shield* imbued with the compassion of a devout champion of a righteous deity, who sacrificed themself to save an ally. In addition to good-naturedly attempting to convert you to its religion, the *martyr's shield* can use 1 reaction each round that, when raised, it uses to Shield Block to protect an ally adjacent to you. This follows the rules for Shield Block, but protects your ally instead. The *martyr's shield* uses this reaction whether you would prefer it did so or not. The *martyr's shield* can be upgraded to a stronger form of *sturdy shield* by paying the difference in cost between its current type of *sturdy shield* and the new type."
     ac_bonus: 2
     bulk: 1
     hardness: 10
@@ -370,6 +401,7 @@ pf2e_shields:
       - divine
       - intelligent
   Medusa's Scream:
+    shortdesc: "The ghastly visage of a slain medusa's head stares out from this steel shield (Hardness 13, HP 52, BT 26). The shield comes with a thick leather cover to conceal the head.%r%r**Activate--Petrifying Gaze** [2] (manipulate, visual) **Frequency** once per day; **Effect** You reveal the medusa's face, focusing its gaze on one creature within 30 feet. The shield casts a DC 30 petrify spell with a range of 30 feet.%r%r**Craft Requirements** The initial raw materials must include the head of a medusa."
     ac_bonus: 2
     bulk: 1
     hardness: 13
@@ -380,6 +412,7 @@ pf2e_shields:
     traits:
       - magical
   Medusa's Scream (Greater):
+    shortdesc: "The ghastly visage of a slain medusa's head stares out from this steel shield (Hardness 13, HP 52, BT 26). The shield comes with a thick leather cover to conceal the head.%r%r**Activate--Petrifying Gaze** [2] (manipulate, visual) **Frequency** once per day; **Effect** You reveal the medusa's face, focusing its gaze on one creature within 30 feet. The shield casts a DC 30 petrify spell with a range of 30 feet.%r%r**Craft Requirements** The initial raw materials must include the head of a medusa.%r%rA *greater medusa's scream* (Hardness 15, HP 60, BT 30) has a frequency of once per hour for its activation instead of once per day, and the DC is 35."
     ac_bonus: 2
     bulk: 1
     hardness: 15
@@ -390,6 +423,7 @@ pf2e_shields:
     traits:
       - magical
   Reflecting Shield:
+    shortdesc: "This high-grade silver buckler (Hardness 6, HP 24, BT 12) is polished to a mirrorlike sheen. The shield functions as a *spellguard shield* that can also reflect spells.%r%r**Activate--Reflect Spell** [r] (concentrate); **Frequency** once per day; **Trigger** You're targeted by a spell; **Requirements** The *reflecting shield* is raised; **Effect** You attempt to reflect the spell on its caster. The shield attempts to counteract the spell, with a counteract rank of 9th and a counteract modifier of +30. If the spell is successfully counteracted, it's turned back on its caster%r%r**Craft Requirements** The initial raw materials must include at least 2,750 gp of silver."
     ac_bonus: 1
     bulk: 0.1
     hardness: 6
@@ -411,6 +445,7 @@ pf2e_shields:
         value: 2
         predicate: ["self:shield:raised", "reflecting-shield", "item:type:spell"]
   Spellguard Shield:
+    shortdesc: "This shield bears eldritch glyphs to guard against magic. While you have this steel shield (Hardness 6, HP 24, BT 12) raised, you gain its circumstance bonus to saving throws against spells that target you (as well as to AC), and you can Shield Block spells that target you if you have that action."
     ac_bonus: 2
     bulk: 1
     hardness: 6
@@ -431,6 +466,7 @@ pf2e_shields:
         value: 2
         predicate: ["self:shield:raised", "spellguard-shield", "item:type:spell"]
   Spined Shield:
+    shortdesc: "Five jagged spines project from the surface of this steel shield (Hardness 6, HP 24, BT 12). The spines are +1 striking shield spikes.%r%rWhen you use the Shield Block reaction with this shield, the spines take the damage before the shield itself does. When the shield would take damage (after applying Hardness), one spine snaps off per 6 damage, reducing the damage by 6. The shield takes any remaining damage. When there are no spines left, the shield takes damage as normal.%r%rWhen all the spines are gone, you lose the ability to attack with them until the spines regenerate the next day.%r%r**Activate** [1] Interact%r%r**Effect** You shoot one of the shield's spines at a target. A fired spine uses the spikes' statistics, but it is a martial ranged weapon with a range increment of 120 feet."
     ac_bonus: 2
     bulk: 1
     hardness: 6
@@ -441,6 +477,7 @@ pf2e_shields:
     traits:
       - magical
   Steel Shield:
+    shortdesc: "Like wooden shields, steel shields come in a variety of shapes and sizes. Though more expensive than wooden shields, they are much more durable."
     ac_bonus: 2
     bulk: 1
     hardness: 5
@@ -450,6 +487,7 @@ pf2e_shields:
     speed_penalty: 0
     traits: []
   Sturdy Shield (Greater):
+    shortdesc: "With a superior design and excellent craftsmanship, this steel shield has higher Hardness than its non-magical counterparts, making it harder to break and destroy.%r%rThe shield has Hardness 15, HP 120, and BT 60."
     ac_bonus: 2
     bulk: 1
     hardness: 15
@@ -460,6 +498,7 @@ pf2e_shields:
     traits:
       - magical
   Sturdy Shield (Lesser):
+    shortdesc: "With a superior design and excellent craftsmanship, this steel shield has higher Hardness than its non-magical counterparts, making it harder to break and destroy.%r%rThe shield has Hardness 10, HP 80, and BT 40."
     ac_bonus: 2
     bulk: 1
     hardness: 10
@@ -470,6 +509,7 @@ pf2e_shields:
     traits:
       - magical
   Sturdy Shield (Major):
+    shortdesc: "With a superior design and excellent craftsmanship, this steel shield has higher Hardness than its non-magical counterparts, making it harder to break and destroy.%r%rThe shield has Hardness 17, HP 136, and BT 68."
     ac_bonus: 2
     bulk: 1
     hardness: 17
@@ -480,6 +520,7 @@ pf2e_shields:
     traits:
       - magical
   Sturdy Shield (Minor):
+    shortdesc: "With a superior design and excellent craftsmanship, this steel shield has higher Hardness than its non-magical counterparts, making it harder to break and destroy.%r%rThe shield has Hardness 8, HP 64, and BT 32."
     ac_bonus: 2
     bulk: 1
     hardness: 8
@@ -490,6 +531,7 @@ pf2e_shields:
     traits:
       - magical
   Sturdy Shield (Moderate):
+    shortdesc: "With a superior design and excellent craftsmanship, this steel shield has higher Hardness than its non-magical counterparts, making it harder to break and destroy.%r%rThe shield has Hardness 13, HP 104, and BT 52."
     ac_bonus: 2
     bulk: 1
     hardness: 13
@@ -500,6 +542,7 @@ pf2e_shields:
     traits:
       - magical
   Sturdy Shield (Supreme):
+    shortdesc: "With a superior design and excellent craftsmanship, this steel shield has higher Hardness than its non-magical counterparts, making it harder to break and destroy.%r%rThe shield has Hardness 20, HP 160, and BT 80."
     ac_bonus: 2
     bulk: 1
     hardness: 20
@@ -510,6 +553,7 @@ pf2e_shields:
     traits:
       - magical
   Tower Shield:
+    shortdesc: "These massive shields can be used to provide cover to nearly the entire body. Due to their size, they are typically made of wood reinforced with metal. AC increases to +4 if you are using the Take Cover action."
     ac_bonus: 2
     bulk: 4
     hardness: 5
@@ -519,6 +563,7 @@ pf2e_shields:
     speed_penalty: -5
     traits: []
   Wooden Shield:
+    shortdesc: "Though they come in a variety of shapes and sizes, the protection offered by wooden shields comes from the stoutness of their materials. While wooden shields are less expensive than steel shields, they break more easily."
     ac_bonus: 2
     bulk: 1
     hardness: 3

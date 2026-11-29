@@ -144,7 +144,7 @@ module AresMUSH
         end
 
         it "should make the wearer invisible, three times a day with a greater rune" do
-          carry('armor', 'Studded Leather', [ 'Greater Invisibility' ])
+          carry('armor', 'Studded Leather Armor', [ 'Greater Invisibility' ])
 
           hero_types('e/act go invisible')
 
