@@ -179,7 +179,7 @@ module AresMUSH
         return "<p>#{CGI.escapeHTML(t('pf2e.wiki_list_none', :kinds => WikiTags::NOUNS[kind]))}</p>" if rows.empty?
 
         if style == 'cards'
-          rows.map { |row| Lookup::Html.card(Lookup.card(kind, row[1])) }.join
+          "<div class=\"pf2-wiki-cards\">#{rows.map { |row| Lookup::Html.card(Lookup.card(kind, row[1])) }.join}</div>"
         else
           WikiTags.list_table(kind, rows)
         end

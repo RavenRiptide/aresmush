@@ -178,6 +178,8 @@ module AresMUSH
         it "should draw full cards with style=cards" do
           html = render('[[pf2list kind=spell rank=3 style=cards]]')
 
+          expect(html).to start_with '<div class="pf2-wiki-cards"><div class="pf2-card">'
+          expect(html).to end_with '</div></div>'
           expect(html.scan('<div class="pf2-card">').size).to eq 2
           expect(html).to include 'A blast of fire.'
         end

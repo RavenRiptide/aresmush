@@ -1863,8 +1863,13 @@ div.footer-tos a {
     border: 1px solid #CBC0AD;
     border-image: radial-gradient(ellipse farthest-corner at top left, #CBC0AD 60%, transparent 100%) 1;
     background-color: #00000070;
-    color: #CBC0AD; /* Dark Vanilla */
     padding: 0.5em 1em 0.75em;
+}
+
+.pf2-wiki-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
 }
 
 .pf2-card-head {
@@ -1913,13 +1918,9 @@ table.trait-table.pf2-card-traits {
 .pf2-card-traits tr {
     display: flex;
     flex-wrap: wrap;
-    padding: 1px 0 0 1px; /* room for the cells' -1px pull on the top and left edges */
+    padding: 1px 0 0 1px;
 }
 
-/* Every cell gets all four borders and is pulled up and left by 1px, so its
-   left border covers its neighbour's right border and its top border covers
-   the bottom border of the wrapped row above it. A cell that wraps to the
-   start of a line keeps its own left border. */
 table.trait-table.pf2-card-traits td,
 table.trait-table.pf2-card-traits td:last-child {
     border: 1px solid #CBC0AD; /* Dark Vanilla */
@@ -1947,7 +1948,7 @@ table.trait-table.pf2-card-traits td:last-child {
 
 .pf2-card-stat dt {
     display: inline;
-    color: #E1B07E;
+    color: #CBC0AD; /* Dark Vanilla */
 }
 
 .pf2-card-stat dt::after {
@@ -1971,7 +1972,7 @@ table.trait-table.pf2-card-traits td:last-child {
 }
 
 .pf2-card strong {
-    color: #E1B07E;
+    color: #CBC0AD; /* Dark Vanilla */
 }
 
 .pf2-card-after {
@@ -1993,7 +1994,7 @@ table.trait-table.pf2-card-traits td:last-child {
 }
 
 .pf2-card-link {
-    color: #E1B07E;
+    color: #74a7bb; /* Moonstone Blue */
     text-decoration: underline;
 }
 
