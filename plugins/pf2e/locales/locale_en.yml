@@ -1040,6 +1040,7 @@ en:
     companion_sheet_waiting_app: "Staff approve %{name} with your application."
     companion_sheet_waiting: "%{name} is awaiting staff approval. Until staff approve %{name}, it can't join encounters."
     companion_sheet_choose_type: "Choose your animal companion's type with '%xc%{command} %{feat}=<type>%xn'."
+    companion_sheet_request_type: "Your animal companion has no type yet. Ask staff to set it with '%xcrequest %{feat}=<type>%xn'."
     companion_sheet_wiki: "For each type's stats, see the Animal Companions page on the wiki: %{url}"
     companion_sheet_feet: "%{feet} feet"
     companion_sheet_feet_kind: "%{kind} %{feet} feet"

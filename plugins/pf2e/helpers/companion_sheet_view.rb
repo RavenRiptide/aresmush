@@ -121,13 +121,21 @@ module AresMUSH
           section(t('pf2e.companion_sheet_section_waiting'), lines)
         end
 
+        # How to choose the type: advance/option in a level, cg/option in chargen. An approved character
+        # between levels has no command that answers a held feat's choice, so they ask staff.
         def self.unchosen_section(context)
           char = context['char']
-          command = char.advancing ? 'advance/option' : 'cg/option'
+          feat = context['companion']['source']
 
-          section(t('pf2e.companion_sheet_section_type'),
-                  [ t('pf2e.companion_sheet_choose_type', :command => command, :feat => context['companion']['source']),
-                    t('pf2e.companion_sheet_wiki', :url => Companion.wiki_url) ])
+          how = if char.advancing
+            t('pf2e.companion_sheet_choose_type', :command => 'advance/option', :feat => feat)
+          elsif char.is_approved?
+            t('pf2e.companion_sheet_request_type', :feat => feat)
+          else
+            t('pf2e.companion_sheet_choose_type', :command => 'cg/option', :feat => feat)
+          end
+
+          section(t('pf2e.companion_sheet_section_type'), [ how, t('pf2e.companion_sheet_wiki', :url => Companion.wiki_url) ])
         end
 
         # ------------------------------------------------------------------------------------------------

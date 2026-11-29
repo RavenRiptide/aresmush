@@ -3460,6 +3460,19 @@ module AresMUSH
         magic = grants.is_a?(Hash) ? grants['magic_stats'] : nil
         grants = grants.reject { |key, _| key == 'magic_stats' } if magic
 
+        # A feat the pick hands over, as Order Explorer hands over the order's first feat, is gained in
+        # the level, so its own choice (the animal order's companion type) is asked before advance/done.
+        if grants.is_a?(Hash) && grants['feat']
+          gained = Advancement::FeatGain.apply_granted(char, grants['feat'],
+            :to_assign => to_assign,
+            :advancement => advancement,
+            :client => client)
+
+          msgs.concat(Advancement::FeatGain.render(gained[:messages]))
+          deferred.concat(gained[:after_save])
+          grants = grants.reject { |key, _| key == 'feat' }
+        end
+
         # Spellcasting a pick hands over is staged as a feat's own is, so a spell it leaves open, such
         # as Bone Magic's innate cantrip, can be chosen before the level is done.
         if magic

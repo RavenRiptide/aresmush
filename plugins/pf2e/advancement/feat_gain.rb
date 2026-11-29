@@ -124,7 +124,9 @@ module AresMUSH
         #
         # `choice_filter` narrows the feat's own choice for this taking only, as a pool held to some
         # skills holds an Assurance taken from it to the same skills.
-        def self.apply(char, fname, details, bucket:, to_assign:, advancement:, client: nil, choice_filter: nil)
+        #
+        # `chain` names the feats that handed this one over, so a grant that leads back to itself stops.
+        def self.apply(char, fname, details, bucket:, to_assign:, advancement:, client: nil, choice_filter: nil, chain: [])
           # DraftSheet is the one place that knows whether a level is open, and which level a rule
           # is measured against while it is. Chargen has nothing that drains staged grants, so it
           # applies a feat's block outright - see `grants`.
@@ -142,6 +144,7 @@ module AresMUSH
             :chargen => chargen,
             :level => draft.level,
             :choice_filter => choice_filter,
+            :chain => chain + [ fname ],
             :after_save => []
           }
 
@@ -218,6 +221,17 @@ module AresMUSH
             later = nil if later.empty?
           end
 
+          # A feat handed over is gained in the level, so its own choice is asked before advance/done.
+          if later && later['feat']
+            gained = apply_granted(ctx[:char], later['feat'], :to_assign => ctx[:to_assign], :advancement => ctx[:advancement],
+                                   :client => ctx[:client], :chain => ctx[:chain])
+            messages.concat(gained[:messages])
+            ctx[:after_save].concat(gained[:after_save])
+
+            later = later.reject { |key, _v| key == 'feat' }
+            later = nil if later.empty?
+          end
+
           messages << [ 'pf2e.advancement_feat_grants_addl', { :element => 'item' } ] if later
 
           # The 'assign' half opens slots the player fills before advance/done, so it is applied
@@ -255,6 +269,97 @@ module AresMUSH
           end
 
           []
+        end
+
+        # Feats a grants block hands over while a level is open, each gained through `apply` as a picked
+        # feat is, so its own choice opens in the draft for advance/info and advance/option. Held to what
+        # Pf2e.grant_feats holds a grant to: the feat's class or ancestry and its repeat limit, with the
+        # prerequisites waived where the entry says so. The one-familiar and one-companion rules belong
+        # to whatever handed the feat over. Answers { :messages, :after_save } as `apply` does.
+        def self.apply_granted(char, entries, to_assign:, advancement:, client: nil, chain: [])
+          result = { :messages => [], :after_save => [] }
+
+          Array(entries).each do |entry|
+            parsed = Pf2e.granted_feat_entry(entry)
+            next unless parsed
+
+            fname, label, source, filter, waived = parsed
+            found = Pf2e.get_feat_details(fname)
+
+            if found.is_a?(String)
+              Global.logger.error "A feat grant names '#{fname}', which did not resolve (#{found})."
+              next
+            end
+
+            name, details = found
+            next unless grantable?(char, name, details, waived, advancement, chain)
+
+            gained = apply(char, name, details,
+              :bucket => Pf2e.feat_bucket(details),
+              :to_assign => to_assign,
+              :advancement => advancement,
+              :client => client,
+              :choice_filter => filter,
+              :chain => chain)
+
+            result[:messages].concat(gained[:messages])
+            result[:after_save].concat(gained[:after_save])
+
+            label = Pf2e.granted_choice_label(char, source) if source.present?
+            result[:after_save] << lambda { answer_granted_choice(char, name, details, label, client) } if label.present?
+          end
+
+          result
+        end
+
+        def self.grantable?(char, name, details, waived, advancement, chain)
+          if chain.any? { |held| held.to_s.casecmp?(name) }
+            Global.logger.warn "#{char.name} was granted '#{name}' by a chain that leads back to it (#{chain.join(' > ')})."
+            return false
+          end
+
+          checked = waived ? details.merge('prereq' => nil) : details
+          checked = checked.reject { |key, _| %w{familiar pet companion}.include?(key) }
+          level = DraftSheet.of(char).level
+
+          unless Pf2e.can_take_feat_details?(char, name, checked, level, choice_gate: false)
+            Global.logger.warn "#{char.name} was granted '#{name}' but does not qualify for it."
+            return false
+          end
+
+          repeat = Pf2e.feat_repeat_block(char, name, details, taken_in_flight(char, name, advancement), level)
+
+          if repeat
+            Global.logger.warn "#{char.name} was granted '#{name}' and may not hold it again: #{repeat}"
+            return false
+          end
+
+          true
+        end
+
+        # Times the feat is held, counting the draft hash being built, which the character has not saved yet.
+        def self.taken_in_flight(char, name, advancement)
+          matches = lambda { |list| Array(list).count { |f| f.to_s.casecmp?(name.to_s) } }
+          held = matches.call((char.pf2_feats || {}).values.flatten)
+          staged = matches.call((advancement['feats'] || {}).values.flatten)
+
+          [ Pf2e.feat_taken_count(char, name), held + staged ].max
+        end
+
+        # A granted feat whose entry names its choice, such as a deity's divine skill, answers it once the
+        # draft is written. The slot stays open for the player when the named option isn't one on offer.
+        def self.answer_granted_choice(char, name, details, label, client)
+          char = Character[char.id]
+          block = Pf2e.feat_choice_def(details)
+          option = block && Pf2e.match_choice_option(char, name, block, label)
+
+          unless option
+            Global.logger.error "Granted feat '#{name}' names choice '#{label}', which is not an available option for #{char.name}."
+            return []
+          end
+
+          Pf2e.resolve_feat_choice(char, name, block, option, client).map { |msg| [ nil, msg ] } +
+            [ [ 'pf2e.choice_granted', { :choice => name, :value => option } ] ]
         end
 
         def self.apply_slots(ctx, *deltas)

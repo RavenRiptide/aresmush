@@ -139,6 +139,21 @@ module AresMUSH
         expect(section('pf2e.companion_sheet_section_basic')).to be_nil
       end
 
+      # No command answers a held feat's choice between levels, so an approved character asks staff.
+      it "should send an approved character between levels to staff for a type, and one advancing to advance/option" do
+        allow(Companion).to receive(:list).and_return([ { 'id' => 'animal-companion', 'source' => 'Animal Companion', 'type' => nil,
+                                                          'size' => nil, 'mature' => false, 'path' => nil,
+                                                          'specializations' => [], 'pending' => [], 'waiting' => {} } ])
+        Roles.add_role(@char, 'approved')
+        @char = Character[@char.id]
+
+        expect(rows('pf2e.companion_sheet_section_type').first).to eq t('pf2e.companion_sheet_request_type', :feat => 'Animal Companion')
+
+        @char.update(:advancing => true)
+
+        expect(rows('pf2e.companion_sheet_section_type').first).to eq t('pf2e.companion_sheet_choose_type', :command => 'advance/option', :feat => 'Animal Companion')
+      end
+
       it "should add the independent action of a Mature feat, and a mount's line" do
         mature = Global.read_config('pf2e_feats', 'Mature Animal Companion (Druid)')
         companion = Companion.list(Character[@char.id]).first.merge('mature' => true)

@@ -177,6 +177,54 @@ module AresMUSH
         end
       end
 
+      # Order Explorer hands over the animal order's Animal Companion, whose type is asked during the
+      # level, as it is when the feat is picked in a slot.
+      describe "a storm druid who explores the animal order at 2" do
+        before(:each) do
+          make('Storm')
+          @builder.build_level_one('Druid', specialty: 'Storm')
+          approve
+          Pf2e.award_xp(@char, 2000, 'spec', 'level')
+          run 'advance'
+          run 'advance/feat charclass=Order Explorer'
+          run 'advance/option Order Explorer=Animal'
+          expect(@builder.failures).to be_empty
+        end
+
+        it "should ask for the companion's type with advance/info" do
+          run 'advance/info'
+          expect(said).to include('Animal Companion')
+
+          run 'advance/info Animal Companion'
+          expect(@builder.failures).to be_empty
+          expect(said).to include('Wolf')
+        end
+
+        it "should list the companion among the level's feats on advance/review, with its type still to choose" do
+          run 'advance/review'
+
+          expect(shown).to include('Class: Animal Companion, Order Explorer (Animal)')
+          expect(shown).to include('Animal Companion: a type of animal companion')
+          expect(shown).to include('a type of animal companion to select')
+          expect(shown).not_to include('"name"=>')
+          expect(shown).not_to include(t('pf2e.advance_no_messages'))
+        end
+
+        it "should keep the type chosen once the level is done" do
+          run 'advance/option Animal Companion=Wolf'
+          expect(@builder.failures).to be_empty
+
+          6.times { break if @builder.resolve_outstanding(:advance).zero? }
+          @char = @builder.char
+          run 'advance/done'
+
+          expect(@builder.failures).to be_empty
+          expect(Companion.sources(Character[@char.id])).to eq [ 'Animal Companion' ]
+          expect(companion['type']).to eq 'Wolf'
+          expect(DraftSheet.of(Character[@char.id]).feat_names.count('ANIMAL COMPANION')).to eq 1
+        end
+      end
+
       describe "a goblin champion" do
         before(:each) do
           make('Steed')
