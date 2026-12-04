@@ -207,7 +207,7 @@ module AresMUSH
         def self.background_needs_deity?(state, background)
           return false if background.blank?
 
-          !!state['config'].read('pf2e_background', background, 'needs_deity')
+          !!state['config'].read('pf2e_background', background, 'requires_deity')
         end
       end
     end

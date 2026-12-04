@@ -16,8 +16,10 @@ module AresMUSH
     attribute :seq, :type => DataType::Integer
     index :seq
 
-    # What the player typed, for the message undo speaks.
+    # The step's label, for the message undo speaks: what the player typed, or, when `described`, a
+    # sentence saying what the step chose ("set your heritage to Forge").
     attribute :action
+    attribute :described, :type => DataType::Boolean
 
     # A digest of the whole draft as this step left it, so a change nothing recorded can be told
     # from one the journal knows about.

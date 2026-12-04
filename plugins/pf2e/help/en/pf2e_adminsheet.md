@@ -4,6 +4,8 @@ summary: Admin commands to manipulate the character sheet.
 aliases:
 - pf2estaff_sheet
 - pf2eadmin_sheet
+- app_approval
+- pf2e_approval
 ---
 
 # Pathfinder 2E -- Admin Commands for Character Sheets
@@ -72,11 +74,16 @@ A retrain in a slot from 2nd level or higher belongs to that level, so rolling t
 `<old feat>`: The feat to retrain out of.
 `<new feat>`: The feat to retrain into.
 
+### Approving applications
+
+A player can't submit their application, in the game or on the portal, until they finish their Pathfinder 2e sheet. That includes their familiar's details and their animal companion's name. `app <character>` shows what's left on their sheet, with the command that finishes each item.
+%t **Note:** `app/override <character>` still approves a character whose sheet isn't finished.
+
 ### Approving familiars
 **Command**:
 `familiar/approve <character>`: Approves the character's familiar's name, species, and form, and closes its approval request.
 `familiar/reject <character> = <reason>`: Sends the details back with your reason, in the approval request, which stays open.
-%t **Note:** Approving a character's application approves their familiar's details with it. If the details are incomplete, an approval request opens for the character to finish them.
+%t **Note:** Approving a character's application approves their familiar's details with it. If you approve an application with `app/override` before the details are set, an approval request opens for the character to finish them.
 %t **Note:** A character whose familiar is awaiting approval can't advance, and only the familiar's spells work.
 `familiar/cantrip <character> = <old cantrip>/<new cantrip>`: Changes a cantrip that the character's Cantrip Connection adds to their repertoire, as retraining it, such as `familiar/cantrip Morwen = Shield/Light`.
 %t **Note:** A repertoire caster chooses the cantrip the first time they choose Cantrip Connection, and the game keeps it on later days. Only this command changes it.
@@ -87,7 +94,7 @@ For more information about familiars, see `help familiars`.
 
 `companion/approve <character>`: Approves the character's animal companion's name, and closes its approval request.
 `companion/reject <character> = <reason>`: Sends the name back with your reason, in the approval request, which stays open.
-%t **Note:** Approving a character's application approves their companion's name with it. If the companion has no name or type yet, an approval request opens for the character to finish it.
+%t **Note:** Approving a character's application approves their companion's name with it. If you approve an application with `app/override` before the companion has a name and type, an approval request opens for the character to finish it.
 %t **Note:** A companion awaiting approval doesn't stop its character from advancing.
 `companion/dead <character>`: Marks the character's animal companion as dead. It can't join encounters until you revive it or approve a replacement.
 `companion/revive <character>`: Marks a dead companion alive again, exactly as it was, such as after it's raised or reincarnated.

@@ -102,42 +102,11 @@ module AresMUSH
       object.update(base_val: new_base)
     end
 
+    # What's still open in the attributes step, or nil. Pf2e::Chargen::Outstanding decides it.
     def self.abilities_messages(char)
-      messages = []
+      messages = Pf2e::Chargen::Outstanding.lines(char, :kinds => %w{boosts score_too_high})
 
-      boosts = char.pf2_boosts_working
-      a = []
-      boosts.each_pair do |k,v|
-        free_unassigned = v.include?("open")
-        choice_not_made = v.any? { |v| v.is_a?(Array) }
-
-        a << k if free_unassigned || choice_not_made
-      end
-
-      if !a.empty?
-        messages << t('pf2e.unassigned_abilities',
-          :missing => a.uniq.sort.join(", ")
-        )
-      end
-
-      scores = {}
-      char.abilities.each do |a|
-        k = a.name
-        v = a.base_val
-        scores[k] = v
-      end
-
-      bad_scores = []
-      scores.each do |k, v|
-        bad_scores << k if v > 18
-      end
-
-      if bad_scores.count > 0
-        messages << t('pf2e.ability_too_high', :score => bad_scores.join(', '))
-      end
-
-      return nil if messages.empty?
-      return messages
+      messages.empty? ? nil : messages
     end
 
     def self.cg_lock_abilities(enactor)

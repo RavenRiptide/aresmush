@@ -106,7 +106,7 @@ module AresMUSH
         # count includes their patron's ability (Foundry's formula counts it), which is free and named apart,
         # so it is left out here.
         def self.ability_count(master)
-          held = Paths.held(master, 'familiarabilities-value').to_i
+          held = Paths.current(master, 'system.attributes.familiarAbilities.value').to_i
 
           held - (patron_ability(master) ? 1 : 0)
         end

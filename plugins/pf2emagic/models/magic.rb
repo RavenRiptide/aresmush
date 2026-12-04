@@ -397,7 +397,9 @@ module AresMUSH
           # taking their devotion spell to go and inform staff.
           next
         else
-          client.emit_ooc "Unknown key #{key} in update_magic. Please inform staff."
+          # Chargen's commit passes no client, so the log is where staff find it then.
+          Global.logger.error "Unknown key #{key} in update_magic for #{char.name}."
+          client&.emit_ooc "Unknown key #{key} in update_magic. Please inform staff."
         end
 
       end

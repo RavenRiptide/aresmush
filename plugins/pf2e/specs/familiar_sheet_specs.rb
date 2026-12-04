@@ -211,7 +211,8 @@ module AresMUSH
           display = PF2CGReviewLockDisplay.new(@sorcerer, @client)
           allow(display).to receive(:stage).and_return('feats')
 
-          expect(display.familiar_messages).to eq [ t('pf2e.familiar_review_setup') ]
+          expect(display.familiar_messages).to eq Chargen::Outstanding.lines(@sorcerer, :kinds => [ 'familiar' ])
+          expect(display.familiar_messages.first).to include 'Finish setting up your familiar'
 
           @sorcerer.update(:pf2_familiar => { 'pending' => { 'name' => 'Smudge', 'species' => 'black cat', 'form' => 'land' } })
           display = PF2CGReviewLockDisplay.new(Character[@sorcerer.id], @client)

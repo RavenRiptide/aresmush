@@ -60,6 +60,13 @@ module AresMUSH
     # the prompt carries all three. Saying only that a choice was outstanding sent players to
     # guess the rank, and a guess that misses is refused without explaining why.
     def self.innate_prompt(pending)
+      slots = innate_slots(pending)
+
+      slots ? t('pf2emagic.cg_innate_spells', :slots => slots) : nil
+    end
+
+    # Each unfilled innate slot as a sentence naming its rank, tradition, and command, or nil when none is open.
+    def self.innate_slots(pending)
       slots = Array(pending).map do |grant|
         rank = grant['level'].to_s
         rank = 'cantrip' if rank.casecmp?('cantrip') || rank.to_i.zero?
@@ -69,9 +76,7 @@ module AresMUSH
           :rank => rank, :tradition => tradition, :command => "addspell innate/#{rank} = <spell>")
       end
 
-      return nil if slots.empty?
-
-      t('pf2emagic.cg_innate_spells', :slots => slots.join(" "))
+      slots.empty? ? nil : slots.join(" ")
     end
 
     # What to say when a name matched nothing.
@@ -316,6 +321,47 @@ module AresMUSH
         return msg
       end
 
+      plan = spell_pick_plan(char, charclass, level, old_spell, new_spell, common_only)
+
+      return plan if plan.is_a?(String)
+
+      to_assign = plan['to_assign']
+      new_spells_to_assign = to_assign[plan['list']]
+      new_spells_for_level = new_spells_to_assign[level]
+
+      # If we have reached this point, it's time to add the spell.
+      # Stuff into to_assign for tracking of what got bought when.
+      new_spells_for_level[plan['index']] = plan['spell']
+      new_spells_for_level.sort
+      new_spells_to_assign[level] = new_spells_for_level
+      to_assign[plan['list']] = new_spells_to_assign
+      char.update(pf2_to_assign: to_assign)
+
+      # Stuff into spellbook or repertoire as appropriate.
+      # Note that this function should not be used for uncommon or rare spells going in a spellbook.
+      # That is expected to be handled by admin/set.
+
+      error = record_known_spell(plan['magic'], plan['caster_type'], charclass, level, plan['spell'], plan['old'])
+
+      return error if error
+
+      # The calling handler should interpret a nil response as a successful add and a String as a failure.
+      return nil
+    end
+
+    # Why a spell can't go in their class's spellbook or repertoire at a rank, replacing `old_spell` when one
+    # is given, or nil when it can. `select_spell` asks the same before it writes anything, so the chargen tab's
+    # spell lists, which ask this of each spell, offer exactly what `addspell` takes. `pool` is the spells the
+    # pick may name, for a caller asking about many spells at once.
+    def self.spell_refusal(char, charclass, level, old_spell, new_spell, common_only=false, pool=nil)
+      plan = spell_pick_plan(char, charclass, level, old_spell, new_spell, common_only, pool)
+
+      plan.is_a?(String) ? plan : nil
+    end
+
+    # Every check a class's spell pick makes, in the order a player hears them: the refusal as a string, or
+    # what the pick writes - the list, the entry it fills, the spell, and the spell it replaces.
+    def self.spell_pick_plan(char, charclass, level, old_spell, new_spell, common_only=false, pool=nil)
       # This command is only used by full spellcasting classes.
       caster_type = get_caster_type(charclass)
 
@@ -330,7 +376,7 @@ module AresMUSH
 
       # Is new_spell a valid, unique choice?
       # Only the spells the class may pick by name are available in cg/advancement, set last argument to true to enforce
-      hash = common_only ? pickable_spells(char, charclass, level) : Global.read_config('pf2e_spells')
+      hash = pool || (common_only ? pickable_spells(char, charclass, level) : Global.read_config('pf2e_spells'))
       match = hash.keys.select { |s| s.downcase == new_spell.downcase }
 
       return no_such_spell_message(new_spell, hash) if match.empty?
@@ -390,27 +436,42 @@ module AresMUSH
 
       return t(failure.key, **Pf2e::CharState.symbolize(failure.args)) if failure
 
-      # If we have reached this point, it's time to add the spell.
-      # Stuff into to_assign for tracking of what got bought when.
-      new_spells_for_level[i] = to_add
-      new_spells_for_level.sort
-      new_spells_to_assign[level] = new_spells_for_level
-      to_assign[sp_list_type] = new_spells_to_assign
-      char.update(pf2_to_assign: to_assign)
-
-      # Stuff into spellbook or repertoire as appropriate.
-      # Note that this function should not be used for uncommon or rare spells going in a spellbook.
-      # That is expected to be handled by admin/set.
-
-      error = record_known_spell(magic, caster_type, charclass, level, to_add, old_spname)
-
-      return error if error
-
-      # The calling handler should interpret a nil response as a successful add and a String as a failure.
-      return nil
+      { 'to_assign' => to_assign, 'list' => sp_list_type, 'index' => i, 'spell' => to_add, 'old' => old_spname,
+        'magic' => magic, 'caster_type' => caster_type }
     end
 
     def self.select_innate_spell(char, level, old_spell, new_spell, common_only=false)
+      plan = innate_pick_plan(char, level, old_spell, new_spell, common_only)
+
+      return plan if plan.is_a?(String)
+
+      # Naming the grant, rather than deleting a key and adding another. The grant keeps its
+      # rank, tradition and ability - which is the whole reason it is a grant and not an entry
+      # in a map keyed by spell name.
+      grants = Entries.innate_grants(plan['magic'])
+      index = grants.index(plan['grant'])
+
+      return t('pf2emagic.innate_no_new_spells') unless index
+
+      grants[index] = plan['grant'].merge('name' => plan['spell'])
+
+      plan['magic'].update(:innate_spells => grants)
+
+      nil
+    end
+
+    # Why a spell can't be their innate spell at a rank, filling the first grant still open or replacing
+    # `old_spell`, or nil when it can. `select_innate_spell` asks the same before it writes, so the chargen tab's
+    # innate list offers exactly what `addspell innate` takes. `pool` is the spells the pick may name.
+    def self.innate_refusal(char, level, old_spell, new_spell, common_only=false, pool=nil)
+      plan = innate_pick_plan(char, level, old_spell, new_spell, common_only, pool)
+
+      plan.is_a?(String) ? plan : nil
+    end
+
+    # Every check an innate spell pick makes, in order: the refusal as a string, or the grant it names and the
+    # spell.
+    def self.innate_pick_plan(char, level, old_spell, new_spell, common_only=false, pool=nil)
       magic = char.magic
 
       return t('pf2emagic.innate_no_new_spells') unless Entries.innate?(magic)
@@ -431,7 +492,7 @@ module AresMUSH
         return t('pf2emagic.innate_no_new_spells') unless source_info
       end
 
-      hash = common_only ? find_common_spells(char) : Global.read_config('pf2e_spells')
+      hash = pool || (common_only ? find_common_spells(char) : Global.read_config('pf2e_spells'))
       match = hash.keys.select { |s| s.downcase == new_spell.downcase }
 
       return t('pf2emagic.innate_no_such_spell') if match.empty?
@@ -450,19 +511,7 @@ module AresMUSH
 
       return t(failure.key, **Pf2e::CharState.symbolize(failure.args)) if failure
 
-      # Naming the grant, rather than deleting a key and adding another. The grant keeps its
-      # rank, tradition and ability - which is the whole reason it is a grant and not an entry
-      # in a map keyed by spell name.
-      grants = Entries.innate_grants(magic)
-      index = grants.index(source_info)
-
-      return t('pf2emagic.innate_no_new_spells') unless index
-
-      grants[index] = source_info.merge('name' => to_add)
-
-      magic.update(:innate_spells => grants)
-
-      nil
+      { 'magic' => magic, 'grant' => source_info, 'spell' => to_add }
     end
 
     RARITY_TRAITS = %w{uncommon rare unique}.freeze
@@ -500,21 +549,6 @@ module AresMUSH
 
       # If not, return a list of partial matches.
       spell_list.select {|spell| spell.downcase.include?(term.downcase)}
-    end
-
-    def self.cg_magic_warnings(magic, to_assign)
-      msg = []
-
-      # Should yell if the magic object did not get created.
-      msg << t('pf2emagic.config_error', :code => "NO OBJECT") unless magic
-
-      msg << t('pf2emagic.choose_divine_font') if to_assign['divine font'].is_a? Array
-      msg << t('pf2emagic.choose_makeshift_spells') if Pf2e::Staves.makeshift_open?(to_assign)
-
-      msg << innate_prompt(magic ? Entries.pending_innate(magic) : []).to_s.then { |line| line.empty? ? nil : line }
-      msg.compact!
-
-      return msg
     end
 
     def self.can_take_gated_spell?(char, charclass, level, term, gate, is_dedication=false)

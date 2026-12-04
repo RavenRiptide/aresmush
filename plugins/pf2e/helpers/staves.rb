@@ -156,6 +156,19 @@ module AresMUSH
       # `addspell makeshift/<rank> = <spell>`, and `= <old>/<new>` to swap one, in chargen: a slot chargen
       # opened when they chose the thesis.
       def self.choose_makeshift!(char, slot, old_term, new_term)
+        checked = makeshift_choice(char, slot, old_term, new_term)
+
+        return checked if checked.err?
+
+        key, name = checked.state
+        write_makeshift!(char, key, name)
+
+        Ok.new(:state => { 'spell' => name, 'slot' => slot_word(key) })
+      end
+
+      # Every check `choose_makeshift!` makes before it writes: an Ok carrying [ slot, spell ], or the Err.
+      # The chargen tab asks it of each spellbook spell, so its list offers what `addspell makeshift` takes.
+      def self.makeshift_choice(char, slot, old_term, new_term)
         return Err.new(:not_nexus, 'pf2e.staff_not_nexus') unless nexus?(char)
 
         to_assign = char.pf2_to_assign || {}
@@ -187,9 +200,7 @@ module AresMUSH
 
         return refused if refused
 
-        write_makeshift!(char, key, name)
-
-        Ok.new(:state => { 'spell' => name, 'slot' => slot_word(key) })
+        Ok.new(:state => [ key, name ])
       end
 
       # Sets one of the makeshift staff's spells, and fills chargen's slot for it if one is open.

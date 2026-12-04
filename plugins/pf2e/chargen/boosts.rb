@@ -80,6 +80,23 @@ module AresMUSH
           slots.index('open')
         end
 
+        # What each slot of a boost type can still take, by position: nil for a slot already filled, else
+        # the attributes `set` would accept there. An open slot takes any attribute the type doesn't
+        # already boost, and a slot with a list takes the list's.
+        def self.slot_options(state, type)
+          slots = state['boosts_working'][type]
+          slots = slots.is_a?(Array) ? slots : [ slots ]
+          taken = slots.select { |slot| slot.is_a?(String) && slot != 'open' }
+
+          slots.map do |slot|
+            if slot == 'open'
+              abilities_for(state) - taken
+            elsif slot.is_a?(Array)
+              slot - taken
+            end
+          end
+        end
+
         # "free boosts", "ancestry boosts" - and "class boosts", since the type is named charclass.
         def self.boost_name(type)
           "#{type.to_s.casecmp?('charclass') ? 'class' : type} boosts"

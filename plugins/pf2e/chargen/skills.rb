@@ -176,6 +176,16 @@ module AresMUSH
           outcome.with_message('pf2e.reset_ok', 'option' => skill, 'element' => 'skill')
         end
 
+        # The skills and lores a free pick can go to: every one the game lists, leaving out those marked
+        # hidden and those the character is already trained in.
+        def self.candidates(state)
+          skills = state['config'].read('pf2e_skills') || {}
+
+          skills.keys.reject do |name|
+            (skills[name].is_a?(Hash) && skills[name]['hidden']) || trained?(state, name)
+          end.sort
+        end
+
         def self.known_skill?(state, skill)
           (state['config'].read('pf2e_skills') || {}).key?(skill)
         end

@@ -19,7 +19,7 @@ module AresMUSH
               'Cleric' => { 'Cloistered' => {} },
               'Champion' => { 'Beacon' => { 'allowed_sanctifications' => [ 'Holy' ] } }
             },
-            'pf2e_background' => { 'Acolyte' => {}, 'Blessed' => { 'needs_deity' => true } },
+            'pf2e_background' => { 'Acolyte' => {}, 'Blessed' => { 'requires_deity' => true } },
             'pf2e_deities' => { 'Althea' => { 'allowed_sanctifications' => [ 'Holy' ] } }
           )
         end

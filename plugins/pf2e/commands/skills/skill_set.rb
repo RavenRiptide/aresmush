@@ -1,11 +1,11 @@
 module AresMUSH
   module Pf2e
+    # Shell only: `ChargenStep` asks whether the pick may be made, records it for `cg/undo`, and runs it.
+    # The rules are in Pf2e::Chargen::Skills.
     class PF2SkillSetCmd
       include CommandHandler
 
       attr_accessor :type, :value
-
-      CHOICE_TYPES = [ 'bg skill choice', 'class skill choice', 'specialty skill choice' ]
 
       def parse_args
         args = cmd.parse_args(ArgParser.arg1_equals_arg2)
@@ -17,37 +17,10 @@ module AresMUSH
         [ self.type, self.value ]
       end
 
-      def check_chargen_or_advancement
-        if enactor.chargen_locked || enactor.is_admin?
-          return t('pf2e.only_in_chargen')
-        elsif !Pf2e.in_chargen?(enactor)
-          return t('chargen.not_started')
-        else
-          return nil
-        end
-      end
-
-      def check_abilinfolock
-        return t('pf2e.lock_abil_first') if !enactor.pf2_abilities_locked
-        return nil
-      end
-
-      def check_skill_lock
-        return t('pf2e.cg_locked', :cp => 'skills') if enactor.pf2_skills_locked
-        return nil
-      end
-
-      # Shell only: the rules live in Pf2e::Chargen::Skills and are unit tested there.
       def handle
-        before = Pf2e::CharState.of(enactor)
-        outcome = Pf2e::CharacterService.call(before, :train_skill, 'type' => self.type, 'skill' => self.value)
-
-        return if Pf2e::CharState.emit_error!(client, outcome)
-
-        Pf2e::CharState.commit!(enactor, before, outcome, :source_type => 'chargen', :source_ref => 'skill pick', :effective_level => 1)
-        Pf2e::CharState.emit_messages!(client, outcome)
+        result = ChargenStep.run(enactor, 'train_skill', 'type' => self.type, 'skill' => self.value)
+        ChargenStep.emit!(client, result)
       end
-
     end
   end
 end

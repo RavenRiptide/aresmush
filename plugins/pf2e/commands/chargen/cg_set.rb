@@ -1,9 +1,10 @@
 module AresMUSH
   module Pf2e
-
+    # Shell only: `ChargenStep` asks whether the pick may be made, records it for `cg/undo`, and runs it.
+    # The rules - option resolution, the champion and deity cross-checks, clearing dependent picks - are in
+    # Pf2e::Chargen::BaseInfo.
     class PF2SetChargenCmd
       include CommandHandler
-      prepend Pf2e::RecordsDraftStep
 
       attr_accessor :element, :value
 
@@ -17,31 +18,10 @@ module AresMUSH
         [ self.element, self.value ]
       end
 
-      def check_in_chargen
-        if enactor.is_approved? || enactor.chargen_locked || enactor.is_admin?
-          return t('pf2e.only_in_chargen')
-        elsif enactor.pf2_baseinfo_locked
-          return t('pf2e.cg_options_locked')
-        elsif !Pf2e.in_chargen?(enactor)
-          return t('chargen.not_started')
-        else
-          return nil
-        end
-      end
-
-      # Shell only. Every rule - option resolution, the champion and deity cross-checks,
-      # clearing dependent picks - lives in Pf2e::Chargen::BaseInfo and is unit tested there
-      # without a character, a client or a database.
       def handle
-        before = Pf2e::CharState.of(enactor)
-        outcome = Pf2e::CharacterService.call(before, :set_base_info, 'element' => self.element, 'value' => self.value)
-
-        return if Pf2e::CharState.emit_error!(client, outcome)
-
-        Pf2e::CharState.commit!(enactor, before, outcome)
-        Pf2e::CharState.emit_messages!(client, outcome)
+        result = ChargenStep.run(enactor, 'set_base_info', 'element' => self.element, 'value' => self.value)
+        ChargenStep.emit!(client, result)
       end
-
     end
   end
 end

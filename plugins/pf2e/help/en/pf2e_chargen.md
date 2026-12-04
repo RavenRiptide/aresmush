@@ -15,6 +15,8 @@ Now it's time to begin assembling your character's Pathfinder 2E character sheet
 
 `cg/review` is your friend and guidebook through the sheet generation process. When you enter cg/review, you begin with the **Basic Information** stage. Afterwards, you'll progress to the **Attributes**, **Skills & Languages**, and **Feats & Magic** stages.
 
+You can also build your sheet on the web portal. On your character creation page, open the **Pathfinder 2e** tab to make your basic information, attribute, skill, language, feat, and spell choices, set up your familiar, and name your animal companion.
+
 You can leave the sheet for later in chargen by entering `cg/next` to proceed to other parts of chargen, but you'll have to finish your sheet before you can submit your application.
 
 If you want to start the sheet over, `cg/reset` wipes it completely; it asks you to confirm with

@@ -18,7 +18,11 @@ module AresMUSH
         
         error = Chargen.check_chargen_locked(char)
         return { error: error } if error
-  
+
+        # Emblem of Ea special: an unfinished PF2e sheet can't be submitted.
+        error = Pf2e.submit_refusal(char, web: true)
+        return { error: error } if error
+
         if (enactor == char)
           can_submit = Chargen.can_submit_app?(enactor)
         else

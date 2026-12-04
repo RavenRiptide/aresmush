@@ -9,25 +9,11 @@ module AresMUSH
       end
     end
 
-    # What the familiar pick commands share: they need a familiar, check the answer before saving anything
-    # (Familiar::Choices), and say where the change waits for staff.
+    # What the familiar commands that set a detail or make a pick share: `ChargenStep` checks the answer and
+    # saves it, as it does for the portal.
     module FamiliarPickCommand
-      include FamiliarOutcome
-
-      def check_has_familiar
-        Familiar.main_source(enactor) ? nil : t('pf2e.familiar_none_yours')
-      end
-
-      def check_value
-        found = checked
-        found.err? ? rendered(found) : nil
-      end
-
-      # The change was saved: what it is, then where it waits.
-      def emit_saved(message, request)
-        waits = request ? t('pf2e.familiar_waits_request', :number => request.id) : t('pf2e.familiar_waits_app')
-
-        client.emit_success "#{message} #{waits}"
+      def pick(action, args)
+        ChargenStep.emit!(client, ChargenStep.run(enactor, action, args))
       end
     end
 
@@ -47,25 +33,8 @@ module AresMUSH
         [ self.value.strip.empty? ? nil : self.value ]
       end
 
-      def checked
-        @checked ||= Familiar::Choices.specific(enactor, self.value)
-      end
-
       def handle
-        name = checked.state
-        message = name ? t('pf2e.familiar_specific_set', :name => name) : t('pf2e.familiar_specific_cleared')
-        comment = name ? t('pf2e.familiar_specific_comment', :name => name) : t('pf2e.familiar_specific_cleared_comment')
-
-        request = Familiar.change!(enactor, comment) do |pending|
-          # Another specific familiar asks other things, so its choices start again.
-          pending.delete('choices') unless pending['specific'] == name
-          pending['specific'] = name
-        end
-
-        emit_saved(message, request)
-
-        open = Familiar::Choices.open_choices(Character[enactor.id]).keys
-        client.emit_ooc t('pf2e.familiar_choices_open', :words => open.join(', '), :word => open.first) unless open.empty?
+        pick('choose_specific_familiar', 'name' => self.value)
       end
     end
 
@@ -84,17 +53,8 @@ module AresMUSH
         [ self.value.strip.empty? ? nil : self.value ]
       end
 
-      def checked
-        @checked ||= Familiar::Choices.pet_abilities(enactor, self.value)
-      end
-
       def handle
-        abilities = Familiar.abilities_text(checked.state)
-        comment = t('pf2e.familiar_pet_comment', :abilities => abilities)
-
-        request = Familiar.change!(enactor, comment) { |pending| pending['pet_abilities'] = checked.state }
-        message = t('pf2e.familiar_pet_set', :abilities => abilities)
-        emit_saved(message, request)
+        pick('choose_pet_abilities', 'abilities' => self.value)
       end
     end
 
@@ -116,21 +76,8 @@ module AresMUSH
         [ self.word, self.answer ]
       end
 
-      def checked
-        @checked ||= Familiar::Choices.choose(enactor, self.word, self.answer)
-      end
-
       def handle
-        word, answer = checked.state
-        label = t(Familiar::Choices.open_choices(enactor)[word]['label'])
-        message = t('pf2e.familiar_choice_set', :label => label, :answer => answer)
-        comment = t('pf2e.familiar_choice_comment', :label => label, :answer => answer)
-
-        request = Familiar.change!(enactor, comment) do |pending|
-          pending['choices'] = (pending['choices'] || {}).merge(word => answer)
-        end
-
-        emit_saved(message, request)
+        pick('make_familiar_choice', 'choice' => self.word, 'answer' => self.answer)
       end
     end
   end

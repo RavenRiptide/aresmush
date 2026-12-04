@@ -8,10 +8,9 @@ module AresMUSH
     end
 
     # companion/name <name>: names their animal companion, for staff to approve. The name is checked before
-    # anything is saved (Companion::Names).
+    # anything is saved (Companion::Names), by `ChargenStep`, as the portal's is.
     class PF2CompanionNameCmd
       include CommandHandler
-      include CompanionOutcome
 
       attr_accessor :value
 
@@ -23,30 +22,8 @@ module AresMUSH
         [ self.value.strip.empty? ? nil : self.value ]
       end
 
-      def check_has_companion
-        Companion.main(enactor) ? nil : t('pf2e.companion_none_yours')
-      end
-
-      def check_value
-        found = checked
-        found.err? ? rendered(found) : nil
-      end
-
-      def checked
-        @checked ||= Companion::Names.name(self.value, enactor)
-      end
-
       def handle
-        replacing = Companion.replacement(enactor)
-        request = Companion.set_name!(enactor, checked.state)
-
-        if replacing
-          client.emit_success t('pf2e.companion_name_set_replacement', :name => checked.state)
-        elsif request
-          client.emit_success t('pf2e.companion_name_set_request', :name => checked.state, :number => request.id)
-        else
-          client.emit_success t('pf2e.companion_name_set', :name => checked.state)
-        end
+        ChargenStep.emit!(client, ChargenStep.run(enactor, 'name_companion', 'name' => self.value))
       end
     end
 

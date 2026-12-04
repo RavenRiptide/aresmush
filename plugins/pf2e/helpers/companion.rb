@@ -96,6 +96,18 @@ module AresMUSH
         end
       end
 
+      # The uncommon types a companion feat would offer but for access the character lacks, as [ name, access ]:
+      # shown on the portal as types they can't choose yet. A type with no access to meet, such as the Riding
+      # Drake, is never offered, so it isn't here either.
+      def self.locked_type_labels(catalogue, mount_only: false, mounts: [], allowed: ->(_access) { false })
+        (catalogue['types'] || {}).sort.filter_map do |name, info|
+          next if mount_only && info['mount'] != true && !Array(mounts).include?(name)
+          next unless info['rarity'].to_s == 'uncommon' && info['access'] && !allowed.call(info['access'])
+
+          [ name, info['access'] ]
+        end
+      end
+
       # A specialized feat's labels: each specialization the companion doesn't have, "Racer (land)" for each
       # Speed it could race with, and Auspice only through the feats it names and for a deity with servitors.
       def self.specialization_labels(catalogue, held:, speeds:, feat:, servitors: nil)
@@ -178,6 +190,17 @@ module AresMUSH
                     :mount_only => details['companion_mount'] == true,
                     :mounts => merged_grants(held(char))['mount'],
                     :allowed => ->(access) { Pf2e.meets_prereqs?(char, access, level) == true })
+      end
+
+      # The uncommon types the companion feat `feat` would offer once the character meets their access.
+      def self.locked_types(char, feat)
+        details = Global.read_config('pf2e_feats', feat.to_s) || {}
+        level = level_of(char)
+
+        locked_type_labels(Stats.catalogue,
+                           :mount_only => details['companion_mount'] == true,
+                           :mounts => merged_grants(held(char))['mount'],
+                           :allowed => ->(access) { Pf2e.meets_prereqs?(char, access, level) == true })
       end
 
       # The specializations the specialized feat `feat` offers their companion.

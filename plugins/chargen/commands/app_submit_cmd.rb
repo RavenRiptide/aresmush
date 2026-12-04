@@ -12,7 +12,7 @@ module AresMUSH
       def check_approval
         return t('chargen.you_are_already_approved') if enactor.is_approved?
         return t('chargen.app_not_allowed') if !Chargen.can_submit_app?(enactor)
-        return nil
+        return Pf2e.submit_refusal(enactor) # Emblem of Ea special: an unfinished PF2e sheet can't be submitted
       end
       
       

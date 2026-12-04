@@ -155,12 +155,12 @@ module AresMUSH
       def companion_pending?
         return @companion_pending if defined?(@companion_pending)
 
-        @companion_pending = Pf2e::Companion.unfinished_name?(@char)
+        @companion_pending = !Pf2e::Chargen::Outstanding.items(@char, :kinds => [ 'companion' ]).empty?
       end
 
       # The Messages line while the companion has no name.
       def companion_messages
-        show_companion && companion_pending? ? [ t('pf2e.companion_review_setup') ] : []
+        show_companion && companion_pending? ? Pf2e::Chargen::Outstanding.lines(@char, :kinds => [ 'companion' ]) : []
       end
 
       def companion
@@ -170,8 +170,8 @@ module AresMUSH
       end
 
       # A familiar or pet, from a feat or the Witch's class feature, whose details staff approve with
-      # the application. Missing details keep cg/review at the feats stage, but don't stop staff
-      # approving the application: the familiar is then finished in a request.
+      # the application. Missing details keep cg/review at the feats stage, and the player can't submit
+      # their application until the details are set.
       def show_familiar
         (stage == 'feats' || stage == 'final') && !Pf2e::Familiar.main_source(@char).nil?
       end
@@ -191,14 +191,14 @@ module AresMUSH
       def familiar_pending?
         return @familiar_pending if defined?(@familiar_pending)
 
-        @familiar_pending = !Pf2e::Familiar.unfinished(@char).empty?
+        @familiar_pending = !Pf2e::Chargen::Outstanding.items(@char, :kinds => [ 'familiar' ]).empty?
       end
 
       # The Messages line while the familiar still has details to set.
       def familiar_messages
         return [] unless show_familiar && familiar_pending?
 
-        [ t(Pf2e::Familiar::Choices.plain_pet?(@char) ? 'pf2e.familiar_review_setup_pet' : 'pf2e.familiar_review_setup') ]
+        Pf2e::Chargen::Outstanding.lines(@char, :kinds => [ 'familiar' ])
       end
 
       def magic_plugin?
@@ -717,40 +717,8 @@ module AresMUSH
         end
       end
 
-      BOOST_ORDER = %w{ancestry background charclass free}
-
       def boost_messages
-        msgs = []
-
-        BOOST_ORDER.each do |category|
-          values = @boosts[category]
-          next if !values.is_a?(Array)
-
-          unassigned = values.include?("open")
-          choice_open = values.any? { |v| v.is_a?(Array) }
-
-          next if !unassigned && !choice_open
-
-          if category == 'charclass'
-            msgs << t('pf2e.unassigned_key_attribute', :options => key_ability)
-          else
-            msgs << t('pf2e.unassigned_boosts_for', :category => category)
-          end
-        end
-
-        # Anything abilities_messages catches that isn't a per-category boost gap, such as scores over 18.
-        abil_msgs = Pf2eAbilities.abilities_messages(@char) || []
-        msgs + abil_msgs.reject { |m| m == unassigned_abilities_msg }
-      end
-
-      def unassigned_abilities_msg
-        a = []
-        @boosts.each_pair do |k,v|
-          a << k if v.include?("open") || v.any? { |x| x.is_a?(Array) }
-        end
-
-        return nil if a.empty?
-        t('pf2e.unassigned_abilities', :missing => a.uniq.sort.join(", "))
+        Pf2eAbilities.abilities_messages(@char) || []
       end
 
       def skill_messages
@@ -763,24 +731,15 @@ module AresMUSH
 
       # The choices still open are listed in their own section, so they share one line here.
       def feat_messages
-        msgs = Pf2e.feat_messages(@char) || []
-        open = choice_list.select { |row| row[:open].positive? }.map { |row| t('pf2e.unassigned_feat_choice', :choice => row[:choice]) }
+        msgs = Pf2e::Chargen::Outstanding.lines(@char, :kinds => [ 'feats' ])
+        choices = Pf2e::Chargen::Outstanding.items(@char, :kinds => [ 'feat_choice' ])
 
-        return msgs if open.empty?
-
-        (msgs - open) + [ t('pf2e.cg_choices_left') ]
+        choices.empty? ? msgs : msgs + [ t('pf2e.cg_todo_choices_left') ]
       end
 
+      # The per-rank counts live in the Magic section; these say which list still needs filling.
       def magic_messages
-        return [] if !has_magic
-
-        msgs = Pf2emagic.cg_magic_warnings(@magic, @to_assign) || []
-
-        # The per-level counts live in the Magic section; these just say which list still needs filling.
-        msgs << t('pf2emagic.cg_rep_spells') if !open_spells_by_level('repertoire').empty?
-        msgs << t('pf2emagic.cg_spellbook_spells') if !open_spells_by_level('spellbook').empty?
-
-        msgs
+        Pf2e::Chargen::Outstanding.lines(@char, :kinds => Pf2e::Chargen::Outstanding::MAGIC_KINDS)
       end
 
       def open_spells_by_level(list)

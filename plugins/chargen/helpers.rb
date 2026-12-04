@@ -223,6 +223,7 @@ module AresMUSH
      
      def self.build_app_review_info(char, enactor)
        abilities_app = FS3Skills.is_enabled? ? MushFormatter.format(FS3Skills.app_review(char)) : nil
+       abilities_app = MushFormatter.format(Pf2e.web_app_review(char)) if Pf2e.is_enabled? # Emblem of Ea special: PF2e sheet, as on the app screen
        demographics_app = MushFormatter.format Demographics.app_review(char)
        bg_app = MushFormatter.format Chargen.bg_app_review(char)
        desc_app = MushFormatter.format Describe.app_review(char)

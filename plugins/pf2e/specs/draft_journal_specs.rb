@@ -161,6 +161,20 @@ module AresMUSH
           expect { DraftJournal.step!(@char, 'nothing') { nil } }.to_not change { DraftJournal.steps(reread).size }
         end
 
+        it "should record nothing when a save changed no value, only when the record was saved" do
+          hp = Pf2eHP.create(:character => @char, :ancestry_hp => 8, :charclass_hp => 8)
+          @char.update(:hp => hp)
+          DraftJournal.step!(@char, 'first') { Character[@char.id].update(:pf2_lang => [ 'Kamin' ]) }
+
+          later = Time.now + 120
+          allow(Time).to receive(:now).and_return(later)
+          reread.hp.save
+          allow(Time).to receive(:now).and_call_original
+
+          expect(DraftJournal.stale?(reread)).to be false
+          expect { DraftJournal.step!(reread, 'refused') { nil } }.to_not change { DraftJournal.steps(reread).size }
+        end
+
         it "should record a step that changed something" do
           DraftJournal.step!(@char, 'lang/set') { Character[@char.id].update(:pf2_lang => [ 'Kamin' ]) }
 
@@ -287,9 +301,10 @@ module AresMUSH
           run "cg/set charclass=Fighter"
         end
 
-        it "should record a step for each pick" do
-          expect(DraftJournal.steps(reread).map(&:action)).to eq [ 'cg/set ancestry', 'cg/set heritage',
-                                                                  'cg/set background', 'cg/set charclass' ]
+        it "should record a step for each pick, saying what it chose" do
+          expect(DraftJournal.steps(reread).map(&:action)).to eq [ 'set your ancestry to Khazad', 'set your heritage to Forge',
+                                                                  'set your background to Acolyte', 'set your class to Fighter' ]
+          expect(DraftJournal.steps(reread).map(&:described)).to all(be true)
         end
 
         it "should take the last pick back" do

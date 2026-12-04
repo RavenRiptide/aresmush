@@ -38,7 +38,10 @@ module AresMUSH
       #
       # Records nothing for a step that changed nothing, which is how a refused command leaves no
       # trace, and nothing at all once the draft has closed.
-      def self.step!(char, action)
+      #
+      # `action` is the step's label: command text, or a lambda given the block's result that answers a
+      # sentence, so the label can name what the step actually chose. `described` says it's a sentence.
+      def self.step!(char, action, described: false)
         char = Character[char.id]
 
         return yield unless Ledger.drafting?(char)
@@ -63,7 +66,9 @@ module AresMUSH
         # Only the newest step needs the shape, so the one before it gives it up.
         previous&.update(:shape_data => {})
 
-        Pf2eDraftStep.create(:character => char, :seq => next_seq(char), :action => action.to_s,
+        label = action.respond_to?(:call) ? action.call(result) : action
+
+        Pf2eDraftStep.create(:character => char, :seq => next_seq(char), :action => label.to_s, :described => described,
                              :undo => undo, :redo_to => DraftSnapshot.diff(after, before),
                              :shape => DraftSnapshot.digest(after), :shape_data => after,
                              :undone => false, :at => Time.now)
@@ -124,6 +129,41 @@ module AresMUSH
         shape = DraftSnapshot.of(Character[char.id])
 
         last.update(:shape => DraftSnapshot.digest(shape), :shape_data => shape)
+      end
+
+      # Undo and redo, for `cg/undo`, `advance/undo` and the portal alike.
+      MOVES = {
+        'undo' => {
+          'act' => lambda { |char| DraftJournal.undo!(char) },
+          'ok' => 'pf2e.draft_undone',
+          'empty' => 'pf2e.draft_nothing_to_undo'
+        },
+        'redo' => {
+          'act' => lambda { |char| DraftJournal.redo!(char) },
+          'ok' => 'pf2e.draft_redone',
+          'empty' => 'pf2e.draft_nothing_to_redo'
+        }
+      }.freeze
+
+      # Takes the last step back, or puts the last one undone back. Ok carries the step's label as
+      # `action` and how many steps can still be taken back as `left`, with the messages to show; Err
+      # says why nothing moved.
+      def self.move(char, direction)
+        row = MOVES[direction.to_s]
+
+        return Err.new(:bad_option, 'pf2e.bad_option', 'element' => 'undo', 'options' => MOVES.keys.join(', ')) unless row
+        return Err.new(:draft_closed, 'pf2e.draft_closed') unless Ledger.drafting?(char)
+        return Err.new(:changed_elsewhere, 'pf2e.draft_changed_elsewhere') if direction.to_s == 'undo' && stale?(char)
+
+        action = row['act'].call(char)
+
+        return Err.new(:nothing_to_move, row['empty']) if action.blank?
+
+        left = steps(Character[char.id]).size
+
+        Ok.new(:state => { 'action' => action, 'left' => left })
+          .with_message(row['ok'], 'action' => action)
+          .with_ooc('pf2e.draft_steps_left', 'count' => left)
       end
 
       def self.clear!(char)

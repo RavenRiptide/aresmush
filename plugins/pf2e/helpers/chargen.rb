@@ -167,7 +167,7 @@ module AresMUSH
 
     end
 
-    def self.cg_lock_base_options(enactor, client)
+    def self.cg_lock_base_options(enactor, notices = ChargenNotices.new)
       # Did they do this already?
       return t('pf2e.cg_locked', :cp => 'base options') if enactor.pf2_baseinfo_locked
 
@@ -193,19 +193,19 @@ module AresMUSH
       # Create abilities. Might already exist if the character reset, so check for that.
 
       if enactor.abilities.empty?
-        client.emit_ooc "Setting up your abilities..."
+        notices.progress "Setting up your abilities..."
 
         abilities = %w{Strength Dexterity Constitution Intelligence Wisdom Charisma}
         abilities.each do |a|
           Pf2eAbilities.create(name: a, character: enactor, shortname: a.slice(0,3).upcase)
         end
       else
-        client.emit_ooc "Your abilities are already set up. Skipping..."
+        notices.progress "Your abilities are already set up. Skipping..."
       end
 
       # Gather info for chargen options
 
-      client.emit_ooc "Determining options..."
+      notices.progress "Determining options..."
 
       ancestry_info = Global.read_config('pf2e_ancestry', ancestry)
       heritage_info = Global.read_config('pf2e_heritage', heritage)
@@ -255,7 +255,7 @@ module AresMUSH
 
       # If key ability has multiple options, I need a nested array for future checks.
       if key_ability.size > 1
-        client.emit_ooc t('pf2e.multiple_options', :element=>"key ability")
+        notices.notice t('pf2e.multiple_options', :element=>"key ability")
         boosts['charclass'] = Array.new(1,key_ability)
       end
 
@@ -265,9 +265,9 @@ module AresMUSH
       bg_ability = Pf2e.config_abl_boosts(enactor, background_info)
 
       if bg_ability.empty?
-        client.emit_ooc t('pf2e.bg_no_options', :element => "ability option")
+        notices.notice t('pf2e.bg_no_options', :element => "ability option")
       elsif bg_ability.any? { |abil| abil.is_a?(Array) }
-        client.emit_ooc t('pf2e.multiple_options', :element=>"background ability option")
+        notices.notice t('pf2e.multiple_options', :element=>"background ability option")
       end
 
       boosts['background'] = bg_ability
@@ -283,14 +283,14 @@ module AresMUSH
       ## Create all skills with default values. Skills might already exist, check for that.
 
       if enactor.skills.empty?
-        client.emit_ooc "Setting up your skills..."
+        notices.progress "Setting up your skills..."
         skill_list = Global.read_config('pf2e_skills').keys
 
         skill_list.each do |s|
           Pf2eSkills.create_skill_for_char(s, enactor)
         end
       else
-        client.emit_ooc "Your skills are already set up. Cool. Skipping..."
+        notices.progress "Your skills are already set up. Cool. Skipping..."
       end
 
       ## Determine what skills come with the character's base info, and set those.
@@ -298,7 +298,7 @@ module AresMUSH
       bg_skills = Pf2e.config_skills(enactor, background_info)
 
       if bg_skills.size == 0
-        client.emit_ooc t('pf2e.bg_no_options', :element => "skills")
+        notices.notice t('pf2e.bg_no_options', :element => "skills")
       end
 
       # Allowing for any of these to potentially be empty.
@@ -383,16 +383,16 @@ module AresMUSH
 
       # Feats
 
-      client.emit_ooc "Looking for feats..."
+      notices.progress "Looking for feats..."
 
       bg_feats = background_info["feat"] || []
 
       if bg_feats.size > 1
-        client.emit_ooc t('pf2e.multiple_options', :element=>"feat")
+        notices.notice t('pf2e.multiple_options', :element=>"feat")
         to_assign['bgfeat'] = bg_feats
         bg_feats = []
       elsif bg_feats.empty?
-        client.emit_ooc t('pf2e.bg_no_options', :element => "feats")
+        notices.notice t('pf2e.bg_no_options', :element => "feats")
       end
 
       class_feats = class_features_info["feat"] ? class_features_info["feat"] : []
@@ -434,7 +434,7 @@ module AresMUSH
       unless choice_names.empty?
         choice_names.each { |name| Pf2e.open_feat_choice(to_assign, name, Pf2e.choice_count(enactor, Pf2e.find_choice_block(enactor, name))) }
 
-        client.emit_ooc t('pf2e.has_feat_choices', :options => choice_names.sort.join(", "))
+        notices.choices t('pf2e.has_feat_choices', :options => choice_names.sort.join(", ")), choice_names.sort
       end
 
       # Write to_assign back to the database, then handle feat grants and re-pull to_assign.
@@ -452,17 +452,17 @@ module AresMUSH
         details = info[1]
 
         if details['grants']
-          Pf2e.do_feat_grants(enactor, details['grants'], charclass, client)
+          Pf2e.do_feat_grants(enactor, details['grants'], charclass, nil)
         end
 
-        Pf2e.do_feat_magic_stats(enactor, details, charclass, client).each { |msg| client.emit_ooc msg }
+        notices.concat(Pf2e.do_feat_magic_stats(enactor, details, charclass, nil))
 
         # A granted feat's own choice opens here as it does when a level-up grants the feat - the
         # Cloistered Cleric's Domain Initiate - and is picked with cg/option like any other. One the
         # class or specialty already names was opened above.
         next if choice_names.any? { |name| name.casecmp?(info[0]) }
 
-        Pf2e.resolve_granted_choice(enactor, info[0], details, nil, client).each { |msg| client.emit_ooc msg }
+        notices.concat(Pf2e.resolve_granted_choice(enactor, info[0], details, nil, nil))
       end
 
       # Background feats come last, so the loop above cannot grant them a second time.
@@ -486,8 +486,8 @@ module AresMUSH
 
         label = Pf2e.granted_choice_label(enactor, source) if source.present?
 
-        Pf2e.add_granted_feat(enactor, found[0], found[1], charclass, client).each { |msg| client.emit_ooc msg }
-        Pf2e.resolve_granted_choice(enactor, found[0], found[1], label, client, filter).each { |msg| client.emit_ooc msg }
+        notices.concat(Pf2e.add_granted_feat(enactor, found[0], found[1], charclass, nil))
+        notices.concat(Pf2e.resolve_granted_choice(enactor, found[0], found[1], label, nil, filter))
       end
 
       to_assign = enactor.pf2_to_assign
@@ -497,7 +497,7 @@ module AresMUSH
 
       # Check for heritage override of base ancestry HP
 
-      client.emit_ooc "Calculating HP..."
+      notices.progress "Calculating HP..."
 
       ancestry_hp = heritage_info['ancestry_HP'] ?
                     heritage_info['ancestry_HP'] :
@@ -521,7 +521,7 @@ module AresMUSH
 
       # Senses and other specials
 
-      client.emit_ooc "Setting up a few other items..."
+      notices.progress "Setting up a few other items..."
 
       a_specials = ancestry_info["special"] ? ancestry_info["special"] : []
       h_specials = heritage_info["special"]
@@ -567,7 +567,7 @@ module AresMUSH
 
       # Combat information - attacks, defenses, perception, class DC, saves
 
-      client.emit_ooc "Initiating combat stats..."
+      notices.progress "Initiating combat stats..."
       combat_stats = class_features_info['combat_stats'] || {}
 
       # A specialty and its option can raise or add proficiencies at chargen, the way the warpriest cleric picks up light and medium armor. merge_combat_stats keeps the higher rank if the class already granted one.
@@ -613,7 +613,7 @@ module AresMUSH
 
       # Most characters will be casters in some capacity at some point in their development,
       # so everyone gets one to avoid create/delete repeatedly.
-      client.emit_ooc "Checking for magic..."
+      notices.progress "Checking for magic..."
       PF2Magic.get_create_magic_obj(enactor)
 
       class_mstats = class_features_info['magic_stats'] ? class_features_info['magic_stats'] : {}
@@ -649,21 +649,21 @@ module AresMUSH
       end
 
       if class_mstats.empty?
-        client.emit_ooc "This combination of options does not have magical abilities to set up. Continuing."
+        notices.progress "This combination of options does not have magical abilities to set up. Continuing."
       else
         # An unfortunate consequence of update_magic is taking to_assign out behind the toolshed and giving it
         # the Ol' Yeller. Luckily, this is a computer and not a traumatic Disney movie. We can save Ol' Yeller
         # to a temporary variable and merge it back in with the results of update_magic.
         to_assign_pre_update_magic = to_assign
-        to_assign = to_assign_pre_update_magic.merge(PF2Magic.update_magic(enactor, charclass, class_mstats, client))
-        client.emit_ooc "Setting up magic..."
+        to_assign = to_assign_pre_update_magic.merge(PF2Magic.update_magic(enactor, charclass, class_mstats, nil))
+        notices.progress "Setting up magic..."
       end
 
       # Heritages needs a second processing run of update_magic so that it doesn't overwrite the class.
       heritage_magic = heritage_info['magic_stats']
 
       if heritage_magic
-        heritage_add_to_assign = PF2Magic.update_magic(enactor, charclass, heritage_magic, client)
+        heritage_add_to_assign = PF2Magic.update_magic(enactor, charclass, heritage_magic, nil)
 
         unless heritage_add_to_assign.empty?
 
@@ -674,11 +674,11 @@ module AresMUSH
       # whatever the class and heritage gave, rather than replacing it.
       background_magic = background_info['magic_stats']
 
-      PF2Magic.update_magic(enactor, charclass, background_magic, client) if background_magic
+      PF2Magic.update_magic(enactor, charclass, background_magic, nil) if background_magic
 
       # Languages
 
-      client.emit_ooc "Assessing languages...."
+      notices.progress "Assessing languages...."
       languages = enactor.pf2_lang
 
       lang_sources = [
@@ -795,52 +795,50 @@ module AresMUSH
       return nil
     end
 
+    # The Pathfinder 2e part of the `app` screen and the portal's review page: whether the sheet is finished,
+    # what's left if it isn't, and the familiar's details and companion's name staff approve with it.
     def self.app_review(char)
-      message = t('pf2e.app_sheet_review')
+      left = Chargen::Outstanding.lines(char, :screen)
 
-      status = Pf2e.sheet_complete?(char) ?
-               t('pf2e.app_sheet_ok') :
-               t('pf2e.app_sheet_incomplete')
+      status = if left.empty?
+                 t('pf2e.app_sheet_ok')
+               else
+                 ([ t('pf2e.app_sheet_incomplete') ] + left.map { |line| "%T#{line}" }).join('%r')
+               end
 
-      # Their familiar's details and their animal companion's name, which staff approve with the application.
       extras = [ Familiar.app_review(char), Companion.app_review(char) ].compact
 
-      ([ "#{message}%r%R%T#{status}" ] + extras).join('%r%R%r')
+      ([ "#{status}%r#{t('pf2e.app_sheet_review')}" ] + extras).join('%r%R%r')
+    end
+
+    # The portal's review page prints each part of the application without the `app` screen's section
+    # titles, so the PF2e part carries its own, which the submit refusal points to.
+    def self.web_app_review(char)
+      header = Global.read_config('chargen', 'ability_system_app_review_header')
+
+      "%xh#{header}%xn%r#{app_review(char)}"
     end
 
     def self.sheet_complete?(char)
-      return false if !char.pf2_baseinfo_locked
-      return false if !char.pf2_skills_locked
-      return false if !%w(skills featskills).include?(char.pf2_checkpoint)
-
-      return false if Pf2eAbilities.abilities_messages(char)&.any?
-      return false if Pf2eSkills.skills_messages(char)&.any?
-      return false if Pf2eSkills.language_messages(char)&.any?
-      return false if Pf2e.feat_messages(char)&.any?
-      return false if Pf2e.open_magic_choices?(char)
-
-      return true
+      Chargen::Outstanding.none?(char)
     end
 
     def self.open_magic_choices?(char)
-      return false if !AresMUSH.const_defined?("Pf2emagic")
+      !Chargen::Outstanding.items(char, :kinds => Chargen::Outstanding::MAGIC_KINDS).empty?
+    end
 
-      to_assign = char.pf2_to_assign
+    # Why this character can't submit their application yet, or nil. `app/submit` and the portal's
+    # Submit both ask; staff's `app/override` doesn't, so staff can still approve an exception.
+    # `web` gives the portal's one-line message, which points to the review page's list.
+    def self.submit_refusal(char, web: false)
+      return nil if !Pf2e.is_enabled? || char.is_admin?
 
-      return true if to_assign['divine font'].is_a?(Array)
-      return true if Pf2e::Staves.makeshift_open?(to_assign)
+      left = Chargen::Outstanding.lines(char, :failure)
+      return nil if left.empty?
 
-      %w(repertoire spellbook).each do |list|
-        spells = to_assign[list]
-        next if !spells.is_a?(Hash)
+      return t('pf2e.cg_submit_unfinished_web') if web
 
-        return true if spells.each_value.any? { |slots| Array(slots).include?("open") }
-      end
-
-      magic = char.magic
-      return true if magic && !Pf2emagic::Entries.pending_innate(magic).empty?
-
-      return false
+      ([ t('pf2e.cg_submit_unfinished') ] + left.map { |line| "%T#{line}" }).join('%r')
     end
 
   end

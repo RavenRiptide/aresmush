@@ -73,16 +73,25 @@ module AresMUSH
           config = state['config']
           lists = Array(config.read('pf2e', 'can_select_language')).map { |group| "`lang/info #{group}`" }.join(' or ')
 
-          group, names = (config.read('pf2e_languages') || {}).find do |_group, entries|
-            (entries || {}).keys.any? { |l| l.casecmp?(language.to_s) }
-          end
+          group, name = listing(config, language)
 
           return Err.new(:not_a_language, 'pf2e.language_not_found', 'language' => language, 'lists' => lists) unless group
 
-          name = names.keys.find { |l| l.casecmp?(language.to_s) }
-          key = group.to_s.casecmp?('rare') ? 'pf2e.language_rare_not_selectable' : 'pf2e.language_not_selectable'
+          key = group.casecmp?('rare') ? 'pf2e.language_rare_not_selectable' : 'pf2e.language_not_selectable'
 
           Err.new(:not_selectable, key, 'language' => name, 'group' => group, 'lists' => lists)
+        end
+
+        # `[ group, name ]`: the group a language is listed under in pf2e_languages (common, uncommon, rare, or
+        # secret) and its name as written there, matched without regard to case. Nil for a name that isn't a
+        # language.
+        def self.listing(config, language)
+          (config.read('pf2e_languages') || {}).each do |group, entries|
+            name = (entries || {}).keys.find { |l| l.casecmp?(language.to_s) }
+            return [ group.to_s, name ] if name
+          end
+
+          nil
         end
 
         def self.known?(state, language)

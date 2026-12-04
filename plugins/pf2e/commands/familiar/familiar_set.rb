@@ -2,12 +2,11 @@ module AresMUSH
   module Pf2e
 
     # familiar/name <name>, familiar/species <species>, familiar/form <form>: sets a detail of their
-    # familiar for staff to approve. The value is checked before anything is saved (Familiar::Details).
+    # familiar for staff to approve. The value is checked before anything is saved (Familiar::Details), by
+    # `ChargenStep`, as the portal's is.
     class PF2FamiliarSetCmd
       include CommandHandler
-      include FamiliarOutcome
-
-      FIELDS = %w{name species form}.freeze
+      include FamiliarPickCommand
 
       attr_accessor :field, :value
 
@@ -20,36 +19,8 @@ module AresMUSH
         [ self.value.strip.empty? ? nil : self.value ]
       end
 
-      def check_field
-        FIELDS.include?(self.field) ? nil : t('dispatcher.not_allowed')
-      end
-
-      def check_has_familiar
-        Familiar.main_source(enactor) ? nil : t('pf2e.familiar_none_yours')
-      end
-
-      def check_value
-        found = checked
-        found.err? ? rendered(found) : nil
-      end
-
-      def checked
-        @checked ||= case self.field
-                     when 'name' then Familiar::Details.name(self.value).and_then { |name| Companion::Names.not_companion(enactor, name) }
-                     when 'species' then Familiar::Details.species(self.value)
-                     else Familiar::Details.form(self.value).and_then { |form| Familiar::Choices.form_allowed(enactor, form) }
-                     end
-      end
-
       def handle
-        request = Familiar.set!(enactor, self.field, checked.state)
-        label = t("pf2e.familiar_field_#{self.field}")
-
-        if request
-          client.emit_success t('pf2e.familiar_detail_set_request', :field => label, :value => checked.state, :number => request.id)
-        else
-          client.emit_success t('pf2e.familiar_detail_set', :field => label, :value => checked.state)
-        end
+        pick('set_familiar_detail', 'field' => self.field, 'value' => self.value)
       end
     end
 

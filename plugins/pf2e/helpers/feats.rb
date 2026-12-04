@@ -193,6 +193,17 @@ module AresMUSH
                                     ignore_dedication_lock = false, choice_gate: true)
       return false if !details
 
+      feat_blocks(char, feat, details, effective_level, ignore_charclass, ignore_dedication_lock, choice_gate: choice_gate).empty?
+    end
+
+    # The gates a feat fails for the character, in the order they're asked, or [] when they may take it:
+    # 'lineage', 'charclass', 'ancestry', 'dedication', 'familiar', 'companion', 'prerequisites' (the level
+    # included), and 'choice'. A feat with no details or no type fails as 'details'. The arguments are
+    # `can_take_feat_details?`'s, which is this list being empty.
+    def self.feat_blocks(char, feat, details, effective_level = nil, ignore_charclass = false,
+                         ignore_dedication_lock = false, choice_gate: true)
+      return [ 'details' ] if !details
+
       msg = []
 
       # Ancestry and character class checks
@@ -201,7 +212,7 @@ module AresMUSH
       cinfo = char.pf2_base_info
       feat_type = details['feat_type']
 
-      return false if !feat_type
+      return [ 'details' ] if !feat_type
 
       # Lineage feats are explicitly for select heritages and can only be taken at level 1.
       
@@ -273,8 +284,7 @@ module AresMUSH
       # A feat that picks its skill when taken needs a skill it can pick.
       msg << "choice" if choice_gate && !skill_choice_open?(char, feat, details)
 
-      return true if msg.empty?
-      return false
+      msg
     end
 
     # Every subclass the character counts as having for prerequisite purposes: the one from
@@ -1010,31 +1020,11 @@ module AresMUSH
       PrereqWords.lines(prereq, charclasses)
     end
 
-    # A feat type to the line that says one of its slots is still open.
-    UNASSIGNED_FEAT = {
-      'charclass' => 'pf2e.unassigned_class_feat',
-      'general' => 'pf2e.unassigned_general_feat',
-      'ancestry' => 'pf2e.unassigned_ancestry_feat',
-      'skill' => 'pf2e.unassigned_skill_feat'
-    }.freeze
-
+    # The feat slots and feat choices still open in chargen, or nil. Pf2e::Chargen::Outstanding decides it.
     def self.feat_messages(char)
-      msgs = []
-      to_assign = char.pf2_to_assign
-      open_slots = to_assign['feats'] || {}
+      msgs = Chargen::Outstanding.lines(char, :kinds => %w{feats feat_choice})
 
-      UNASSIGNED_FEAT.each_pair do |type, key|
-        msgs << t(key) if Array(open_slots[type]).include?('open')
-      end
-
-      pending_feat_choices(char).each_pair do |name, slots|
-        next unless Array(slots).include?('open')
-
-        msgs << t('pf2e.unassigned_feat_choice', :choice => name)
-      end
-
-      return nil if msgs.empty?
-      return msgs
+      msgs.empty? ? nil : msgs
     end
 
     OPEN_SKILL_VALUES = %w(open choice)
@@ -1417,6 +1407,12 @@ module AresMUSH
       end
     end
 
+    # Whether a feat's grant of `skill` becomes a free skill to assign: a skill of the player's choice, or one
+    # the character is already trained in.
+    def self.skill_reopens?(char, skill)
+      OPEN_SKILL_VALUES.include?(skill.to_s.downcase) || Pf2eSkills.get_skill_prof(char, skill) != 'untrained'
+    end
+
     # A skill a feat grants. One the character is already trained in becomes a free skill to assign
     # instead, which is the rule PF2e states for a duplicate. The duplicates are named together in
     # one message, so the player can tell which of the feat's skills turned into a free one.
@@ -1426,7 +1422,7 @@ module AresMUSH
 
       messages = Array(ctx[:value]).flat_map do |skill|
         open_choice = OPEN_SKILL_VALUES.include?(skill.to_s.downcase)
-        held = open_choice || Pf2eSkills.get_skill_prof(char, skill) != 'untrained'
+        held = skill_reopens?(char, skill)
 
         next [ grant_one_skill(char, skill) ] unless held
         next [ [ 'pf2e.feat_needs_free_skill', { :name => char.name } ] ] unless char.advancing || !char.is_approved?

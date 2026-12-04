@@ -46,10 +46,15 @@ module AresMUSH
         'hp' => { 'model' => 'Pf2eHP', 'transient' => %w{damage temp_max temp_current temp_hp} }
       }.freeze
 
+      # When a row was created and last saved is the record's own bookkeeping, not part of a build. A save
+      # that changes no value still moves `updated_at`, and reading it would record a step that changed
+      # nothing and make `DraftJournal.stale?` refuse an undo.
+      BOOKKEEPING = %w{created_at updated_at}.freeze
+
       def self.side_attrs(name)
         row = SIDE_MODELS[name]
 
-        AresMUSH.const_get(row['model']).attributes.map(&:to_s) - row['transient']
+        AresMUSH.const_get(row['model']).attributes.map(&:to_s) - row['transient'] - BOOKKEEPING
       end
 
       def self.read_side(char, name)

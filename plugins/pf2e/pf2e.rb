@@ -587,6 +587,18 @@ module AresMUSH
         return PF2ProfileFamiliarHandler
       when "pf2ProfileCompanion"
         return PF2ProfileCompanionHandler
+      when "pf2ChargenState"
+        return PF2ChargenStateHandler
+      when "pf2ChargenSheet"
+        return PF2ChargenSheetHandler
+      when "pf2ChargenAct"
+        return PF2ChargenActHandler
+      when "pf2ChargenOptions"
+        return PF2ChargenOptionsHandler
+      when "pf2ChargenUndo"
+        return PF2ChargenUndoHandler
+      when "pf2ChargenRedo"
+        return PF2ChargenRedoHandler
       when "pf2Lookup"
         return PF2LookupHandler
       when "pf2Card"

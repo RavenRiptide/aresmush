@@ -5,7 +5,7 @@ chargen:
     created_character:
       type: story
       message: Created a character.
-  allow_web_submit: false
+  allow_web_submit: true
   app_category: APP
   app_hold_status: HOLD
   app_resubmit_status: OPEN

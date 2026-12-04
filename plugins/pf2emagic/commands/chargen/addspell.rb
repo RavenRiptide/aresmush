@@ -1,9 +1,12 @@
 module AresMUSH
   module Pf2emagic
 
+    # addspell <class>/<rank>=<spell>, or =<old spell>/<new spell> to replace one: a chargen spell pick. The class
+    # may be `innate` for an innate spell or `makeshift` for a Staff Nexus makeshift staff's, and a switch names
+    # a gate the spell must pass (`addspell/<gate>`). The checks and the pick are `Pf2e::ChargenStep`'s, as the
+    # portal's are.
     class PF2ChargenSpellsCmd
       include CommandHandler
-      prepend Pf2e::RecordsDraftStep
 
       attr_accessor :caster_class, :spell_level, :new_spell, :old_spell
 
@@ -23,88 +26,27 @@ module AresMUSH
           self.old_spell = spells[0]
         else
           self.new_spell = spells[0]
-          self.old_spell = false
+          self.old_spell = nil
         end
-
       end
 
       def required_args
-        [ self.caster_class, self.spell_level, self.new_spell]
-      end
-
-      def check_in_chargen
-        if enactor.is_approved? || enactor.chargen_locked || enactor.is_admin?
-          return t('pf2e.only_in_chargen')
-        elsif !Pf2e.in_chargen?(enactor)
-          return t('chargen.not_started')
-        else
-          return nil
-        end
-      end
-
-      def check_baseinfo_locked
-        # They need to have done commit info before they can use this command.
-        return nil if enactor.pf2_baseinfo_locked
-        return t('pf2e.lock_info_first')
-      end
-
-      def check_correct_class
-        correct_class = enactor.pf2_base_info['charclass']
-        entered_class = self.caster_class
-        prepared_classes = Global.read_config('pf2e_magic', 'prepared_casters') || []
-        spontaneous_classes = Global.read_config('pf2e_magic', 'spontaneous_casters') || []
-        all_caster_classes = (prepared_classes + spontaneous_classes).map { |cc| cc.downcase }
-
-        return nil unless correct_class
-        return nil unless entered_class
-        return nil unless all_caster_classes.include?(entered_class.downcase)
-        return nil if entered_class.casecmp?(correct_class)
-
-        t('pf2emagic.cant_learn_wrong_class', :wrong_class => entered_class, :correct_class => correct_class)
+        [ self.caster_class, self.spell_level, self.new_spell ]
       end
 
       def handle
+        args = { 'rank' => self.spell_level.to_s, 'spell' => self.new_spell, 'old' => self.old_spell }
 
-        level = self.spell_level.zero? ? 'cantrip' : self.spell_level.to_s
+        result = if self.caster_class.casecmp?('innate')
+                   Pf2e::ChargenStep.run(enactor, 'learn_innate_spell', args)
+                 elsif self.caster_class.casecmp?('makeshift')
+                   Pf2e::ChargenStep.run(enactor, 'choose_makeshift_spell', args)
+                 else
+                   Pf2e::ChargenStep.run(enactor, 'learn_spell', args.merge('class' => self.caster_class, 'gate' => cmd.switch))
+                 end
 
-        if self.caster_class&.casecmp?('innate')
-          msg = Pf2emagic.select_innate_spell(enactor, level, self.old_spell, self.new_spell, true)
-
-          if msg
-            client.emit_failure msg
-            return
-          end
-
-          client.emit_success t('pf2emagic.cg_spell_select_ok')
-          return
-        end
-
-        # Staff Nexus: the makeshift staff's cantrip and 1st-rank spell, from their spellbook.
-        if self.caster_class&.casecmp?('makeshift')
-          outcome = Pf2e::Staves.choose_makeshift!(enactor, level, self.old_spell, self.new_spell)
-
-          return if Pf2e::CharState.emit_error!(client, outcome)
-
-          client.emit_success t('pf2e.staff_makeshift_picked', :spell => outcome.state['spell'], :slot => outcome.state['slot'])
-          return
-        end
-
-        # A switch on this command indicates a gate on the spell. Divert to different processing.
-        if cmd.switch
-          msg = Pf2emagic.select_gated_spell(enactor, self.caster_class, level, self.old_spell, self.new_spell, cmd.switch, false, true)
-        else
-          msg = Pf2emagic.select_spell(enactor, self.caster_class, level, self.old_spell, self.new_spell, false, true)
-        end
-
-        if msg
-          client.emit_failure msg
-          return
-        end
-
-        client.emit_success t('pf2emagic.cg_spell_select_ok')
-
+        Pf2e::ChargenStep.emit!(client, result)
       end
-
     end
 
   end

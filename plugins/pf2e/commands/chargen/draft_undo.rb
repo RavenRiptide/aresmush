@@ -6,57 +6,24 @@ module AresMUSH
     # One command for both drafts, because a step is a step: `cg/undo` before approval and
     # `advance/undo` during a level-up reach the same journal. What it cannot do is reach past the
     # commit boundary - an approved character's history belongs to the grant ledger, and
-    # `admin/rollback` is the undo for that.
+    # `admin/rollback` is the undo for that. `DraftJournal.move` decides all of it, so the portal's
+    # Undo and Redo answer the same way.
     class PF2DraftUndoCmd
       include CommandHandler
 
       # undo | redo, from the switch.
       attr_accessor :direction
 
-      DIRECTIONS = {
-        'undo' => {
-          'act' => lambda { |char| DraftJournal.undo!(char) },
-          'ok' => 'pf2e.draft_undone',
-          'empty' => 'pf2e.draft_nothing_to_undo'
-        },
-        'redo' => {
-          'act' => lambda { |char| DraftJournal.redo!(char) },
-          'ok' => 'pf2e.draft_redone',
-          'empty' => 'pf2e.draft_nothing_to_redo'
-        }
-      }.freeze
-
       def parse_args
         self.direction = cmd.switch.to_s.downcase
       end
 
-      def check_drafting
-        return nil if Ledger.drafting?(enactor)
-        return t('pf2e.draft_closed')
-      end
-
-      def check_direction
-        return nil if DIRECTIONS.key?(self.direction)
-        return t('pf2e.bad_option', :element => 'undo', :options => DIRECTIONS.keys.join(', '))
-      end
-
       def handle
-        row = DIRECTIONS[self.direction]
+        outcome = DraftJournal.move(enactor, self.direction)
 
-        if self.direction == 'undo' && DraftJournal.stale?(enactor)
-          client.emit_failure t('pf2e.draft_changed_elsewhere')
-          return
-        end
+        return if CharState.emit_error!(client, outcome)
 
-        action = row['act'].call(enactor)
-
-        if action.blank?
-          client.emit_failure t(row['empty'])
-          return
-        end
-
-        client.emit_success t(row['ok'], :action => action)
-        client.emit_ooc t('pf2e.draft_steps_left', :count => DraftJournal.steps(Character[enactor.id]).size)
+        CharState.emit_messages!(client, outcome)
       end
     end
   end

@@ -83,26 +83,12 @@ module AresMUSH
       skill.update(cg_skill: true) if cg_skill
     end
 
+    # The skill picks still open, or nil. Pf2e::Chargen::Outstanding decides it. The options themselves are
+    # listed in the Skills section of cg/review.
     def self.skills_messages(char)
-      msgs = []
-      to_assign = char.pf2_to_assign
+      msgs = Pf2e::Chargen::Outstanding.lines(char, :kinds => [ 'skills' ])
 
-      choose_open_skill = Array(to_assign['open skills']).include?("open")
-
-      msgs << t('pf2e.unassigned_openskill') if choose_open_skill
-
-      # The options themselves are listed in the Skills section of cg/review.
-      bg_choice = to_assign['bg skill choice']
-      msgs << t('pf2e.unassigned_bg_skill_choice') if bg_choice && bg_choice['selected'] == 'open'
-
-      class_choice = to_assign['class skill choice']
-      msgs << t('pf2e.unassigned_class_skill_choice') if class_choice && class_choice['selected'] == 'open'
-
-      specialty_choice = to_assign['specialty skill choice']
-      msgs << t('pf2e.unassigned_specialty_skill_choice') if specialty_choice && specialty_choice['selected'] == 'open'
-
-      return nil if msgs.empty?
-      return msgs
+      msgs.empty? ? nil : msgs
     end
 
     # Languages are handed out alongside skills, so they're counted at the same stage.
@@ -111,11 +97,12 @@ module AresMUSH
     end
 
     def self.language_messages(char)
-      return nil if Pf2eSkills.open_language_count(char).zero?
-      [ t('pf2e.unassigned_lang') ]
+      msgs = Pf2e::Chargen::Outstanding.lines(char, :kinds => [ 'languages' ])
+
+      msgs.empty? ? nil : msgs
     end
 
-    def self.cg_lock_skills(enactor, client=nil)
+    def self.cg_lock_skills(enactor, notices = Pf2e::ChargenNotices.new)
       # Did they do this already?
       return t('pf2e.cg_locked', :cp => 'skills') if enactor.pf2_skills_locked
 
@@ -133,7 +120,7 @@ module AresMUSH
       # stage and `skill/unset` can tell them from the ones a feat hands over next.
       Pf2e::Checkpoints.record!(enactor, 'skills')
 
-      Pf2eSkills.apply_bg_granted_feats(enactor, client)
+      Pf2eSkills.apply_bg_granted_feats(enactor, notices)
 
       enactor.update(pf2_skills_locked: true)
 
@@ -193,7 +180,7 @@ module AresMUSH
       end
     end
 
-    def self.apply_bg_granted_feats(enactor, client)
+    def self.apply_bg_granted_feats(enactor, notices = Pf2e::ChargenNotices.new)
       base_info = enactor.pf2_base_info
       background = base_info ? base_info['background'] : nil
       return if background.blank?
@@ -221,10 +208,8 @@ module AresMUSH
 
         label = Pf2e.granted_choice_label(enactor, source) if source.present?
 
-        msgs = Pf2e.add_granted_feat(enactor, found[0], found[1], charclass, client)
-        msgs.concat(Pf2e.resolve_granted_choice(enactor, found[0], found[1], label, client, filter))
-
-        msgs.each { |msg| client.emit_ooc msg } if client
+        notices.concat(Pf2e.add_granted_feat(enactor, found[0], found[1], charclass, nil))
+        notices.concat(Pf2e.resolve_granted_choice(enactor, found[0], found[1], label, nil, filter))
       end
     end
 

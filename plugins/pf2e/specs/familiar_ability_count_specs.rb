@@ -1,4 +1,5 @@
 require "plugin_test_loader"
+require_relative "support/auto_builder"
 
 module AresMUSH
   module Pf2e
@@ -102,6 +103,44 @@ module AresMUSH
         count(:charclass => 'Fighter', :feats => { 'skill' => [ 'Multilingual' ] })
 
         expect(Paths.held(Character[@char.id], 'flags.system.multilingualTaken')).to eq 1
+      end
+    end
+
+    # Chargen writes no derived values until the sheet is approved, so a familiar's count is worked out from the
+    # character's rules while they're in chargen, and comes to what approval writes.
+    describe "a familiar's ability count in chargen", :dbtest => true do
+      before(:each) do
+        bootstrapper = AresMUSH::Bootstrapper.new
+        bootstrapper.config_reader.load_game_config
+        bootstrapper.db.load_config
+
+        allow(Jobs).to receive(:notify)
+        allow(Login).to receive(:notify)
+
+        @char = Character.create(:name => "Witchling#{rand(1000000)}")
+        @builder = AutoBuilder.new(@char)
+        @builder.build_level_one('Witch', stop_at_feats: true)
+        @char = Character[@char.id]
+      end
+
+      after(:each) { @char.delete }
+
+      it "should count the same abilities in chargen as once approved" do
+        in_chargen = Familiar::Stats.ability_count(Character[@char.id])
+
+        Roles.add_role(Character[@char.id], 'approved')
+        Ledger.commit_chargen!(Character[@char.id])
+
+        expect(in_chargen).to eq Familiar::Stats.ability_count(Character[@char.id])
+        expect(in_chargen).to be > 0
+      end
+
+      it "should let a witch in chargen choose a specific familiar" do
+        @builder.clear
+        @builder.run('familiar/specific Poppet')
+
+        expect(@builder.failures).to eq []
+        expect(Familiar.details(Character[@char.id])['specific']).to eq 'Poppet'
       end
     end
   end

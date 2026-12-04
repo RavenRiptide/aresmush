@@ -8,10 +8,11 @@ module AresMUSH
     # away, because chargen's boundary is approval and there is nothing later to stage it for.
     #
     # Both accept `<choice>=<value>`, or `feat/<choice>` and `charclass/<feature>` where a name is
-    # ambiguous. Without a value, they describe what may be picked.
+    # ambiguous. Without a value, they describe what may be picked. A pick goes through `ChargenStep`:
+    # `choose_option` for a feat's choice, which the portal uses too, and `advance_option` for a class
+    # feature's option during a level-up.
     class PF2ChoiceOptionCmd
       include CommandHandler
-      prepend Pf2e::RecordsDraftStep
 
       TYPES = [ 'feat', 'charclass' ].freeze
 
@@ -37,51 +38,39 @@ module AresMUSH
         [ self.option ]
       end
 
+      # Asked again by the runner; asked here too so it still comes before the other checks, as it always has,
+      # and before describing a choice's options.
+      def check_drafting
+        refused = Pf2e::ChargenStep::CHECKS['drafting'].call(enactor, {})
+
+        refused ? t(refused.key, **Pf2e::CharState.symbolize(refused.args)) : nil
+      end
+
       def check_known_type
         return nil if self.type.nil? || TYPES.include?(self.type)
 
         t('pf2e.bad_element', :invalid => self.type, :options => TYPES.join(', '))
       end
 
-      # A choice belongs to an open draft either side of approval, which is what Ledger.drafting?
-      # answers: chargen before approval, or an advancement between `advance` and `advance/done`.
-      def check_drafting
-        return nil if Pf2e::Ledger.drafting?(enactor)
-        return t('chargen.not_started') if !enactor.is_approved? && !Pf2e.in_chargen?(enactor)
-
-        t('pf2e.not_advancing')
-      end
-
       def handle
         # A class feature option is only ever reachable bare or under charclass/.
         return handle_class_option if self.type != 'feat' && class_option_feature
 
-        found = Pf2e.validate_feat_choice(enactor, self.option, self.type)
+        return describe_feat_choice if self.value.blank?
 
-        return client.emit_failure(found) unless found.is_a?(Array)
+        result = Pf2e::ChargenStep.run(enactor, 'choose_option', 'option' => self.option, 'value' => self.value, 'source' => self.type)
 
-        handle_feat_choice(found[0], found[1])
+        Pf2e::ChargenStep.emit!(client, result)
       end
 
       private
 
-      def handle_feat_choice(name, block)
-        if self.value.blank?
-          client.emit Pf2e.describe_choice_options(enactor, name, block)
-          return
-        end
+      def describe_feat_choice
+        found = Pf2e.validate_feat_choice(enactor, self.option, self.type)
 
-        matched = Pf2e.match_choice_option(enactor, name, block, self.value)
+        return client.emit_failure(found) unless found.is_a?(Array)
 
-        unless matched
-          client.emit_failure Pf2e.describe_bad_choice_option(enactor, name, block)
-          return
-        end
-
-        messages = Pf2e.resolve_feat_choice(enactor, name, block, matched, client)
-
-        client.emit_success t('pf2e.choice_resolved', :choice => name, :value => matched)
-        messages.each { |msg| client.emit_ooc msg }
+        client.emit Pf2e.describe_choice_options(enactor, found[0], found[1])
       end
 
       # The pending class feature matching self.option, or nil.
@@ -109,13 +98,9 @@ module AresMUSH
           return
         end
 
-        before = Pf2e::CharState.of(enactor)
-        outcome = Pf2e::CharacterService.call(before, :advance_option, 'feature' => feature, 'value' => self.value)
+        result = Pf2e::ChargenStep.run(enactor, 'advance_option', 'feature' => feature, 'value' => self.value)
 
-        return if Pf2e::CharState.emit_error!(client, outcome)
-
-        Pf2e::CharState.commit!(enactor, before, outcome)
-        Pf2e::CharState.emit_messages!(client, outcome)
+        Pf2e::ChargenStep.emit!(client, result)
       end
     end
   end

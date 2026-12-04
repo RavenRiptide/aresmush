@@ -264,7 +264,8 @@ module AresMUSH
         Array(slots[rank_key]).count('open')
       end
 
-      def resolve_outstanding(context)
+      # Step 3's picks: skill choices, free skills, and languages. Returns how many commands it ran.
+      def resolve_skills_and_languages(context)
         runs = 0
         ta = @char.pf2_to_assign || {}
 
@@ -298,6 +299,13 @@ module AresMUSH
           break unless pick
           run("#{context == :advance ? 'advance/language' : 'lang/set'} #{pick}"); runs += 1
         end
+
+        runs
+      end
+
+      def resolve_outstanding(context)
+        runs = resolve_skills_and_languages(context)
+        ta = @char.pf2_to_assign || {}
 
         # Feat slots, the same pool either side of approval. Which command spends one differs:
         # cg/feat during chargen, advance/feat afterwards.
@@ -528,7 +536,9 @@ module AresMUSH
       # Chargen: base info, the four commits, boosts, skills, languages and feats.
       # `option` names the specialty's option to take, such as a wizard's thesis; the first one otherwise.
       # `specialty` picks the subclass (a druid's order); otherwise the first whose alignment fits.
-      def build_level_one(charclass, ancestry: 'Khazad', heritage: 'Forge', background: 'Acolyte', option: nil, specialty: nil)
+      # With `stop_at_feats`, stops once the skills are locked in, leaving every step 4 pick open.
+      def build_level_one(charclass, ancestry: 'Khazad', heritage: 'Forge', background: 'Acolyte', option: nil, specialty: nil,
+                          deity: 'Althea', stop_at_feats: false)
         @char.update(:chargen_stage => 4)
         Pf2eAbilities.factory_default(@char)
         Pf2eSkills.factory_default(@char)
@@ -561,7 +571,7 @@ module AresMUSH
           run "cg/set specialize_info=#{option}" if option
         end
 
-        run "cg/set deity=Althea" if Global.read_config('pf2e_class', charclass, 'use_deity')
+        run "cg/set deity=#{deity}" if Global.read_config('pf2e_class', charclass, 'use_deity')
 
         if Pf2e.uses_sanctification?(charclass)
           sanctifications = Pf2e.allowed_sanctifications(charclass, @char.pf2_faith['deity'], @char.pf2_base_info['specialize'])
@@ -571,6 +581,13 @@ module AresMUSH
         run "commit info"
         assign_boosts
         run "commit attributes"
+
+        if stop_at_feats
+          3.times { break if resolve_skills_and_languages(:chargen).zero? }
+          run "commit skills"
+          return @char
+        end
+
         3.times { break if resolve_outstanding(:chargen).zero? }
         run "commit skills"
         3.times { break if resolve_outstanding(:chargen).zero? }

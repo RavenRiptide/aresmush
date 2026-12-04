@@ -183,6 +183,19 @@ module AresMUSH
         (char.pf2_derived || {})[name.to_s]
       end
 
+      # What a path holds for the character now. Derived values are written only when an approved sheet is
+      # built, so in chargen this works out what the character's rules would write to the path, in the order
+      # `apply_all!` runs them, without saving anything.
+      def self.current(char, path)
+        row, name = self.for(path)
+        return nil unless row
+        return row['read'].call(char, name) if char.is_approved?
+
+        Rules.writes(Effects.sources(char), Effects.options(char), Effects.context(char))
+          .select { |write| write['path'] == path && MODES.key?(write['mode'].to_s) }
+          .reduce(nil) { |value, write| MODES[write['mode'].to_s].call(value, write['value']) }
+      end
+
       # The row that can write this path, and the name it captured, or nothing.
       def self.for(path)
         KINDS.each do |row|

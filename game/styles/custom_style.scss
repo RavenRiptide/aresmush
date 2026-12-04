@@ -1881,7 +1881,8 @@ div.footer-tos a {
     border-image: linear-gradient(to right, #CBC0AD, transparent) 1;
 }
 
-.pf2-card-name {
+/* Two classes, so a heading rule inside a box (.pf2-chargen-box h4) can't shrink a card's name. */
+.pf2-card .pf2-card-name {
     margin: 0;
     font-size: 1.3em;
     font-weight: bold;
@@ -2022,4 +2023,185 @@ table.trait-table.pf2-card-traits td:last-child {
 
 .pf2-compendium-selected td {
     background-color: #302727; /* Dark Pine */
+}
+
+/* The chargen page's Pathfinder 2e tab. No shadows: borders and backgrounds set things apart. */
+.pf2-step {
+    color: #CBC0AD; /* Dark Vanilla */
+    background-color: transparent;
+    border: 1px dashed #594f4f; /* Dark Liver */
+}
+
+button.pf2-step {
+    cursor: pointer;
+}
+
+.pf2-step-done {
+    color: #E1B07E;
+    background-color: #302727; /* Dark Pine */
+    border: 1px solid #4b2b31; /* Brown Coffee */
+}
+
+.pf2-step-now {
+    color: #dbd3c6; /* Bone */
+    background-color: #466671; /* Deep Space Sparkle */
+    border: 1px solid #CBC0AD;
+}
+
+button.pf2-step:hover,
+button.pf2-step:focus-visible,
+.pf2-step-viewing {
+    outline: 2px solid #89d2e1;
+    outline-offset: 1px;
+}
+
+.pf2-chargen-box {
+    background-color: #000000c7;
+    border: 1px solid #E1B07E;
+    border-image: linear-gradient(to bottom right, #E1B07E, #E1B07E61, #E1B07E) 1; /* Tumbleweed */
+}
+
+.pf2-open {
+    color: #dbd3c6; /* Bone */
+    border: 1px dashed #594f4f; /* Dark Liver */
+}
+
+.pf2-chargen .form-control,
+.pf2-chargen .form-select {
+    color: #dbd3c6; /* Bone */
+}
+
+/* Bootstrap's dropdown arrow, redrawn in Dark Vanilla: its own dark grey barely shows on the theme's fields. */
+.pf2-chargen .form-select {
+    --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23CBC0AD' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+/* The tab disables its fields while a choice is on its way to the game. The theme keeps a disabled text field dark, but
+   not a dropdown, which would flash Bootstrap's light grey on every choice. */
+.pf2-chargen .form-select:disabled {
+    background-color: #392E2E;
+}
+
+.pf2-chargen .form-control::placeholder {
+    color: #CBC0AD; /* Dark Vanilla */
+    opacity: 1;
+}
+
+.pf2-chargen-confirm {
+    color: #dbd3c6; /* Bone */
+    background-color: #302727; /* Dark Pine */
+    border: 1px solid #E1B07E; /* Tumbleweed */
+}
+
+.pf2-chargen-remove {
+    color: #dbd3c6; /* Bone */
+    background-color: transparent;
+    border: 1px solid #594f4f; /* Dark Liver */
+}
+
+/* Step 4 of the chargen tab. No shadows here either. */
+.pf2-chargen-parts {
+    border-bottom: 1px solid #594f4f; /* Dark Liver */
+}
+
+.pf2-chargen-part {
+    color: #CBC0AD; /* Dark Vanilla */
+    background-color: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+}
+
+.pf2-chargen-part-now {
+    color: #dbd3c6; /* Bone */
+    border-bottom-color: #E1B07E; /* Tumbleweed */
+}
+
+.pf2-chip-button {
+    color: #E1B07E;
+}
+
+.pf2-chargen-slot-open {
+    color: #dbd3c6; /* Bone */
+    background-color: #466671; /* Deep Space Sparkle */
+    border: 1px solid #CBC0AD; /* Dark Vanilla */
+}
+
+.pf2-chargen-choice {
+    color: #dbd3c6; /* Bone */
+    border: 1px dashed #594f4f; /* Dark Liver */
+}
+
+.pf2-chargen-choice legend {
+    color: #CBC0AD; /* Dark Vanilla */
+}
+
+.pf2-chargen-list {
+    border: 1px solid #594f4f; /* Dark Liver */
+}
+
+.pf2-chargen-picker-panel,
+.pf2-chargen-held {
+    background-color: #0b0909;
+    border: 1px solid #594f4f; /* Dark Liver */
+}
+
+.pf2-chargen-picker-head > h4,
+.pf2-chargen-held > h4 {
+    font-family: 'Philosopher', serif;
+    font-variant: small-caps;
+    color: #E1B07E; /* Tumbleweed */
+}
+
+.pf2-chargen-list li {
+    color: #dbd3c6; /* Bone */
+    border-bottom: 1px solid #302727; /* Dark Pine */
+}
+
+.pf2-chargen-list li:last-child {
+    border-bottom: none;
+}
+
+.pf2-chargen-list-selected {
+    background-color: #302727; /* Dark Pine */
+    outline: 1px solid #CBC0AD; /* Dark Vanilla */
+}
+
+/* A chosen spell the picker is replacing. */
+.pf2-chargen-row-now td {
+    background-color: #302727; /* Dark Pine */
+}
+
+.pf2-chargen-name {
+    color: #89d2e1;
+}
+
+.pf2-chargen-type {
+    color: #E1B07E;
+    background-color: #302727; /* Dark Pine */
+    border: 1px solid #4b2b31; /* Brown Coffee */
+}
+
+.pf2-chargen-type-no {
+    color: #CBC0AD; /* Dark Vanilla */
+    background-color: transparent;
+    border: 1px dashed #594f4f; /* Dark Liver */
+}
+
+/* A chip whose card is open, matching the current part's underline. Hover changes nothing and keyboard focus keeps
+   the browser's own ring, as on every other button on the portal. */
+.pf2-chip-button[aria-expanded="true"] {
+    border-color: #E1B07E; /* Tumbleweed */
+}
+
+.pf2-chargen-uncommon {
+    color: #CBC0AD; /* Dark Vanilla */
+    background-color: #884633;
+}
+
+.pf2-chargen-facts dt {
+    color: #CBC0AD; /* Dark Vanilla */
+}
+
+.pf2-chargen-facts dd {
+    color: #dbd3c6; /* Bone */
 }

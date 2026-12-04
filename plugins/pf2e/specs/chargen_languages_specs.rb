@@ -25,6 +25,18 @@ module AresMUSH
           )
         end
 
+        describe :listing do
+          it "should give the group a language is listed under and its name as written there" do
+            expect(Languages.listing(config, 'aklo')).to eq [ 'uncommon', 'Aklo' ]
+            expect(Languages.listing(config, 'Kamin')).to eq [ 'common', 'Kamin' ]
+            expect(Languages.listing(config, 'Wildsong')).to eq [ 'secret', 'Wildsong' ]
+          end
+
+          it "should give nothing for a name that isn't a language" do
+            expect(Languages.listing(config, 'Gibberish')).to be_nil
+          end
+        end
+
         describe :learn do
           it "should take a slot and grant the language" do
             result = Languages.learn(state, 'language' => 'Silya')
