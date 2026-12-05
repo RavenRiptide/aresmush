@@ -15,14 +15,8 @@ module AresMUSH
       end
 
       def handle
-        player = enactor.player
-
-        if player
-          player.update(codeword: self.codeword)
-          client.emit_success t('alttracker.codeword_ok')
-        else
-          client.emit_failure t('alttracker.not_registered', :name => enactor.name)
-        end
+        result = Registration.change_codeword(enactor, self.codeword)
+        result[:error] ? client.emit_failure(result[:error]) : client.emit_success(result[:message])
       end
 
     end

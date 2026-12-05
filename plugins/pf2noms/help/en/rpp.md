@@ -5,7 +5,7 @@ summary: Roleplay Points and Perks
 
 # Roleplay Points and Perks (RPP)-Related Player Commands
 
-To understand what these commands are for, please refer to [[[rules:rpp|RPP Rules]]] on the wiki.
+To understand what these commands are for, please refer to [[[mechanics:rpp|RPP Rules]]] on the wiki.
 
 `rpp`: Shows currently available RPP and total RPP. 
 `rpphist` (alias: `listrpp`) Shows the history of RPP received and spent in reverse chronological order. 

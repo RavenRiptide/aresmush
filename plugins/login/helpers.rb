@@ -248,6 +248,8 @@ module AresMUSH
 
       # Includes the main char
       alts = AresCentral.alts(model)
+      alts = AltTracker::Bans.targets(model, alts) # Emblem of Ea: Custom Ares change: cover email-registered alts (alttracker)
+      ban_message = ban_message + AltTracker::Bans.alts_note(model, alts) # Emblem of Ea: Custom Ares change: name them in the trouble job (alttracker)
       alts.each do |alt|
         if (!alt.is_admin?)
           Login.set_random_password(alt)
@@ -271,8 +273,9 @@ module AresMUSH
       
       job = Jobs.create_job(Jobs.trouble_category, 
         t('manage.ban_title'), 
-        ban_message, 
+        ban_message,
         Game.master.system_character)
+      AltTracker::Bans.extend!(enactor, model, reason, alts, ban_message, job[:job]) # Emblem of Ea: Custom Ares change: block every alt's IP, boot every alt, ban the email, keep a record (alttracker)
       return nil
     end
     

@@ -51,8 +51,11 @@ chargen:
   post_approval_message: Please make sure they have a profile image for their log
     icon.
   rank_blurb: This game does not use ranks.
-  registration_blurb: This game requires that players disclose their alts privately
-    to game admins. See `help register` for more information.
+  registration_blurb: Emblem of Ea requires you to register all your characters to
+    one email address, so staff know which characters you play and your characters
+    can share one pool of [RPP](/wiki/mechanics:rpp). Unregistered characters can't
+    earn RPP. Only you and staff can see your registration, which is separate from
+    your AresMUSH player handle. For more information about registering, see [Registering Alts](/help/register).
   rejection_message: Sorry, your character could not be approved at the present time
     for the reasons described in the following text. Please see %xhhelp app%xn for
     help making changes and resubmitting, and contact the person handling your application

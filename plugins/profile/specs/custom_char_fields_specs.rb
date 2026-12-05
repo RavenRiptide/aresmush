@@ -9,6 +9,8 @@ module AresMUSH
         @char = double("char", player: @player)
         allow(AltTracker).to receive(:get_altlist_by_object).with(@player) { [ "Alpha", "Beta" ] }
         allow(Website).to receive(:format_markdown_for_html) { |text| text }
+        allow(Global).to receive(:read_config).and_call_original
+        allow(Global).to receive(:read_config).with("chargen", "registration_blurb") { "Register your alts." }
         # The Pathfinder 2e flags have their own spec (profile_sheet_specs.rb); these characters have no sheet.
         allow(Pf2e::ProfileSheet).to receive(:flags).and_return(nil)
       end
@@ -48,8 +50,7 @@ module AresMUSH
       it "shows registration to another alt of the same player" do
         fields = CustomCharFields.get_fields_for_viewing(@char, viewer(player: @player))
         expect(fields[:show_registration]).to eq true
-        expect(fields[:alttracker_register]).to eq "me@example.com"
-        expect(fields[:alttracker_alts]).to eq "Alpha, Beta"
+        expect(fields[:registration_blurb]).to eq "Register your alts."
       end
 
       it "shows registration to alt-tracker staff" do
@@ -71,12 +72,14 @@ module AresMUSH
         expect(CustomCharFields.get_fields_for_viewing(@char, nil)).to eq({})
       end
 
-      it "tells a character's own player that it is not yet registered" do
+      it "draws the tab for an unregistered character's own player" do
         unregistered = double("char", player: nil)
         fields = CustomCharFields.get_fields_for_viewing(unregistered, unregistered)
         expect(fields[:show_registration]).to eq true
-        expect(fields[:alttracker_register]).to eq "Not yet registered."
-        expect(fields[:alttracker_alts]).to eq "None."
+      end
+
+      it "gives chargen the registration intro" do
+        expect(CustomCharFields.get_fields_for_chargen(@char)).to eq({ registration_blurb: "Register your alts." })
       end
     end
 

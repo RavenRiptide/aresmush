@@ -21,10 +21,12 @@ module AresMUSH
         case cmd.switch
         when "add"
           return AddAltCmd
-        when "remove"
-          return RemoveAltCmd
-        when "ban"
-          return BanPlayerCmd
+        when "unregister"
+          return UnregisterAltCmd
+        when "unban"
+          return UnbanPlayerCmd
+        when "remove", "ban"
+          return RetiredAltCmd
         end
       when "email"
         return ChangeEmailCmd
@@ -39,6 +41,24 @@ module AresMUSH
     end
 
     def self.get_web_request_handler(request)
+      case request.cmd
+      when "altRegistration"
+        return AltRegistrationRequestHandler
+      when "altRegister"
+        return AltRegisterRequestHandler
+      when "altChangeEmail"
+        return AltChangeEmailRequestHandler
+      when "altChangeCodeword"
+        return AltChangeCodewordRequestHandler
+      when "altAddAlt"
+        return AltAddAltRequestHandler
+      when "altUnregister"
+        return AltUnregisterRequestHandler
+      when "altLookup"
+        return AltLookupRequestHandler
+      when "altUnban"
+        return AltUnbanRequestHandler
+      end
       nil
     end
 

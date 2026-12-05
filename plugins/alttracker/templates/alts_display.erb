@@ -1,11 +1,17 @@
 %lh
-<%= center( "%x172Alts for #{player_email}%xn", 78 ) %>
+<%= center( "%x172#{title}%xn", 78 ) %>
 %ld
 
-   <%= "%xhCodeword:%xn #{player_codeword}" %>
+   <%= codeword_line %>
+   <%= characters_line %>
+<% if unrecorded_ban? -%>
 
-   <%= "%xhAlts Associated To This Email:%xn " -%>
-<%= "#{player_altlist.join(", ")}" -%>
-<%= " (#{player_altlist.size} alt(s) found)" %>
-   <%= "%xrThis player has previously been banned. Reason: #{banned}%r" if banned %>
+   %xr<%= unrecorded_ban_line %>%xn
+<% end -%>
+<% bans.each do |entry| -%>
+
+<% ban_lines(entry).each_with_index do |line, i| -%>
+   <%= i == 0 ? "%xr#{line}%xn" : line %>
+<% end -%>
+<% end -%>
 %lf

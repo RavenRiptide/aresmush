@@ -24,6 +24,7 @@ module AresMUSH
           client.emit_failure error
         else
           client.emit_success t('login.ban_removed')
+          client.emit_ooc AltTracker::Bans.site_removed_note(self.site, enactor) # Emblem of Ea: Custom Ares change: the email ban stays until alt/unban (alttracker)
         end
       end
     end

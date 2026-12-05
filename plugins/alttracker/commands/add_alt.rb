@@ -22,28 +22,8 @@ module AresMUSH
       end
 
       def handle
-
-        new = Character.find_one_by_name(self.newchar)
-        existing = Character.find_one_by_name(self.alt)
-
-        if !(new && existing)
-          client.emit_failure t('alttracker.one_does_not_exist', :new => self.newchar, :existing => self.alt)
-          return nil
-        else
-          player = existing.player
-
-          if !player
-            client.emit_failure t('alttracker.not_registered', :name => existing.name)
-            return nil
-          elsif player.banned
-            client.emit_failure t('alttracker.player_banned')
-            return nil
-          else
-            new.update(player: player)
-            client.emit_success t('alttracker.alt_manual_add', :newname => new.name, :alt => existing.name)
-          end
-        end
-
+        result = Registration.add_alt(self.newchar, self.alt)
+        result[:error] ? client.emit_failure(result[:error]) : client.emit_success(result[:message])
       end
     end
 

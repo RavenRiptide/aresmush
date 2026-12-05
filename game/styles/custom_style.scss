@@ -2205,3 +2205,203 @@ button.pf2-step:focus-visible,
 .pf2-chargen-facts dd {
     color: #dbd3c6; /* Bone */
 }
+
+/* Emblem of Ea: the Alt Registration tabs (profile and chargen) and Alt Lookup. Theme borders, no shadows. */
+.alt-registration {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* The stock theme gives every form a background and 50px of bottom padding. */
+.alt-registration form {
+    padding-bottom: 0;
+    background-color: transparent;
+}
+
+/* The profile's and Alt Lookup's boxed sections follow the mockups. Text outside them, and all of chargen (as its other
+   tabs do), keeps the theme's own colour. */
+.alt-registration:not(.alt-registration-chargen) .alt-registration-box p {
+    color: #dbd3c6; /* Bone */
+}
+
+.alt-registration p.alt-registration-hint {
+    color: #CBC0AD; /* Dark Vanilla */
+}
+
+/* The theme's fields are nearly the panel's colour; these match the mockups. */
+.alt-registration .form-control {
+    min-height: 40px;
+    color: #dbd3c6; /* Bone */
+    background-color: #3a3030;
+    border: 1px solid #594f4f; /* Dark Liver */
+    border-radius: 0;
+}
+
+.alt-registration .form-control:focus {
+    color: #dbd3c6; /* Bone */
+    background-color: #3a3030;
+    border-color: #CBC0AD; /* Dark Vanilla */
+    box-shadow: none;
+}
+
+.alt-registration .form-control::placeholder {
+    color: #CBC0AD; /* Dark Vanilla */
+    opacity: 1;
+}
+
+/* The register forms use the theme's own rows, as chargen's other tabs do, so their fields look like the theme's. */
+.alt-registration .form-item .form-control,
+.alt-registration .form-item .form-control:focus {
+    height: 39px;
+    color: #B3B3B3;
+    background-color: #3a4146;
+    border: 1px solid #302727;
+    box-shadow: none;
+}
+
+.alt-registration .form-item-label label {
+    margin: 0;
+}
+
+.alt-registration-choice {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    margin: 0 0 0.25rem;
+    cursor: pointer;
+}
+
+/* Chargen's tab pane is already framed, so its one section sits straight in it. */
+.alt-registration-chargen .alt-registration-box {
+    border: 0;
+    background-color: transparent;
+    padding: 0;
+}
+
+.alt-registration-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    border: 1px solid #E1B07E;
+    border-image: linear-gradient(to bottom right, #E1B07E, #E1B07E61, #E1B07E) 1;
+    background-color: #000000c7;
+    padding: 1.25rem 1.5rem;
+}
+
+.alt-registration-box h2,
+.alt-registration-box p,
+.alt-registration-box .alert {
+    margin: 0;
+}
+
+.alt-registration-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.alt-registration-heading h2 {
+    flex: 1;
+}
+
+.alt-registration-label,
+.alt-registration-facts dt {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: #CBC0AD; /* Dark Vanilla */
+    font-variant: small-caps;
+    letter-spacing: 0.06em;
+    font-weight: 700;
+}
+
+.alt-registration-hint {
+    color: #CBC0AD; /* Dark Vanilla */
+    font-size: 0.9rem;
+    margin: 0.25rem 0 0;
+}
+
+.alt-registration-facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.5rem 1.25rem;
+    margin: 0;
+}
+
+.alt-registration-facts dt {
+    margin: 0;
+}
+
+.alt-registration-facts dd {
+    margin: 0;
+    color: #dbd3c6; /* Bone */
+}
+
+.alt-registration-toggle {
+    margin-left: 0.5rem;
+}
+
+.alt-registration-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+}
+
+.alt-registration-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: 0.75rem;
+    align-items: end;
+}
+
+.alt-registration-actions {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+.alt-registration-act {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding-top: 1rem;
+    border-top: 1px solid #594f4f; /* Dark Liver */
+}
+
+.alt-registration-act h3 {
+    margin: 0;
+    color: #df8f84;
+    font-size: 1.3rem;
+}
+
+.alt-registration-details summary {
+    color: #E1B07E;
+    font-weight: 700;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.alt-registration-details[open] > :not(summary) {
+    margin-bottom: 0.75rem;
+}
+
+.alt-registration-past-ban {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid #594f4f; /* Dark Liver */
+}
+
+@media (max-width: 700px) {
+    .alt-registration-pair,
+    .alt-registration-row {
+        grid-template-columns: 1fr;
+    }
+}

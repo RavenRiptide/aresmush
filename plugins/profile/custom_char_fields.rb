@@ -22,25 +22,10 @@ module AresMUSH
       end
 
       # Registration is private: only the character's own player (on any of their alts) and
-      # alt-tracker staff see it. show_registration tells the portal whether to draw the tab.
+      # alt-tracker staff see it. show_registration tells the portal whether to draw the tab, which
+      # then asks the game for the registration itself.
       def self.registration_fields(char, viewer)
-        same_player = viewer == char || (viewer&.player && viewer.player == char.player)
-        if same_player || viewer&.has_permission?("manage_alts")
-          if !(char.player)
-            return {
-              show_registration: true,
-              alttracker_register: Website.format_markdown_for_html("Not yet registered."),
-              alttracker_alts: Website.format_markdown_for_html("None.")
-            }
-          else
-            altlist = AltTracker.get_altlist_by_object(char.player).join(", ")
-            player_email = char.player.name ? char.player.name : "No email set."
-            return { show_registration: true, alttracker_register: Website.format_markdown_for_html(player_email), alttracker_alts: Website.format_markdown_for_html(altlist) }
-          end
-        else
-          return {}
-        end
-
+        AltTracker::Web.profile_fields(char, viewer) # Emblem of Ea: Custom Ares change: the Alt Registration tab (alttracker)
       end
 
       # Gets custom fields for the character profile editor.
@@ -75,7 +60,7 @@ module AresMUSH
       # @example
       #    return { goals: Website.format_input_for_html(char.goals) }
       def self.get_fields_for_chargen(char)
-        return {}
+        AltTracker::Web.chargen_fields(char) # Emblem of Ea: Custom Ares change: the Alt Registration tab's intro (alttracker)
       end
       
       # Deprecated - use save_fields_from_profile_edit2 instead

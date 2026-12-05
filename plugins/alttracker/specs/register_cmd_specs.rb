@@ -11,6 +11,8 @@ module AresMUSH
         stub_translate_for_testing
         allow(@player).to receive(:banned) { nil }
         allow(@player).to receive(:codeword) { "Secret" }
+        allow(@player).to receive(:name) { "taken@example.com" }
+        allow(@enactor).to receive(:name) { "Newchar" }
       end
 
       def run(command_text)
@@ -46,7 +48,6 @@ module AresMUSH
 
         it "registers the character when the code word matches" do
           expect(@enactor).to receive(:update).with(player: @player)
-          expect(@player).to receive(:update).with(mark_idle: nil)
           expect(@client).to receive(:emit_success).with("alttracker.register_ok")
           run("register taken@example.com=Secret")
         end
@@ -54,7 +55,6 @@ module AresMUSH
         it "registers the character no matter how many alts the player already has" do
           allow(@player).to receive(:characters) { Array.new(50) { double(is_admin?: false) } }
           expect(@enactor).to receive(:update).with(player: @player)
-          expect(@player).to receive(:update).with(mark_idle: nil)
           expect(@client).to receive(:emit_success).with("alttracker.register_ok")
           run("register taken@example.com=Secret")
         end
@@ -90,6 +90,8 @@ module AresMUSH
         allow(@player).to receive(:name) { "taken@example.com" }
         allow(@player).to receive(:codeword) { "Secret" }
         allow(@player).to receive(:banned) { nil }
+        allow(@player).to receive(:ban_history) { [] }
+        allow(@player).to receive(:current_ban) { nil }
         allow(AltTracker).to receive(:get_altlist_by_object).with(@player) { [ "Altname" ] }
       end
 

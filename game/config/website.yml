@@ -328,6 +328,8 @@ website:
       route: setup
     - title: Manage
       route: manage
+    - title: Alt Lookup
+      route: alt-lookup
     - title: Logs
       route: logs
     - title: Files
