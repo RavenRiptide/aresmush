@@ -152,6 +152,35 @@ def dragon_rows(text, breath):
     return re.sub(r'^( {4})(\w[\w ]*): (\{[^}\n]*\})', change, text, flags=re.M)
 
 
+SPELL_TABLE_HEAD = '**Dragon** | **Tradition** | **Speeds** | **Dragon Breath** | **Saving Throw**'
+
+
+def dragon_form_text(text):
+    """Dragon Form's table of dragons, in a spell's text as `import_foundry_spell_text.py` writes it, with only Ea's
+    dragons, by their Ea names, in alphabetical order. A dragon's tradition, breath and save are its row's in
+    `pf2e_dragons.yml`, which are what the game uses; its speeds stay as the spell lists them. Text without the table
+    comes back as it was."""
+    if SPELL_TABLE_HEAD not in text:
+        return text
+
+    head_at = text.index(SPELL_TABLE_HEAD)
+    rest = text[head_at + len(SPELL_TABLE_HEAD):]
+    rows = re.match(r'((?:%r\*\*[^*]+\*\* \|[^%]*)*)', rest).group(1)
+    rows_out = []
+
+    for line in rows.split('%r')[1:]:
+        golarion = re.match(r'\*\*([^*]+)\*\*', line).group(1)
+        row = table().get(golarion)
+        if not row:
+            continue
+        speeds = line.split(' | ')[2]
+        rows_out.append((row['name'], f"**{row['name']}** | {row['tradition'].capitalize()} | {speeds} | "
+                                      f"{row['breath'].capitalize()} of {row['damage']} | {row['save']}"))
+
+    body = ''.join('%r' + line for _, line in sorted(rows_out))
+    return text[:head_at] + SPELL_TABLE_HEAD + body + rest[len(rows):]
+
+
 def creature_name(name):
     """What a creature in the bestiary is called in Ea."""
     found = re.match(r'(\w+) (Dragon|Archdragon)\b(.*)', name, re.S)

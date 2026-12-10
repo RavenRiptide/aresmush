@@ -2405,3 +2405,394 @@ button.pf2-step:focus-visible,
         grid-template-columns: 1fr;
     }
 }
+
+/* ------------------------------------------------------------------------------
+   Wiki markup without HTML (AresMUSH 3.0 turns off HTML in markdown)
+   The wiki now builds layout with [[div class=...]] and [[span class=...]] instead of
+   HTML, and the portal strips style attributes, so these classes carry what tables,
+   lists and inline styles used to do.
+   ------------------------------------------------------------------------------ */
+
+/* [[div]] wraps its contents in <p>; browsers leave empty ones behind. */
+:where(.action-header, .calendar-header, .calendar-item, .calendar-list-table, .calendar-rows, .calendar-wrapper, .charclass-image, .charclass-intro, .charclass-name, .class-header, .content, .creature-header, .creature-statblock, .deity-header, .deity-image, .deity-list, .deity-name, .deity-summary, .deity-summary-headercell, .deity-summary-row, .deity-summary-tablecell, .deity-table, .deity-table-intro, .exclusive-header, .icquote, .image-wrap, .letter-style-1, .list-summary, .list-table, .lorebox, .lorebox-container, .lorebox-entry, .navbox-2col-item, .navbox-3col-header, .navbox-3col-item, .navbox-container, .navbox-header-item, .navbox-list, .navbox-wiki-back, .npc-template, .org-image, .org-name, .org-table, .org-table-header, .org-table-intro, .pf2-action-icon, .pf2e-action, .region-container, .region-container-body, .region-container-header, .region-image, .region-name, .region-table, .region-table-entry, .region-table-header, .region-table-intro, .timeline, .trait-keyword, .trait-rare, .trait-size, .trait-table, .trait-uncommon, .wiki-callout, .wiki-header-left, .wiki-header-right, .wiki-info, .wiki-lore-info, .wiki-warning, .world-map, .ea-grid, .ea-list, .ea-olist, .ea-li, .ea-th, .ea-td) > p:empty,
+.ea-grid > br, .ea-list > br, .ea-olist > br { display: none; }
+
+/* Tables become CSS grids: .ea-grid is the table, .ea-th and .ea-td are cells. */
+.ea-grid { display: grid; margin-bottom: 10px; }
+.ea-cols-2 { grid-template-columns: fit-content(40%) repeat(1, minmax(min-content, 1fr)); }
+.ea-cols-3 { grid-template-columns: fit-content(40%) repeat(2, minmax(min-content, 1fr)); }
+.ea-cols-4 { grid-template-columns: fit-content(40%) repeat(3, minmax(min-content, 1fr)); }
+.ea-span-2 { grid-column: span 2; }
+.ea-span-3 { grid-column: span 3; }
+.ea-span-4 { grid-column: span 4; }
+.ea-th { font-weight: bold; }
+.ea-th > p:last-child, .ea-td > p:last-child { margin-bottom: 0; }
+
+/* Lists that need a class hook become .ea-list / .ea-li blocks. */
+.ea-list, .ea-olist { padding-left: 2em; margin-bottom: 1rem; }
+.ea-li { display: list-item; list-style-type: disc; }
+.ea-olist > .ea-li { list-style-type: decimal; }
+
+/* Images: markdown images can't carry classes, so a span wraps them. */
+.ea-imgwrap img { max-width: 100%; }
+
+/* Base table and cell look, copied from the portal's table/th/td rules. */
+.ea-td > .ea-list {
+  padding-inline-start: 10px;
+}
+.ea-td {
+  padding: 5px;
+  vertical-align: middle;
+  color: #E1B07E;
+}
+.ea-th {
+  background-color: #466671;
+  color: #dbd3c6;
+  padding: 8px;
+}
+.ea-td {
+  border-bottom: 1px solid #302727;
+  padding: 8px;
+}
+.ea-grid {
+  background-image: none;
+  border: 2px solid;
+  border-image: linear-gradient(to bottom right, #CBC0AD, #CBC0AD30, #CBC0AD) 1;
+  margin-bottom: 10px;
+  border-spacing: 0px;
+}
+.ea-th {
+  background-color: #00000082;
+  border: none;
+  border-bottom: 1px solid #302727;
+  border-right: 1px solid #302727;
+}
+.ea-td {
+  background-color: #201a1a;
+  border-bottom: 1px solid #302727;
+  border-right: 1px solid #302727;
+}
+
+/* Paragraph wrappers that [[div]] adds should not add spacing in headers, lists and traits. */
+.creature-header > p, .action-header > p, .ea-li > p, .navbox-container > p { margin: 0; }
+
+/* Trait strips: spans instead of table cells. */
+.trait-table { display: flex; flex-wrap: wrap; width: fit-content; }
+.trait-table > p { display: contents; }
+.trait-table > p > span, .trait-table > span { display: inline-block; border-right: 1px solid #302727; }
+
+/* Collapsible nav boxes: make the button look like the old <summary> bar. */
+.navbox-container .btn-collapse { display: block; width: 100%; background: transparent; border: 0; padding: 0; }
+.navbox-container .btn-collapse::before { content: '\25B8\00A0'; }
+.navbox-container .btn-collapse .fa-caret-down { display: none; }
+
+/* Small inline formats markdown lacks. */
+.ea-sup { vertical-align: super; font-size: smaller; }
+.ea-sub { vertical-align: sub; font-size: smaller; }
+.ea-u { text-decoration: underline; }
+.ea-strike { text-decoration: line-through; }
+.ea-small { font-size: smaller; }
+
+/* Action icons: block templates take one, two, three, reaction or free. */
+.pf2-action-icon { display: inline-block; height: 1.5em; vertical-align: middle;
+  background: no-repeat left center / contain; }
+.pf2-action-one { width: 1.5em; background-image: url('/game/uploads/theme_images/1action-w.webp'); }
+.pf2-action-two { width: 2.4em; background-image: url('/game/uploads/theme_images/2action-w.webp'); }
+.pf2-action-three { width: 3.3em; background-image: url('/game/uploads/theme_images/3action-w.webp'); }
+.pf2-action-reaction { width: 1.5em; background-image: url('/game/uploads/theme_images/react-w.webp'); }
+.pf2-action-free { width: 1.5em; background-image: url('/game/uploads/theme_images/freeact-w.webp'); }
+
+/* Former inline styles. On an image wrapper they apply to the image itself, so floats
+   and shape-outside wrap text the way the old inline styles did. */
+.ea-float-right:not(.ea-imgwrap), .ea-imgwrap.ea-float-right > img { float: right; }
+.ea-h-50px:not(.ea-imgwrap), .ea-imgwrap.ea-h-50px > img { height: 50px; }
+.ea-lh-1-5em:not(.ea-imgwrap) { line-height: 1.5em; }
+.ea-list-disc:not(.ea-imgwrap) { list-style-type: disc; }
+.ea-mr-10px:not(.ea-imgwrap), .ea-imgwrap.ea-mr-10px > img { margin-right: 10px; }
+.ea-pl-20px:not(.ea-imgwrap) { padding-left: 20px; }
+.ea-shape-armor-1:not(.ea-imgwrap), .ea-imgwrap.ea-shape-armor-1 > img { shape-outside: url('/game/uploads/theme_images/armor_1.png'); }
+.ea-shape-class-npc-bard:not(.ea-imgwrap), .ea-imgwrap.ea-shape-class-npc-bard > img { shape-outside: url('/game/uploads/theme_images/class_npc_bard.png'); }
+.ea-shape-gryphon-1:not(.ea-imgwrap), .ea-imgwrap.ea-shape-gryphon-1 > img { shape-outside: url('/game/uploads/theme_images/gryphon_1.png'); }
+.ea-shape-m-10px:not(.ea-imgwrap), .ea-imgwrap.ea-shape-m-10px > img { shape-margin: 10px; }
+.ea-shape-npc-arvek:not(.ea-imgwrap), .ea-imgwrap.ea-shape-npc-arvek > img { shape-outside: url('/game/uploads/theme_images/npc_arvek.png'); }
+.ea-shape-npc-bassin:not(.ea-imgwrap), .ea-imgwrap.ea-shape-npc-bassin > img { shape-outside: url('/game/uploads/theme_images/npc_bassin.png'); }
+.ea-shape-npc-ciith:not(.ea-imgwrap), .ea-imgwrap.ea-shape-npc-ciith > img { shape-outside: url('/game/uploads/theme_images/npc_ciith.png'); }
+.ea-shape-npc-egalrin:not(.ea-imgwrap), .ea-imgwrap.ea-shape-npc-egalrin > img { shape-outside: url('/game/uploads/theme_images/npc_egalrin.png'); }
+.ea-shape-npc-ghaluch:not(.ea-imgwrap), .ea-imgwrap.ea-shape-npc-ghaluch > img { shape-outside: url('/game/uploads/theme_images/npc_ghaluch.png'); }
+.ea-shape-npc-gnome:not(.ea-imgwrap), .ea-imgwrap.ea-shape-npc-gnome > img { shape-outside: url('/game/uploads/theme_images/npc_gnome.png'); }
+.ea-shape-npc-goblin:not(.ea-imgwrap), .ea-imgwrap.ea-shape-npc-goblin > img { shape-outside: url('/game/uploads/theme_images/npc_goblin.png'); }
+.ea-shape-npc-human:not(.ea-imgwrap), .ea-imgwrap.ea-shape-npc-human > img { shape-outside: url('/game/uploads/theme_images/npc_human.png'); }
+.ea-shape-npc-kailli:not(.ea-imgwrap), .ea-imgwrap.ea-shape-npc-kailli > img { shape-outside: url('/game/uploads/theme_images/npc_kailli.png'); }
+.ea-shape-npc-khazad:not(.ea-imgwrap), .ea-imgwrap.ea-shape-npc-khazad > img { shape-outside: url('/game/uploads/theme_images/npc_khazad.png'); }
+.ea-shape-npc-oruch:not(.ea-imgwrap), .ea-imgwrap.ea-shape-npc-oruch > img { shape-outside: url('/game/uploads/theme_images/npc_oruch.png'); }
+.ea-shape-npc-sildanyar:not(.ea-imgwrap), .ea-imgwrap.ea-shape-npc-sildanyar > img { shape-outside: url('/game/uploads/theme_images/npc_sildanyar.png'); }
+.ea-shape-npc-silyara:not(.ea-imgwrap), .ea-imgwrap.ea-shape-npc-silyara > img { shape-outside: url('/game/uploads/theme_images/npc_silyara.png'); }
+.ea-shape-npcimage-1:not(.ea-imgwrap), .ea-imgwrap.ea-shape-npcimage-1 > img { shape-outside: url('/game/uploads/theme_images/npcimage_1.png'); }
+.ea-shape-npcimage-2:not(.ea-imgwrap), .ea-imgwrap.ea-shape-npcimage-2 > img { shape-outside: url('/game/uploads/theme_images/npcimage_2.png'); }
+.ea-shape-npcimage-3:not(.ea-imgwrap), .ea-imgwrap.ea-shape-npcimage-3 > img { shape-outside: url('/game/uploads/theme_images/npcimage_3.png'); }
+.ea-shape-npcimage-4:not(.ea-imgwrap), .ea-imgwrap.ea-shape-npcimage-4 > img { shape-outside: url('/game/uploads/theme_images/npcimage_4.png'); }
+.ea-shape-npcimage-5:not(.ea-imgwrap), .ea-imgwrap.ea-shape-npcimage-5 > img { shape-outside: url('/game/uploads/theme_images/npcimage_5.png'); }
+.ea-shape-weapons-1:not(.ea-imgwrap), .ea-imgwrap.ea-shape-weapons-1 > img { shape-outside: url('/game/uploads/theme_images/weapons_1.png'); }
+.ea-va-top:not(.ea-imgwrap) { vertical-align: top; }
+.ea-w-25pct:not(.ea-imgwrap), .ea-imgwrap.ea-w-25pct > img { width: 25%; }
+.ea-w-30pct:not(.ea-imgwrap), .ea-imgwrap.ea-w-30pct > img { width: 30%; }
+.ea-w-40pct:not(.ea-imgwrap), .ea-imgwrap.ea-w-40pct > img { width: 40%; }
+.ea-w-50pct:not(.ea-imgwrap), .ea-imgwrap.ea-w-50pct > img { width: 50%; }
+.ea-w-50px:not(.ea-imgwrap), .ea-imgwrap.ea-w-50px > img { width: 50px; }
+.ea-w-95pct:not(.ea-imgwrap) { width: 95%; }
+
+/* Class-based copies of the rules that matched HTML elements. */
+.navbox-container {
+  background: #00000082;
+  padding: 10px;
+  border: 2px solid white;
+  border-image: linear-gradient(to bottom right, #CBC0AD, #CBC0AD30, #CBC0AD) 1;
+}
+.navbox-container .btn-collapse {
+  font-weight: bold;
+  text-align: center;
+  color: #74a7bb;
+}
+.navbox-list {
+  text-align: center;
+  margin-bottom: 0px;
+  padding: 0px;
+}
+.navbox-list .ea-li {
+  display: inline-block;
+}
+.navbox-list .ea-li::before {
+  content: "•";
+  font-weight: bold;
+  margin-left: .4em;
+  margin-right: .4em;
+}
+.lorebox-container {
+  padding: .1rem 0 .1rem 0;
+}
+.lorebox-container .btn-collapse {
+  color: #74a7bb;
+  border: 1px solid #74a7bb;
+  border-left: none;
+  border-top: none;
+  border-right: none;
+  border-image: linear-gradient(to right, #74a7bb, transparent) 1;
+}
+.wiki-header-left {
+  background-color: transparent;
+  width: 100%;
+  padding: .1em .4em;
+  letter-spacing: 0.1em;
+  font-size: 2rem;
+  font-weight: bold;
+  border: 3px solid #E1B07E;
+  border-right-style: none;
+  border-left-style: double;
+  border-left-width: 8px;
+  border-image: linear-gradient(to right, #E1B07E, transparent) 1;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  display: inline-block;
+  text-align: center;
+  font-family: 'Philosopher', serif;
+  font-size: 2.3em;
+}
+.wiki-header-right {
+  background-color: transparent;
+  width: 100%;
+  padding: .1em .4em;
+  letter-spacing: 0.1em;
+  font-size: 2rem;
+  font-weight: bold;
+  border: 3px solid #E1B07E;
+  border-right-style: double;
+  border-right-width: 8px;
+  border-left-style: none;
+  border-left-width: 8px;
+  border-image: linear-gradient(to left, #E1B07E, transparent) 1;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  display: inline-block;
+  text-align: center;
+  font-family: 'Philosopher', serif;
+  font-size: 2.3em;
+}
+.ea-grid {
+  background-image: none;
+  border: 2px solid;
+  border-image: linear-gradient(to bottom right, #CBC0AD, #CBC0AD30, #CBC0AD) 1;
+  margin-bottom: 10px;
+  border-collapse: separate;
+  border-spacing: 0px;
+}
+.ea-th {
+  background-color: #00000082;
+  border: none;
+  border-bottom: 1px solid #302727;
+  border-right: 1px solid #302727;
+}
+.ea-td {
+  background-color: #201a1a;
+  border-bottom: 1px solid #302727;
+  border-right: 1px solid #302727;
+}
+.list-table {
+  margin-top: .5rem;
+  margin-bottom: .5rem;
+  margin-left: .5rem;
+  list-style-type: circle;
+}
+.deity-table-intro {
+  width: 100%;
+}
+.deity-name {
+  border-right: none;
+}
+.deity-image {
+  width: 17%;
+  text-align: right;
+}
+.list-summary {
+  margin-top: 0px;
+  margin-bottom: 0px;
+  margin-left: 0px;
+  margin-right: 0px;
+  padding-left: 1rem;
+  list-style-type: circle;
+}
+.org-table-intro {
+  width: 100%;
+}
+.org-name {
+  border-right: none;
+}
+.org-image {
+  width: 15%;
+  text-align: right;
+}
+.org-table {
+  width: 100%;
+}
+.region-table-intro {
+  width: 100%;
+}
+.region-name {
+  border-right: none;
+}
+.region-image {
+  width: 17%;
+}
+.region-table {
+  width: 100%;
+}
+.region-table-header {
+  vertical-align: top;
+}
+.calendar-list-table {
+  margin-top: .5rem;
+  margin-bottom: .5rem;
+  margin-left: 0;
+  list-style-type: square;
+  line-height: 1.2em;
+  word-break: break-word;
+  hyphens: manual;
+  padding-left: 1em;
+  color: #E1B07E;
+}
+div.pf2e-action .ea-list {
+  margin-top: .5rem;
+  margin-bottom: .5rem;
+  padding-left: 1.5rem;
+}
+div.pf2e-action .ea-li {
+  padding: .2rem;
+}
+.trait-table {
+  margin-top: .8em;
+  border: 1px solid white;
+  border-image: linear-gradient(to bottom right, #CBC0AD, #CBC0AD30, #CBC0AD) 1;
+}
+.trait-size,
+.trait-uncommon,
+.trait-rare,
+.trait-keyword {
+  padding: 0px;
+  color: #CBC0AD;
+  font-family: 'Teko';
+  text-transform: uppercase;
+  border-image: radial-gradient(ellipse farthest-corner at bottom right, #CBC0AD 0%, transparent 100%) 1;
+  padding-top: 3px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom: transparent;
+}
+.trait-size:last-child,
+.trait-uncommon:last-child,
+.trait-rare:last-child,
+.trait-keyword:last-child {
+  border-right: none;
+}
+.trait-table span a:hover,
+.trait-table span a:focus {
+  font-weight: inherit;
+  text-decoration: underline;
+}
+.trait-size {
+  background-color: #266242;
+}
+.trait-uncommon {
+  background-color: #884633;
+}
+.trait-rare {
+  background-color: #002664;
+}
+.trait-keyword {
+  background-color: #371711;
+}
+.timeline .ea-list {
+  list-style-type: none;
+  border-left: 2px solid #094a68;
+  padding: 10px 5px;
+}
+.timeline .ea-list .ea-li {
+  padding: 0px 20px;
+  position: relative;
+  cursor: pointer;
+  transition: .5s;
+}
+.timeline .ea-list .ea-li .content span {
+  display: inline-block;
+  color: #CBC0AD;
+  background-color: #466671;
+  border: 1px solid #CBC0AD;
+  border-image: linear-gradient(to bottom right, #CBC0AD, #CBC0AD52, #CBC0AD) 1;
+  padding: 3px 5px;
+  text-align: center;
+  margin-top: .5em;
+}
+.timeline .ea-list .ea-li .content h2 {
+  color: #74a7bb;
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+.timeline .ea-list .ea-li .content p {
+  padding: 5px 0px 15px 0px;
+}
+.timeline .ea-list .ea-li:before {
+  position: absolute;
+  content: '';
+  width: 10px;
+  height: 10px;
+  background-color: #466671;
+  border-radius: 50%;
+  left: -11px;
+  top: 28px;
+  transition: .5s;
+}
+.timeline .ea-list .ea-li:hover {
+  background-color: #071f2a;
+}
+.timeline .ea-list .ea-li:hover:before {
+  background-color: #df8f84;
+  box-shadow: 0px 0px 10px 2px #df8f84;
+}

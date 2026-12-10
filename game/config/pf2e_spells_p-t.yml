@@ -134,7 +134,7 @@ pf2e_spells:
       - primal
     actions: 2
     duration: 10 minutes
-    effect: "You transform into the battle form of a Tiny animal, such as a cat, insect, lizard, or rat. You can decide the specific type of animal (such as a rat or praying mantis), but this has no effect on the form's Size or statistics. While in this form, you gain the animal trait and you can't make Strikes. You can Dismiss the spell.%r%rYou gain the following statistics and abilities:"
+    effect: "You transform into the battle form of a Tiny animal, such as a cat, insect, lizard, or rat. You can decide the specific type of animal (such as a rat or praying mantis), but this has no effect on the form's Size or statistics. While in this form, you gain the animal trait and you can't make Strikes. You can Dismiss the spell.%r%rYou gain the following statistics and abilities:%r%r%t- AC = 15 + your level. Ignore your armor's check penalty and Speed reduction.%r%t- Speed 20 feet.%r%t- Weakness 5 to physical damage. (If you take physical damage in this form, you take 5 additional damage.)%r%t- Low-light vision and imprecise scent 30 feet.%r%t- Acrobatics and Stealth modifiers of +10, unless your own modifier is higher; Athletics modifier -4."
     heighten: "**4th:** You can turn into a flying creature, such as a bird, which grants you a fly Speed of 20 feet."
   Pet Cache:
     base_level: 1
@@ -348,7 +348,7 @@ pf2e_spells:
       - primal
     actions: 2
     duration: 1 minute
-    effect: "Taking inspiration from verdant creatures, you transform into a Large plant battle form. When you Cast this Spell, choose a listed battle form. You can substitute a similar specific plant to turn into (such as a pitcher plant instead of a flytrap), but this has no effect on the form's Size or statistics. While in this form, you gain the plant trait. You can Dismiss the spell.%r%rYou gain the following statistics and abilities regardless of which battle form you choose:%r%rYou also gain specific abilities based on the type of plant you choose:"
+    effect: "Taking inspiration from verdant creatures, you transform into a Large plant battle form. When you Cast this Spell, choose a listed battle form. You can substitute a similar specific plant to turn into (such as a pitcher plant instead of a flytrap), but this has no effect on the form's Size or statistics. While in this form, you gain the plant trait. You can Dismiss the spell.%r%rYou gain the following statistics and abilities regardless of which battle form you choose:%r%r%t- AC = 19 + your level. Ignore your armor's check penalty and Speed reduction.%r%t- 12 temporary Hit Points.%r%t- Resistance 10 to poison.%r%t- Low-light vision.%r%t- One or more unarmed melee attacks specific to the battle form you choose, which are the only attacks you can Strike with. You're trained with them. Your attack modifier is +17, and your damage bonus is +11. These attacks are Strength based (for the purpose of the enfeebled condition, for example). If your unarmed attack modifier is higher, you can use it instead.%r%t- Athletics modifier of +19, unless your own modifier is higher.%r%rYou also gain specific abilities based on the type of plant you choose:%r%r%t- **Arboreal**%r%t%t- Speed 30 feet;%r%t%t- **Melee** [1] branch (reach 15 feet), **Damage** 2d10 bludgeoning;%r%t%t- **Melee** [1] foot, **Damage** 2d8 bludgeoning;%r%t%t- You can speak in this form.%r%t- **Flytrap**%r%t%t- Speed 15 feet;%r%t%t- Resistance 10 to acid;%r%t%t- **Melee** [1] leaf (reach 10 feet), **Damage** 2d8 piercing, and you can spend an action after a hit to Grab the target."
     heighten: "**6th:** Your battle form is Huge, and the reach of your attacks increases by 5 feet. You instead gain AC = 22 + your level, 24 temporary HP, attack modifier +21, damage bonus +16, and Athletics +22."
   Possession:
     defense: "Will"
@@ -408,7 +408,7 @@ pf2e_spells:
     actions: 2
     range: 10 feet
     target: 1 object (cook, lift, or tidy only)
-    effect: "The simplest magic does your bidding. You can perform simple magical effects for as long as you Sustain the spell. Each time you Sustain the spell, you can choose one of four options.%r%r*Prestidigitation* can't deal damage or cause adverse conditions. Any actual change to an object (beyond what is noted above) persists only as long as you Sustain the spell."
+    effect: "The simplest magic does your bidding. You can perform simple magical effects for as long as you Sustain the spell. Each time you Sustain the spell, you can choose one of four options.%r%r%t- **Cook** Cool, warm, or flavor 1 pound of nonliving material.%r%t- **Lift** Slowly lift an unattended object of light Bulk or less 1 foot off the ground.%r%t- **Make** Create a temporary object of negligible Bulk, made of congealed magical substance. The object looks crude and artificial and is extremely fragile-it can't be used as a tool, weapon, or locus or cost for a spell.%r%t- **Tidy** Color, clean, or soil an object of light Bulk or less. You can affect an object of 1 Bulk with 10 rounds of concentration, and a larger object at 1 minute per Bulk.%r%r*Prestidigitation* can't deal damage or cause adverse conditions. Any actual change to an object (beyond what is noted above) persists only as long as you Sustain the spell."
   Primal Herd:
     base_level: 10
     traits:
@@ -421,7 +421,7 @@ pf2e_spells:
     range: 30 feet
     target: you and up to 5 willing targets
     duration: 1 minute
-    effect: "Summoning the power of the natural world, you transform the targets into a herd of mammoths, and they each assume a Huge battle form. Each target must have enough space to expand into or the spell fails for that target. Each target gains the animal trait. Each target can Dismiss the spell's effects on itself. Each target gains the following while transformed.%r%rAC = 22 + the target's level. Ignore any armor check penalty and Speed reduction.%r%r20 temporary Hit Points.%r%rSpeed 40 feet.%r%rLow-light vision.%r%rThe following unarmed melee attacks, which are the only attacks the target can use to Strike. When Striking with these attacks, the target uses their attack modifier with the proficiency and item bonuses of their most favorable weapon or unarmed Strike, and the damage is listed for each attack. These attacks are Strength based (for the purpose of the enfeebled condition, for example).%r%rAthletics modifier of +30, unless the target's own modifier is higher.%r%rEach target can use the Trample action."
+    effect: "Summoning the power of the natural world, you transform the targets into a herd of mammoths, and they each assume a Huge battle form. Each target must have enough space to expand into or the spell fails for that target. Each target gains the animal trait. Each target can Dismiss the spell's effects on itself. Each target gains the following while transformed.%r%r%t- AC = 22 + the target's level. Ignore any armor check penalty and Speed reduction.%r%t- 20 temporary Hit Points.%r%t- Speed 40 feet.%r%t- Low-light vision.%r%t- The following unarmed melee attacks, which are the only attacks the target can use to Strike. When Striking with these attacks, the target uses their attack modifier with the proficiency and item bonuses of their most favorable weapon or unarmed Strike, and the damage is listed for each attack. These attacks are Strength based (for the purpose of the enfeebled condition, for example).%r%t%t- **Melee** [1] tusk (reach 15 feet), **Damage** 4d8+19 piercing%r%t%t- **Melee** [1] trunk (agile, reach 15 feet), **Damage** 4d6+16 bludgeoning%r%t%t- **Melee** [1] foot (agile, reach 15 feet), **Damage** 4d6+13 bludgeoning.%r%t- Athletics modifier of +30, unless the target's own modifier is higher.%r%t- Each target can use the Trample action.%r%t%t- **Trample** [3] You move up to twice your Speed and move through the space of Large or smaller creatures, trampling each creature whose space you enter. A trampled creature takes damage from your foot Strike based on a basic Reflex save (DC = 19 + your level)."
   Primal Summons:
     base_level: 6
     traits:
@@ -1079,7 +1079,7 @@ pf2e_spells:
       - divine
     actions: 2
     duration: 1 minute
-    effect: You focus all your divine energy and transform yourself into a battle form, similar to your normal form and of the same size as you, but wielding powerful divine armaments. While in this form, you gain the statistics and abilities listed below. You have hands in this battle form and can use manipulate actions. You can Dismiss the spell. You gain the following statistics and abilities.
+    effect: "You focus all your divine energy and transform yourself into a battle form, similar to your normal form and of the same size as you, but wielding powerful divine armaments. While in this form, you gain the statistics and abilities listed below. You have hands in this battle form and can use manipulate actions. You can Dismiss the spell. You gain the following statistics and abilities.%r%r%t- AC = 20 + your level. Ignore your armor's check penalty and Speed reduction.%r%t- 10 temporary Hit Points.%r%t- Speed 40 feet.%r%t- Resistance 3 against physical damage.%r%t- Darkvision.%r%t- A special attack with a sacred armament, which is the only attack you can use. Your attack modifier with the sacred armament is +21, and your damage bonus is +8 (or +6 for a ranged attack). The damage dice for Strikes with the weapon are 3d6 bludgeoning damage plus 1d6 spirit damage. If you have a deity, you can have the weapon take the form of your deity's favored weapon and use its damage die size, damage type, and traits. If the favored weapon is a simple weapon with 1d4 or 1d6 damage die, the weapon damage dice are one size larger than normal, though the spirit damage is unchanged. You can also use your attack modifier with this favored weapon if it's higher than that given by the spell.%r%t- Athletics modifier of +23, unless your own is higher."
     heighten: "**8th:** You instead gain AC = 21 + your level, 15 temporary Hit Points, resistance 4 against physical damage, attack modifier +28, damage bonus +15 (+12 for a ranged attack), and Athletics +29. If you're Medium or smaller, your battle form is Large, and your attacks also have 10-foot reach, or 15-foot reach if you're using a favored weapon with reach."
   Safe Passage:
     base_level: 3
@@ -1947,7 +1947,7 @@ pf2e_spells:
     actions: 2
     range: 120 feet
     duration: 1 minute
-    effect: "A Medium guardian made of magical force appears in an unoccupied space in range. The spiritual guardian is translucent and wields a ghostly echo of one weapon you're wielding or wearing. If you have a deity, the guardian takes the form of one of your deity's attendants or servitors. If you sanctify the spell, the guardian's attacks are sanctified as well.%r%rCreatures can move through the guardian's space but can't end their movement in it. You and your allies can flank with the guardian. The guardian doesn't have any other attributes a creature would normally have, aside from 50 Hit Points that it can't recover by any means and that it can lose only when protecting a creature (see below).%r%rWhen you Cast the Spell and each time you Sustain it, you can have the guardian move to any unoccupied space within 120 feet of you and either attack or protect."
+    effect: "A Medium guardian made of magical force appears in an unoccupied space in range. The spiritual guardian is translucent and wields a ghostly echo of one weapon you're wielding or wearing. If you have a deity, the guardian takes the form of one of your deity's attendants or servitors. If you sanctify the spell, the guardian's attacks are sanctified as well.%r%rCreatures can move through the guardian's space but can't end their movement in it. You and your allies can flank with the guardian. The guardian doesn't have any other attributes a creature would normally have, aside from 50 Hit Points that it can't recover by any means and that it can lose only when protecting a creature (see below).%r%rWhen you Cast the Spell and each time you Sustain it, you can have the guardian move to any unoccupied space within 120 feet of you and either attack or protect.%r%r%t- **Attack** The guardian makes a melee spell attack against an adjacent creature, dealing 3d8 damage on a hit (or double damage on a critical hit). The damage type is the same as the chosen weapon (or any of its types for a versatile weapon). The attack deals spirit damage instead if that would be more detrimental to the creature (as determined by the GM). This attack uses and contributes to your multiple attack penalty.%r%t- **Protect** The guardian protects a creature of your choice. Each time the chosen creature would take damage and the guardian is adjacent to it, the guardian takes the first 10 damage instead of the ally. This protection lasts until you command the guardian to attack or to protect a different creature, or the guardian is destroyed."
     heighten: "**+2:** The guardian's damage increases by 1d8, and its Hit Points increase by 20."
   Spout:
     defense: "basic Reflex"
@@ -2181,7 +2181,8 @@ pf2e_spells:
     actions: 3
     range: 30 feet
     duration: 1 minute
-    effect: "You summon a creature that has the animal trait and whose level is –1 to fight for you.%r%r**Heightened** See the wiki for more information."
+    effect: "You summon a creature that has the animal trait and whose level is –1 to fight for you."
+    heighten: "**2nd:** The creature's level can be 1 or lower.%r**3rd:** The creature's level can be 2 or lower.%r**4th:** The creature's level can be 3 or lower.%r**5th:** The creature's level can be 5 or lower.%r**6th:** The creature's level can be 7 or lower.%r**7th:** The creature's level can be 9 or lower.%r**8th:** The creature's level can be 11 or lower.%r**9th:** The creature's level can be 13 or lower.%r**10th:** The creature's level can be 15 or lower."
   Summon Celestial:
     base_level: 5
     traits:
@@ -2193,7 +2194,8 @@ pf2e_spells:
     actions: 3
     range: 30 feet
     duration: 1 minute
-    effect: "You summon a creature that has the celestial trait and whose level is 5 or lower to fight for you. If you follow a deity of Shadow (Caracoroth, Deimos, Gunahkar, Illotha, Maugrim, Taara, or Thul), you cannot learn, memorize, or cast this spell.%r%r**Heightened** See the wiki for more information."
+    effect: "You summon a creature that has the celestial trait and whose level is 5 or lower to fight for you. If you follow a deity of Shadow (Caracoroth, Deimos, Gunahkar, Illotha, Maugrim, Taara, or Thul), you cannot learn, memorize, or cast this spell."
+    heighten: "**6th:** The creature's level can be 7 or lower.%r**7th:** The creature's level can be 9 or lower.%r**8th:** The creature's level can be 11 or lower.%r**9th:** The creature's level can be 13 or lower.%r**10th:** The creature's level can be 15 or lower."
   Summon Construct:
     base_level: 1
     traits:
@@ -2205,7 +2207,8 @@ pf2e_spells:
     actions: 3
     range: 30 feet
     duration: 1 minute
-    effect: "You summon a creature that has the construct trait and whose level is –1 to fight for you.%r%r**Heightened** See the wiki for more information."
+    effect: "You summon a creature that has the construct trait and whose level is –1 to fight for you."
+    heighten: "**2nd:** The creature's level can be 1 or lower.%r**3rd:** The creature's level can be 2 or lower.%r**4th:** The creature's level can be 3 or lower.%r**5th:** The creature's level can be 5 or lower.%r**6th:** The creature's level can be 7 or lower.%r**7th:** The creature's level can be 9 or lower.%r**8th:** The creature's level can be 11 or lower.%r**9th:** The creature's level can be 13 or lower.%r**10th:** The creature's level can be 15 or lower."
   Summon Dragon:
     base_level: 5
     traits:
@@ -2220,7 +2223,8 @@ pf2e_spells:
     actions: 3
     range: 30 feet
     duration: 1 minute
-    effect: "You summon a creature that has the dragon trait and whose level is 5 or lower to fight for you. If the dragon has a magical tradition trait (arcane, divine, occult, or primal), you can summon it only if you're using that tradition to cast summon dragon.%r%r**Heightened** See the wiki for more information."
+    effect: "You summon a creature that has the dragon trait and whose level is 5 or lower to fight for you. If the dragon has a magical tradition trait (arcane, divine, occult, or primal), you can summon it only if you're using that tradition to cast summon dragon."
+    heighten: "**6th:** The creature's level can be 7 or lower.%r**7th:** The creature's level can be 9 or lower.%r**8th:** The creature's level can be 11 or lower.%r**9th:** The creature's level can be 13 or lower.%r**10th:** The creature's level can be 15 or lower."
   Summon Elemental:
     base_level: 2
     traits:
@@ -2233,7 +2237,8 @@ pf2e_spells:
     actions: 3
     range: 30 feet
     duration: 1 minute
-    effect: "You summon a creature that has the elemental trait and whose level is 1 or lower to fight for you.%r%r**Heightened** See the wiki for more information."
+    effect: "You summon a creature that has the elemental trait and whose level is 1 or lower to fight for you."
+    heighten: "**3rd:** The creature's level can be 2 or lower.%r**4th:** The creature's level can be 3 or lower.%r**5th:** The creature's level can be 5 or lower.%r**6th:** The creature's level can be 7 or lower.%r**7th:** The creature's level can be 9 or lower.%r**8th:** The creature's level can be 11 or lower.%r**9th:** The creature's level can be 13 or lower.%r**10th:** The creature's level can be 15 or lower."
   Summon Entity:
     base_level: 5
     traits:
@@ -2245,7 +2250,8 @@ pf2e_spells:
     actions: 3
     range: 30 feet
     duration: 1 minute
-    effect: "You summon a creature that has the aberration trait and whose level is 5 or lower to fight for you.%r%r**Heightened** See the wiki for more information."
+    effect: "You summon a creature that has the aberration trait and whose level is 5 or lower to fight for you."
+    heighten: "**6th:** The creature's level can be 7 or lower.%r**7th:** The creature's level can be 9 or lower.%r**8th:** The creature's level can be 11 or lower.%r**9th:** The creature's level can be 13 or lower.%r**10th:** The creature's level can be 15 or lower."
   Summon Fey:
     base_level: 1
     traits:
@@ -2258,7 +2264,8 @@ pf2e_spells:
     actions: 3
     range: 30 feet
     duration: 1 minute
-    effect: "You summon a creature that has the fey trait and whose level is –1 to fight for you.%r%r**Heightened** See the wiki for more information."
+    effect: "You summon a creature that has the fey trait and whose level is –1 to fight for you."
+    heighten: "**2nd:** The creature's level can be 1 or lower.%r**3rd:** The creature's level can be 2 or lower.%r**4th:** The creature's level can be 3 or lower.%r**5th:** The creature's level can be 5 or lower.%r**6th:** The creature's level can be 7 or lower.%r**7th:** The creature's level can be 9 or lower.%r**8th:** The creature's level can be 11 or lower.%r**9th:** The creature's level can be 13 or lower.%r**10th:** The creature's level can be 15 or lower."
   Summon Fiend:
     base_level: 5
     traits:
@@ -2271,7 +2278,8 @@ pf2e_spells:
     actions: 3
     range: 30 feet
     duration: 1 minute
-    effect: "You summon a creature that has the fiend trait and whose level is 5 or lower to fight for you. The GM might determine your deity restricts the specific types of fiends you can summon in certain cases. If you follow a deity of Light (Althea, Angoron, Daeus, Eluna, Gilead, Navos, or Tarien), you cannot learn, memorize, or cast this spell.%r%r**Heightened** See the wiki for more information."
+    effect: "You summon a creature that has the fiend trait and whose level is 5 or lower to fight for you. The GM might determine your deity restricts the specific types of fiends you can summon in certain cases. If you follow a deity of Light (Althea, Angoron, Daeus, Eluna, Gilead, Navos, or Tarien), you cannot learn, memorize, or cast this spell."
+    heighten: "**6th:** The creature's level can be 7 or lower.%r**7th:** The creature's level can be 9 or lower.%r**8th:** The creature's level can be 11 or lower.%r**9th:** The creature's level can be 13 or lower.%r**10th:** The creature's level can be 15 or lower."
   Summon Giant:
     base_level: 5
     traits:
@@ -2283,7 +2291,8 @@ pf2e_spells:
     actions: 3
     range: 30 feet
     duration: 1 minute
-    effect: "You summon a creature that has the giant trait and whose level is 5 or lower to fight for you.%r%r**Heightened** See the wiki for more information."
+    effect: "You summon a creature that has the giant trait and whose level is 5 or lower to fight for you."
+    heighten: "**6th:** The creature's level can be 7 or lower.%r**7th:** The creature's level can be 9 or lower.%r**8th:** The creature's level can be 11 or lower.%r**9th:** The creature's level can be 13 or lower.%r**10th:** The creature's level can be 15 or lower."
   Summon Instrument:
     base_level: cantrip
     traits:
@@ -2322,7 +2331,8 @@ pf2e_spells:
     actions: 3
     range: 30 feet
     duration: 1 minute
-    effect: "You summon a creature that has the monitor trait and whose level is 5 or lower to fight for you. If your deity is Thul, you cannot summon a creature with the psychopomp trait.%r%r**Heightened** See the wiki for more information."
+    effect: "You summon a creature that has the monitor trait and whose level is 5 or lower to fight for you. If your deity is Thul, you cannot summon a creature with the psychopomp trait."
+    heighten: "**6th:** The creature's level can be 7 or lower.%r**7th:** The creature's level can be 9 or lower.%r**8th:** The creature's level can be 11 or lower.%r**9th:** The creature's level can be 13 or lower.%r**10th:** The creature's level can be 15 or lower."
   Summon Plant or Fungus:
     base_level: 1
     traits:
@@ -2334,7 +2344,8 @@ pf2e_spells:
     actions: 3
     range: 30 feet
     duration: 1 minute
-    effect: "You summon a creature that has the plant or fungus trait and whose level is -1 to fight for you.%r%r**Heightened** See the wiki for more information."
+    effect: "You summon a creature that has the plant or fungus trait and whose level is -1 to fight for you."
+    heighten: "**2nd:** The creature's level can be 1 or lower.%r**3rd:** The creature's level can be 2 or lower.%r**4th:** The creature's level can be 3 or lower.%r**5th:** The creature's level can be 5 or lower.%r**6th:** The creature's level can be 7 or lower.%r**7th:** The creature's level can be 9 or lower.%r**8th:** The creature's level can be 11 or lower.%r**9th:** The creature's level can be 13 or lower.%r**10th:** The creature's level can be 15 or lower."
   Summon Undead:
     base_level: 1
     traits:
@@ -2348,7 +2359,8 @@ pf2e_spells:
     actions: 3
     range: 30 feet
     duration: 1 minute
-    effect: "You summon a creature that has the undead trait and whose level is -1 to fight for you.%r%r**Heightened** See the wiki for more information."
+    effect: "You summon a creature that has the undead trait and whose level is -1 to fight for you."
+    heighten: "**2nd:** The creature's level can be 1 or lower.%r**3rd:** The creature's level can be 2 or lower.%r**4th:** The creature's level can be 3 or lower.%r**5th:** The creature's level can be 5 or lower.%r**6th:** The creature's level can be 7 or lower.%r**7th:** The creature's level can be 9 or lower.%r**8th:** The creature's level can be 11 or lower.%r**9th:** The creature's level can be 13 or lower.%r**10th:** The creature's level can be 15 or lower."
   Sunburst:
     defense: "Reflex"
     base_level: 7
@@ -2463,7 +2475,7 @@ pf2e_spells:
     range: 30 feet
     target: 1 willing creature
     duration: 1 hour
-    effect: "With your soothing words, you lull the target into an enchanting dream. When you Cast the Spell, the target falls unconscious if it wasn't already. While unconscious, it experiences a dream of your choice, though lucidly enough it can wake when it pleases. If it wakes up before 1 minute of sleep has passed, the spell ends.%r%rIf you Cast this Spell again, any previous *sweet dream* you cast ends."
+    effect: "With your soothing words, you lull the target into an enchanting dream. When you Cast the Spell, the target falls unconscious if it wasn't already. While unconscious, it experiences a dream of your choice, though lucidly enough it can wake when it pleases. If it wakes up before 1 minute of sleep has passed, the spell ends.%r%r%t- **Dream of Insight** +1 status bonus to Intelligence-based skill checks%r%t- **Dream of Glamor** +1 status bonus to Charisma-based skill checks%r%t- **Dream of Voyaging** +5-foot status bonus to Speed%r%rIf you Cast this Spell again, any previous *sweet dream* you cast ends."
     heighten: "**4th:** The bonus for a dream of insight or glamor is +2.%r**7th:** The bonus for a dream of insight or glamor is +3."
   Symphony of the Unfettered Heart:
     base_level: 5
@@ -2533,7 +2545,7 @@ pf2e_spells:
     actions: 2
     range: touch
     target: 1 creature
-    effect: "When someone has overindulged, you can hasten them past the worst of their affliction or intensify their misery. This spell attempts to progress a disease affliction, a poison affliction, or persistent poison damage affecting the target. If the target is affected by more than one of these, you can choose from among those you are aware of; otherwise the GM chooses randomly. An unwilling target can attempt a Will save to negate *take its course*.%r%rThe effect of this spell depends on whether you're attempting to end an affliction or persistent poison damage, and whether you are attempting to help or hinder the target's recovery."
+    effect: "When someone has overindulged, you can hasten them past the worst of their affliction or intensify their misery. This spell attempts to progress a disease affliction, a poison affliction, or persistent poison damage affecting the target. If the target is affected by more than one of these, you can choose from among those you are aware of; otherwise the GM chooses randomly. An unwilling target can attempt a Will save to negate *take its course*.%r%rThe effect of this spell depends on whether you're attempting to end an affliction or persistent poison damage, and whether you are attempting to help or hinder the target's recovery.%r%r%t- **Affliction** The target immediately attempts its next saving throw against the affliction. You can grant the creature your choice of a +2 status bonus or a -2 status penalty to its saving throw against the affliction.%r%t- **Persistent Poison** You can cause the target take the persistent poison damage immediately when you Cast this Spell (in addition to taking it at the end of its next turn). Whether or not you do so, the target attempts an additional flat check against the persistent poison damage. You can set the DC of that flat check to 5 or 20 instead of the normal DC."
     heighten: "**7th:** You can attempt to progress any number of the target's eligible afflictions and persistent poison damage."
   Talking Corpse:
     defense: "Will"
@@ -2704,7 +2716,7 @@ pf2e_spells:
       - uncommon
     actions: 2
     duration: 1 minute
-    effect: Your body becomes fluid to better suit your surroundings. Choose whether to become air, water, or mist. The spell gains the air trait if you choose air or mist, and the water trait if you choose water or mist. You become amorphous, as does your armor. You lose any item bonus to AC and use your proficiency bonus for unarmored defense to determine your AC. You also gain resistance 10 to physical damage and become immune to precision damage. You can slip through tiny cracks and don't need to breathe. You can't cast spells, activate items, or use actions that have the attack or manipulate trait, except those granted by this spell. You also gain the following effects based on your form.
+    effect: "Your body becomes fluid to better suit your surroundings. Choose whether to become air, water, or mist. The spell gains the air trait if you choose air or mist, and the water trait if you choose water or mist. You become amorphous, as does your armor. You lose any item bonus to AC and use your proficiency bonus for unarmored defense to determine your AC. You also gain resistance 10 to physical damage and become immune to precision damage. You can slip through tiny cracks and don't need to breathe. You can't cast spells, activate items, or use actions that have the attack or manipulate trait, except those granted by this spell. You also gain the following effects based on your form.%r%r%t- **Air** You gain a fly Speed of 20 feet and become invisible while you are in the air. You can create the effects of a *gust of wind* from your space as a 2-action activity, which has the manipulate trait.%r%t- **Mist** You gain a fly Speed of 20 feet, and it becomes hard to see through you. Any creature on one side of your space who is targeted by a creature on the opposite side is concealed to the targeting creature.%r%t- **Water** You gain a swim Speed of 20 feet and become invisible while you are in the water. You can electrically charge yourself by taking a single action, which has the manipulate trait. If you do, you are no longer invisible in the water due to electricity indicating your location, but any creature that makes a melee attack against you takes 1d6 electricity damage."
     heighten: "**+2:** Increase the resistance by 5 and the electricity damage from the charged water form by 1."
   Tempest Surge:
     defense: "basic Reflex"
@@ -2922,7 +2934,7 @@ pf2e_spells:
     range: touch
     target: 1 creature
     duration: 1 minute
-    effect: When you touch the target, a symbol of the moon appears on its forehead, glowing with soft moonlight. The target glows with dim light in a 20-foot radius. It also gets a benefit based on a phase of the moon, starting with the new moon and changing to the next phase at the end of each of its turns.
+    effect: "When you touch the target, a symbol of the moon appears on its forehead, glowing with soft moonlight. The target glows with dim light in a 20-foot radius. It also gets a benefit based on a phase of the moon, starting with the new moon and changing to the next phase at the end of each of its turns.%r%r%t- **New Moon** The target receives no benefit.%r%t- **Waxing Moon** The target gains a +1 status bonus to attack rolls and a +4 status bonus to damage rolls.%r%t- **Full Moon** The target gains a +1 status bonus to attack rolls, AC, and saves, and a +4 status bonus to damage.%r%t- **Waning Moon** The target gains a +1 status bonus to AC and saving throws. After this phase, return to the new moon."
   Touch of the Void:
     base_level: 1
     traits:
@@ -2934,7 +2946,7 @@ pf2e_spells:
     actions: 1
     range: touch
     target: 1 willing undead creature or 1 living creature
-    effect: "You infuse the target with void energy, healing undead or damaging a living creature.%r%r**Living Creature** The target takes 1d6 void damage with a basic Fortitude save; on a failure, the target also takes a –2 status penalty to AC for 1 round."
+    effect: "You infuse the target with void energy, healing undead or damaging a living creature.%r%r%t- **Willing Undead Creature** The target regains 6 Hit Points. If the target is yourself, you also gain a +2 status bonus to damage rolls for 1 round.%r%t- **Living Creature** The target takes 1d6 void damage with a basic Fortitude save; on a failure, the target also takes a –2 status penalty to AC for 1 round."
     heighten: "**+1:** The amount of healing increases by 6, and the damage to a living target increases by 1d6."
   Toxic Cloud:
     defense: "basic Fortitude"

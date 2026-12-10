@@ -1243,7 +1243,7 @@ pf2e_feats:
       - Charclass
     prereq:
       level: 1
-    shortdesc: "**Requirements** You are benefiting from a blood magic effect%r%rThe power in your blood allows you to perform minor feats of magic. You can perform one of the following actions depending on the tradition of your bloodline."
+    shortdesc: "**Requirements** You are benefiting from a blood magic effect%r%rThe power in your blood allows you to perform minor feats of magic. You can perform one of the following actions depending on the tradition of your bloodline.%r%r%t- **Arcane** Your mind temporarily opens to the secrets of the world. Attempt to Recall Knowledge; you can use Arcana instead of the skill normally needed for that subject. If you critically fail at this check, you get a failure instead.%r%t- **Divine** Whatever divine provenance is in your lineage guides you to instinctively move yourself or others out of harm's way. You Step, or you Reposition a target within your reach using Religion for the check.%r%t- **Occult** Strange mists or swirling colors hide your movement. You Step up to 10 feet.%r%t- **Primal** The immense power of nature echoes in your voice. You can attempt a Nature check to Demoralize a target."
     traits:
       - concentrate
       - sorcerer
@@ -1570,7 +1570,7 @@ pf2e_feats:
       - Charclass
     prereq:
       level: 1
-    shortdesc: "Your patron's power changes your body to ensure you are never defenseless. You gain one of the following unarmed attacks.%r%r**Special** You can take this feat more than once, gaining a different unarmed attack each time."
+    shortdesc: "Your patron's power changes your body to ensure you are never defenseless. You gain one of the following unarmed attacks.%r%r%t- **Eldritch Nails** Your nails are supernaturally long and sharp. You gain a nails unarmed attack that deals 1d6 slashing damage, is in the brawling group, and has the agile and unarmed traits.%r%t- **Iron Teeth** With a click of your jaw, your teeth transform into long metallic points. You gain a jaws unarmed attack that deals 1d8 piercing damage and is in the brawling group.%r%t- **Living Hair** You can instantly grow or shrink your hair, eyebrows, beard, or mustache by up to several feet and manipulate your hair for use as a weapon, though your control isn't fine enough for more dexterous tasks. You gain a hair unarmed attack that deals 1d4 bludgeoning damage; is in the brawling group; and has the agile, disarm, finesse, trip, and unarmed traits.%r%r**Special** You can take this feat more than once, gaining a different unarmed attack each time."
     traits:
       - witch
     rules:
@@ -1624,7 +1624,7 @@ pf2e_feats:
     prereq:
       level: 1
       skill: Intimidation/trained
-    shortdesc: "**Trigger** You reduce an enemy to 0 Hit Points.%r%rAfter downing a foe, you menace another. Attempt to Demoralize a creature within 60 feet, with a +2 circumstance bonus. If you have legendary proficiency in Intimidation, you can use this as a free action with the same trigger."
+    shortdesc: "**Trigger** You reduce an enemy to 0 Hit Points.%r%r**Rogue** After downing a foe, you menace another. Attempt to Demoralize a creature within 60 feet, with a +2 circumstance bonus. If you have legendary proficiency in Intimidation, you can use this as a free action with the same trigger.%r%r**Swashbuckler** After downing a foe, you promise another that you're coming after them next. Attempt an Intimidation check with a +2 circumstance bonus to Demoralize a single creature that you can see and that can see you. If you're legendary in Intimidation, you can use this as a free action with the same trigger."
     traits:
       - emotion
       - fear
@@ -1994,7 +1994,7 @@ pf2e_feats:
       - Charclass
     prereq:
       level: 2
-    shortdesc: "Through sheer mental effort, you can simplify the incantations and gestures needed to spellcast, leaving them barely noticeable. If the next action you use is to Cast a Spell, the spell gains the subtle trait, hiding the shining runes, sparks of magic, and other manifestations that would usually give away your spellcasting. The trait hides only the spell's spellcasting actions and manifestations, not its effects, so an observer might still see a ray streak out from you or see you vanish into thin air."
+    shortdesc: "**Witch** Through sheer mental effort, you can simplify the incantations and gestures needed to spellcast, leaving them barely noticeable.%r%r**Wizard** By shaping the magical energies and parameters of your spells all in your head through sheer concentration, you can simplify the incantations and gestures needed to spellcast, leaving them barely noticeable.%r%rIf the next action you use is to Cast a Spell, the spell gains the subtle trait, hiding the shining runes, sparks of magic, and other manifestations that would usually give away your spellcasting. The trait hides only the spell's spellcasting actions and manifestations, not its effects, so an observer might still see a ray streak out from you or see you vanish into thin air."
     traits:
       - concentrate
       - spellshape
@@ -2181,7 +2181,7 @@ pf2e_feats:
       - Charclass
     prereq:
       level: 2
-    shortdesc: "Carefully etching a sacred image into a physical object, you steel yourself for battle. You can spend 10 minutes emblazoning a symbol of your deity upon a weapon or shield. The symbol doesn't fade until 1 year has passed, but if you Emblazon an Armament, any symbol you previously emblazoned, and any symbol already emblazoned on that item instantly disappears.%r%rThe emblazoned item is a religious symbol of your deity in addition to its normal purpose, and it gains another benefit determined by the type of item. The benefit applies only to followers of the deity the symbol represents, but others can use the item normally."
+    shortdesc: "Carefully etching a sacred image into a physical object, you steel yourself for battle. You can spend 10 minutes emblazoning a symbol of your deity upon a weapon or shield. The symbol doesn't fade until 1 year has passed, but if you Emblazon an Armament, any symbol you previously emblazoned, and any symbol already emblazoned on that item instantly disappears.%r%rThe emblazoned item is a religious symbol of your deity in addition to its normal purpose, and it gains another benefit determined by the type of item. The benefit applies only to followers of the deity the symbol represents, but others can use the item normally.%r%r%t- **Shield** The shield gains a +1 status bonus to its Hardness. (This causes it to reduce more damage with the Shield Block reaction.)%r%t- **Weapon** The wielder gains a +1 status bonus to damage rolls with the weapon."
     traits:
       - cleric
       - exploration
@@ -2296,7 +2296,7 @@ pf2e_feats:
       - Charclass
     prereq:
       level: 2
-    shortdesc: You have studied a specific terrain to overcome its challenges. Choose aquatic, arctic, desert, forest, mountain, plains, sky, swamp, or underground as your favored terrain. When in that terrain, you can ignore the effects of non-magical difficult terrain. If you have the unimpeded journey class feature, you gain a second benefit while in your favored terrain, depending on your choice. See the wiki for more information.
+    shortdesc: "You have studied a specific terrain to overcome its challenges. Choose aquatic, arctic, desert, forest, mountain, plains, sky, swamp, or underground as your favored terrain. When in that terrain, you can ignore the effects of non-magical difficult terrain. If you have the unimpeded journey class feature, you gain a second benefit while in your favored terrain, depending on your choice:%r%r%t- **Aquatic** You gain a swim Speed equal to your Speed. If you already had a swim Speed, you instead gain a +10-foot status bonus to your swim Speed.%r%t- **Arctic** You need to eat and drink only one-tenth as much as usual, you aren't affected by severe or extreme cold, and you can walk across ice and snow at full Speed without needing to Balance.%r%t- **Desert** You need to eat and drink only one-tenth as much as usual, you aren't affected by severe or extreme heat, and you can walk along sand at full Speed without needing to Balance.%r%t- **Forest, Mountain, or Underground** You gain a climb Speed equal to your Speed. If you already had a climb Speed, you instead gain a +10-foot status bonus to your climb Speed.%r%t- **Plains** You gain a +10-foot status bonus to your land Speed.%r%t- **Sky** You gain a +10-foot status bonus to your fly Speed, if you have one.%r%t- **Swamp** You can move across bogs at full Speed, even if they are deep enough to be greater difficult terrain or to normally require you to Swim."
     traits:
       - ranger
   Finishing Follow-Through:
@@ -2577,7 +2577,7 @@ pf2e_feats:
       - Charclass
     prereq:
       level: 2
-    shortdesc: "Your affinity for the natural world grants you protection against some of its dangers. You gain poison resistance equal to half your level, and you gain a +1 status bonus to saving throws against poisons."
+    shortdesc: "**Alchemist** Repeated exposure to toxic reagents has fortified your body against poisons of all kinds.%r%r**Druid** Your affinity for the natural world grants you protection against some of its dangers.%r%rYou gain poison resistance equal to half your level, and you gain a +1 status bonus to saving throws against poisons."
     traits:
       - alchemist
       - druid
@@ -3457,7 +3457,7 @@ pf2e_feats:
     prereq:
       level: 4
       skill: Athletics/expert
-    shortdesc: "Your Panache allows you to perform incredible feats: climbing, swimming, and leaping far beyond your normal capacity. While you have panache, you gain the following benefits."
+    shortdesc: "Your panache allows you to perform incredible feats: climbing, swimming, and leaping far beyond your normal capacity. While you have Panache, you gain the following benefits.%r%r%t- You gain climb and swim Speeds equal to half your land Speed.%r%t- The DCs of your High Jumps and Long Jumps decrease by 10. This doesn't combine with other abilities that reduce those DCs.%r%t- The distance you can move with a vertical Leap increases to 5 feet. Your distance for a horizontal Leap increases to 15 feet if your Speed is at least 15 feet, or to 20 feet if your Speed is at least 30 feet."
     traits:
       - swashbuckler
     rules:
@@ -3685,7 +3685,7 @@ pf2e_feats:
     prereq:
       level: 4
       specialize: leaf
-    shortdesc: The leaf order's secrets allow your familiar to take advantage of its leshy form. You can select one additional familiar ability each day, which must be one of the following leshy familiar abilities. You can't select more than one ability from this feat at a time.
+    shortdesc: "The leaf order's secrets allow your familiar to take advantage of its leshy form. You can select one additional familiar ability each day, which must be one of the following leshy familiar abilities. You can't select more than one ability from this feat at a time.%r%r%t- **Grasping Tendrils** Your familiar can extend vines or similar tendrils, increasing its reach to 15 feet.%r%t- **Purify Air** Your familiar recycles air, providing enough oxygen for a Medium creature in areas with stale air, such as a sealed chamber or extradimensional space. Creatures within a 15-foot emanation of the leshy gain a +2 circumstance bonus to their saving throws against inhaled poison effects, olfactory effects, or other effects that rely on breathing (such as toxic cloud), at the GM's discretion.%r%t- **Verdant Burst** When your familiar dies, it releases its primal energy to cast the 3-action version of *heal*, heightened to a rank 1 lower than your highest-rank spell slot. The *heal* spell gains a status bonus equal to twice the spell's rank to the Hit Points it restores to plants. You must be able to cast 2nd-rank spells using spell slots to select this familiar ability."
     traits:
       - druid
     rules:
@@ -4267,7 +4267,7 @@ pf2e_feats:
       - Charclass
     prereq:
       level: 4
-    shortdesc: "You learn your foes' strengths and weaknesses by watching them move. When you hit a creature with a Strike on which you substituted your attack roll due to Devising a Stratagem, the GM chooses one of the following pieces of information about the enemy to tell you.%r%rThe GM can choose deliberately or at random, but they can't choose information that doesn't apply (such as choosing an immunity for an enemy that has no immunities). This applies only the first time you hit a given creature."
+    shortdesc: "You learn your foes' strengths and weaknesses by watching them move. When you hit a creature with a Strike on which you substituted your attack roll due to Devising a Stratagem, the GM chooses one of the following pieces of information about the enemy to tell you.%r%r%t- Which of the enemy's weaknesses is highest%r%t- Which of the enemy's resistances is highest%r%t- Which of the enemy's saving throws is lowest%r%t- One immunity the enemy has%r%rThe GM can choose deliberately or at random, but they can't choose information that doesn't apply (such as choosing an immunity for an enemy that has no immunities). This applies only the first time you hit a given creature."
     traits:
       - investigator
   Supernatural Senses:
@@ -6565,7 +6565,7 @@ pf2e_feats:
       level: 8
       feat:
         - Emblazon Armament
-    shortdesc: With elemental forces, you make your emblazoned symbols more potent. When you Emblazon an Armament, you can choose from the following effects instead of the effects listed in that feat. These effects have the same restrictions as the base options. See wiki for more information.
+    shortdesc: "With elemental forces, you make your emblazoned symbols more potent. When you Emblazon an Armament, you can choose from the following effects instead of the effects listed in that feat. These effects have the same restrictions as the base options.%r%r%t- **Shield** Choose acid, cold, electricity, fire, or sonic. The wielder gains the shield's circumstance bonus to saving throws against that damage type and can use Shield Block against damage of that type. The shield also gains resistance to that damage type equal to half your level if you have a domain spell with a trait matching that type (such as *fire ray*).%r%t- **Weapon** Choose acid, cold, electricity, fire, or sonic. The weapon deals an extra 1d4 damage of that type. Increase this extra damage to 1d6 if you have a domain spell with a trait matching that type (such as *fire ray*)."
     traits:
       - cleric
   Explosion of Power:
@@ -7081,7 +7081,7 @@ pf2e_feats:
       - Charclass
     prereq:
       level: 8
-    shortdesc: "Basic mutagens that affect your physical form can bring out the beast within you, turn you nigh invincible, or make your body more elastic. While you're affected by one of the listed mutagens, you get an additional benefit.%r%r**Quicksilver Mutagen** You can stretch your legs and Step up to 10 feet, and you can squish and compress your body, allowing you to make it through tight spaces as if you were one size smaller, in addition to any effect from Squeezing.%r%r**Special** If you can be under the effects of multiple mutagens (with the mutagenist greater field discovery, for example), you get all relevant benefits."
+    shortdesc: "Basic mutagens that affect your physical form can bring out the beast within you, turn you nigh invincible, or make your body more elastic. While you're affected by one of the listed mutagens, you get an additional benefit.%r%r%t- **Bestial Mutagen** You gain the mutagen's item bonus to your Intimidation checks. In addition, you increase the damage die size of your claws and jaws by one step, and they gain the deadly d10 trait.%r%t- **Juggernaut Mutagen** You gain resistance to all physical damage equal to half your level.%r%t- **Quicksilver Mutagen** You can stretch your legs and Step up to 10 feet, and you can squish and compress your body, allowing you to make it through tight spaces as if you were one size smaller, in addition to any effect from Squeezing.%r%r**Special** If you can be under the effects of multiple mutagens (with the mutagenist greater field discovery, for example), you get all relevant benefits."
     traits:
       - alchemist
     rules:
@@ -7672,7 +7672,7 @@ pf2e_feats:
       - Charclass
     prereq:
       level: 8
-    shortdesc: "**Frequency** once per day%r%rYou carefully consider your case and narrow down some of the details. When you Pursue a Lead and learn there's a larger mystery, you can ask two questions related to your investigation when you open it. The GM must answer truthfully with 'yes' or 'no,' though if the answer would be misleading or have no practical application to your investigation, the GM can answer 'immaterial.' You can't use Whodunnit? more than once for the same lead, even across different days. Your questions must come from the following list, applying to the detail that spurred your investigation."
+    shortdesc: "**Frequency** once per day%r%rYou carefully consider your case and narrow down some of the details. When you Pursue a Lead and learn there's a larger mystery, you can ask two questions related to your investigation when you open it. The GM must answer truthfully with \"yes\" or \"no,\" though if the answer would be misleading or have no practical application to your investigation, the GM can answer \"immaterial.\" You can't use Whodunnit? more than once for the same lead, even across different days. Your questions must come from the following list, applying to the detail that spurred your investigation.%r%r%t- Was this clue left by a [creature trait]? (Choose a creature trait such as humanoid, undead, or khazad; this trait must be accurate as of the time the clue was left.)%r%t- Was this clue left within the last hour?%r%t- Was this clue left within the last day?%r%t- Was the creature that left this clue in a heightened emotional state when it left the clue?%r%t- Did anyone attempt to conceal this clue?"
     traits:
       - investigator
       - uncommon
@@ -8344,7 +8344,7 @@ pf2e_feats:
     prereq:
       level: 10
       specialize: mastermind
-    shortdesc: You strategically craft your debilitations to lessen or negate an enemy's tactical advantages. Add the following debilitations to the list you can choose from when you use Debilitating Strike.
+    shortdesc: "You strategically craft your debilitations to lessen or negate an enemy's tactical advantages. Add the following debilitations to the list you can choose from when you use Debilitating Strike.%r%r%t- **Debilitation** The target can't flank or contribute to allies' flanking.%r%t- **Debilitation** The target doesn't gain a circumstance bonus to AC from Raising a Shield, lesser cover, or standard cover; it gains a +2 circumstance bonus to AC only from greater cover or Taking Cover."
     traits:
       - rogue
   Mirror Shield:
@@ -8496,7 +8496,7 @@ pf2e_feats:
       specialize: Thief
       feature:
         - Debilitating Strike
-    shortdesc: You attack with great precision. Add the following debilitations to the list you can choose from when you use Debilitating Strike.
+    shortdesc: "You attack with great precision. Add the following debilitations to the list you can choose from when you use Debilitating Strike.%r%r%t- **Debilitation** The target takes an additional 2d6 precision damage from your attacks.%r%t- **Debilitation** The target becomes off-Guard."
     traits:
       - rogue
     rules:
@@ -8862,7 +8862,7 @@ pf2e_feats:
     prereq:
       level: 10
       specialize: scoundrel
-    shortdesc: You learn new debilitations that grant you tactical advantages against your foes. Add the following debilitations to the list you can choose from when you use Debilitating Strike.
+    shortdesc: "You learn new debilitations that grant you tactical advantages against your foes. Add the following debilitations to the list you can choose from when you use Debilitating Strike.%r%r%t- **Debilitation** The target can't use reactions.%r%t- **Debilitation** The target can't flank or contribute to allies' flanking."
     traits:
       - rogue
   Tactical Reflexes:
@@ -8893,7 +8893,7 @@ pf2e_feats:
       - Charclass
     prereq:
       level: 10
-    shortdesc: "Your attack harms and hinders your foe. Choose a particular part of your foe from the list below and Strike.%r%rIf you hit and damage the target, apply the effect corresponding to the chosen part. This hindrance lasts until the end of your next turn. On a critical hit, you also apply a lesser effect lasting for 1 minute."
+    shortdesc: "Your attack harms and hinders your foe. Choose a particular part of your foe from the list below and Strike.%r%rIf you hit and damage the target, apply the effect corresponding to the chosen part. This hindrance lasts until the end of your next turn. On a critical hit, you also apply a lesser effect lasting for 1 minute.%r%r%t- **Arm (or another limb used for attacks, such as a tentacle)** The target is enfeebled 2. On a critical hit, it is also enfeebled 1 for 1 minute.%r%t- **Head** The target is stupefied 2. On a critical hit, it is also stupefied 1 for 1 minute.%r%t- **Legs** The target takes a –10-foot status penalty to its Speeds. On a critical hit, it also takes a –5-foot status penalty to its Speeds for 1 minute."
     traits:
       - finisher
       - swashbuckler
@@ -9024,7 +9024,7 @@ pf2e_feats:
     prereq:
       level: 10
       specialize: ruffian
-    shortdesc: The debilitations you dish out seriously impair your foes. Add the following debilitations to the list you can choose from when you use Debilitating Strike.
+    shortdesc: "The debilitations you dish out seriously impair your foes. Add the following debilitations to the list you can choose from when you use Debilitating Strike.%r%r%t- **Debilitation** The target gains weakness 5 to your choice of bludgeoning, piercing, or slashing damage.%r%t- **Debilitation** The target becomes clumsy 1."
     traits:
       - rogue
   Warden's Step:
@@ -9186,7 +9186,7 @@ pf2e_feats:
     prereq:
       level: 12
       skill: Medicine/trained
-    shortdesc: Your attacks slice arteries and veins. Add the following debilitation to the list you can choose from when you use Debilitating Strike.
+    shortdesc: "Your attacks slice arteries and veins. Add the following debilitation to the list you can choose from when you use Debilitating Strike.%r%r%t- **Debilitation** The target takes 3d6 bleed damage."
     traits:
       - rogue
   Brutal Finish:
@@ -9255,7 +9255,7 @@ pf2e_feats:
       - Charclass
     prereq:
       level: 12
-    shortdesc: "**Trigger** An ally within 30 feet Casts a Spell.%r%rYou rhyme with your ally's incantations or echo their movements, linking your magic to empower their spell in one of two ways:%r%rIf their spell deals damage and doesn't have a duration, you grant that spell a status bonus to damage equal to its rank."
+    shortdesc: "**Trigger** An ally within 30 feet Casts a Spell.%r%rYou rhyme with your ally's incantations or echo their movements, linking your magic to empower their spell in one of two ways:%r%r%t- If their spell deals damage and doesn't have a duration, you grant that spell a status bonus to damage equal to its rank.%r%t- If their spell doesn't have a spellshape effect applied to it, apply the effects of any one spellshape feat you know to the spell. The spellshape feat must be one that can be applied to the triggering spell, and you must be able to use it (for instance, if the spellshape feat is usable only a limited number of times per day)."
     traits:
       - spellshape
       - witch
@@ -9455,7 +9455,7 @@ pf2e_feats:
       level: 12
       feat:
         - Emblazon Armament
-    shortdesc: Your deity's symbol protects against offensive magic. When you Emblazon an Armament, you can choose from the following effects instead of the effects listed in that feat. These effects have the same restrictions as the base options.
+    shortdesc: "Your deity's symbol protects against offensive magic. When you Emblazon an Armament, you can choose from the following effects instead of the effects listed in that feat. These effects have the same restrictions as the base options.%r%r%t- **Shield** When the wielder has the shield raised, they gain the shield's circumstance bonus to saving throws against magic, and they can use Shield Block against damage from their enemies' spells.%r%t- **Weapon** When the weapon's wielder critically hits with the weapon, they can attempt to counteract a spell on their target, using half their level, rounded up, as the counteract rank. If they attempt to do so, the emblazoned symbol immediately disappears."
     traits:
       - cleric
   Embrace the Pain:
@@ -10778,7 +10778,7 @@ pf2e_feats:
       - Charclass
     prereq:
       level: 14
-    shortdesc: "Basic mutagens that affect your mind and thoughts can make you communicate telepathically, protect you from being detected, or let you communicate with anyone. While you're affected by one of the listed mutagens, you get an additional benefit.%r%r**Silvertongue Mutagen** Ignore circumstance penalties you would take to Deception, Diplomacy, Intimidation, and Performance checks. In addition, your words transcend linguistic barriers; everyone listening to you speak hears your words as if you were speaking in their own language (though you don't actually speak that language, nor does this ability allow you to understand any additional languages).%r%r**Special** If you can be under the effects of multiple mutagens (with the mutagenist greater field discovery, for example), you get all relevant benefits."
+    shortdesc: "Basic mutagens that affect your mind and thoughts can make you communicate telepathically, protect you from being detected, or let you communicate with anyone. While you're affected by one of the listed mutagens, you get an additional benefit.%r%r%t- **Cognitive Mutagen** You also gain the mutagen's item bonus to Deception, Diplomacy, Intimidation, Medicine, Nature, Performance, Religion, and Survival checks. In addition, you can communicate telepathically with creatures within 60 feet with whom you share a language. The communication is two-way once you establish it, so a creature you contact can also communicate with you.%r%t- **Serene Mutagen** Detection, revelation, and scrying effects of 9th rank (or 17th level) or lower detect nothing from you or your possessions and auras. For instance, detect magic would still detect other magic in the area, but not any magic on you.%r%t- **Silvertongue Mutagen** Ignore circumstance penalties you would take to Deception, Diplomacy, Intimidation, and Performance checks. In addition, your words transcend linguistic barriers; everyone listening to you speak hears your words as if you were speaking in their own language (though you don't actually speak that language, nor does this ability allow you to understand any additional languages).%r%r**Special** If you can be under the effects of multiple mutagens (with the mutagenist greater field discovery, for example), you get all relevant benefits."
     traits:
       - alchemist
   Mysterious Repertoire:
@@ -11391,7 +11391,7 @@ pf2e_feats:
       level: 16
       feat:
         - Imposing Destrier
-    shortdesc: "Guided by your ongoing care, your steed has developed incredible intelligence and skill. The mount you gained with Faithful Steed is now a specialized animal companion. You can select one of the usual specializations or the auspice specialization. A faithful steed with the auspice specialization gains the following benefits.%r%rIt gains wings that grant it a fly Speed equal to its land Speed."
+    shortdesc: "Guided by your ongoing care, your steed has developed incredible intelligence and skill. The mount you gained with Faithful Steed is now a specialized animal companion. You can select one of the usual specializations or the auspice specialization. A faithful steed with the auspice specialization gains the following benefits.%r%r%t- It gains the celestial or monitor trait—whichever best matches your deity's servitors, and its appearance shifts to look more like those servitors. It also gains the holy trait if it's a celestial.%r%t- Its Intelligence modifier increases by 2 and its Wisdom modifier by 1.%r%t- Its proficiency rank in Religion increases to expert.%r%t- It can speak the language associated with your deity's servitors (such as Aesyian for celestials or Requian for psychopomps).%r%t- Its maximum Hit Points increase by 20, increasing to 25 at 18th level and 30 at 20th level. If the mount has the celestial trait, the extra HP increase by 5, and the mount gains weakness 5 to unholy.%r%t- It gains wings that grant it a fly Speed equal to its land Speed."
     traits:
       - champion
   Blank Slate:
@@ -13214,7 +13214,7 @@ pf2e_feats:
       - Charclass
     prereq:
       level: 20
-    shortdesc: "You permanently mutate to become more like the creatures of your bloodline. You gain the appropriate trait or traits for those types of creatures (aberration for aberrant, angel and celestial for angelic, demon and fiend for demonic, and so on). You gain low-light vision or darkvision, if one is appropriate for creatures with those traits. Choose one of the following.%r%rIf creatures associated with your bloodline have a resistance or immunity to acid, cold, electricity, fire, void, or sonic, choose an energy type your bloodline is immune or resistant to and gain resistance 20 against that energy type."
+    shortdesc: "You permanently mutate to become more like the creatures of your bloodline. You gain the appropriate trait or traits for those types of creatures (aberration for aberrant, angel and celestial for angelic, demon and fiend for demonic, and so on). You gain low-light vision or darkvision, if one is appropriate for creatures with those traits. Choose one of the following.%r%r%t- If the creatures associated with your bloodline have the ability to fly, you gain a fly Speed equal to your land Speed.%r%t- If the creatures associated with your bloodline are aquatic or amphibious, you become amphibious, able to breathe water and air equally well, and you gain a swim Speed equal to your land Speed.%r%t- If creatures associated with your bloodline have a resistance or immunity to acid, cold, electricity, fire, void, or sonic, choose an energy type your bloodline is immune or resistant to and gain resistance 20 against that energy type."
     traits:
       - sorcerer
     rules:
@@ -13484,7 +13484,7 @@ pf2e_feats:
       level: 20
       feat:
         - Thorough Research
-    shortdesc: "You fundamentally understand everything to the point where your research can't possibly be wrong. You are permanently quickened and can use the extra action to Recall Knowledge. In addition, you gain the following benefits with Recall Knowledge.%r%rWhen one of your allies Recalls Knowledge and gains false information, you also know that information is inaccurate if they share it with you."
+    shortdesc: "You fundamentally understand everything to the point where your research can't possibly be wrong. You are permanently quickened and can use the extra action to Recall Knowledge. In addition, you gain the following benefits with Recall Knowledge.%r%r%t- Your checks to Recall Knowledge are no longer secret.%r%t- When you Recall Knowledge, you use the outcome for one degree of success better than the result of your check.%r%t- If an effect (such as Dubious Knowledge) would give you inaccurate information from your Recall Knowledge check, you know which information is inaccurate.%r%t- When one of your allies Recalls Knowledge and gains false information, you also know that information is inaccurate if they share it with you"
     traits:
       - investigator
     rules:
@@ -13933,6 +13933,6 @@ pf2e_feats:
       - Charclass
     prereq:
       level: 20
-    shortdesc: "Your home is an animated structure that obeys your commands. By performing a rite that takes 1 day, you create an animated object from a hut, small house, covered wagon, tent, or similar construction of up to Huge size.%r%rThe hut uses your AC, saving throw modifiers, and Perception modifier and has 150 HP and Hardness 10. It has the construct armor ability, meaning once it's reduced to less than half its Hit Points, or immediately upon being damaged by a critical hit, its AC is reduced by 4 until it is repaired.%r%rThe hut can't attack or attempt skill checks. You can give the hut a command as a single action, which has the auditory and concentrate traits; after 1 round of reconfiguring itself, the hut then follows that command until you give it a different command.%r%rYou can have only one witch's hut at a time. If you animate a new hut, your previous hut immediately reverts to its original, mundane form. If you die, the hut continues following the last order you gave it indefinitely."
+    shortdesc: "Your home is an animated structure that obeys your commands. By performing a rite that takes 1 day, you create an animated object from a hut, small house, covered wagon, tent, or similar construction of up to Huge size.%r%rThe hut uses your AC, saving throw modifiers, and Perception modifier and has 150 HP and Hardness 10. It has the construct armor ability, meaning once it's reduced to less than half its Hit Points, or immediately upon being damaged by a critical hit, its AC is reduced by 4 until it is repaired.%r%rThe hut can't attack or attempt skill checks. You can give the hut a command as a single action, which has the auditory and concentrate traits; after 1 round of reconfiguring itself, the hut then follows that command until you give it a different command.%r%r%t- **Guard** The hut watches for trespassers within 120 feet using your Perception modifier and screams if it spots any.%r%t- **Hide** The hut appears to be a normal, mundane object of its type. This is a 10th-rank illusion effect.%r%t- **Leap** The hut spins around or leaps into the air, then casts 10th-rank *teleport*, transporting itself and all creatures within it.%r%t- **Lock** With a slam, each entrance to the hut becomes sealed with a lock spell. You can give this command again to unlock its entrances.%r%t- **Move** The hut gains a Speed of 60 feet, growing giant bird or bone legs, if necessary, and follows an extremely basic movement command you give it, such as \"follow me\" or \"move that direction.\" While perfectly suitable for overland travel, the hut's broad movements and 1-round delay on response time are too imprecise to predictably direct in a combat encounter or other situation where seconds and precise locations count.%r%rYou can have only one witch's hut at a time. If you animate a new hut, your previous hut immediately reverts to its original, mundane form. If you die, the hut continues following the last order you gave it indefinitely."
     traits:
       - witch

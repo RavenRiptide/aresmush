@@ -7,11 +7,21 @@ Foundry VTT pf2e system carries for it.
 
 Only effect and heighten are touched; rank, traits, actions, range, target, duration and area are
 left as they are. Without --apply it prints the conversion and changes nothing.
+
+The text gets the setting's words from pf2e_setting_terms.yml; a word the table flags rather than
+swaps is printed as LOOK, for a person to settle before applying. A table becomes one line a row,
+which is all the cards and the client can show.
 """
-import argparse, glob, html, json, os, re, sys
+import argparse, glob, html, json, math, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONFIG = os.path.join(ROOT, 'game', 'config')
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import ea_dragons  # noqa: E402
+from import_foundry_rules import enrich  # noqa: E402
+import item_text  # noqa: E402
 
 # Foundry links the automation it ships for a spell from the middle of the prose. Those entries are
 # machinery, not text, and the catalogue has never carried them.
@@ -21,8 +31,9 @@ AUTOMATION_PACKS = ('spell-effects', 'feat-effects', 'equipment-effects', 'other
 def resolve_uuid(match):
     body, label = match.group(1), match.group(2)
 
+    # A labelled one is still prose: Animal Form names each form ("Ape") by linking its effect.
     if any(pack in body for pack in AUTOMATION_PACKS):
-        return ''
+        return label or ''
 
     name = label or body.rsplit('.', 1)[-1]
 
@@ -30,6 +41,11 @@ def resolve_uuid(match):
     # neither does this catalogue. A sentence that opens on one is put back below.
     if 'conditionitems' in body and name:
         return name[0].lower() + name[1:]
+
+    # A spell's name is set in lowercase italics, as Paizo's prose and this catalogue write it; the
+    # cards link an italic spell name to its card.
+    if 'spells-srd' in body and name and not label:
+        return f'*{name.lower()}*'
 
     return name
 
@@ -48,21 +64,76 @@ def trim(text):
     would strip the letter r too, taking the last letter off "once per hour"."""
     return re.sub(r'\A(?:%r|\s)+|(?:%r|\s)+\Z', '', text)
 
+GLYPHS = {'1': '[1]', '2': '[2]', '3': '[3]', 'a': '[1]', 'd': '[2]', 't': '[3]', 'r': '[r]', 'f': '[f]'}
+
+
+def table_rows(match):
+    """A table as one line a row, its cells parted by ` | ` and its header cells and each row's first
+    cell in bold. Neither the cards nor the client draw a table, so this is what both show; the rows
+    are regular enough for a later renderer to turn back into one."""
+    lines = []
+
+    for row in re.findall(r'<tr[^>]*>(.*?)</tr>', match.group(0), flags=re.S):
+        cells = re.findall(r'<(th|td)[^>]*>(.*?)</\1>', row, flags=re.S)
+        words = []
+        for index, (tag, cell) in enumerate(cells):
+            cell = re.sub(r'</?(?:strong|b|p)>', '', cell).strip()
+            words.append(f'<strong>{cell}</strong>' if tag == 'th' or index == 0 else cell)
+        lines.append(' | '.join(words))
+
+    return '<p>' + '<br>'.join(lines) + '</p>'
+
+
+def lists(text):
+    """Each list item on a line of its own under the paragraph introducing it, `%t- ` for an item and
+    one more `%t` for each list it sits inside. Foundry often wraps an item's words in a paragraph;
+    inside an item those paragraphs only part sentences."""
+    out = []
+    depth = 0
+    position = 0
+
+    for found in re.finditer(r'<(/?)(ul|ol|li|p)\b[^>]*>', text):
+        out.append(text[position:found.start()])
+        position = found.end()
+        closing, tag = found.group(1), found.group(2)
+
+        if tag in ('ul', 'ol'):
+            depth += -1 if closing else 1
+            if depth == 0:
+                out.append('%r%r')
+        elif tag == 'li':
+            if not closing:
+                out.append('%r' + '%t' * depth + '- ')
+        elif depth:
+            out.append(' ' if closing else '')
+        else:
+            out.append(found.group(0))
+
+    out.append(text[position:])
+    return ''.join(out)
+
+
 def to_markup(raw):
     """Foundry's description HTML in the markup the game's templates speak."""
     text = raw or ''
 
     text = re.sub(r'@UUID\[([^\]]*)\](?:\{([^}]*)\})?', resolve_uuid, text)
     text = re.sub(r'@Check\[([^\]]*)\](?:\{[^}]*\})?', resolve_check, text)
+    # An inline roll's flavor - [[/r 1d4 #Creative Splash]] - labels the roll in Foundry's chat only.
+    text = re.sub(r'(\[\[/\w+ [^\]#]*?)\s*#[^\]]*(\]\])', r'\1\2', text)
+    # What is left - @Damage, @Template, an inline roll [[/r 1d4]] - as the words it shows.
+    text = enrich(text)
+    # An action glyph as the token the cards draw as its icon, as the item text writes it.
+    text = re.sub(r'<span class="action-glyph">\s*([^<\s]+)\s*</span>',
+                  lambda found: GLYPHS.get(found.group(1).lower(), found.group(1)), text)
+
+    text = re.sub(r'<table[^>]*>.*?</table>', table_rows, text, flags=re.S)
+    text = re.sub(r'<br\s*/?>', '%r', text)
 
     text = re.sub(r'<strong>\s*(.*?)\s*</strong>', r'**\1**', text, flags=re.S)
     text = re.sub(r'<em>\s*(.*?)\s*</em>', r'*\1*', text, flags=re.S)
 
-    # A bulleted list sits under the paragraph introducing it, one item to a line.
-    text = re.sub(r'\s*<ul>\s*', '%r%r', text)
-    text = re.sub(r'\s*</ul>\s*', '%r%r', text)
-    text = re.sub(r'\s*<li>\s*', '%t- ', text)
-    text = re.sub(r'\s*</li>\s*', '%r', text)
+    text = lists(text)
 
     text = re.sub(r'<hr\s*/?>', '%r%r', text)
     text = re.sub(r'</p>\s*<p>', '%r%r', text)
@@ -124,13 +195,66 @@ def split_heighten(effect):
     return trim(effect[:match.start()]), trim(tail)
 
 
+FORMULA_FUNCTIONS = {'ceil': math.ceil, 'floor': math.floor, 'max': max, 'min': min, 'abs': abs}
+
+
+def at_rank(text, rank):
+    """Each formula Foundry rolls from the spell's rank - "(1+(ceil((@item.level - 4) / 2)))d6" - worked
+    out at the rank the spell is listed at ("2d6"). The book gives the damage at that rank and leaves
+    the rest to the Heightened entries, which this catalogue keeps in their own field. A spell's
+    @item.level is its rank."""
+    def group_at(start):
+        depth = 0
+        for index in range(start, len(text)):
+            depth += {'(': 1, ')': -1}.get(text[index], 0)
+            if depth == 0:
+                return index
+        return -1
+
+    out, index = [], 0
+    while index < len(text):
+        if text[index] == '(':
+            end = group_at(index)
+            inner = text[index + 1:end] if end > 0 else ''
+            if '@item.' in inner:
+                expression = re.sub(r'@item\.(?:level|rank)', str(rank), inner)
+                dice = re.findall(r'\d+d\d+', expression)
+                rest = re.sub(r'\d+d\d+', '0', expression)
+                if re.fullmatch(r'[\d\s+\-*/().,a-z]*', rest):
+                    value = eval(rest, {'__builtins__': {}}, FORMULA_FUNCTIONS)  # noqa: S307 - digits, operators and FORMULA_FUNCTIONS only
+                    value = int(value) if float(value).is_integer() else value
+                    if dice:
+                        out.append(dice[0] + (f'+{value}' if value > 0 else f'{value}' if value < 0 else ''))
+                    else:
+                        out.append(str(value))
+                    index = end + 1
+                    continue
+        out.append(text[index])
+        index += 1
+
+    return ''.join(out)
+
+
+def base_rank(path, name):
+    """The rank the catalogue lists a spell at."""
+    lines = open(path, encoding='utf-8').read().split('\n')
+    start = lines.index(f'  {name}:')
+    for line in lines[start + 1:]:
+        if re.match(r'^  \S', line):
+            break
+        found = re.match(r'^    base_level:\s*(\d+)', line)
+        if found:
+            return int(found.group(1))
+    return None
+
+
 def load_foundry(path):
     found = {}
 
     for file in glob.glob(os.path.join(path, '**', '*.json'), recursive=True):
         if os.path.basename(file).startswith('_'):
             continue
-        doc = json.load(open(file))
+        doc = json.load(open(file, encoding='utf-8'))
         if doc.get('type') == 'spell':
             found[doc['name']] = doc
 
@@ -193,16 +317,30 @@ def main():
     if missing:
         sys.exit(f'not in Foundry: {", ".join(missing)}')
 
+    terms = item_text.Terms.load()
+
     for name in args.names:
         path = file_holding(name)
 
         if not path:
             sys.exit(f'not in the catalogue: {name}')
 
-        effect, heighten = split_heighten(to_markup(foundry[name]['system']['description']['value']))
+        text, swapped, flagged = terms.apply(to_markup(foundry[name]['system']['description']['value']))
+        # Dragon Form's table lists Ea's dragons, not Pathfinder's.
+        text = ea_dragons.dragon_form_text(text)
+        rank = base_rank(path, name)
+        if rank:
+            text = at_rank(text, rank)
+        if '@item.' in text or '@actor.' in text:
+            print(f'   LOOK: a formula is left in the text')
+        effect, heighten = split_heighten(text)
         trigger, effect = split_trigger(effect)
 
         print(f'== {name}  ({os.path.basename(path)})')
+        for found, to in swapped:
+            print(f'   swapped: {found} -> {to}')
+        for found, why in flagged:
+            print(f'   LOOK: {found} ({why})')
         if trigger:
             print(f'   trigger: {trigger}')
         print(f'   effect: {effect}')

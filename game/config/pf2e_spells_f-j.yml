@@ -802,7 +802,7 @@ pf2e_spells:
     range: 30 feet
     target: 1 object of Bulk 1 or less
     duration: 1 minute
-    effect: You conjure grease, choosing an area or target.
+    effect: "You conjure grease, choosing an area or target.%r%r%t- **Area** **4 contiguous 5-foot squares** All solid ground in the area is covered with grease. Each creature standing on the greasy surface must succeed at a Reflex save or an Acrobatics check against your spell DC or fall prone. Creatures using an action to move onto the greasy surface during the spell's duration must attempt either a Reflex save or an Acrobatics check to Balance. A creature that Steps or Crawls doesn't have to attempt a check or save.%r%t- **Target** **1 object of Bulk 1 or less** If you Cast the Spell on an unattended object, anyone trying to pick up the object must succeed at an Acrobatics check or Reflex save against your spell DC to do so. If you target an attended object, the creature that has the object must attempt an Acrobatics check or Reflex save. On a failure, the holder or wielder takes a –2 circumstance penalty to all checks that involve using the object; on a critical failure, the holder or wielder releases the item. The object lands in an adjacent square of the GM's choice. If you Cast this Spell on a worn object, the wearer gains a +2 circumstance bonus to Fortitude saves against attempts to grapple them."
   Grim Tendrils:
     defense: "Fortitude"
     base_level: 1
@@ -921,7 +921,7 @@ pf2e_spells:
       - vitality
       - uncommon
     actions: 1
-    effect: You heal yourself in one of the following ways, chosen by you when you cast the spell.
+    effect: "You heal yourself in one of the following ways, chosen by you when you cast the spell.%r%r%t- You regain 8 Hit Points.%r%t- You attempt to cure one poison or disease afflicting you; attempt to counteract the affliction."
     heighten: "**+1:** If you choose to regain Hit Points, the Hit Points regained increase by 8."
   Haste:
     base_level: 3
@@ -1567,7 +1567,7 @@ pf2e_spells:
       - arcane
     actions: 2
     duration: 1 minute
-    effect: "You envision a simple bug and transform into a Medium animal battle form. When you Cast this Spell, choose a listed battle form. You can decide the specific type of animal (such as a ladybug or scarab for beetle), but this has no effect on the form's Size or statistics. While in this form, you gain the animal trait. You can Dismiss this spell.%r%rYou gain the following statistics and abilities regardless of which battle form you choose:%r%rYou also gain specific abilities based on the form you choose:%r%r**{Ant}**%r%r**{Beetle}**%r%r**{Centipede}**%r%r**{Mantis}**%r%r**{Scorpion}**%r%r**{Spider}**"
+    effect: "You envision a simple bug and transform into a Medium animal battle form. When you Cast this Spell, choose a listed battle form. You can decide the specific type of animal (such as a ladybug or scarab for beetle), but this has no effect on the form's Size or statistics. While in this form, you gain the animal trait. You can Dismiss this spell.%r%rYou gain the following statistics and abilities regardless of which battle form you choose:%r%r%t- AC = 18 + your level. Ignore your armor's check penalty and Speed reduction.%r%t- 10 temporary Hit Points.%r%t- Low-light vision.%r%t- One or more attacks specific to the battle form you choose, which are the only attacks you can Strike with. You're trained with them. Your attack modifier is +13, and your damage bonus is +2. These attacks are Strength based (for the purpose of the enfeebled condition). If your unarmed attack modifier is higher, you can use it instead.%r%t- Athletics modifier of +13, unless your own is higher.%r%rYou also gain specific abilities based on the form you choose:%r%r%t- **Ant**%r%t%t- Speed 30 feet, climb Speed 30 feet;%r%t%t- **Melee** [1] mandibles, **Damage** 2d6 bludgeoning.%r%t- **Beetle**%r%t%t- Speed 25 feet;%r%t%t- **Melee** [1] mandibles, **Damage** 2d10 bludgeoning.%r%t- **Centipede**%r%t%t- Speed 25 feet, climb Speed 25 feet; darkvision;%r%t%t- **Melee** [1] mandibles, **Damage** 1d8 piercing plus 1d4 persistent poison.%r%t- **Mantis**%r%t%t- Speed 40 feet; imprecise scent 30 feet;%r%t%t- **Melee** [1] foreleg, **Damage** 2d8 piercing.%r%t- **Scorpion**%r%t%t- Speed 40 feet; darkvision, imprecise tremorsense 60 feet;%r%t%t- **Melee** [1] stinger, **Damage** 1d8 piercing plus 1d4 persistent poison;%r%t%t- **Melee** [1] pincer (agile), **Damage** 1d6 bludgeoning.%r%t- **Spider**%r%t%t- Speed 25 feet, climb Speed 25 feet; darkvision;%r%t%t- **Melee** [1] fangs, **Damage** 1d6 piercing plus 1d4 persistent poison;%r%t%t- **Ranged** [1] web (range increment 20 feet), **Damage** immobilizes the target for 1 round or until it Escapes."
     heighten: "**4th:** Your battle form is Large, and your attacks have 10-foot reach. You instead gain 15 temporary HP, attack modifier +16, damage bonus +6, and Athletics +16.%r**5th:** Your battle form is Huge, and your attacks have 15-foot reach. You instead gain 20 temporary HP, attack modifier +18, damage bonus +2 and double damage dice (including persistent damage), and Athletics +20."
   Interdisciplinary Incantation:
     base_level: 4

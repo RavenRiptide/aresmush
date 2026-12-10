@@ -63,5 +63,20 @@ class CopyingTheBreath(unittest.TestCase):
         self.assertEqual(dragons.dragon_rows(once, breath), once)
 
 
+class DragonFormTextTest(unittest.TestCase):
+    def test_the_table_keeps_eas_dragons_by_their_ea_names(self):
+        text = ('You choose a dragon.%r%r' + dragons.SPELL_TABLE_HEAD +
+                '%r**Adamantine** | Primal | Burrow | Cone of bludgeoning | Reflex'
+                '%r**Barrage** | Arcane | - | Cone of force | Reflex'
+                '%r**Conspirator** | Occult | Climb | Cone of poison | Fortitude')
+        out = dragons.dragon_form_text(text)
+        self.assertIn('%r**Avarice** | Occult | Climb | Cone of poison | Fortitude%r**Terra** |', out)
+        self.assertNotIn('Barrage', out)
+        self.assertTrue(out.startswith('You choose a dragon.%r%r'))
+
+    def test_text_without_the_table_is_left_alone(self):
+        self.assertEqual(dragons.dragon_form_text('Fire.'), 'Fire.')
+
+
 if __name__ == '__main__':
     unittest.main()

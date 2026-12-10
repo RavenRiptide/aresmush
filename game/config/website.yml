@@ -26,6 +26,8 @@ website:
   - organization:*
   - resource:*
   - rules:*
+  - include:*
+  - template:*
   shortcuts:
     wiki: website
     website/archive: website/export
