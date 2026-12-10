@@ -2481,6 +2481,9 @@ button.pf2-step:focus-visible,
 .trait-table > p { display: contents; }
 .trait-table > p > span, .trait-table > span { display: inline-block; border-right: 1px solid #302727; }
 
+/* Nav box lists: items sit side by side, so the paragraph [[div]] adds must not break the line after the bullet. */
+.navbox-list .ea-li > p { display: inline; }
+
 /* Collapsible nav boxes: make the button look like the old <summary> bar. */
 .navbox-container .btn-collapse { display: block; width: 100%; background: transparent; border: 0; padding: 0; }
 .navbox-container .btn-collapse::before { content: '\25B8\00A0'; }
