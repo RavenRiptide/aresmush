@@ -21,9 +21,14 @@ module AresMUSH
         # Foundry writes an activation's cost as a letter after its bold label: "**Activate** A (manipulate)".
         GLYPHS = { 'A' => '1', 'D' => '2', 'T' => '3', 'R' => 'r', 'F' => 'f' }.freeze
 
-        # The words that open a line of Foundry text, which writes them without bold.
+        # The words that open a line of Foundry text, which writes them without bold. The proficiency ranks
+        # open the lines of a skill action's sample tasks.
         LEADERS = [ 'Critical Success', 'Critical Failure', 'Success', 'Failure', 'Trigger', 'Requirements',
-                    'Frequency', 'Effect', 'Special', 'Cost', 'Activate' ].freeze
+                    'Frequency', 'Effect', 'Special', 'Cost', 'Activate',
+                    'Untrained', 'Trained', 'Expert', 'Master', 'Legendary' ].freeze
+
+        # A skill action's heading for its sample tasks, a line of its own: "Sample Balance Tasks".
+        SAMPLE_TASKS = /^Sample [^\n]{1,40} Tasks$/
 
         def self.icon(code)
           file, alt = ICONS[code.to_s.downcase]
@@ -58,7 +63,7 @@ module AresMUSH
         def self.bold_leaders(html)
           pattern = /^(#{LEADERS.map { |one| Regexp.escape(one) }.join('|')})(?= )/
 
-          html.gsub(pattern) { "<strong>#{$1}</strong>" }
+          html.gsub(pattern) { "<strong>#{$1}</strong>" }.gsub(SAMPLE_TASKS) { |line| "<strong>#{line}</strong>" }
         end
 
         def self.italic(inner, link_spells)

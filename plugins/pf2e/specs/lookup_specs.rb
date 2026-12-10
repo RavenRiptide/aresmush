@@ -600,8 +600,25 @@ module AresMUSH
           expect(Lookup::Text.to_html('%xh<b>Use</b>%xn `cast <spell>`')).to eq '<p>&lt;b&gt;Use&lt;/b&gt; <code>cast &lt;spell&gt;</code></p>'
         end
 
+        it "should bold a skill action's sample tasks heading and its ranks, with leaders on" do
+          html = Lookup::Text.to_html('Sample Balance Tasks%rUntrained tangled roots%rMaster tightrope', :leaders => true)
+
+          expect(html).to eq '<p><strong>Sample Balance Tasks</strong><br><strong>Untrained</strong> tangled roots<br>' \
+                             '<strong>Master</strong> tightrope</p>'
+        end
+
         it "should make paragraphs and icons" do
           expect(Lookup::Text.to_html('One [1]%r%rTwo')).to eq '<p>One <img class="pf2-action" src="/game/uploads/theme_images/1action-w.webp" alt="One action"></p><p>Two</p>'
+        end
+      end
+
+      describe "Craft's house rule" do
+        it "should keep Ea's narrative and commission crafting in pf2e_actions.yml, with no days of progress" do
+          craft = YAML.load_file('game/config/pf2e_actions.yml')['pf2e_actions']['Craft']
+
+          expect(craft['description']).to include '**Narrative crafting**', '**Commission crafting**'
+          expect(craft['description']).not_to include 'additional day'
+          expect(craft['check']['notes'].values_at('criticalSuccess', 'success')).to eq [ 'Your attempt is successful.' ] * 2
         end
       end
 

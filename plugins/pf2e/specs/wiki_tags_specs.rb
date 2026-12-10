@@ -19,8 +19,27 @@ module AresMUSH
           'Force Barrage' => { 'base_level' => 1, 'traits' => [ 'force' ], 'tradition' => [ 'arcane' ], 'actions' => '1 to 3',
                                'effect' => 'Darts.' }
         },
-        'pf2e_feats' => {},
-        'pf2e_actions' => {},
+        'pf2e_feats' => {
+          'Cat Fall' => { 'feat_type' => [ 'Skill', 'General' ], 'assoc_skill' => 'Acrobatics',
+                          'prereq' => { 'level' => 1 }, 'shortdesc' => 'Land softly.' },
+          'Kip Up' => { 'feat_type' => [ 'Skill', 'General' ], 'assoc_skill' => 'Acrobatics',
+                        'prereq' => { 'level' => 7 }, 'shortdesc' => 'Stand up.' },
+          'Recognize Spell' => { 'feat_type' => [ 'Skill', 'General' ], 'assoc_skill' => [ 'Arcana', 'Nature' ],
+                                 'prereq' => { 'level' => 1 }, 'shortdesc' => 'Know a spell.' },
+          'Assurance' => { 'feat_type' => [ 'Skill', 'General' ], 'prereq' => { 'level' => 1 }, 'shortdesc' => 'Steady.' }
+        },
+        'pf2e_actions' => {
+          'Balance' => { 'from' => 'action', 'type' => 'action', 'cost' => 1, 'traits' => [ 'move' ], 'description' => 'Walk a beam.' },
+          'Squeeze' => { 'from' => 'action', 'type' => 'action', 'cost' => 1, 'traits' => [ 'move' ], 'description' => 'Fit through.' },
+          'Arrest a Fall' => { 'from' => 'action', 'type' => 'reaction', 'traits' => [], 'description' => 'Slow your fall.' },
+          'Hide' => { 'from' => 'action', 'type' => 'action', 'cost' => 1, 'traits' => [ 'secret' ], 'description' => 'Hide.' }
+        },
+        'pf2e_skills' => {
+          'Acrobatics' => { 'key_abil' => 'Dexterity',
+                            'actions' => { 'untrained' => [ 'Balance' ], 'trained' => [ 'Squeeze' ] } },
+          'Stealth' => { 'key_abil' => 'Dexterity', 'actions' => { 'untrained' => [ 'Hide' ] } },
+          'Arcana' => { 'key_abil' => 'Intelligence' }
+        },
         'pf2e_consumables' => {
           "Alchemist's Fire (Lesser)" => { 'bulk' => 0.1, 'level' => 1, 'price' => 300, 'traits' => [ 'bomb' ] }
         },
@@ -175,6 +194,31 @@ module AresMUSH
           expect(render('[[pf2list kind=spell action=3]]').scan(/data-pf2-key="spell:([^"]+)"/).flatten).to eq [ 'Force Barrage' ]
         end
 
+        it "should list a skill's feats with skill=, whether a feat names one skill or several" do
+          expect(render('[[pf2list kind=feat skill=Acrobatics]]').scan(/data-pf2-key="feat:([^"]+)"/).flatten).to eq [ 'Cat Fall', 'Kip Up' ]
+          expect(render('[[pf2list kind=feat skill=acrobatics level=1]]').scan(/data-pf2-key="feat:([^"]+)"/).flatten).to eq [ 'Cat Fall' ]
+          expect(render('[[pf2list kind=feat skill=nature]]').scan(/data-pf2-key="feat:([^"]+)"/).flatten).to eq [ 'Recognize Spell' ]
+        end
+
+        it "should list a skill's actions with skill=, as pf2e_skills lists them, and split them with training=" do
+          keys = ->(tag) { render(tag).scan(/data-pf2-key="action:([^"]+)"/).flatten }
+
+          expect(keys.call('[[pf2list kind=action skill=Acrobatics]]')).to eq [ 'Balance', 'Squeeze' ]
+          expect(keys.call('[[pf2list kind=action skill=acrobatics training=untrained]]')).to eq [ 'Balance' ]
+          expect(keys.call('[[pf2list kind=action skill=acrobatics training=Trained]]')).to eq [ 'Squeeze' ]
+          expect(keys.call('[[pf2list kind=action training=untrained]]')).to eq [ 'Balance', 'Hide' ]
+        end
+
+        it "should say so when a skill lists no actions" do
+          expect(render('[[pf2list kind=action skill=arcana]]')).to eq '<p>pf2e.wiki_list_none|actions</p>'
+        end
+
+        it "should show a box for skill= on a kind with no skill, training= on any kind but action, or a bad training" do
+          expect(render('[[pf2list kind=spell skill=arcana]]')).to include 'pf2e.wiki_bad_filter|pf2list/skill'
+          expect(render('[[pf2list kind=feat skill=acrobatics training=trained]]')).to include 'pf2e.wiki_bad_filter|pf2list/training'
+          expect(render('[[pf2list kind=action skill=acrobatics training=expert]]')).to include 'pf2e.wiki_bad_training|expert'
+        end
+
         it "should draw full cards with style=cards" do
           html = render('[[pf2list kind=spell rank=3 style=cards]]')
 
@@ -193,6 +237,17 @@ module AresMUSH
           expect(render('[[pf2list kind=spell school=evocation]]')).to include 'pf2e.wiki_bad_filter|pf2list/school'
           expect(render('[[pf2list kind=spell style=grid]]')).to include 'pf2e.wiki_bad_style|grid'
           expect(render('[[pf2list kind=spell rank=high]]')).to include 'pf2e.wiki_bad_level|high'
+        end
+      end
+
+      describe "the skill actions in pf2e_skills.yml" do
+        it "should name only actions the compendium has, as the wiki's skill= filter shows them" do
+          skills = YAML.load_file('game/config/pf2e_skills.yml')['pf2e_skills']
+          actions = YAML.load_file('game/config/pf2e_actions.yml')['pf2e_actions']
+          named = skills.values.flat_map { |details| Hash(details['actions']).values.flatten }.uniq
+
+          expect(named).not_to be_empty
+          expect(named.reject { |name| actions.dig(name, 'from') == 'action' }).to eq []
         end
       end
 

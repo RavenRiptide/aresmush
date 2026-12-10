@@ -49,7 +49,15 @@ import import_foundry_rules as rules  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONFIG = os.path.join(ROOT, 'game', 'config')
 OUT = 'pf2e_actions.yml'
-DESCRIPTION = 1200
+
+# A heading or a list item starts a line of its own, as a paragraph does: "Sample Balance Tasks", then
+# a line for each proficiency rank.
+LINE_ENDS = re.compile(r'</h[1-6]>|</li>', re.I)
+
+
+def description(system):
+    """An action's description in full, as our config writes it."""
+    return rules.plain(LINE_ENDS.sub('</p>', (system.get('description') or {}).get('value') or ''))
 
 # What an action costs, in Foundry's own words.
 TYPES = {'action', 'reaction', 'free', 'passive'}
@@ -321,7 +329,7 @@ def entry_of(doc, source, effects, counted):
         entry['self_effect'] = effect if effect in effects else None
         if effect not in effects:
             counted[f'a self-effect our catalogue lacks: {effect}'] += 1
-    text = rules.plain((system.get('description') or {}).get('value'), DESCRIPTION)
+    text = description(system)
     entry['_text'] = text
     struck = STRIKES.search(text) if kind == 'reaction' else None
     if struck:
@@ -344,6 +352,102 @@ def value(held):
         return str(held)
 
     return json.dumps(held, ensure_ascii=False)
+
+
+# Actions Ea house-rules, written over what the import gives: a field's new value, and for a check, the
+# outcome notes that change. Craft is narrative or commissioned (staff give the item); there are no
+# days of progress.
+HOUSE_RULED = {
+    'Craft': {
+        'description': (
+            "You can make an item from raw materials. You need the Alchemical Crafting skill feat to create "
+            "alchemical items and the Magical Crafting skill feat to create magic items.%r"
+            "To Craft an item, you must meet the following requirements:%r"
+            "%t- The item is your level or lower. An item that doesn't list a level is level 0. If the item is 9th "
+            "level or higher, you must be a master in Crafting, and if it's 17th or higher, you must be legendary.%r"
+            "%t- The item must be common, or you must otherwise have access to it.%r"
+            "%t- You have an appropriate set of tools and, in many cases, a workshop. For example, you need access "
+            "to a smithy to forge a metal shield, or an alchemist's lab to produce alchemical items.%r"
+            "%t- You must supply raw materials worth at least half the item's Price. You always expend at least "
+            "that amount of raw materials when you Craft successfully. If you're in a settlement, you can usually "
+            "spend currency to get the amount of raw materials you need, except in the case of rarer precious "
+            "materials.%r"
+            "**Narrative crafting** You must spend a GM-determined amount of time at work, and at the end of that "
+            "time, you attempt a Crafting check. The GM determines the DC to Craft the item based on its level, "
+            "rarity, and other circumstances.%r"
+            "If your attempt to create the item is successful, you expend the raw materials you supplied. You then "
+            "pay the remaining portion of the item's Price in materials to complete the item immediately.%r"
+            "Success Your attempt is successful.%r"
+            "Critical Failure You fail to complete the item. You ruin 10% of the raw materials you supplied, but "
+            "you can salvage the rest. If you want to try again, you must start over.%r"
+            "**Commission crafting** See the Crafting page on the wiki."),
+        'notes': {'criticalSuccess': 'Your attempt is successful.', 'success': 'Your attempt is successful.'},
+    },
+}
+
+
+# Foundry's damage formulas that come out in words beside the book's own sentence about how the damage
+# grows, so the words say it twice ("(1d4 per 2 levels, rounded up) ... At 3rd level and every 2 levels
+# thereafter, the damage increases by 1d4"). Each becomes the damage at the lowest level, as the book has it.
+REWORDED = {
+    'Toxic Skin': [('(1d4 per 2 levels, rounded up)', '1d4')],
+    'Primal Howl': [('(1d6 per 2 levels)', '1d6')],
+    'Shed Spirit': [('(6d6, and 2d6 more every 2 levels from 9th level)', '6d6')],
+    'Stitching Strike': [('(6d6, and 2d6 more every 2 levels from 9th level)', '6d6')],
+}
+
+
+# Checks Foundry's action macros leave out or leave without a DC: Battle Medicine has no macro, and
+# Treat Wounds' macro asks for the DC when it's rolled. Both roll Medicine against the trained DC, 15.
+# A check here takes the place of the macro's, or fills in the fields it lacks.
+CHECKS = {
+    'Battle Medicine': {'slug': 'battle-medicine', 'statistic': 'medicine', 'options': ['action:battle-medicine'],
+                        'dc': 15},
+    'Treat Wounds': {'dc': 15},
+}
+
+
+def checked(entries):
+    """Apply `CHECKS`."""
+    for name, check in CHECKS.items():
+        entries[name]['check'] = {**(entries[name].get('check') or {}), **check}
+
+
+# Roll notes that Foundry's action macro writes as formulas ("10+(5*@actor.abilities.str.mod) feet"),
+# in the feat's own words instead. Each note shows on its own when the action is rolled, so none says
+# "as critical success".
+THROWN = ("You throw the creature any distance up to 10 feet, plus 5 feet \u00d7 your Strength modifier. It "
+          "takes bludgeoning damage equal to your Strength modifier plus 1d6 per 10 feet you threw it. If you "
+          "threw the target at least 10 feet and into a solid obstacle, use the maximum distance you could have "
+          "thrown it to calculate the damage.")
+REWORDED_NOTES = {
+    'Whirling Throw': {'criticalSuccess': THROWN + ' The creature falls Prone.', 'success': THROWN},
+}
+
+
+def reworded(entries):
+    """Apply `REWORDED` and `REWORDED_NOTES`, and say so when a phrase is no longer there to replace."""
+    for name, notes in REWORDED_NOTES.items():
+        entries[name]['check']['notes'].update(notes)
+    for name, swaps in REWORDED.items():
+        text = (entries.get(name) or {}).get('description', '')
+        for old, new in swaps:
+            if old not in text:
+                print(f'REWORDED: "{old}" is no longer in {name}')
+            text = text.replace(old, new)
+        if name in entries:
+            entries[name]['description'] = text
+
+
+def house_ruled(entries):
+    """Write `HOUSE_RULED` over the imported entries."""
+    for name, changes in HOUSE_RULED.items():
+        entry = entries[name]
+        for field, held in changes.items():
+            if field == 'notes':
+                entry['check']['notes'].update(held)
+            else:
+                entry[field] = held
 
 
 # What the rules give everyone to do that their packs hold no item for. Retching is in the words of the
@@ -516,6 +620,7 @@ def main():
     for name, check in declared.items():
         if name.lower() in by_lower:
             entries[by_lower[name.lower()]]['check'] = check
+    checked(entries)
 
     for entry in entries.values():
         text = entry.pop('_text', '')
@@ -528,6 +633,9 @@ def main():
 
     for name, entry in OWN.items():
         entries.setdefault(name, entry)
+
+    reworded(entries)
+    house_ruled(entries)
 
     if args.write:
         open(os.path.join(CONFIG, OUT), 'w', encoding='utf-8', newline='\n').write(rendered(entries))

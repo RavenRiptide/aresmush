@@ -74,6 +74,11 @@ module AresMUSH
         { :index => { 'version' => version, 'rows' => rows }, :entries => entries, :names => names }
       end
 
+      # One entry's config, by the name as the game spells it, or nil.
+      def self.entry(kind, name)
+        (built[:entries][kind.to_s] || {})[name]
+      end
+
       # The name as the game spells it, or nil.
       def self.canonical(kind, name)
         (built[:names][kind.to_s] || {})[name.to_s.strip.downcase]

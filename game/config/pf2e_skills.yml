@@ -1,44 +1,91 @@
 ---
 pf2e_skills:
+# `actions` lists each skill's actions, untrained and trained, as Player Core's skill action table does
+# (Earn Income is left out: Ea doesn't use it). Each name is an action in pf2e_actions.yml. The wiki's
+# [[pf2list kind=action skill=... training=...]] tag reads them.
   Acrobatics:
     key_abil: Dexterity
+    actions:
+      untrained: [ "Balance", "Tumble Through" ]
+      trained: [ "Maneuver in Flight", "Squeeze" ]
   Arcana:
     key_abil: Intelligence
     recall_knowledge: true
+    actions:
+      untrained: [ "Recall Knowledge" ]
+      trained: [ "Borrow an Arcane Spell", "Decipher Writing", "Identify Magic", "Learn a Spell" ]
   Athletics:
     key_abil: Strength
+    actions:
+      untrained: [ "Climb", "Force Open", "Grapple", "High Jump", "Long Jump", "Reposition", "Shove", "Swim", "Trip" ]
+      trained: [ "Disarm" ]
   Crafting:
     key_abil: Intelligence
     recall_knowledge: true
+    actions:
+      untrained: [ "Recall Knowledge", "Repair" ]
+      trained: [ "Craft", "Identify Alchemy" ]
   Deception:
     key_abil: Charisma
+    actions:
+      untrained: [ "Create a Diversion", "Impersonate", "Lie" ]
+      trained: [ "Feint" ]
   Diplomacy:
     key_abil: Charisma
+    actions:
+      untrained: [ "Gather Information", "Make an Impression", "Request" ]
   Intimidation:
     key_abil: Charisma
+    actions:
+      untrained: [ "Coerce", "Demoralize" ]
   Medicine:
     key_abil: Wisdom
     recall_knowledge: true
+    actions:
+      untrained: [ "Administer First Aid", "Recall Knowledge" ]
+      trained: [ "Treat Disease", "Treat Poison", "Treat Wounds" ]
   Nature:
     key_abil: Wisdom
     recall_knowledge: true
+    actions:
+      untrained: [ "Command an Animal", "Recall Knowledge" ]
+      trained: [ "Identify Magic", "Learn a Spell" ]
   Occultism:
     key_abil: Intelligence
     recall_knowledge: true
+    actions:
+      untrained: [ "Recall Knowledge" ]
+      trained: [ "Decipher Writing", "Identify Magic", "Learn a Spell" ]
   Performance:
     key_abil: Charisma
+    actions:
+      untrained: [ "Perform" ]
   Religion:
     key_abil: Wisdom
     recall_knowledge: true
+    actions:
+      untrained: [ "Recall Knowledge" ]
+      trained: [ "Decipher Writing", "Identify Magic", "Learn a Spell" ]
   Society:
     key_abil: Intelligence
     recall_knowledge: true
+    actions:
+      untrained: [ "Recall Knowledge", "Subsist" ]
+      trained: [ "Create Forgery", "Decipher Writing" ]
   Stealth:
     key_abil: Dexterity
+    actions:
+      untrained: [ "Avoid Notice", "Conceal an Object", "Hide", "Sneak" ]
   Survival:
     key_abil: Wisdom
+    actions:
+      untrained: [ "Sense Direction", "Subsist" ]
+      trained: [ "Cover Tracks", "Track" ]
   Thievery:
     key_abil: Dexterity
+    actions:
+      untrained: [ "Palm an Object", "Steal" ]
+      trained: [ "Disable a Device", "Pick a Lock" ]
 # Deity Lores
   Althean Lore: 
     key_abil: Intelligence

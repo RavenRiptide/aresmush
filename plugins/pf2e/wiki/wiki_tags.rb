@@ -6,6 +6,8 @@ module AresMUSH
     #   [[pf2 spell=Fireball]]                                      the full card
     #   [[pf2link spell=Haste]], [[pf2link spell=Haste text=hasted]] a link that opens the card in the page
     #   [[pf2list kind=spell tradition=arcane rank=3 style=cards]]  every match, as cards or a table of links
+    #   [[pf2list kind=feat skill=acrobatics level=1-7]]            a skill's feats, by their assoc_skill
+    #   [[pf2list kind=action skill=acrobatics training=trained]]   a skill's actions, as pf2e_skills lists them
     #   [[pf2compendium kind=spell tradition=arcane text="..."]]    a link to the compendium with those filters
     #
     # Each is a wiki markdown extension (`regex` and `parse`), run after the Markdown, so the HTML it gives is kept as
@@ -18,7 +20,14 @@ module AresMUSH
                 'condition' => 'conditions' }.freeze
 
       # The filters a pf2list tag takes, besides kind and style. `tradition` is each kind's tag, as in the compendium.
-      LIST_FILTERS = %w{tradition rank level trait rarity action}.freeze
+      # `skill` takes feats, by their `assoc_skill`, and actions, by the skill's `actions` in pf2e_skills.
+      # `training` (untrained or trained) takes actions only.
+      LIST_FILTERS = %w{tradition rank level trait rarity action skill training}.freeze
+
+      # The kinds the skill filters take.
+      SKILL_KINDS = { 'skill' => %w{feat action}, 'training' => %w{action} }.freeze
+
+      TRAININGS = %w{untrained trained}.freeze
 
       # The filters a pf2compendium tag passes on, as the compendium's query string names them.
       COMPENDIUM_FILTERS = %w{kind q lmin lmax trait tradition action rarity}.freeze
@@ -81,9 +90,28 @@ module AresMUSH
         code == wanted
       end
 
+      # Whether a feat's `assoc_skill`, one skill or a list of them, includes the skill wanted.
+      def self.skill_matches?(name, wanted)
+        Array(Lookup.entry('feat', name)&.dig('assoc_skill')).any? { |skill| skill.to_s.downcase == wanted }
+      end
+
+      # The actions pf2e_skills lists for a skill, or for every skill when none is given, at one training
+      # (untrained or trained), or at both when none is given.
+      def self.skill_actions(skill, training)
+        (Global.read_config('pf2e_skills') || {}).each_with_object([]) do |(name, details), out|
+          next if skill && name.to_s.downcase != skill
+          actions = details.is_a?(Hash) ? details['actions'] : nil
+          next unless actions.is_a?(Hash)
+
+          actions.each { |level, names| out.concat(Array(names)) if training.nil? || level.to_s.downcase == training }
+        end
+      end
+
       # The index rows a pf2list tag's filters match, by level and then name.
       def self.list_rows(kind, filters)
         levels = range(filters['rank'] || filters['level'])
+        skill, training = filters['skill']&.downcase, filters['training']&.downcase
+        listed = kind == 'action' && (skill || training) ? skill_actions(skill, training) : nil
 
         rows = Lookup.index['rows'].select do |row|
           next false unless row[0] == kind
@@ -92,6 +120,8 @@ module AresMUSH
           next false if filters['trait'] && !Array(row[5]).include?(filters['trait'].downcase)
           next false if filters['rarity'] && row[4] != filters['rarity'].downcase
           next false if filters['action'] && !cost_matches?(row[3], filters['action'].downcase)
+          next false if listed && !listed.include?(row[1])
+          next false if kind == 'feat' && skill && !skill_matches?(row[1], skill)
 
           true
         end
@@ -164,7 +194,12 @@ module AresMUSH
         return WikiTags.error('pf2e.wiki_bad_kind', { :kind => args['kind'].to_s }) unless WikiTags::KINDS.include?(kind)
 
         unknown = args.keys - [ 'kind', 'style' ] - WikiTags::LIST_FILTERS
+        unknown += WikiTags::SKILL_KINDS.select { |filter, kinds| args.key?(filter) && !kinds.include?(kind) }.keys
         return WikiTags.error('pf2e.wiki_bad_filter', { :tag => 'pf2list', :filter => unknown.first }) if unknown.any?
+
+        if args['training'] && !WikiTags::TRAININGS.include?(args['training'].downcase)
+          return WikiTags.error('pf2e.wiki_bad_training', { :training => args['training'] })
+        end
 
         style = args['style'].to_s.downcase
         return WikiTags.error('pf2e.wiki_bad_style', { :style => args['style'] }) unless [ '', 'cards', 'table' ].include?(style)
