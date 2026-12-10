@@ -2414,7 +2414,7 @@ button.pf2-step:focus-visible,
    ------------------------------------------------------------------------------ */
 
 /* [[div]] wraps its contents in <p>; browsers leave empty ones behind. */
-:where(.action-header, .calendar-header, .calendar-item, .calendar-list-table, .calendar-rows, .calendar-wrapper, .charclass-image, .charclass-intro, .charclass-name, .class-header, .content, .creature-header, .creature-statblock, .deity-header, .deity-image, .deity-list, .deity-name, .deity-summary, .deity-summary-headercell, .deity-summary-row, .deity-summary-tablecell, .deity-table, .deity-table-intro, .exclusive-header, .icquote, .image-wrap, .letter-style-1, .list-summary, .list-table, .lorebox, .lorebox-container, .lorebox-entry, .navbox-2col-item, .navbox-3col-header, .navbox-3col-item, .navbox-container, .navbox-header-item, .navbox-list, .navbox-wiki-back, .npc-template, .org-image, .org-name, .org-table, .org-table-header, .org-table-intro, .pf2-action-icon, .pf2e-action, .region-container, .region-container-body, .region-container-header, .region-image, .region-name, .region-table, .region-table-entry, .region-table-header, .region-table-intro, .timeline, .trait-keyword, .trait-rare, .trait-size, .trait-table, .trait-uncommon, .wiki-callout, .wiki-header-left, .wiki-header-right, .wiki-info, .wiki-lore-info, .wiki-warning, .world-map, .ea-grid, .ea-list, .ea-olist, .ea-li, .ea-th, .ea-td) > p:empty,
+:where(.action-header, .calendar-header, .calendar-item, .calendar-list-table, .calendar-rows, .calendar-wrapper, .charclass-image, .charclass-intro, .charclass-name, .class-header, .content, .creature-header, .creature-statblock, .deity-header, .deity-image, .deity-list, .deity-name, .deity-summary, .deity-summary-headercell, .deity-summary-row, .deity-summary-tablecell, .deity-table, .deity-table-intro, .exclusive-header, .icquote, .image-wrap, .letter-style-1, .list-summary, .list-table, .lorebox, .lorebox-container, .lorebox-entry, .navbox-2col-item, .navbox-3col-header, .navbox-3col-item, .navbox-container, .navbox-details, .navbox-header-item, .navbox-list, .navbox-wiki-back, .npc-template, .org-image, .org-name, .org-table, .org-table-header, .org-table-intro, .pf2-action-icon, .pf2e-action, .region-container, .region-container-body, .region-container-header, .region-image, .region-name, .region-table, .region-table-entry, .region-table-header, .region-table-intro, .timeline, .trait-keyword, .trait-rare, .trait-size, .trait-table, .trait-uncommon, .wiki-callout, .wiki-header-left, .wiki-header-right, .wiki-info, .wiki-lore-info, .wiki-warning, .world-map, .ea-grid, .ea-list, .ea-olist, .ea-li, .ea-th, .ea-td) > p:empty,
 .ea-grid > br, .ea-list > br, .ea-olist > br { display: none; }
 
 /* Tables become CSS grids: .ea-grid is the table, .ea-th and .ea-td are cells. */
@@ -2474,7 +2474,7 @@ button.pf2-step:focus-visible,
 }
 
 /* Paragraph wrappers that [[div]] adds should not add spacing in headers, lists and traits. */
-.creature-header > p, .action-header > p, .ea-li > p, .navbox-container > p { margin: 0; }
+.creature-header > p, .action-header > p, .ea-li > p, .navbox-container > p, .navbox-details > p { margin: 0; }
 
 /* Trait strips: spans instead of table cells. */
 .trait-table { display: flex; flex-wrap: wrap; width: fit-content; }
@@ -2485,9 +2485,9 @@ button.pf2-step:focus-visible,
 .navbox-list .ea-li > p { display: inline; }
 
 /* Collapsible nav boxes: make the button look like the old <summary> bar. */
-.navbox-container .btn-collapse { display: block; width: 100%; background: transparent; border: 0; padding: 0; }
-.navbox-container .btn-collapse::before { content: '\25B8\00A0'; }
-.navbox-container .btn-collapse .fa-caret-down { display: none; }
+.navbox-details .btn-collapse { display: block; width: 100%; background: transparent; border: 0; padding: 0; }
+.navbox-details .btn-collapse::before { content: '\25B8\00A0'; }
+.navbox-details .btn-collapse .fa-caret-down { display: none; }
 
 /* Small inline formats markdown lacks. */
 .ea-sup { vertical-align: super; font-size: smaller; }
@@ -2545,13 +2545,13 @@ button.pf2-step:focus-visible,
 .ea-w-95pct:not(.ea-imgwrap) { width: 95%; }
 
 /* Class-based copies of the rules that matched HTML elements. */
-.navbox-container {
+.navbox-details {
   background: #00000082;
   padding: 10px;
   border: 2px solid white;
   border-image: linear-gradient(to bottom right, #CBC0AD, #CBC0AD30, #CBC0AD) 1;
 }
-.navbox-container .btn-collapse {
+.navbox-details .btn-collapse {
   font-weight: bold;
   text-align: center;
   color: #74a7bb;
