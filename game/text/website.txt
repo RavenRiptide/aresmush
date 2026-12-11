@@ -1,9 +1,11 @@
-<div class="jumbotron-tagline">Journey to the magical world of Ea.</div>
+## Journey to the world of Ea
 
 1027 AR is an exciting and challenging time for the Illuminators, a group led by a mysterious figure known only as the Shrike in their search for ancient and mysterious artifacts of the lost and doomed nation of Kulthus. Banished to the Desolation, the Illuminators must work together and with the residents of the nearby town of Khotea to build up better than ever.
 
-<hr>
+---
 
-Emblem of Ea is an epic fantasy MUSH set in the original world of Ea and has existed in various incarnations since 2002. We have updated to the AresMUSH codebase and the Pathfinder 2e ruleset.
+Emblem of Ea is an epic fantasy MUSH that fuses traditional roleplay with tabletop RPG (TTRPG) gameplay, set in the original world of Ea. We've existed in various incarnations since 2002, using different codebases and different TTRPG systems over the years. We have recently updated to the AresMUSH codebase and the Pathfinder 2e Remaster ruleset. 
 
-[[[policy|Policies]]] * [[[theme|Theme]]] * [[[mechanics|Mechanics & Player Options]]]
+Come and join us for a unique fusion of TTRPG gameplay, roleplaying, and storytelling!
+
+### If you're reading this, you are most likely a playtester in our closed playtest. Please see the [Playtest Overview](/wiki/playtest-overview) for details on how to participate in our playtest.
