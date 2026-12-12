@@ -113,7 +113,9 @@ module AresMUSH
             'activate' => 2, 'bulk' => 0.1, 'level' => 1, 'price' => 400, 'traits' => [ 'poison' ],
             'affliction' => 'Saving Throw DC 17 Fortitude%rStage 1 1d4 poison damage (1 round)'
           },
-          'Beacon Shot' => { 'bulk' => 0, 'level' => 3, 'price' => 1000, 'traits' => [ 'consumable', 'magical' ] }
+          'Beacon Shot' => { 'bulk' => 0, 'level' => 3, 'price' => 1000, 'traits' => [ 'consumable', 'magical' ], 'ammo' => true },
+          'Silver Ammunition (Low-Grade)' => { 'bulk' => 0, 'level' => 2, 'price' => 400, 'traits' => [ 'consumable' ],
+                                               'ammunition' => { 'material' => 'silver' } }
         },
         'pf2e_gear' => {
           'Chalk' => { 'bulk' => 0, 'level' => 0, 'price' => 1, 'traits' => [] }
@@ -547,6 +549,14 @@ module AresMUSH
           expect(rows).to include [ 'item', 'Breastplate', 0, nil, 'common', [], [ 'armor', 'base-armor' ] ]
           expect(rows).to include [ 'item', 'Dragonplate (Avarice)', 16, nil, 'uncommon', [ 'magical' ], [ 'armor', 'specific-armor' ] ]
           expect(rows).to include [ 'item', 'Animal Staff', 4, nil, 'common', [ 'magical', 'staff', 'two-handed' ], [ 'weapon', 'staff' ] ]
+        end
+
+        it "should tag magical and precious-material ammunition, and nothing else, as ammunition" do
+          rows = Lookup.index['rows']
+
+          expect(rows).to include [ 'item', 'Beacon Shot', 3, nil, 'common', [ 'consumable', 'magical' ], [ 'consumable', 'ammunition' ] ]
+          expect(rows).to include [ 'item', 'Silver Ammunition (Low-Grade)', 2, nil, 'common', [ 'consumable' ], [ 'consumable', 'ammunition' ] ]
+          expect(rows).to include [ 'item', 'Giant Centipede Venom', 1, '2', 'common', [ 'poison' ], [ 'consumable' ] ]
         end
 
         it "should judge base gear and specific items by runes, material, the magical trait, and level" do

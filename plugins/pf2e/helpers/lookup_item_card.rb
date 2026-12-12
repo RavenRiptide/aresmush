@@ -140,12 +140,14 @@ module AresMUSH
           (details['ranks'] || {}).values.map { |rank| rank['level'].to_i }
         end
 
-        # A rune also takes a tag for what it's etched on, and a weapon or armor whether it's base gear or a specific
-        # item, so the compendium and wiki lists can show each alone.
+        # A rune also takes a tag for what it's etched on, a weapon or armor whether it's base gear or a specific
+        # item, and ammunition its own, so the compendium and wiki lists can show each alone. Magical ammunition is
+        # marked `ammo` (Foundry's item type for it), and precious-material ammunition has its `ammunition` material.
         def self.tags(details)
           tags = [ details['_category'] ]
           tags << rune_tag(details['usage']) if details['_category'] == 'rune'
           tags << gear_tag(details)
+          tags << 'ammunition' if details['ammo'] || details['ammunition']
           tags << 'staff' if details['staff']
           tags.compact
         end

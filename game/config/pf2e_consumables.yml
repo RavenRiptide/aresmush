@@ -630,6 +630,7 @@ pf2e_consumables:
   Shining Ammunition:
     bulk: 0
     level: 1
+    ammo: true
     price: 300
     traits:
       - consumable
@@ -721,6 +722,7 @@ pf2e_consumables:
   Antler Arrow:
     bulk: 0
     level: 2
+    ammo: true
     price: 700
     traits:
       - consumable
@@ -1065,6 +1067,7 @@ pf2e_consumables:
   Beacon Shot:
     bulk: 0
     level: 3
+    ammo: true
     price: 1000
     traits:
       - consumable
@@ -1468,6 +1471,7 @@ pf2e_consumables:
   Slumber Arrow:
     bulk: 0
     level: 3
+    ammo: true
     price: 1100
     traits:
       - consumable
@@ -1477,6 +1481,7 @@ pf2e_consumables:
   Spellstrike Ammunition (Type I):
     bulk: 0
     level: 3
+    ammo: true
     price: 1200
     traits:
       - consumable
@@ -1484,6 +1489,7 @@ pf2e_consumables:
   Vine Arrow:
     bulk: 0
     level: 3
+    ammo: true
     price: 1000
     traits:
       - consumable
@@ -1532,6 +1538,7 @@ pf2e_consumables:
   Climbing Bolt:
     bulk: 0
     level: 4
+    ammo: true
     price: 1500
     traits:
       - consumable
@@ -1746,6 +1753,7 @@ pf2e_consumables:
   Viper Arrow:
     bulk: 0
     level: 4
+    ammo: true
     price: 1700
     traits:
       - consumable
@@ -1813,6 +1821,7 @@ pf2e_consumables:
   Freezing Ammunition:
     bulk: 0
     level: 5
+    ammo: true
     price: 2500
     traits:
       - cold
@@ -1895,6 +1904,7 @@ pf2e_consumables:
   Spellstrike Ammunition (Type II):
     bulk: 0
     level: 5
+    ammo: true
     price: 3000
     traits:
       - consumable
@@ -2168,6 +2178,7 @@ pf2e_consumables:
   Terrifying Ammunition:
     bulk: 0
     level: 6
+    ammo: true
     price: 5000
     traits:
       - consumable
@@ -2208,6 +2219,7 @@ pf2e_consumables:
   Corrosive Ammunition:
     bulk: 0
     level: 7
+    ammo: true
     price: 7000
     traits:
       - consumable
@@ -2339,6 +2351,7 @@ pf2e_consumables:
   Spellstrike Ammunition (Type III):
     bulk: 0
     level: 7
+    ammo: true
     price: 7000
     traits:
       - consumable
@@ -2620,6 +2633,7 @@ pf2e_consumables:
   Explosive Ammunition:
     bulk: 0
     level: 9
+    ammo: true
     price: 13000
     traits:
       - consumable
@@ -2652,6 +2666,7 @@ pf2e_consumables:
   Spellstrike Ammunition (Type IV):
     bulk: 0
     level: 9
+    ammo: true
     price: 15000
     traits:
       - consumable
@@ -2669,6 +2684,7 @@ pf2e_consumables:
   Storm Arrow:
     bulk: 0
     level: 9
+    ammo: true
     price: 13000
     traits:
       - air
@@ -3255,6 +3271,7 @@ pf2e_consumables:
   Spellstrike Ammunition (Type V):
     bulk: 0
     level: 11
+    ammo: true
     price: 30000
     traits:
       - consumable
@@ -3495,6 +3512,7 @@ pf2e_consumables:
   Penetrating Ammunition:
     bulk: 0
     level: 12
+    ammo: true
     price: 40000
     traits:
       - consumable
@@ -3658,6 +3676,7 @@ pf2e_consumables:
   Explosive Ammunition (Greater):
     bulk: 0
     level: 13
+    ammo: true
     price: 52000
     traits:
       - consumable
@@ -3701,6 +3720,7 @@ pf2e_consumables:
   Spellstrike Ammunition (Type VI):
     bulk: 0
     level: 13
+    ammo: true
     price: 60000
     traits:
       - consumable
@@ -3889,6 +3909,7 @@ pf2e_consumables:
   Disintegration Bolt:
     bulk: 0
     level: 15
+    ammo: true
     price: 130000
     traits:
       - uncommon
@@ -3968,6 +3989,7 @@ pf2e_consumables:
   Spellstrike Ammunition (Type VII):
     bulk: 0
     level: 15
+    ammo: true
     price: 130000
     traits:
       - consumable
@@ -3975,6 +3997,7 @@ pf2e_consumables:
   Stone Bullet:
     bulk: 0
     level: 15
+    ammo: true
     price: 130000
     traits:
       - consumable
@@ -4510,6 +4533,7 @@ pf2e_consumables:
   Spellstrike Ammunition (Type VIII):
     bulk: 0
     level: 17
+    ammo: true
     price: 300000
     traits:
       - consumable
@@ -4710,6 +4734,7 @@ pf2e_consumables:
   Spellstrike Ammunition (Type IX):
     bulk: 0
     level: 19
+    ammo: true
     price: 800000
     traits:
       - consumable
