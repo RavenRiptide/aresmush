@@ -8,6 +8,7 @@ module AresMUSH
     #   [[pf2list kind=spell tradition=arcane rank=3 style=cards]]  every match, as cards or a table of links
     #   [[pf2list kind=feat skill=acrobatics level=1-7]]            a skill's feats, by their assoc_skill
     #   [[pf2list kind=action skill=acrobatics training=trained]]   a skill's actions, as pf2e_skills lists them
+    #   [[pf2list kind=item tradition=weapon-rune]]                 the weapon runes (or armor-rune, shield-rune)
     #   [[pf2compendium kind=spell tradition=arcane text="..."]]    a link to the compendium with those filters
     #
     # Each is a wiki markdown extension (`regex` and `parse`), run after the Markdown, so the HTML it gives is kept as

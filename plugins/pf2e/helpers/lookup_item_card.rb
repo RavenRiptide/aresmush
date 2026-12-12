@@ -35,6 +35,9 @@ module AresMUSH
         # Where each kind of fundamental rune is etched.
         FUNDAMENTAL_USAGE = { 'weapon' => 'weapon', 'armor' => 'armor', 'shield' => 'shield' }.freeze
 
+        # What a rune is etched on, as its usage names it.
+        RUNE_USAGES = %w{weapon armor shield}.freeze
+
         # A weapon's or armor's `fundamental` runes: which grade table of `pf2e_fundamental_runes` each reads.
         FUNDAMENTAL_NAMES = {
           'weapon' => { 'potency' => 'potency', 'power' => 'striking' },
@@ -137,10 +140,20 @@ module AresMUSH
           (details['ranks'] || {}).values.map { |rank| rank['level'].to_i }
         end
 
+        # A rune also takes a tag for what it's etched on, so the compendium and wiki lists can show weapon,
+        # armor, or shield runes alone.
         def self.tags(details)
           tags = [ details['_category'] ]
+          tags << rune_tag(details['usage']) if details['_category'] == 'rune'
           tags << 'staff' if details['staff']
           tags.compact
+        end
+
+        # "weapon-rune", "armor-rune" or "shield-rune", from a usage like "melee-weapon" or "light-armor", or nil.
+        def self.rune_tag(usage)
+          found = RUNE_USAGES.find { |one| usage.to_s.include?(one) }
+
+          found && "#{found}-rune"
         end
 
         def self.row(name, details)

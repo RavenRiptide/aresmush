@@ -529,6 +529,16 @@ module AresMUSH
           expect(rows).to include [ 'condition', 'Frightened', nil, nil, 'common', [], [] ]
         end
 
+        it "should tag a rune with what it's etched on" do
+          rows = Lookup.index['rows']
+
+          expect(rows).to include [ 'item', 'Quickstrike', 16, nil, 'rare', [ 'magical' ], [ 'rune', 'weapon-rune' ] ]
+          expect(rows).to include [ 'item', '+1 Weapon Potency', 2, nil, 'common', [], [ 'rune', 'weapon-rune' ] ]
+          expect(Lookup::ItemCard.rune_tag('light-or-medium-nonmetal-armor')).to eq 'armor-rune'
+          expect(Lookup::ItemCard.rune_tag('shield')).to eq 'shield-rune'
+          expect(Lookup::ItemCard.rune_tag(nil)).to be_nil
+        end
+
         it "should put every cantrip at 0, before rank 1, even one the data gives a rank" do
           expect(Lookup.index['rows']).to include [ 'spell', 'Shield', 0, '1', 'common', [ 'cantrip', 'force' ], [ 'arcane' ] ]
           expect(Lookup::SpellCard.row('Song of Marching', 'base_level' => 3, 'traits' => [ 'cantrip' ])[2]).to eq 0
