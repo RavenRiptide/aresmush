@@ -12,6 +12,7 @@ module AresMUSH
     #   [[pf2list kind=item tradition=specific-weapon]]             the specific weapons, staves aside (or base-weapon,
     #                                                               base-armor, specific-armor)
     #   [[pf2list kind=item tradition=magical-ammunition]]          the magical ammunition
+    #   [[pf2list kind=item tradition=worn]]                        the magic items worn (or held)
     #   [[pf2list kind=item trait=injury exclude="A; B"]]           every match but those named, split by semicolons
     #   [[pf2list kind=item tradition=consumable excludecategory="potion; snare"]]
     #                                                               every match but those with any of these traits or tags

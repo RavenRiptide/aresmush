@@ -314,6 +314,20 @@ pf2e_consumables:
       - magical
       - potion
     effect: 'Effect: Gecko Potion'
+  Ghost Ammunition:
+    traits:
+      - magical
+    level: 14
+    ammo: true
+    price: 90000
+    bulk: 0
+    shortdesc: "**Ammunition** any%r%r*Ghost ammunition* is cool to the touch. This ammunition has the benefits of the **ghost touch** property rune and can fly through any obstacle except those that can block incorporeal creatures or effects. Though the ammunition penetrates barriers and ignores all cover, the target still benefits from the flat check from being concealed or hidden. You still can't target an undetected creature without guessing.%r%rAfter it is launched, the ammunition vanishes into mist. However, in the dead of the night 1d4 days later, it reappears in the last quiver or other container it was taken from."
+    rules:
+      - key: "AdjustStrike"
+        property: "property-runes"
+        mode: "add"
+        definition: ["item:id:{item|_id}"]
+        value: "ghost-touch"
   Ghost Charge (Lesser):
     shortdesc: "**Activate** [1] Strike%r%rThese spring-loaded metal canisters contain a mixture of chemicals and salts that drain and disintegrate nearby undead creatures.%r%rA *ghost charge* deals 1d8 vitality damage and 1 vitality splash damage, though as usual for vitality damage, this damage harms only undead and creatures with void healing. A primary target that takes damage from a *ghost charge* becomes enfeebled 1 until the start of your next turn.%r%r*Ghost charges* are designed to explode even on contact with a spiritual substance, making them ideal for damaging incorporeal undead."
     category: martial
@@ -628,6 +642,7 @@ pf2e_consumables:
       - oil
     effect: 'Effect: Shielding Salve'
   Shining Ammunition:
+    shortdesc: "*Shining ammunition* gives off a faint glow. When shot, it sheds bright light in a 20-foot radius (and dim light to the next 20 feet) for 10 minutes. If it hits a target, it sticks, causing the target to shed light in the same radius. A creature can remove the ammunition with an Interact action, but the ammunition itself continues to glow for the rest of the duration or until destroyed."
     bulk: 0
     level: 1
     ammo: true
@@ -720,6 +735,7 @@ pf2e_consumables:
       - talisman
   # Item Level 2
   Antler Arrow:
+    shortdesc: "**Activate** A (manipulate)%r%rCreation of these arrows was inspired by an encounter with a horned archon scout who sought to peacefully restrain their foes. When an activated *antler arrow* hits a target, bone antlers extend to pin it down. The target must succeed at a DC 16 Reflex save or become stuck to the surface, taking the critical specialization effects of a bow.%r%rIf the hit with the *antler arrow* is a critical hit and you have access to the bow critical specialization effect, the DC of the Athletics check increases to 15."
     bulk: 0
     level: 2
     ammo: true
@@ -1065,6 +1081,7 @@ pf2e_consumables:
       - talisman
     effect: 'Effect: Alloy Orb (Low-Grade)'
   Beacon Shot:
+    shortdesc: "**Ammunition** arrow, bolt%r%r**Activate** A (manipulate)%r%rThe shaft of a *beacon shot* is studded with tiny flecks of glimmering gemstones. When an activated *beacon shot* hits a target, it embeds itself into that target and spews sparks for 1 minute. If the target is invisible, it becomes merely hidden to creatures who would otherwise be unable to see it. The sparks also negate the concealed condition if the target was otherwise concealed.%r%rA creature can remove the arrow or bolt by using an Interact basic action and succeeding at a DC 20 Athletics check."
     bulk: 0
     level: 3
     ammo: true
@@ -1469,6 +1486,7 @@ pf2e_consumables:
       - polymorph
     effect: 'Effect: Silvertongue Mutagen (Moderate)'
   Slumber Arrow:
+    shortdesc: "**Activate** A (manipulate)%r%rSleep arrows often have shafts of deep blue or black, and their fletching is exceptionally soft and downy. An activated sleep arrow deals no damage, but a living creature hit by it grows lethargic and must attempt a DC 17 Will saving throw. On a failure, it takes a -5-foot status penalty to its Speeds for 1 round, and is also slowed 1 for 1 round on a critical failure.%r%r**Craft Requirements** Supply one casting of *sleep*."
     bulk: 0
     level: 3
     ammo: true
@@ -1479,6 +1497,7 @@ pf2e_consumables:
       - mental
       - sleep
   Spellstrike Ammunition (Type I):
+    shortdesc: "**Ammunition** any%r%r**Activate** 2 actions Cast a Spell%r%rMystic patterns create a magic reservoir within this ammunition. You activate *spellstrike ammunition* by Casting a Spell into the ammunition. The spell must be of a spell rank the ammunition can hold, and the spell must be able to target a creature other than the caster. A creature hit by activated *spellstrike ammunition* is targeted by the spell. If the creature isn't a valid target for the spell, the spell is lost.%r%rThe ammunition affects only the target hit, even if the spell would normally affect more than one target. If the spell requires a spell attack roll, use the result of your ranged attack roll with the ammunition to determine the degree of success of the spell. If the spell requires a saving throw, the target attempts the save against your spell DC. Combine the Strike and spell's damage for the purpose of resistances and weaknesses.%r%rThe maximum rank of spell the ammunition can hold determines its item level and Price.%r%rMaximum Spell Rank 1st"
     bulk: 0
     level: 3
     ammo: true
@@ -1487,6 +1506,7 @@ pf2e_consumables:
       - consumable
       - magical
   Vine Arrow:
+    shortdesc: "**Activate** A (concentrate)%r%rLeafy stalks protrude from the shaft of this rustic arrow. When an activated *vine arrow* hits a target, the arrow's shaft splits and grows, wrapping the target in vines.%r%rThe target takes a -10-foot circumstance penalty to its Speeds for 2d4 rounds, or until it Escapes against a DC of 19. On a critical hit, the target is also immobilized until it Escapes."
     bulk: 0
     level: 3
     ammo: true
@@ -1536,6 +1556,7 @@ pf2e_consumables:
       - elixir
       - healing
   Climbing Bolt:
+    shortdesc: "The shaft of this bolt is wrapped with fine twine. When the bolt strikes a solid surface, the twine unwinds and enlarges into a 50-foot-long rope, securely fastened to the surface the bolt struck. The rope can be pulled free with an Interact action and a successful DC 20 Athletics check."
     bulk: 0
     level: 4
     ammo: true
@@ -1751,6 +1772,7 @@ pf2e_consumables:
       - snare
       - trap
   Viper Arrow:
+    shortdesc: "**Activate** A (manipulate)%r%rThe shaft of this arrow is covered in fine green scales, and its iron head comes to a pair of points almost like fangs.%r%rAfter an activated viper arrow hits a target, the arrow transforms into a viper. The target is affected by the viper's poison, as if it had been bitten. The viper then lands in an open space adjacent to the target.%r%rThe viper has the summoned trait and acts at the end of your turn, even though you didn't use the Sustain a Spell action. It is under the GM's control, but it generally attacks the creature the arrow struck. The viper vanishes after 1 minute or when slain.%r%r**Craft Requirements** Supply one casting of *summon animal*"
     bulk: 0
     level: 4
     ammo: true
@@ -1819,6 +1841,7 @@ pf2e_consumables:
       - magical
       - talisman
   Freezing Ammunition:
+    shortdesc: "**Activate** 1 action (manipulate)%r%rThis chilly ammunition is dark blue and cold to the touch. When activated *freezing ammunition* hits a target, the target must succeed at a DC 19 Fortitude save or be slowed 1 for 1 round by the intense cold (slowed 1 for 1 minute on a critical failure)."
     bulk: 0
     level: 5
     ammo: true
@@ -1902,6 +1925,7 @@ pf2e_consumables:
       - talisman
     effect: 'Effect: Sneaky Key'
   Spellstrike Ammunition (Type II):
+    shortdesc: "**Ammunition** any%r%r**Activate** 2 actions Cast a Spell%r%rMystic patterns create a magic reservoir within this ammunition. You activate *spellstrike ammunition* by Casting a Spell into the ammunition. The spell must be of a spell rank the ammunition can hold, and the spell must be able to target a creature other than the caster. A creature hit by activated *spellstrike ammunition* is targeted by the spell. If the creature isn't a valid target for the spell, the spell is lost.%r%rThe ammunition affects only the target hit, even if the spell would normally affect more than one target. If the spell requires a spell attack roll, use the result of your ranged attack roll with the ammunition to determine the degree of success of the spell. If the spell requires a saving throw, the target attempts the save against your spell DC. Combine the Strike and spell's damage for the purpose of resistances and weaknesses.%r%rThe maximum rank of spell the ammunition can hold determines its item level and Price.%r%rMaximum Spell Rank 2nd"
     bulk: 0
     level: 5
     ammo: true
@@ -2176,6 +2200,7 @@ pf2e_consumables:
       - magical
       - oil
   Terrifying Ammunition:
+    shortdesc: "**Activate** 1 action (manipulate)%r%rThis black-and-gray ammunition is etched with occult symbols and tiny, grinning skulls. When activated terrifying ammunition damages a creature, it fills the creature's mind with visions of their own failures, tragedies, and eventually, their own death. The creature must attempt a DC 20 Will save.%r%r**Critical Success** The creature is unaffected.%r**Success** The creature is frightened 1.%r**Failure** The creature is frightened 1 and can't reduce its frightened value below 1 until it spends an action, which has the concentrate trait, to calm itself down.%r**Critical Failure** As failure, but the creature is frightened 2."
     bulk: 0
     level: 6
     ammo: true
@@ -2217,6 +2242,7 @@ pf2e_consumables:
       - elixir
       - mental
   Corrosive Ammunition:
+    shortdesc: "**Activate** 1 action (manipulate)%r%rThis peculiar ammunition is coated in yellow dust that leaves a stain on anything it touches. When activated corrosive ammunition hits a target, it dissolves across the target's armor. The armor takes 1d8 persistent acid damage that ignores the armor's Hardness; if the target isn't wearing armor, it takes the acid damage instead. This damage occurs at the end of the target's turns.%r%rThe creature can end this effect by spending an Interact action to wipe off the corrosive dust, and otherwise the effect ends once the armor becomes broken."
     bulk: 0
     level: 7
     ammo: true
@@ -2349,6 +2375,7 @@ pf2e_consumables:
       - alchemical
       - consumable
   Spellstrike Ammunition (Type III):
+    shortdesc: "**Ammunition** any%r%r**Activate** 2 actions Cast a Spell%r%rMystic patterns create a magic reservoir within this ammunition. You activate *spellstrike ammunition* by Casting a Spell into the ammunition. The spell must be of a spell rank the ammunition can hold, and the spell must be able to target a creature other than the caster. A creature hit by activated *spellstrike ammunition* is targeted by the spell. If the creature isn't a valid target for the spell, the spell is lost.%r%rThe ammunition affects only the target hit, even if the spell would normally affect more than one target. If the spell requires a spell attack roll, use the result of your ranged attack roll with the ammunition to determine the degree of success of the spell. If the spell requires a saving throw, the target attempts the save against your spell DC. Combine the Strike and spell's damage for the purpose of resistances and weaknesses.%r%rThe maximum rank of spell the ammunition can hold determines its item level and Price.%r%rMaximum Spell Rank 3rd"
     bulk: 0
     level: 7
     ammo: true
@@ -2631,6 +2658,7 @@ pf2e_consumables:
       - ingested
       - poison
   Explosive Ammunition:
+    shortdesc: "**Ammunition** any%r%r**Activate** A (manipulate)%r%rThis piece of ammunition is coated in gritty black soot. When activated *explosive ammunition* hits a target, the missile explodes in a 10-ft burst, dealing 6d6 fire damage to each creature in the area (including the target). Each creature must attempt a DC 25 basic Reflex save."
     bulk: 0
     level: 9
     ammo: true
@@ -2664,6 +2692,7 @@ pf2e_consumables:
       - talisman
     effect: 'Effect: Potency Crystal'
   Spellstrike Ammunition (Type IV):
+    shortdesc: "**Ammunition** any%r%r**Activate** 2 actions Cast a Spell%r%rMystic patterns create a magic reservoir within this ammunition. You activate *spellstrike ammunition* by Casting a Spell into the ammunition. The spell must be of a spell rank the ammunition can hold, and the spell must be able to target a creature other than the caster. A creature hit by activated *spellstrike ammunition* is targeted by the spell. If the creature isn't a valid target for the spell, the spell is lost.%r%rThe ammunition affects only the target hit, even if the spell would normally affect more than one target. If the spell requires a spell attack roll, use the result of your ranged attack roll with the ammunition to determine the degree of success of the spell. If the spell requires a saving throw, the target attempts the save against your spell DC. Combine the Strike and spell's damage for the purpose of resistances and weaknesses.%r%rThe maximum rank of spell the ammunition can hold determines its item level and Price.%r%rMaximum Spell Rank 4th"
     bulk: 0
     level: 9
     ammo: true
@@ -2682,6 +2711,7 @@ pf2e_consumables:
       - contact
       - poison
   Storm Arrow:
+    shortdesc: "**Activate** A (manipulate)%r%rThe head of this arrow is made from gleaming copper.%r%rWhen an activated *storm arrow* hits a target, it is buffeted by raging winds and struck by a bolt of lightning that deals 3d12 electricity damage and the target must attempt a DC 25 Reflex saving throw. If this arrow is shot from a weapon with a *shock* property rune, the save DC increases to 27, though the attack doesn't benefit from the *shock* property rune itself.%r%r**Critical Success** The foe is unaffected.%r**Success** The foe takes half damage and isn't affected by the wind.%r**Failure** The foe takes full damage and is buffeted by winds for 1 round, taking a -2 circumstance penalty to ranged attack rolls and a -10-foot circumstance penalty to its fly Speed.%r**Critical Failure** As failure, but the foe takes double damage."
     bulk: 0
     level: 9
     ammo: true
@@ -3269,6 +3299,7 @@ pf2e_consumables:
       - polymorph
     effect: 'Effect: Silvertongue Mutagen (Greater)'
   Spellstrike Ammunition (Type V):
+    shortdesc: "**Ammunition** any%r%r**Activate** 2 actions Cast a Spell%r%rMystic patterns create a magic reservoir within this ammunition. You activate *spellstrike ammunition* by Casting a Spell into the ammunition. The spell must be of a spell rank the ammunition can hold, and the spell must be able to target a creature other than the caster. A creature hit by activated *spellstrike ammunition* is targeted by the spell. If the creature isn't a valid target for the spell, the spell is lost.%r%rThe ammunition affects only the target hit, even if the spell would normally affect more than one target. If the spell requires a spell attack roll, use the result of your ranged attack roll with the ammunition to determine the degree of success of the spell. If the spell requires a saving throw, the target attempts the save against your spell DC. Combine the Strike and spell's damage for the purpose of resistances and weaknesses.%r%rThe maximum rank of spell the ammunition can hold determines its item level and Price.%r%rMaximum Spell Rank 5th"
     bulk: 0
     level: 11
     ammo: true
@@ -3510,6 +3541,7 @@ pf2e_consumables:
     heal: 6d8+20
     heal_type: void
   Penetrating Ammunition:
+    shortdesc: "**Ammunition** arrow, bolt%r%r**Activate** A (manipulate)%r%rThis ammunition has a slender shape and a viciously pointed tip. When you activate and shoot *penetrating ammunition*, the Strike takes the shape of a 60-ft line originating from you.%r%rRoll one attack roll and compare the result to the AC of each target in the line. The ammunition ignores up to 10 of a target's resistance, and it can penetrate walls up to 1 foot thick with Hardness 10 or less. Each target that takes damage from this ammunition also takes 1d6 bleed damage.%r%rIf your attack roll result is a natural 20, you improve your degree of success only against the first target in the line, but you can still score a critical hit on other targets if your result exceeds their AC by 10 or more.%r%rIf you have access to your bow's critical specialization effect, *penetrating ammunition* applies that effect only against a target in the last square of the line."
     bulk: 0
     level: 12
     ammo: true
@@ -3674,6 +3706,7 @@ pf2e_consumables:
     heal: 7d6+18
     effect: 'Effect: Elixir of Life'
   Explosive Ammunition (Greater):
+    shortdesc: "**Ammunition** any%r%r**Activate** A (manipulate)%r%rThis piece of ammunition is coated in gritty black soot. When activated *greater explosive ammunition* hits a target, the missile explodes in a 10-ft burst, dealing 10d6 fire damage to each creature in the area (including the target). Each creature must attempt a DC 30 basic Reflex save."
     bulk: 0
     level: 13
     ammo: true
@@ -3718,6 +3751,7 @@ pf2e_consumables:
       - magical
       - potion
   Spellstrike Ammunition (Type VI):
+    shortdesc: "**Ammunition** any%r%r**Activate** 2 actions Cast a Spell%r%rMystic patterns create a magic reservoir within this ammunition. You activate *spellstrike ammunition* by Casting a Spell into the ammunition. The spell must be of a spell rank the ammunition can hold, and the spell must be able to target a creature other than the caster. A creature hit by activated *spellstrike ammunition* is targeted by the spell. If the creature isn't a valid target for the spell, the spell is lost.%r%rThe ammunition affects only the target hit, even if the spell would normally affect more than one target. If the spell requires a spell attack roll, use the result of your ranged attack roll with the ammunition to determine the degree of success of the spell. If the spell requires a saving throw, the target attempts the save against your spell DC. Combine the Strike and spell's damage for the purpose of resistances and weaknesses.%r%rThe maximum rank of spell the ammunition can hold determines its item level and Price.%r%rMaximum Spell Rank 6th"
     bulk: 0
     level: 13
     ammo: true
@@ -3907,6 +3941,7 @@ pf2e_consumables:
       - mental
     effect: 'Effect: Bravo''s Brew'
   Disintegration Bolt:
+    shortdesc: "**Activate** 1 action (manipulate)%r%rThe shaft of this bolt is scorched and blackened, and handling it coats your fingers with a fine black powder. When an activated *disintegration bolt* hits a target, it is subject to a *disintegrate* spell requiring a DC 34 Fortitude save. As with the spell, a critical hit on the attack roll causes the target's saving throw outcome to be one degree worse.%r%r**Craft Requirements** Supply one casting of *disintegrate*."
     bulk: 0
     level: 15
     ammo: true
@@ -3987,6 +4022,7 @@ pf2e_consumables:
       - polymorph
     effect: 'Effect: Sea Touch Elixir (Greater)'
   Spellstrike Ammunition (Type VII):
+    shortdesc: "**Ammunition** any%r%r**Activate** 2 actions Cast a Spell%r%rMystic patterns create a magic reservoir within this ammunition. You activate *spellstrike ammunition* by Casting a Spell into the ammunition. The spell must be of a spell rank the ammunition can hold, and the spell must be able to target a creature other than the caster. A creature hit by activated *spellstrike ammunition* is targeted by the spell. If the creature isn't a valid target for the spell, the spell is lost.%r%rThe ammunition affects only the target hit, even if the spell would normally affect more than one target. If the spell requires a spell attack roll, use the result of your ranged attack roll with the ammunition to determine the degree of success of the spell. If the spell requires a saving throw, the target attempts the save against your spell DC. Combine the Strike and spell's damage for the purpose of resistances and weaknesses.%r%rThe maximum rank of spell the ammunition can hold determines its item level and Price.%r%rMaximum Spell Rank 7th"
     bulk: 0
     level: 15
     ammo: true
@@ -3995,6 +4031,7 @@ pf2e_consumables:
       - consumable
       - magical
   Stone Bullet:
+    shortdesc: "**Activate** A (manipulate)%r%rThis sling bullet looks like a petrified serpent's eye. A creature hit by an activated *stone bullet* is subject to the effects of a 6th-rank *petrify* spell (DC 34 Fortitude).%r%r**Craft Requirements** Supply one casting of *petrify*."
     bulk: 0
     level: 15
     ammo: true
@@ -4531,6 +4568,7 @@ pf2e_consumables:
       - polymorph
     effect: 'Effect: Silvertongue Mutagen (Major)'
   Spellstrike Ammunition (Type VIII):
+    shortdesc: "**Ammunition** any%r%r**Activate** 2 actions Cast a Spell%r%rMystic patterns create a magic reservoir within this ammunition. You activate *spellstrike ammunition* by Casting a Spell into the ammunition. The spell must be of a spell rank the ammunition can hold, and the spell must be able to target a creature other than the caster. A creature hit by activated *spellstrike ammunition* is targeted by the spell. If the creature isn't a valid target for the spell, the spell is lost.%r%rThe ammunition affects only the target hit, even if the spell would normally affect more than one target. If the spell requires a spell attack roll, use the result of your ranged attack roll with the ammunition to determine the degree of success of the spell. If the spell requires a saving throw, the target attempts the save against your spell DC. Combine the Strike and spell's damage for the purpose of resistances and weaknesses.%r%rThe maximum rank of spell the ammunition can hold determines its item level and Price.%r%rMaximum Spell Rank 8th"
     bulk: 0
     level: 17
     ammo: true
@@ -4732,6 +4770,7 @@ pf2e_consumables:
       - oil
     effect: 'Effect: Oil of Potency'
   Spellstrike Ammunition (Type IX):
+    shortdesc: "**Ammunition** any%r%r**Activate** 2 actions Cast a Spell%r%rMystic patterns create a magic reservoir within this ammunition. You activate *spellstrike ammunition* by Casting a Spell into the ammunition. The spell must be of a spell rank the ammunition can hold, and the spell must be able to target a creature other than the caster. A creature hit by activated *spellstrike ammunition* is targeted by the spell. If the creature isn't a valid target for the spell, the spell is lost.%r%rThe ammunition affects only the target hit, even if the spell would normally affect more than one target. If the spell requires a spell attack roll, use the result of your ranged attack roll with the ammunition to determine the degree of success of the spell. If the spell requires a saving throw, the target attempts the save against your spell DC. Combine the Strike and spell's damage for the purpose of resistances and weaknesses.%r%rThe maximum rank of spell the ammunition can hold determines its item level and Price.%r%rMaximum Spell Rank 10th"
     bulk: 0
     level: 19
     ammo: true

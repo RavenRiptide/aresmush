@@ -126,6 +126,8 @@ module AresMUSH
         'pf2e_magicitem' => {
           'Beacon Shot' => { 'traits' => [ 'magical' ], 'level' => 9, 'price' => 1, 'bulk' => 1,
                              'shortdesc' => '**Activate** A (manipulate)%r%rThe shaft sparks.' },
+          'Skeleton Key' => { 'traits' => [ 'magical' ], 'level' => 5, 'price' => 12500, 'bulk' => 0, 'usage' => 'held' },
+          'Coyote Cloak' => { 'traits' => [ 'invested', 'magical' ], 'level' => 3, 'price' => 6000, 'bulk' => 0.1, 'usage' => 'worn' },
           'Wand of Shardstorm (1st-Rank Spell)' => {
             'traits' => [ 'magical', 'wand' ], 'level' => 5, 'price' => 16000, 'bulk' => 0.1, 'spell' => 'Force Barrage',
             'spell_rank' => 1, 'shortdesc' => 'You cast *force barrage* at 1st rank.'
@@ -558,6 +560,15 @@ module AresMUSH
                                     [ 'consumable', 'ammunition', 'magical-ammunition' ] ]
           expect(rows).to include [ 'item', 'Silver Ammunition (Low-Grade)', 2, nil, 'common', [ 'consumable' ], [ 'consumable', 'ammunition' ] ]
           expect(rows).to include [ 'item', 'Giant Centipede Venom', 1, '2', 'common', [ 'poison' ], [ 'consumable' ] ]
+        end
+
+        it "should tag a magic item held or worn, by its usage, and a rune by what it's etched on instead" do
+          rows = Lookup.index['rows']
+
+          expect(rows).to include [ 'item', 'Skeleton Key', 5, nil, 'common', [ 'magical' ], [ 'magic item', 'held' ] ]
+          expect(rows).to include [ 'item', 'Coyote Cloak', 3, nil, 'common', [ 'invested', 'magical' ], [ 'magic item', 'worn' ] ]
+          expect(Lookup::ItemCard.tags('_category' => 'rune', 'usage' => 'worn')).to eq [ 'rune' ]
+          expect(Lookup::ItemCard.tags('_category' => 'magic item', 'usage' => 'etched-onto-a-weapon')).to eq [ 'magic item' ]
         end
 
         it "should judge base gear and specific items by runes, material, the magical trait, and level" do

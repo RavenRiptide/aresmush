@@ -140,15 +140,21 @@ module AresMUSH
           (details['ranks'] || {}).values.map { |rank| rank['level'].to_i }
         end
 
+        # How a magic item is used, as its `usage` gives it. Wands, consumables, and ammunition have none, as each is
+        # a category of its own.
+        MAGIC_ITEM_USAGES = %w{held worn}.freeze
+
         # A rune also takes a tag for what it's etched on, a weapon or armor whether it's base gear or a specific
-        # item, and ammunition its own, so the compendium and wiki lists can show each alone. Magical ammunition is
-        # marked `ammo` (Foundry's item type for it), and precious-material ammunition has its `ammunition` material.
+        # item, ammunition its own, and a magic item whether it's held or worn, so the compendium and wiki lists can
+        # show each alone. Magical ammunition is marked `ammo` (Foundry's item type for it), and precious-material
+        # ammunition has its `ammunition` material.
         def self.tags(details)
           tags = [ details['_category'] ]
           tags << rune_tag(details['usage']) if details['_category'] == 'rune'
           tags << gear_tag(details)
           tags << 'ammunition' if details['ammo'] || details['ammunition']
           tags << 'magical-ammunition' if details['ammo']
+          tags << details['usage'] if details['_category'] == 'magic item' && MAGIC_ITEM_USAGES.include?(details['usage'])
           tags << 'staff' if details['staff']
           tags.compact
         end
