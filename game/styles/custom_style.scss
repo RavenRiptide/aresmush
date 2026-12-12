@@ -1051,8 +1051,6 @@ ul.list-table {
     list-style-type: circle;
 }
 
-/* Deity Table Styling */
-
 /* Deity Summary Flexbox */
 
 div.deity-summary {
@@ -2402,7 +2400,7 @@ button.pf2-step:focus-visible,
 /* Banners (region, deity, organization): a name that fills the row, an image on the right.
    Markup: [[div class="ea-grid ea-banner"]][[div class="ea-th ea-banner-name"]]...[[/div]][[div class="ea-th ea-banner-image"]]...[[/div]][[/div]] */
 .ea-banner { grid-template-columns: 1fr auto; }
-.ea-banner > .ea-banner-name { border-right: none; display: flex; align-items: center; }
+.ea-banner > .ea-banner-name { border-right: none; display: flex; flex-direction: column; justify-content: center; }
 .ea-banner > .ea-banner-image { display: flex; align-items: center; justify-content: flex-end; }
 .ea-banner > .ea-banner-image img { max-height: 10rem; width: auto; }
 
