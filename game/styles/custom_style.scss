@@ -380,10 +380,8 @@ div.icquote {
     font-family: 'Jim Nightshade', serif;
     width: 80%;
     border-style: none none none none;
-    margin: auto; 
     text-align: left;
-    font-size: 80%;
-    font-size: 20px;
+    font-size: 1.5em;
 }
 
 /* Job category colors */
@@ -2204,6 +2202,20 @@ button.pf2-step:focus-visible,
 
 .pf2-chargen-facts dd {
     color: #dbd3c6; /* Bone */
+}
+
+/* Emblem of Ea: the profile's Level Advancement tab. Rows nested under a heading carry a rule on their left. */
+.pf2-advance-rows dt {
+    color: #CBC0AD; /* Dark Vanilla */
+}
+
+.pf2-advance-rows dd,
+.pf2-advance-intro p {
+    color: #dbd3c6; /* Bone */
+}
+
+.pf2-advance-rows .pf2-advance-rows {
+    border-left: 1px solid #594f4f; /* Dark Liver */
 }
 
 /* Emblem of Ea: the Alt Registration tabs (profile and chargen) and Alt Lookup. Theme borders, no shadows. */
