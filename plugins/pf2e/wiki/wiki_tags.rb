@@ -9,6 +9,7 @@ module AresMUSH
     #   [[pf2list kind=feat skill=acrobatics level=1-7]]            a skill's feats, by their assoc_skill
     #   [[pf2list kind=action skill=acrobatics training=trained]]   a skill's actions, as pf2e_skills lists them
     #   [[pf2list kind=item tradition=weapon-rune]]                 the weapon runes (or armor-rune, shield-rune)
+    #   [[pf2list kind=item trait=injury exclude="A; B"]]           every match but those named, split by semicolons
     #   [[pf2compendium kind=spell tradition=arcane text="..."]]    a link to the compendium with those filters
     #
     # Each is a wiki markdown extension (`regex` and `parse`), run after the Markdown, so the HTML it gives is kept as
@@ -22,8 +23,9 @@ module AresMUSH
 
       # The filters a pf2list tag takes, besides kind and style. `tradition` is each kind's tag, as in the compendium.
       # `skill` takes feats, by their `assoc_skill`, and actions, by the skill's `actions` in pf2e_skills.
-      # `training` (untrained or trained) takes actions only.
-      LIST_FILTERS = %w{tradition rank level trait rarity action skill training}.freeze
+      # `training` (untrained or trained) takes actions only. `exclude` names entries to leave out, split by
+      # semicolons, as some names have commas.
+      LIST_FILTERS = %w{tradition rank level trait rarity action skill training exclude}.freeze
 
       # The kinds the skill filters take.
       SKILL_KINDS = { 'skill' => %w{feat action}, 'training' => %w{action} }.freeze
@@ -106,6 +108,11 @@ module AresMUSH
 
           actions.each { |level, names| out.concat(Array(names)) if training.nil? || level.to_s.downcase == training }
         end
+      end
+
+      # The names an `exclude` filter gives, split by semicolons.
+      def self.excluded(text)
+        text.to_s.split(';').map(&:strip).reject(&:empty?)
       end
 
       # The index rows a pf2list tag's filters match, by level and then name.
@@ -211,6 +218,15 @@ module AresMUSH
         end
 
         rows = WikiTags.list_rows(kind, args.reject { |_key, value| value.to_s.empty? })
+
+        # A name the list doesn't have shows a box, so a misspelled one can't leave its entry on the page.
+        excluded = WikiTags.excluded(args['exclude'])
+        listed = rows.map { |row| row[1].downcase }
+        stray = excluded.find { |name| !listed.include?(name.downcase) }
+        return WikiTags.error('pf2e.wiki_bad_exclude', { :name => stray }) if stray
+
+        excluded = excluded.map(&:downcase)
+        rows = rows.reject { |row| excluded.include?(row[1].downcase) }
 
         return "<p>#{CGI.escapeHTML(t('pf2e.wiki_list_none', :kinds => WikiTags::NOUNS[kind]))}</p>" if rows.empty?
 

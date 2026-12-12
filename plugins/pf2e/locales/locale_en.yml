@@ -1600,6 +1600,7 @@ en:
     wiki_bad_style: "A pf2list tag has no style called \"%{style}\". Change it in this page's source to cards or table."
     wiki_bad_training: "This pf2list tag's training is \"%{training}\". Change it in this page's source to untrained or trained."
     wiki_bad_level: "This pf2list tag's level is \"%{level}\". Change it in this page's source to a number (such as 3), a range (such as 1-3), or cantrip."
+    wiki_bad_exclude: "This pf2list tag excludes \"%{name}\", which isn't in its list. Check the spelling in this page's source."
     wiki_list_none: "No %{kinds} match this list's filters."
     wiki_compendium_link: "the Pathfinder Compendium"
     profile_sheet_no_formulas: "%{name} doesn't know any formulas."

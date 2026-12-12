@@ -41,7 +41,9 @@ module AresMUSH
           'Arcana' => { 'key_abil' => 'Intelligence' }
         },
         'pf2e_consumables' => {
-          "Alchemist's Fire (Lesser)" => { 'bulk' => 0.1, 'level' => 1, 'price' => 300, 'traits' => [ 'bomb' ] }
+          "Alchemist's Fire (Lesser)" => { 'bulk' => 0.1, 'level' => 1, 'price' => 300, 'traits' => [ 'bomb' ] },
+          'Energy Breath Potion (Acid, Lesser)' => { 'bulk' => 0.1, 'level' => 1, 'price' => 300, 'traits' => [ 'potion' ] },
+          'Energy Breath Potion (Cold, Lesser)' => { 'bulk' => 0.1, 'level' => 1, 'price' => 300, 'traits' => [ 'potion' ] }
         },
         'pf2e_renames' => { 'spells' => { 'Magic Missile' => { 'status' => 'renamed', 'to' => 'Force Barrage' } } },
         'pf2e_conditions' => {
@@ -230,6 +232,36 @@ module AresMUSH
 
         it "should say so when nothing matches" do
           expect(render('[[pf2list kind=spell trait=water]]')).to eq '<p>pf2e.wiki_list_none|spells</p>'
+        end
+
+        describe "exclude" do
+          def spells(tag)
+            render(tag).scan(/data-pf2-key="spell:([^"]+)"/).flatten
+          end
+
+          it "should leave out the entries it names, split by semicolons, in any case" do
+            expect(spells('[[pf2list kind=spell tradition=arcane exclude=Haste]]')).to eq [ 'Light', 'Force Barrage', 'Fireball' ]
+            expect(spells('[[pf2list kind=spell tradition=arcane exclude="haste ; LIGHT;"]]')).to eq [ 'Force Barrage', 'Fireball' ]
+          end
+
+          it "should leave a name with a comma whole" do
+            html = render('[[pf2list kind=item trait=potion exclude="Energy Breath Potion (Acid, Lesser)"]]')
+
+            expect(html.scan(/data-pf2-key="item:([^"]+)"/).flatten).to eq [ 'Energy Breath Potion (Cold, Lesser)' ]
+          end
+
+          it "should leave out entries from cards too" do
+            expect(render('[[pf2list kind=spell rank=3 style=cards exclude=Fireball]]').scan('<div class="pf2-card">').size).to eq 1
+          end
+
+          it "should show a box for a name the list doesn't have, even one the game has" do
+            expect(render('[[pf2list kind=spell exclude="Hast"]]')).to include 'pf2e.wiki_bad_exclude|Hast'
+            expect(render('[[pf2list kind=spell rank=3 exclude="Haste; Light"]]')).to include 'pf2e.wiki_bad_exclude|Light'
+          end
+
+          it "should say so when it leaves nothing" do
+            expect(render('[[pf2list kind=spell rank=3 exclude="Fireball; Haste"]]')).to eq '<p>pf2e.wiki_list_none|spells</p>'
+          end
         end
 
         it "should show a box for a bad kind, filter, style or level" do
