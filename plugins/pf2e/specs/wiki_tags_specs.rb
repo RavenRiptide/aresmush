@@ -43,7 +43,10 @@ module AresMUSH
         'pf2e_consumables' => {
           "Alchemist's Fire (Lesser)" => { 'bulk' => 0.1, 'level' => 1, 'price' => 300, 'traits' => [ 'bomb' ] },
           'Energy Breath Potion (Acid, Lesser)' => { 'bulk' => 0.1, 'level' => 1, 'price' => 300, 'traits' => [ 'potion' ] },
-          'Energy Breath Potion (Cold, Lesser)' => { 'bulk' => 0.1, 'level' => 1, 'price' => 300, 'traits' => [ 'potion' ] }
+          'Energy Breath Potion (Cold, Lesser)' => { 'bulk' => 0.1, 'level' => 1, 'price' => 300, 'traits' => [ 'potion' ] },
+          'Alarm Snare' => { 'bulk' => 2, 'level' => 1, 'price' => 300, 'traits' => [ 'consumable', 'Snare', 'trap' ] },
+          'Holy Water' => { 'bulk' => 0.1, 'level' => 1, 'price' => 300, 'traits' => [ 'consumable', 'divine', 'holy' ] },
+          'Beacon Shot' => { 'bulk' => 0, 'level' => 3, 'price' => 1000, 'traits' => [ 'consumable', 'magical' ], 'ammo' => true }
         },
         'pf2e_renames' => { 'spells' => { 'Magic Missile' => { 'status' => 'renamed', 'to' => 'Force Barrage' } } },
         'pf2e_conditions' => {
@@ -261,6 +264,39 @@ module AresMUSH
 
           it "should say so when it leaves nothing" do
             expect(render('[[pf2list kind=spell rank=3 exclude="Fireball; Haste"]]')).to eq '<p>pf2e.wiki_list_none|spells</p>'
+          end
+        end
+
+        describe "excludecategory" do
+          def items(tag)
+            render(tag).scan(/data-pf2-key="item:([^"]+)"/).flatten.map { |name| CGI.unescapeHTML(name) }
+          end
+
+          it "should leave out entries with any trait it names, split by semicolons, in any case" do
+            expect(items('[[pf2list kind=item tradition=consumable excludecategory="potion; SNARE"]]')).to eq(
+              [ "Alchemist's Fire (Lesser)", 'Holy Water', 'Beacon Shot' ]
+            )
+          end
+
+          it "should leave out entries with a tag it names too" do
+            expect(items('[[pf2list kind=item tradition=consumable excludecategory="magical-ammunition; potion; snare"]]')).to eq(
+              [ "Alchemist's Fire (Lesser)", 'Holy Water' ]
+            )
+          end
+
+          it "should take a category the game has that this list doesn't" do
+            expect(items('[[pf2list kind=item level=3 excludecategory=snare]]')).to eq [ 'Beacon Shot' ]
+          end
+
+          it "should work alongside exclude" do
+            expect(items('[[pf2list kind=item tradition=consumable exclude="Holy Water" excludecategory="potion; snare"]]')).to eq(
+              [ "Alchemist's Fire (Lesser)", 'Beacon Shot' ]
+            )
+          end
+
+          it "should show a box for a category no entry of the kind has" do
+            expect(render('[[pf2list kind=item excludecategory="potion; snares"]]')).to include 'pf2e.wiki_bad_exclude_category|snares/items'
+            expect(render('[[pf2list kind=spell excludecategory=potion]]')).to include 'pf2e.wiki_bad_exclude_category|potion/spells'
           end
         end
 

@@ -148,6 +148,7 @@ module AresMUSH
           tags << rune_tag(details['usage']) if details['_category'] == 'rune'
           tags << gear_tag(details)
           tags << 'ammunition' if details['ammo'] || details['ammunition']
+          tags << 'magical-ammunition' if details['ammo']
           tags << 'staff' if details['staff']
           tags.compact
         end

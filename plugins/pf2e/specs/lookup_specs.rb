@@ -554,7 +554,8 @@ module AresMUSH
         it "should tag magical and precious-material ammunition, and nothing else, as ammunition" do
           rows = Lookup.index['rows']
 
-          expect(rows).to include [ 'item', 'Beacon Shot', 3, nil, 'common', [ 'consumable', 'magical' ], [ 'consumable', 'ammunition' ] ]
+          expect(rows).to include [ 'item', 'Beacon Shot', 3, nil, 'common', [ 'consumable', 'magical' ],
+                                    [ 'consumable', 'ammunition', 'magical-ammunition' ] ]
           expect(rows).to include [ 'item', 'Silver Ammunition (Low-Grade)', 2, nil, 'common', [ 'consumable' ], [ 'consumable', 'ammunition' ] ]
           expect(rows).to include [ 'item', 'Giant Centipede Venom', 1, '2', 'common', [ 'poison' ], [ 'consumable' ] ]
         end

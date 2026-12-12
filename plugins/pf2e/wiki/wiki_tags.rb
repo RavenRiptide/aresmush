@@ -11,8 +11,10 @@ module AresMUSH
     #   [[pf2list kind=item tradition=weapon-rune]]                 the weapon runes (or armor-rune, shield-rune)
     #   [[pf2list kind=item tradition=specific-weapon]]             the specific weapons, staves aside (or base-weapon,
     #                                                               base-armor, specific-armor)
-    #   [[pf2list kind=item tradition=ammunition trait=magical]]    the magical ammunition
+    #   [[pf2list kind=item tradition=magical-ammunition]]          the magical ammunition
     #   [[pf2list kind=item trait=injury exclude="A; B"]]           every match but those named, split by semicolons
+    #   [[pf2list kind=item tradition=consumable excludecategory="potion; snare"]]
+    #                                                               every match but those with any of these traits or tags
     #   [[pf2compendium kind=spell tradition=arcane text="..."]]    a link to the compendium with those filters
     #
     # Each is a wiki markdown extension (`regex` and `parse`), run after the Markdown, so the HTML it gives is kept as
@@ -27,8 +29,9 @@ module AresMUSH
       # The filters a pf2list tag takes, besides kind and style. `tradition` is each kind's tag, as in the compendium.
       # `skill` takes feats, by their `assoc_skill`, and actions, by the skill's `actions` in pf2e_skills.
       # `training` (untrained or trained) takes actions only. `exclude` names entries to leave out, split by
-      # semicolons, as some names have commas.
-      LIST_FILTERS = %w{tradition rank level trait rarity action skill training exclude}.freeze
+      # semicolons, as some names have commas. `excludecategory` names traits or tags (an item's category, such as
+      # snare or magical-ammunition), split the same way, and leaves out every entry with any of them.
+      LIST_FILTERS = %w{tradition rank level trait rarity action skill training exclude excludecategory}.freeze
 
       # The kinds the skill filters take.
       SKILL_KINDS = { 'skill' => %w{feat action}, 'training' => %w{action} }.freeze
@@ -116,6 +119,16 @@ module AresMUSH
       # The names an `exclude` filter gives, split by semicolons.
       def self.excluded(text)
         text.to_s.split(';').map(&:strip).reject(&:empty?)
+      end
+
+      # An index row's traits and tags together, as an `excludecategory` filter reads them.
+      def self.categories_of(row)
+        Array(row[5]) + Array(row[6])
+      end
+
+      # Every trait and tag a kind's entries have, so a misspelled `excludecategory` name can be caught.
+      def self.kind_categories(kind)
+        Lookup.index['rows'].select { |row| row[0] == kind }.flat_map { |row| categories_of(row) }.uniq
       end
 
       # The index rows a pf2list tag's filters match, by level and then name.
@@ -230,6 +243,15 @@ module AresMUSH
 
         excluded = excluded.map(&:downcase)
         rows = rows.reject { |row| excluded.include?(row[1].downcase) }
+
+        # A category no entry of the kind has shows a box too. It's checked against the whole kind, not this list, so
+        # leaving out a category this list's levels happen not to have isn't a mistake.
+        categories = WikiTags.excluded(args['excludecategory']).map(&:downcase)
+        known = WikiTags.kind_categories(kind)
+        stray = categories.find { |name| !known.include?(name) }
+        return WikiTags.error('pf2e.wiki_bad_exclude_category', { :name => stray, :kinds => WikiTags::NOUNS[kind] }) if stray
+
+        rows = rows.reject { |row| (WikiTags.categories_of(row) & categories).any? }
 
         return "<p>#{CGI.escapeHTML(t('pf2e.wiki_list_none', :kinds => WikiTags::NOUNS[kind]))}</p>" if rows.empty?
 
