@@ -1053,20 +1053,6 @@ ul.list-table {
 
 /* Deity Table Styling */
 
-table.deity-table-intro {
-    width: 100%;
-}
-
-th.deity-name {
-    width: 83%;
-    border-right: none;
-}
-
-th.deity-image {
-    width: 17%;
-    text-align: right;
-}
-
 /* Deity Summary Flexbox */
 
 div.deity-summary {
@@ -1113,20 +1099,6 @@ ul.list-summary {
 
 /* Org Table Styling */
 
-table.org-table-intro {
-    width: 100%;
-}
-
-th.org-name {
-    width: 85%;
-    border-right: none;
-}
-
-th.org-image {
-    width: 15%;
-    text-align: right;
-}
-
 table.org-table {
     width: 100%;
 }
@@ -1136,19 +1108,6 @@ th.org-table-header {
 }
 
 /* Regional Table Styling */
-
-table.region-table-intro {
-    width: 100%;
-}
-
-th.region-name {
-    width: 83%;
-    border-right: none;
-}
-
-th.region-image {
-    width: 17%;
-}
 
 table.region-table {
     width: 100%;
@@ -2426,7 +2385,7 @@ button.pf2-step:focus-visible,
    ------------------------------------------------------------------------------ */
 
 /* [[div]] wraps its contents in <p>; browsers leave empty ones behind. */
-:where(.action-header, .calendar-header, .calendar-item, .calendar-list-table, .calendar-rows, .calendar-wrapper, .charclass-image, .charclass-intro, .charclass-name, .class-header, .content, .creature-header, .creature-statblock, .deity-header, .deity-image, .deity-list, .deity-name, .deity-summary, .deity-summary-headercell, .deity-summary-row, .deity-summary-tablecell, .deity-table, .deity-table-intro, .exclusive-header, .icquote, .image-wrap, .letter-style-1, .list-summary, .list-table, .lorebox, .lorebox-container, .lorebox-entry, .navbox-2col-item, .navbox-3col-header, .navbox-3col-item, .navbox-container, .navbox-details, .navbox-header-item, .navbox-list, .navbox-wiki-back, .npc-template, .org-image, .org-name, .org-table, .org-table-header, .org-table-intro, .pf2-action-icon, .pf2e-action, .region-container, .region-container-body, .region-container-header, .region-image, .region-name, .region-table, .region-table-entry, .region-table-header, .region-table-intro, .timeline, .trait-keyword, .trait-rare, .trait-size, .trait-table, .trait-uncommon, .wiki-callout, .wiki-header-left, .wiki-header-right, .wiki-info, .wiki-lore-info, .wiki-warning, .world-map, .ea-grid, .ea-list, .ea-olist, .ea-li, .ea-th, .ea-td) > p:empty,
+:where(.action-header, .calendar-header, .calendar-item, .calendar-list-table, .calendar-rows, .calendar-wrapper, .charclass-image, .charclass-intro, .charclass-name, .class-header, .content, .creature-header, .creature-statblock, .deity-header, .deity-image, .ea-banner, .ea-banner-image, .ea-banner-name, .deity-list, .deity-name, .deity-summary, .deity-summary-headercell, .deity-summary-row, .deity-summary-tablecell, .deity-table, .deity-table-intro, .exclusive-header, .icquote, .image-wrap, .letter-style-1, .list-summary, .list-table, .lorebox, .lorebox-container, .lorebox-entry, .navbox-2col-item, .navbox-3col-header, .navbox-3col-item, .navbox-container, .navbox-details, .navbox-header-item, .navbox-list, .navbox-wiki-back, .npc-template, .org-image, .org-name, .org-table, .org-table-header, .org-table-intro, .pf2-action-icon, .pf2e-action, .region-container, .region-container-body, .region-container-header, .region-image, .region-name, .region-table, .region-table-entry, .region-table-header, .region-table-intro, .timeline, .trait-keyword, .trait-rare, .trait-size, .trait-table, .trait-uncommon, .wiki-callout, .wiki-header-left, .wiki-header-right, .wiki-info, .wiki-lore-info, .wiki-warning, .world-map, .ea-grid, .ea-list, .ea-olist, .ea-li, .ea-th, .ea-td) > p:empty,
 .ea-grid > br, .ea-list > br, .ea-olist > br { display: none; }
 
 /* Tables become CSS grids: .ea-grid is the table, .ea-th and .ea-td are cells. */
@@ -2439,6 +2398,13 @@ button.pf2-step:focus-visible,
 .ea-span-4 { grid-column: span 4; }
 .ea-th { font-weight: bold; }
 .ea-th > p:last-child, .ea-td > p:last-child { margin-bottom: 0; }
+
+/* Banners (region, deity, organization): a name that fills the row, an image on the right.
+   Markup: [[div class="ea-grid ea-banner"]][[div class="ea-th ea-banner-name"]]...[[/div]][[div class="ea-th ea-banner-image"]]...[[/div]][[/div]] */
+.ea-banner { grid-template-columns: 1fr auto; }
+.ea-banner > .ea-banner-name { border-right: none; display: flex; align-items: center; }
+.ea-banner > .ea-banner-image { display: flex; align-items: center; justify-content: flex-end; }
+.ea-banner > .ea-banner-image img { max-height: 10rem; width: auto; }
 
 /* Lists that need a class hook become .ea-list / .ea-li blocks. */
 .ea-list, .ea-olist { padding-left: 2em; margin-bottom: 1rem; }
@@ -2657,16 +2623,6 @@ button.pf2-step:focus-visible,
   margin-left: .5rem;
   list-style-type: circle;
 }
-.deity-table-intro {
-  width: 100%;
-}
-.deity-name {
-  border-right: none;
-}
-.deity-image {
-  width: 17%;
-  text-align: right;
-}
 .list-summary {
   margin-top: 0px;
   margin-bottom: 0px;
@@ -2675,27 +2631,8 @@ button.pf2-step:focus-visible,
   padding-left: 1rem;
   list-style-type: circle;
 }
-.org-table-intro {
-  width: 100%;
-}
-.org-name {
-  border-right: none;
-}
-.org-image {
-  width: 15%;
-  text-align: right;
-}
 .org-table {
   width: 100%;
-}
-.region-table-intro {
-  width: 100%;
-}
-.region-name {
-  border-right: none;
-}
-.region-image {
-  width: 17%;
 }
 .region-table {
   width: 100%;
