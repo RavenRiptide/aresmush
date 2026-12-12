@@ -539,6 +539,29 @@ module AresMUSH
           expect(Lookup::ItemCard.rune_tag(nil)).to be_nil
         end
 
+        it "should tag a weapon or armor as base gear or a specific item, and a staff as neither" do
+          rows = Lookup.index['rows']
+
+          expect(rows).to include [ 'item', 'Adze', 0, nil, 'common', [ 'forceful', 'sweep' ], [ 'weapon', 'base-weapon' ] ]
+          expect(rows).to include [ 'item', 'Bloodletting Kukri', 6, nil, 'uncommon', [ 'agile' ], [ 'weapon', 'specific-weapon' ] ]
+          expect(rows).to include [ 'item', 'Breastplate', 0, nil, 'common', [], [ 'armor', 'base-armor' ] ]
+          expect(rows).to include [ 'item', 'Dragonplate (Avarice)', 16, nil, 'uncommon', [ 'magical' ], [ 'armor', 'specific-armor' ] ]
+          expect(rows).to include [ 'item', 'Animal Staff', 4, nil, 'common', [ 'magical', 'staff', 'two-handed' ], [ 'weapon', 'staff' ] ]
+        end
+
+        it "should judge base gear and specific items by runes, material, the magical trait, and level" do
+          tag = ->(details) { Lookup::ItemCard.gear_tag(details) }
+
+          expect(tag.('_category' => 'armor', 'level' => 2, 'traits' => [ 'bulwark' ])).to eq 'base-armor'
+          expect(tag.('_category' => 'weapon', 'level' => 1, 'traits' => [ 'Deadly (d10)' ])).to eq 'base-weapon'
+          expect(tag.('_category' => 'weapon', 'level' => 0, 'traits' => [ 'Magical' ])).to eq 'specific-weapon'
+          expect(tag.('_category' => 'weapon', 'level' => 5, 'traits' => [ 'Rare', 'Intelligent' ])).to eq 'specific-weapon'
+          expect(tag.('_category' => 'weapon', 'level' => 2, 'unarmed_runes' => { 'fundamental' => { 'potency' => 1 } })).to eq 'specific-weapon'
+          expect(tag.('_category' => 'armor', 'level' => 13, 'material' => { 'name' => 'Dawnsilver' })).to eq 'specific-armor'
+          expect(tag.('_category' => 'weapon', 'level' => 0, 'traits' => [ 'Magical' ], 'staff' => { 'of' => 'Makeshift Staff' })).to be_nil
+          expect(tag.('_category' => 'shield', 'level' => 0)).to be_nil
+        end
+
         it "should put every cantrip at 0, before rank 1, even one the data gives a rank" do
           expect(Lookup.index['rows']).to include [ 'spell', 'Shield', 0, '1', 'common', [ 'cantrip', 'force' ], [ 'arcane' ] ]
           expect(Lookup::SpellCard.row('Song of Marching', 'base_level' => 3, 'traits' => [ 'cantrip' ])[2]).to eq 0

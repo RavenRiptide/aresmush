@@ -140,13 +140,31 @@ module AresMUSH
           (details['ranks'] || {}).values.map { |rank| rank['level'].to_i }
         end
 
-        # A rune also takes a tag for what it's etched on, so the compendium and wiki lists can show weapon,
-        # armor, or shield runes alone.
+        # A rune also takes a tag for what it's etched on, and a weapon or armor whether it's base gear or a specific
+        # item, so the compendium and wiki lists can show each alone.
         def self.tags(details)
           tags = [ details['_category'] ]
           tags << rune_tag(details['usage']) if details['_category'] == 'rune'
+          tags << gear_tag(details)
           tags << 'staff' if details['staff']
           tags.compact
+        end
+
+        # The highest level base gear has: full plate is level 2.
+        BASE_GEAR_MAX_LEVEL = 2
+
+        # "base-weapon" or "specific-weapon", "base-armor" or "specific-armor", or nil for anything else. A staff has
+        # neither, as its own `staff` tag lists it. The data has no flag for a specific item, so one is anything with
+        # runes, a material, or the magical trait, or above base gear's levels (Singing Sword has none of the rest).
+        def self.gear_tag(details)
+          category = details['_category']
+          return nil unless [ 'weapon', 'armor' ].include?(category) && !details['staff']
+
+          traits = Array(details['traits']).map { |trait| trait.to_s.downcase }
+          specific = details['runes'] || details['unarmed_runes'] || details['material'] || traits.include?('magical') ||
+                     details['level'].to_i > BASE_GEAR_MAX_LEVEL
+
+          "#{specific ? 'specific' : 'base'}-#{category}"
         end
 
         # "weapon-rune", "armor-rune" or "shield-rune", from a usage like "melee-weapon" or "light-armor", or nil.

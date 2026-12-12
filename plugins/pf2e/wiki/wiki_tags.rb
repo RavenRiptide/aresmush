@@ -9,6 +9,8 @@ module AresMUSH
     #   [[pf2list kind=feat skill=acrobatics level=1-7]]            a skill's feats, by their assoc_skill
     #   [[pf2list kind=action skill=acrobatics training=trained]]   a skill's actions, as pf2e_skills lists them
     #   [[pf2list kind=item tradition=weapon-rune]]                 the weapon runes (or armor-rune, shield-rune)
+    #   [[pf2list kind=item tradition=specific-weapon]]             the specific weapons, staves aside (or base-weapon,
+    #                                                               base-armor, specific-armor)
     #   [[pf2list kind=item trait=injury exclude="A; B"]]           every match but those named, split by semicolons
     #   [[pf2compendium kind=spell tradition=arcane text="..."]]    a link to the compendium with those filters
     #
