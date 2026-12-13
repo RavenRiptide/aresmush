@@ -571,6 +571,16 @@ module AresMUSH
           expect(Lookup::ItemCard.tags('_category' => 'magic item', 'usage' => 'etched-onto-a-weapon')).to eq [ 'magic item' ]
         end
 
+        it "should tag an assistive item as mundane or as one only the RPP spend gives, in whatever table" do
+          tags = ->(details) { Lookup::ItemCard.tags(details) }
+
+          expect(tags.('_category' => 'assistive item', 'level' => 0)).to eq [ 'assistive item', 'mundane-assistive' ]
+          expect(tags.('_category' => 'assistive item', 'level' => 1, 'assistive_spend' => true)).to eq [ 'assistive item', 'assistive-spend' ]
+          expect(tags.('_category' => 'weapon', 'level' => 10, 'traits' => [ 'Magical' ], 'assistive_spend' => true)).to eq(
+            [ 'weapon', 'specific-weapon', 'assistive-spend' ])
+          expect(tags.('_category' => 'weapon', 'level' => 0, 'traits' => [])).to eq [ 'weapon', 'base-weapon' ]
+        end
+
         it "should judge base gear and specific items by runes, material, the magical trait, and level" do
           tag = ->(details) { Lookup::ItemCard.gear_tag(details) }
 

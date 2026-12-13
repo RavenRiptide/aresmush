@@ -148,7 +148,8 @@ module AresMUSH
         # A rune also takes a tag for what it's etched on, a weapon or armor whether it's base gear or a specific
         # item, ammunition its own, and a magic item whether it's held or worn, so the compendium and wiki lists can
         # show each alone. Magical ammunition is marked `ammo` (Foundry's item type for it), and precious-material
-        # ammunition has its `ammunition` material.
+        # ammunition has its `ammunition` material. An item from the Magical Assistive Items RPP spend, in whatever
+        # table, is tagged `assistive-spend`, and every other assistive item `mundane-assistive`.
         def self.tags(details)
           tags = [ details['_category'] ]
           tags << rune_tag(details['usage']) if details['_category'] == 'rune'
@@ -157,7 +158,16 @@ module AresMUSH
           tags << 'magical-ammunition' if details['ammo']
           tags << details['usage'] if details['_category'] == 'magic item' && MAGIC_ITEM_USAGES.include?(details['usage'])
           tags << 'staff' if details['staff']
+          tags << assistive_tag(details)
           tags.compact
+        end
+
+        # "assistive-spend" for an item only the RPP spend gives, "mundane-assistive" for any other assistive item,
+        # or nil.
+        def self.assistive_tag(details)
+          return 'assistive-spend' if AssistiveSpend.gated?(details)
+
+          details['_category'] == 'assistive item' ? 'mundane-assistive' : nil
         end
 
         # The highest level base gear has: full plate is level 2.
