@@ -23,6 +23,10 @@ module AresMUSH
 
       # The catalogue entry a player named: exactly, or the only one holding the words they typed.
       def self.entry(category, name)
+        # Assistive items have no formulas: a mundane one is bought from the vendor, and a magical one comes
+        # through its RPP spend (`AssistiveSpend`).
+        return Err.new(:no_formula, 'pf2e.formula_no_assistive') if Pf2egear::Inventory.canonical(category) == 'assistiveitems'
+
         list = Global.read_config("pf2e_#{category}")
 
         return Err.new(:bad_category, 'pf2e.bad_option', 'element' => 'category',
@@ -35,6 +39,8 @@ module AresMUSH
                 list.select { |named, _info| named.downcase.include?(wanted) }.then { |some| some.size == 1 ? some.first : nil }
 
         return Err.new(:not_found, 'pf2e.nothing_to_display', 'elements' => 'formulas') unless found
+        # A magical assistive item kept in another catalogue, such as the Batsbreath Cane in the weapons.
+        return Err.new(:no_formula, 'pf2e.formula_no_assistive') if AssistiveSpend.gated?(found[1])
 
         Ok.new(:state => found)
       end
@@ -67,7 +73,7 @@ module AresMUSH
         found = pool_categories(filter).flat_map do |category|
           (Global.read_config("pf2e_#{category}") || {}).select do |name, info|
             next false unless info.is_a?(Hash) && common?(info)
-            next false if info['made_only']
+            next false if info['made_only'] || AssistiveSpend.gated?(info)
             # Another type of something they know is no new formula.
             next false if Array(held[category]).any? { |one| covers?(category, one, name) }
             next false if filter.key?('min_level') && info['level'].to_i < bound.call(filter['min_level'])
@@ -101,7 +107,10 @@ module AresMUSH
       def self.pool_categories(filter)
         listed = Array((filter.is_a?(Hash) ? filter : {})['category']).map(&:to_s)
 
-        listed.empty? ? [ 'consumables' ] : listed
+        return [ 'consumables' ] if listed.empty?
+
+        # Assistive items have no formulas (`entry`).
+        listed.reject { |one| Pf2egear::Inventory.canonical(one) == 'assistiveitems' }
       end
 
       def self.words(list)

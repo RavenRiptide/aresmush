@@ -1020,6 +1020,7 @@ en:
     formula_known: "You already know the formula for %{formula}."
     formula_covered: "The formula for %{known} already makes every type of the item, including %{formula}."
     formula_not_common: "%{formula} isn't a common item. To get its formula, put in a request."
+    formula_no_assistive: "Assistive items have no formulas. Buy a mundane one from the vendor. A magical one comes through the Magical Assistive Items RPP spend."
     formula_not_approved: "%{char} isn't approved yet. Add formulas once they are."
     access_kinds: "You can give access to: spell."
     access_common: "%{spell} is common, so anyone can learn it already."

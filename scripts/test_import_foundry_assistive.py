@@ -30,6 +30,11 @@ class RowTest(unittest.TestCase):
         row, _ = assistive.row(doc('Cane'), TERMS)
         self.assertEqual(row['shortdesc'], 'Made on Ea.%r%rSecond.')
 
+    def test_golarion_words_the_terms_miss_are_cut(self):
+        text = {'value': '<p>Rumors among Taldan high society.</p>'}
+        row, _ = assistive.row(doc("Gossip's Eye", description=text), TERMS)
+        self.assertEqual(row['shortdesc'], 'Rumors among high society.')
+
     def test_light_bulk_and_the_rest_of_the_shape(self):
         row, _ = assistive.row(doc('Cane'), TERMS)
         self.assertEqual(list(row), ['shortdesc', 'bulk', 'level', 'price', 'traits'])
@@ -49,6 +54,28 @@ class RowTest(unittest.TestCase):
 
     def test_every_ridden_name_is_imported(self):
         self.assertEqual([name for name in assistive.RIDDEN if name not in assistive.NAMES], [])
+
+    def test_a_magical_item_is_marked_for_the_rpp_spend(self):
+        self.assertTrue(assistive.row(doc('Spyglass Eye'), TERMS)[0]['assistive_spend'])
+        self.assertNotIn('assistive_spend', assistive.row(doc('Cane'), TERMS)[0])
+
+    def test_the_chair_of_inventions_is_ridden(self):
+        self.assertTrue(assistive.row(doc('Chair of Inventions'), TERMS)[0]['ridden'])
+
+
+class FoundryTextTest(unittest.TestCase):
+    def test_a_link_reads_as_its_label_or_its_name(self):
+        raw = '<p>Like a @UUID[Compendium.pf2e.equipment-srd.Item.Magical Prosthetic Eye] or a ' \
+              '@UUID[Compendium.pf2e.equipment-srd.Item.Spyglass (Fine)]{Fine Spyglass}.</p>'
+        self.assertEqual(assistive.foundry_text(raw), 'Like a Magical Prosthetic Eye or a Fine Spyglass.')
+
+    def test_an_effect_link_is_dropped(self):
+        raw = '<p>Scent.</p><p>@UUID[Compendium.pf2e.equipment-effects.Item.Effect: Bloodhound Olfactory Stimulators]</p>'
+        self.assertEqual(assistive.foundry_text(raw), 'Scent.')
+
+    def test_an_action_glyph_is_a_token(self):
+        raw = '<p><strong>Activate</strong> <span class="action-glyph">F</span> (concentrate)</p>'
+        self.assertEqual(assistive.foundry_text(raw), '**Activate** [f] (concentrate)')
 
 
 class BuildTest(unittest.TestCase):

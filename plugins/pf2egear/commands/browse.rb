@@ -32,11 +32,12 @@ module AresMUSH
         list = Global.read_config(Pf2egear::Inventory.config(category)) || {}
 
         # The list shows what the character can buy: items of their level or lower, common or ones they
-        # have access to, and not something only a class feature makes, such as a versatile vial.
+        # have access to, and not something only a class feature makes, such as a versatile vial, or a magical
+        # assistive item, which comes only from staff through its RPP spend.
         charlevel = enactor.pf2_level
         access = Pf2e::ItemAccess.of(enactor)
         available_items = list.select do |k,v|
-          v['level'] <= charlevel && !v['made_only'] && Pf2e::ItemAccess.allows?(access, self.category, k, v)
+          v['level'] <= charlevel && !v['made_only'] && !Pf2e::AssistiveSpend.gated?(v) && Pf2e::ItemAccess.allows?(access, self.category, k, v)
         end
 
         template = Pf2eBrowseGearTemplate.new(enactor, self.category, available_items.sort.to_h)

@@ -107,6 +107,12 @@ module AresMUSH
           return
         end
 
+        # A magical assistive item comes only through its RPP spend, from staff.
+        if Pf2e::AssistiveSpend.gated?(item_info)
+          client.emit_failure t('pf2egear.assistive_spend_only', :item => item_name)
+          return
+        end
+
         if !Pf2e::ItemAccess.accessible?(enactor, self.category, item_name, item_info)
           client.emit_failure t('pf2egear.no_access', :item => item_name, :rarity => Pf2e::ItemAccess.rarity(item_info))
           return

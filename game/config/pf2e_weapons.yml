@@ -154,6 +154,30 @@ pf2e_weapons:
     reload: 0
     bulk: 1
     group: Sword
+  Batsbreath Cane:
+    shortdesc: "A specialized *+1 striking thundering probing cane* made from strengthened spruce wood, a *batsbreath cane* is distinctive for its brass tip. The tip covers a small hollow in the wood that houses quartz crystals infused with latent storm magic.%r%r**Activate** [1] (manipulate)%r%r**Frequency** once per hour%r%r**Effect** You strike the cane firmly against the ground, causing a pin within the brass tip to tap the crystals and emit a sonic pulse. The pulse reverberates in a 60-foot radius for the next minute, with the cane acting as an antenna to receive the echoes. For 1 minute, as long as you remain in the area and are holding the cane, you gain hearing as a precise sense."
+    wp_type: melee
+    category: martial
+    traits:
+      - Finesse
+      - Magical
+      - Sweep
+    level: 10
+    price: 95000
+    wp_damage: d6
+    wp_damage_type: B
+    hands: 1
+    range: 0
+    reload: 0
+    bulk: 0.1
+    group: Club
+    runes:
+      fundamental:
+        potency: 1
+        power: 1
+      property:
+        - Thundering
+    assistive_spend: true
   Battle Axe:
     shortdesc: "These axes are designed explicitly as weapons, rather than tools. They typically weigh less, with a shaft reinforced with metal bands or bolts, and have a sharper blade, making them ideal for chopping limbs rather than wood."
     wp_type: melee

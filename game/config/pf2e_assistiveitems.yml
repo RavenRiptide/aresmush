@@ -1,7 +1,8 @@
 ---
 # Assistive items: what a character uses to see, hear, move, or breathe, and what their animal companion
 # wears to move. Written whole by scripts/import_foundry_assistive.py from Foundry's equipment pack; add a
-# name to its NAMES and import again rather than editing a row here. Prices are in copper.
+# name to its NAMES and import again rather than editing a row here. Prices are in copper. A row marked
+# assistive_spend comes only from staff (item/give) through its RPP spend: the vendor neither sells nor buys it.
 pf2e_assistiveitems:
   Basic Companion Chair:
     shortdesc: This harness fits around the torso of an animal companion and connects via struts to a number of wheels to assist the companion's movement. Companion chairs can be fitted for animal companions of any shape or size and have two- and four-wheel configurations. Like the basic chair, a companion chair is ideal for everyday use but not more strenuous activity, making it more common among non-adventurers.
@@ -87,3 +88,137 @@ pf2e_assistiveitems:
     price: 50
     traits: []
     ridden: true
+  Aether Appendage:
+    shortdesc: This otherworldly prosthetic arm is the product of psychopomp magic. An *aether appendage* is incorporeal so long as no item is being held in the hand or worn on the arm.%r%r**Activate** [1] (concentrate)%r%rYou cause the arm to become corporeal until the end of your turn, allowing you to use it to make Strikes or grasp objects. It remains corporeal if you're holding an item or it's wearing an item at the end of your turn. Your unarmed attack Strikes made with the *aether appendage* are magical. If they're already magical, they instead gain the effect of the ghost touch property rune.%r%r**Activate** [1] (concentrate, manipulate)%r%r**Frequency** once per day%r%r**Requirements** You're holding a non-magical item of light or negligible Bulk%r%r**Effect** The item becomes incorporeal for 1 minute. Your *aether appendage* can use the incorporeal item normally.
+    bulk: 0.1
+    level: 5
+    price: 16000
+    traits:
+    - incorporeal
+    - magical
+    rarity: uncommon
+    assistive_spend: true
+  Apparition Gloves:
+    shortdesc: This set of gloves translates whatever the wearer says into the signed version of that language by projecting a ghostly, translucent version of the wearer's hands in front of them. The apparition is a purely visual illusion used for communication, so it can't move on its own, nor can it hold or manipulate objects, or attack.
+    bulk: 0.1
+    level: 2
+    price: 2500
+    traits:
+    - illusion
+    - magical
+    assistive_spend: true
+  Bloodhound Olfactory Stimulators:
+    shortdesc: These *olfactory stimulators* can be enhanced to better localize scents.%r%r**Activate** [f] (concentrate)%r%r**Frequency** once per day%r%r**Effect** Your olfactory stimulators twitch as they gather even more information. You gain imprecise scent with a range of 30 feet for 1 minute.
+    bulk: 0.1
+    level: 5
+    price: 13600
+    traits:
+    - magical
+    assistive_spend: true
+  Chair of Inventions:
+    shortdesc: This wheelchair is outfitted with a variety of tools and devices to assist with the creation and production of a number of mechanical implements. While seated in a chair of inventions, you can use a Superb Repair Toolkit as though you are wearing it; it doesn't count against your Bulk limit or maximum worn items.%r%r**Activate** [1] (concentrate, manipulate)%r%r**Frequency** once per hour%r%r**Effect** The chair deploys a complete Expanded Alchemist's Lab. The chair is immobile while this lab is deployed, but levers and gears in the chair allow you to easily retrieve and access everything you need from both the attached superb repair toolkit and the deployed lab to Craft. This setup is highly efficient and gives you a +2 circumstance bonus to Earn Income using Crafting.
+    bulk: 1
+    level: 8
+    price: 87500
+    traits:
+    - magical
+    rules:
+    - key: FlatModifier
+      label: Chair of Inventions (Lab Deployed)
+      predicate:
+      - action:earn-income
+      selector: crafting
+      type: circumstance
+      value: 2
+    ridden: true
+    assistive_spend: true
+  Confabulator:
+    shortdesc: This device attaches to any non-percussive musical instrument, allowing a non-verbal character to shape the sounds of the instrument into speech. The speech can be any language the character understands, and the sound of the speech resembles the instrument the device is attached to. You also gain a +1 item bonus to Performance checks made with the instrument.
+    bulk: 0
+    level: 3
+    price: 5500
+    traits:
+    - illusion
+    - magical
+    rarity: uncommon
+    rules:
+    - domain: performance
+      key: RollOption
+      label: PF2E.SpecificRule.Equipment.Confabulator.RollOptionLabel
+      option: confabulator-instrument
+      toggleable: true
+    - key: FlatModifier
+      predicate:
+      - confabulator-instrument
+      selector: performance
+      type: item
+      value: 1
+    assistive_spend: true
+  Empathy Charm:
+    shortdesc: This charm, usually placed on an animal companion's collar, contains a single strand of your hair, as well as one of your animal companion's, creating a link that better transmits emotional cues to a trained psychological assistance animal.%r%r**Activate** [r] (concentrate)%r%r**Frequency** once per day%r%r**Trigger** You attempt a saving throw against an emotion effect%r%r**Requirements** Your animal companion wearing the empathy charm is within 10 feet%r%r**Effect** Your animal companion senses the effect and attempts to calm you. You gain a +1 circumstance bonus against the triggering save.
+    bulk: 0
+    level: 2
+    price: 3500
+    traits:
+    - companion
+    - magical
+    rarity: uncommon
+    assistive_spend: true
+  Falconsight Eye:
+    shortdesc: This prosthetic eye resembles that of a bird of prey. Along with the abilities of the Magical Prosthetic Eye, it allows you to strike foes at greater range and with impressive accuracy.%r%r**Activate** [1] (concentrate)%r%r**Frequency** once per hour%r%r**Effect** You become keenly aware of your foes, even those seemingly out of reach. For 1 minute, you can close your eyes as a free action to see through a ranged weapon you're wielding, which reduces the penalty for firing into your weapon's second range increment from -2 to 0. This effect doesn't negate the blinded condition.
+    bulk: 0.1
+    level: 6
+    price: 20000
+    traits:
+    - magical
+    rarity: uncommon
+    assistive_spend: true
+  Gossip's Eye:
+    shortdesc: These discrete prosthetics have been the secret behind more than a few salacious rumors getting out among high society. This functions like a Magical Prosthetic Eye, but with an added benefit.%r%r**Activate** [1] command%r%r**Frequency** once per day%r%r**Effect** You whisper "spy for me" to the eye, which removes itself from your eye socket and begins to relay its signal to you even at range. Although it can't move on its own, you can place the eye in a discrete location (using your Stealth DC) to avoid detection. For 10 minutes, you can see what the eye sees as long as you're within 100 feet of the eye. The eye's signal can penetrate most barriers but is blocked by lead of any thickness, as well as denser materials. The eye's signal is visual only.
+    bulk: 0.1
+    level: 8
+    price: 3000
+    traits:
+    - magical
+    assistive_spend: true
+  Magical Hearing Aid:
+    shortdesc: These curved hearing aids hook over the top and sit behind your ear, with a receiver that fits into the ear opening. The external part of the device detects sound waves and, using magic, transfers them down the receiver and into your ear. You can wear one or two depending on your hearing loss, and you can turn your hearing aids on or off using an Interact action.
+    bulk: 0
+    level: 1
+    price: 500
+    traits:
+    - magical
+    assistive_spend: true
+  Magical Prosthetic Eye:
+    shortdesc: This prosthetic eye converts visible light into a telepathic signal that is relayed to the wearer's mind using magic. As the wearer's mind must process the telepathic signal in the same way as it would a nerve impulse, the acuity and other abilities related to the vision provided by the magical prosthetic eye matches that of other members of your ancestry (for instance, a goblin with a magical prosthetic eye would be able to see in darkvision, while a human wearing the same prosthetic would need illumination). You can remove or replace a magical prosthetic eye using an Interact action.
+    bulk: 0.1
+    level: 1
+    price: 500
+    traits:
+    - magical
+    assistive_spend: true
+  Olfactory Stimulators:
+    shortdesc: This cluster of sensitive wire whiskers fits over the nose or snout to provide sensory information as it reacts to nearby odors and other scents. A creature wearing olfactory stimulators gains a sense of smell, which is as precise as an average member of its species, as well as the scent special ability if members of its species typically have that ability. Olfactory stimulators can be fitted to animal companions as well as sapient creatures; stimulators produced for companion use have the companion trait.
+    bulk: 0
+    level: 1
+    price: 500
+    traits:
+    - magical
+    assistive_spend: true
+  Spyglass Eye:
+    shortdesc: Polished to a perfect surface and incredibly clear, this special Magical Prosthetic Eye allows you to clearly see small details as well as things a great distance away.%r%r**Activate** [2] envision%r%r**Frequency** once per hour%r%r**Effect** A magical lens of hardened air comes into being in front of the eye, allowing you to see as though you were looking through a Fine Spyglass for 1 minute.
+    bulk: 0.1
+    level: 5
+    price: 16000
+    traits:
+    - magical
+    assistive_spend: true
+  Wand Cane:
+    shortdesc: Though it appears to be a basic cane, the inner workings of the *wand cane* are an intricate network of lenses and magical circuits, with a slot at the top to insert a wand. The *wand cane* then spends 1 minute attuning to the wand, after which the wand can be used through the cane.
+    bulk: 0.1
+    level: 4
+    price: 10000
+    traits:
+    - magical
+    - wand
+    assistive_spend: true

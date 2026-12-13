@@ -169,6 +169,8 @@ Players can buy common items from the vendor. They can also buy an uncommon or r
 `item/give <character>=<category>/<name>/<material>/<grade>`: Gives a weapon, armor, or shield made of a precious material, at the grade you specify (low, standard, or high), and takes its price, such as `item/give Alice=weapons/Longsword/adamantine/standard`. It doesn't spend the RPP an uncommon or rare material costs at the vendor; spend RPP for a request with `rpp/spend`.
 `item/give/force <character>=<category>/<name>`: Gives an item above the character's level, and still takes its price.
 `item/give/free <character>=<category>/<name>`: Gives an item without taking any money and without checking its level, such as loot or a reward.
+`item/give <character>=assistive/<name>`: Gives a magical assistive item after the character's Magical Assistive Items RPP spend, such as `item/give Alice=assistive/Spyglass Eye`. The Batsbreath Cane is a weapon: `item/give Alice=weapons/Batsbreath Cane`. Spend the RPP with `rpp/spend` first.
+%t **Note:** Staff are the only source of magical assistive items. The vendor doesn't sell them or buy them back, and they have no formulas.
 %t **Note:** `item/give` refuses an item above the character's level, a character who can't afford the item, a character who isn't approved, and a character in a running encounter. Give the item after the encounter ends.
 %t **Note:** `item/give` doesn't check the crafter's feat or formula, because the crafter is usually another character. Check those against the request before you give the item.
 

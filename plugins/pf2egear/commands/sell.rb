@@ -72,6 +72,10 @@ module AresMUSH
         return client.emit_failure(t('pf2egear.cannot_sell_made', :item => item_id.name)) if
           Pf2e::BoundItems.bound?(item_id) || made_only
 
+        # A magical assistive item came through an RPP spend, which the vendor can't buy back.
+        return client.emit_failure(t('pf2egear.cannot_sell_assistive', :item => item_id.name)) if
+          Pf2e::AssistiveSpend.gated?(info)
+
         # Gear and consumables are held as one row with a quantity, so selling one is a decrement.
         item_qty = item_id.quantity if Pf2egear::Inventory.stackable?(category)
 

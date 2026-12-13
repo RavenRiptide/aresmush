@@ -14,10 +14,13 @@ gear tables use:
       traits: []
       rules: [...]         # Foundry's rule elements, where the item has any
       ridden: true         # a wheelchair: its own Bulk doesn't count while it's equipped (`Pf2egear::Bulk`)
+      assistive_spend: true  # magical: given by staff after the Magical Assistive Items RPP spend
+                             # (`Pf2e::AssistiveSpend`); the vendor neither sells nor buys it
 
 The file is written whole, so a hand change to it is lost at the next import; `import_foundry.py --check`
 says when one has been made. Chair Storage is an assistive item too, but Foundry keeps it as a container,
-so it lives in `pf2e_bags.yml` by hand rather than here.
+so it lives in `pf2e_bags.yml` by hand rather than here, and the Batsbreath Cane is a specific magic
+weapon, so it lives in `pf2e_weapons.yml` by hand, marked `assistive_spend` there too.
 
 Usage: scripts/import_foundry_assistive.py /path/to/foundryvtt-pf2e [--write]
 """
@@ -26,6 +29,7 @@ import argparse
 import glob
 import json
 import os
+import re
 import sys
 
 import yaml
@@ -34,6 +38,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import foundry_source  # noqa: E402
 import item_text  # noqa: E402
+from import_foundry_rules import enrich  # noqa: E402
+from import_foundry_spell_text import GLYPHS, resolve_uuid  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONFIG = os.path.join(ROOT, 'game', 'config')
@@ -53,16 +59,40 @@ NAMES = [
     "Traveler's Chair",
     "Traveling Companion's Chair",
     'Wheelchair',
+] + [
+    # Treasure Vault (Remastered)'s magical ones, behind the RPP spend.
+    'Aether Appendage',
+    'Apparition Gloves',
+    'Bloodhound Olfactory Stimulators',
+    'Chair of Inventions',
+    'Confabulator',
+    'Empathy Charm',
+    'Falconsight Eye',
+    "Gossip's Eye",
+    'Magical Hearing Aid',
+    'Magical Prosthetic Eye',
+    'Olfactory Stimulators',
+    'Spyglass Eye',
+    'Wand Cane',
 ]
+
+# The magical ones, which come only from staff through the Magical Assistive Items RPP spend.
+SPEND = NAMES[NAMES.index('Aether Appendage'):]
 
 # The wheelchairs. Player Core: "The wheelchair's own Bulk doesn't count against your Bulk limit while riding
 # in the wheelchair; it's listed in case you need to carry the wheelchair separately." Foundry has no field
 # for it, so it's named here.
-RIDDEN = ["Traveler's Chair", 'Wheelchair']
+RIDDEN = ['Chair of Inventions', "Traveler's Chair", 'Wheelchair']
+
+# Golarion words the setting terms don't swap, cut from the text: (item, Foundry's words, ours).
+TEXT_FIXES = [
+    ("Gossip's Eye", 'among Taldan high society', 'among high society'),
+]
 
 HEADER = """# Assistive items: what a character uses to see, hear, move, or breathe, and what their animal companion
 # wears to move. Written whole by scripts/import_foundry_assistive.py from Foundry's equipment pack; add a
-# name to its NAMES and import again rather than editing a row here. Prices are in copper.
+# name to its NAMES and import again rather than editing a row here. Prices are in copper. A row marked
+# assistive_spend comes only from staff (item/give) through its RPP spend: the vendor neither sells nor buys it.
 """
 
 COPPER = {'pp': 1000, 'gp': 100, 'sp': 10, 'cp': 1}
@@ -93,10 +123,24 @@ def bulk(system):
     return 0.1 if value == 0.1 else value
 
 
+def foundry_text(raw):
+    """A description's HTML as game markup: its links as the words they show (an effect's link dropped, as
+    the spell text drops it), its action glyphs as the `[1]` and `[f]` tokens the cards draw."""
+    text = re.sub(r'@UUID\[([^\]]*)\](?:\{([^}]*)\})?', resolve_uuid, raw or '')
+    text = enrich(text)
+    text = re.sub(r'<span class="action-glyph">\s*([^<\s]+)\s*</span>',
+                  lambda found: GLYPHS.get(found.group(1).lower(), found.group(1)), text)
+
+    return re.sub(r'(%r)+\Z', '', item_text.to_markup(text))
+
+
 def row(doc, terms):
     """The catalogue row for one item, and what the setting terms flagged in its text."""
     system = doc['system']
-    text, _swapped, flagged = terms.apply(item_text.to_markup((system.get('description') or {}).get('value')))
+    text, _swapped, flagged = terms.apply(foundry_text((system.get('description') or {}).get('value')))
+    for item, old, new in TEXT_FIXES:
+        if doc['name'] == item:
+            text = text.replace(old, new)
 
     out = {
         'shortdesc': text,
@@ -115,6 +159,9 @@ def row(doc, terms):
 
     if doc['name'] in RIDDEN:
         out['ridden'] = True
+
+    if doc['name'] in SPEND:
+        out['assistive_spend'] = True
 
     return out, flagged
 

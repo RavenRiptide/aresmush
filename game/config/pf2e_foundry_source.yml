@@ -132,7 +132,7 @@ pf2e_foundry_source:
       sha256: 81a0a98e2aeffce5e8ccf45f9ef6d147c9857325cc3ab32e76a71ca1865f1084
     game/config/pf2e_assistiveitems.yml:
       by: import_foundry_assistive
-      sha256: e9d362863eac06a69d9130446709ed0752dd0f6be8fd3eb9c7d750b63bac7a0a
+      sha256: ad4867d206b2792e510a9d6e4b8bfea432181123ca981c641750536f5f0076ba
     game/config/pf2e_consumables.yml:
       by: import_foundry_rules
       sha256: 2166de86fc3e5c9ede9e0561ae3a69e1b3473e99b5d3371f01289b1ebb64faac

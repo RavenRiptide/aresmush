@@ -10,14 +10,6 @@ pf2e_magicitem:
     price: 1500
     bulk: 0.1
     shortdesc: "An *everlight* crystal is one of the most common applications of permanent magic. This stone or gem sheds magical bright light constantly in a 20-foot radius (and dim light for the next 20 feet). The light requires no oxygen, generates no heat, and can't be extinguished, though the crystal can be covered."
-  Magical Hearing Aid:
-    traits:
-      - magical
-    level: 1
-    usage: worn
-    price: 500
-    bulk: 0
-    shortdesc: "These curved hearing aids hook over the top and sit behind your ear, with a receiver that fits into the ear opening. The external part of the device detects sound waves and, using magic, transfers them down the receiver and into your ear. You can wear one or two depending on your hearing loss, and you can turn your hearing aids on or off using an Interact action."
   Predictable Silver Piece:
     traits:
       - magical
