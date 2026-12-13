@@ -26,9 +26,9 @@ module AresMUSH
       # inventory (`settle!`), each time the ledger writes the finished sheet.
       module Gear
 
-        CATEGORIES = %w{gear magicitem}.freeze
+        CATEGORIES = %w{gear magicitem assistiveitems}.freeze
         INVEST_LIMIT = 2
-        MODELS = { 'PF2Gear' => 'gear', 'PF2MagicItem' => 'magicitem' }.freeze
+        MODELS = { 'PF2Gear' => 'gear', 'PF2MagicItem' => 'magicitem', 'PF2AssistiveItem' => 'assistiveitems' }.freeze
 
         # ------------------------------------------------------------------------------------------------
         # The pure core
@@ -242,9 +242,11 @@ module AresMUSH
                              'count' => invested_count(wearing) + (about['investable'] ? 1 : 0) }.merge(names))
         end
 
-        # One of a stack goes on, and the rest stay in the inventory.
+        # One of a stack goes on, and the rest stay in the inventory. An assistive item the character had
+        # equipped comes off them as it goes on the companion.
         def self.put_on!(item, companion, invest:)
           worn = { :companion => companion['id'], :companion_invested => invest ? true : nil }
+          worn[:equipped] = false if item.respond_to?(:equipped)
 
           if item.respond_to?(:quantity) && item.quantity.to_i > 1
             on = item.class.create(item.attributes.except(:created_at, :updated_at).merge(worn).merge(:quantity => 1))

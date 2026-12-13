@@ -9,7 +9,7 @@ aliases:
 
 # Pathfinder 2E Inventory - Buying and Selling Equipment
 
-Emblem of Ea's inventory system allows characters to buy and sell items from and to the game. There are seven categories of items:
+Emblem of Ea's inventory system allows characters to buy and sell items from and to the game. There are eight categories of items:
 
 * Weapons (weapons) - Weapons, including any held item that can be used like a wand or a stave.
 * Armor (armor) - All types of armor.
@@ -18,6 +18,7 @@ Emblem of Ea's inventory system allows characters to buy and sell items from and
 * Bags and Containers (bags) - Backpacks, bags of holding, belt pouches, and similar.
 * Consumables (consumables) - Potions, oils, alchemical items, etc.
 * Gear (gear) - Adventuring gear such as grappling hooks, ladders, etc.
+* Assistive Items (assistive) - Canes, crutches, corrective lenses, hearing aids, prostheses, wheelchairs, and similar, including companion chairs and guide harnesses for an animal companion. Chair storage for a wheelchair is a bag.
 
 ## Commands
 
@@ -75,7 +76,7 @@ Emblem of Ea's inventory system allows characters to buy and sell items from and
 %t - A shield boss or shield spikes attached with `gear/attach` counts as a weapon of the shield's material.
 %t **Note:** One effect you apply by hand: a creature weak to cold iron or silver is sickened 1 while it wears that armor.
 
-Weapons, armor, magic items, and shields will only permit you to buy or sell one at a time, and you must specify items in these categories by number, not by name.
+Weapons, armor, magic items, shields, and assistive items will only permit you to buy or sell one at a time, and you must specify items in these categories by number, not by name.
 
 A few things to be aware of:
  * Items of a higher level than the character cannot be bought or sold through the vendor. Please put in a request for such purchases.

@@ -32,21 +32,54 @@ module AresMUSH
 
       # What a bag adds to whoever carries it, given what is stowed in it: its own bulk, and its contents
       # less what it takes the weight of. An extradimensional bag's contents weigh nothing out here.
+      # This bag on its own, as `bag <#>` shows it; `tally` takes the bonus once across every bag.
       def self.carrying(bag, stowed)
-        return each_of(bag) if Pf2e.has_trait?(bag.traits, EXTRADIMENSIONAL)
+        return each_of(bag) if extradimensional?(bag)
 
-        each_of(bag) + [ stowed - (bag.bulk_bonus.to_f * TENTHS).round, 0 ].max
+        each_of(bag) + [ stowed - bonus_of(bag), 0 ].max
+      end
+
+      def self.extradimensional?(bag)
+        Pf2e.has_trait?(bag.traits, EXTRADIMENSIONAL)
+      end
+
+      # In tenths: a backpack's 2 Bulk is 20.
+      def self.bonus_of(bag)
+        (bag.bulk_bonus.to_f * TENTHS).round
       end
 
       # Everything together. An item whose bag has gone counts as loose, as `items_in_inventory` lists it.
-      # What their animal companion wears is the companion's to carry (`Pf2e::Companion::Gear`).
+      # What their animal companion wears is the companion's to carry (`Pf2e::Companion::Gear`), and a
+      # wheelchair they're riding carries them.
       def self.tally(items, bags)
-        items = items.reject { |item| item.respond_to?(:companion) && !item.companion.to_s.empty? }
+        items = items.reject { |item| (item.respond_to?(:companion) && !item.companion.to_s.empty?) || ridden?(item) }
         by_bag = items.group_by { |item| item.bag_id.to_s }
         ours = bags.map { |bag| bag.id.to_s }
         loose = items.reject { |item| ours.include?(item.bag_id.to_s) }
+        held = bags.map { |bag| [ bag, sum(by_bag[bag.id.to_s] || []) ] }
 
-        sum(loose) + bags.sum { |bag| carrying(bag, sum(by_bag[bag.id.to_s] || [])) }
+        sum(loose) + held.sum { |bag, stowed| each_of(bag) + (extradimensional?(bag) ? 0 : stowed) } - relief(held)
+      end
+
+      # What a backpack or chair storage takes the weight of: the first 2 Bulk stowed in it. However many such
+      # bags a character has, that's 2 Bulk once (the largest bonus), and never more than those bags hold.
+      # `held` is [ bag, tenths stowed in it ] pairs.
+      def self.relief(held)
+        easing = held.select { |bag, _| !extradimensional?(bag) && bonus_of(bag).positive? }
+        return 0 if easing.empty?
+
+        [ easing.map { |bag, _| bonus_of(bag) }.max, easing.sum { |_, stowed| stowed } ].min
+      end
+
+      # A wheelchair's own Bulk doesn't count while they're riding in it, which is while it's equipped; it
+      # counts when they carry it separately.
+      def self.ridden?(item)
+        wheelchair?(item) && !!item.equipped
+      end
+
+      # A wheelchair, as its catalogue row marks it, ridden or not.
+      def self.wheelchair?(item)
+        item.is_a?(PF2AssistiveItem) && !!(Global.read_config('pf2e_assistiveitems', item.name.to_s) || {})['ridden']
       end
 
       def self.whole(tenths)

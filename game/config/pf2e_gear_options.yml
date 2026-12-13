@@ -21,6 +21,8 @@ pf2e_gear_options:
     shield: PF2Shield
     gear: PF2Gear
     consumables: PF2Consumable
+    assistive: PF2AssistiveItem
+    assistiveitems: PF2AssistiveItem
   weapon_groups:
     - Axe
     - Bow

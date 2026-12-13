@@ -50,9 +50,9 @@ Some feats and class features give you an animal companion, such as Animal Compa
 
 ## Companion Gear
 
-Your companion can wear barding and items with the companion trait, such as a collar of empathy or alacritous horseshoes. Buy them as you would anything else, then put them on your companion from your inventory.
+Your companion can wear barding and items with the companion trait, such as a collar of empathy, alacritous horseshoes, or a guide harness. Buy them as you would anything else, then put them on your companion from your inventory.
 
-`companion/wear <category>=<item number>`: Puts the item numbered `<item number>` in `<category>` on your companion, such as `companion/wear gear=3` for barding or `companion/wear magicitem=1` for a collar. Your companion invests an item with the invested trait as it puts the item on.
+`companion/wear <category>=<item number>`: Puts the item numbered `<item number>` in `<category>` on your companion, such as `companion/wear gear=3` for barding, `companion/wear magicitem=1` for a collar, or `companion/wear assistive=2` for a companion chair. Your companion invests an item with the invested trait as it puts the item on.
 `companion/remove <category>=<item number>`: Takes the item off your companion and puts it back in your inventory, uninvested.
 %t **Note:** Your companion can wear one barding, and can have two items invested. Barding fits only the sizes in its name, and horseshoes fit only a four-legged companion.
 %t **Note:** An item your companion wears stays in your `gear` list, marked with your companion's name, but its Bulk doesn't count toward yours. You can't sell it, store it in a bag, or invest it yourself until you take it off.

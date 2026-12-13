@@ -10,12 +10,14 @@ aliases:
 
 # Equipping And Investing Items
 
-In order for weapons, armor, shields, and magic items to be useful, they must be equipped, invested, or both, depending on what they are. Weapons, armor, and shields can be equipped; weapons, armor, magic items, and bags with the _invested_ trait can be invested, such as a voyager's pack with `invest bags/0`.
+In order for weapons, armor, shields, magic items, and assistive items to be useful, they must be equipped, invested, or both, depending on what they are. Weapons, armor, shields, and assistive items can be equipped; weapons, armor, magic items, and bags with the _invested_ trait can be invested, such as a voyager's pack with `invest bags/0`.
 
 Equipping and investing an item both take effect immediately. Your daily preparations invest the same items again each day, so an item stays invested until you `uninvest` it.
 
 A few things to be aware of: 
 * You cannot equip or invest an item that is in a bag. The item must be in your main inventory.
+* An assistive item works only while it's equipped, such as a basic face mask's +1 to saves against airborne diseases. To claim a bonus like the mask's, add the circumstance to the roll, such as `roll fortitude/disease`. You can't equip an item your animal companion wears, such as a guide harness.
+* Equip a wheelchair, such as a traveler's chair, while you ride in it. Its own Bulk doesn't count toward yours while it's equipped, but what you stow in its chair storage does. You can ride one wheelchair at a time.
 * Most characters can only invest ten items on any given day. The feat Incredible Investiture expands this to 12. 
 * An item your animal companion wears is invested by your companion and doesn't count toward your limit. For more information about companion gear, see `help companions`.
 * Once you invest an item, the code will assume you want to invest that item daily, and will continue to invest that item at daily prep unless you `uninvest` it. This is because most people will invest the same items daily most of the time, changing what is invested only occasionally or for a specific purpose. 

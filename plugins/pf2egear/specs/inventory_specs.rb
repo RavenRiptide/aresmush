@@ -29,12 +29,14 @@ module AresMUSH
       describe "the vendor's categories" do
         it "should take every spelling and answer with the canonical name" do
           expect(Inventory.shop_category('weapon')).to eq 'weapons'
+          expect(Inventory.shop_category('assistive')).to eq 'assistiveitems'
           expect(Inventory.shop_category('Magicitem')).to eq 'magicitem'
           expect(Inventory.shop_category('consumables')).to eq 'consumables'
         end
 
         it "should take the start of exactly one category's name" do
           expect(Inventory.shop_category('magic')).to eq 'magicitem'
+          expect(Inventory.shop_category('assist')).to eq 'assistiveitems'
           expect(Inventory.shop_category('cons')).to eq 'consumables'
           expect(Inventory.shop_category('shi')).to eq 'shields'
         end
@@ -145,6 +147,10 @@ module AresMUSH
 
         it "should want nothing of a consumable" do
           expect(Inventory.use_needs('consumables')).to be_nil
+        end
+
+        it "should want an assistive item equipped" do
+          expect(Inventory.use_needs('assistive')).to eq :equipped
         end
       end
 

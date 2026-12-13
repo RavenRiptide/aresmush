@@ -24,7 +24,7 @@ module AresMUSH
       end
 
       # Only what can be worn or wielded. A bag is carried, and gear is not equipped at all.
-      EQUIPPABLE = %w{weapons weapon armor shields shield}.freeze
+      EQUIPPABLE = %w{weapons weapon armor shields shield assistive assistiveitems}.freeze
 
       def check_valid_category
         return nil if EQUIPPABLE.include?(self.category)
@@ -50,6 +50,19 @@ module AresMUSH
         return if Pf2e::CharState.emit_error!(client, found)
 
         item = found.state
+
+        # A companion chair their animal companion wears is the companion's until it comes off.
+        return if Pf2e::CharState.emit_error!(client, Pf2e::Companion::Gear.worn_refusal(item))
+
+        # They ride one wheelchair at a time, and only the one they ride carries its own Bulk.
+        if Pf2egear::Bulk.wheelchair?(item)
+          riding = Pf2egear::Inventory.held(holder, self.category).find { |one| one.id != item.id && Pf2egear::Bulk.ridden?(one) }
+
+          if riding
+            client.emit_failure t('pf2egear.already_riding', :name => Pf2egear.get_item_name(riding))
+            return
+          end
+        end
 
         item.update(equipped: true)
 

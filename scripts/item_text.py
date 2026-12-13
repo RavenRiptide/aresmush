@@ -22,7 +22,7 @@ TERMS = os.path.join(CONFIG, 'pf2e_setting_terms.yml')
 
 # The tables the item cards read, in the order the cards read them (`Pf2e::Lookup::ItemCard::TABLES`).
 ITEM_TABLES = ['pf2e_weapons', 'pf2e_armor', 'pf2e_shields', 'pf2e_runes', 'pf2e_consumables', 'pf2e_gear',
-               'pf2e_bags', 'pf2e_magicitem']
+               'pf2e_bags', 'pf2e_magicitem', 'pf2e_assistiveitems']
 FUNDAMENTAL = 'pf2e_fundamental_runes'
 
 # An item in both tables is one card, with its text from the magic items (`ItemCard` merges the rows).

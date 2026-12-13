@@ -2,6 +2,7 @@
 en:
   pf2egear:
     already_equipped: "You already have one of those equipped. Unequip it first."
+    already_riding: "You're already riding your %{name}. Unequip it with '%xwgear/unequip%xn%xr' first."
     ambiguous_item: "I have more than one item matching that name. Please be more specific."
     bad_use: "That is not something this item does. It can be used for: %{options}."
     item_used_up: "That was your last %{name}."

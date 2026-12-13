@@ -11,7 +11,7 @@ aliases:
 
 # Pathfinder 2E Inventory - Managing Your Gear
 
-There are six categories of gear in Emblem of Ea's inventory system.
+There are eight categories of gear in Emblem of Ea's inventory system.
 
 * Weapons (weapons) - Weapons, including any held item that can be used like a wand or a stave.
 * Armor (armor) - All types of armor.
@@ -20,13 +20,14 @@ There are six categories of gear in Emblem of Ea's inventory system.
 * Bags and Containers (bags) - Backpacks, bags of holding, belt pouches, and similar.
 * Consumables (consumables) - Potions, oils, alchemical items, etc.
 * Gear (gear) - Adventuring gear such as grappling hooks, ladders, etc.
+* Assistive Items (assistive) - Canes, crutches, corrective lenses, hearing aids, prostheses, wheelchairs, and similar, including companion chairs and guide harnesses for an animal companion. Chair storage for a wheelchair is a bag.
 
 ## Inventory Commands
 
 `gear [<target>]`: See your gear inventory, or if you're a game admin, someone else's gear inventory by supplying an optional <target>. (Aliases: `i`, `inv`, `inventory`)
 %t **Note:** Under each weapon, armor, or shield with runes, `gear` lists them in short form, such as `Runes: +1 Striking; Flaming`. For more information about an item's runes and talismans, see `item/view`.
-`gear/rename <category>/<item number> = <nickname>`: Give a weapon, armor, magic item, bag, or shield a nickname. This can be helpful to identify which item is which at a glance.
-`item/view <category> = <item number>`: See more details about a weapon, armor, shield, or magic item. (Alias: `gear/view`)
+`gear/rename <category>/<item number> = <nickname>`: Give a weapon, armor, magic item, bag, shield, or assistive item a nickname. This can be helpful to identify which item is which at a glance.
+`item/view <category> = <item number>`: See more details about a weapon, armor, shield, magic item, or assistive item. (Alias: `gear/view`)
 `gear/attach <shield number> = <weapon number>`: Attaches a shield boss or shield spikes from your weapons to one of your shields, such as `gear/attach 0=3`. Find the numbers with `gear`.
 `gear/detach <shield number>`: Detaches the shield boss or shield spikes from a shield.
 %t **Note:** A shield can have one shield boss or shield spikes attached at a time. A Strike with an attached shield boss or shield spikes counts as a weapon of the shield's precious material, if the shield has one. You can't attach or detach while you're in a running encounter.
@@ -43,7 +44,8 @@ These commands are specifically related to managing bags. You must buy a bag bef
 
 %t **Note:** A bag holds only what its limits allow: a total Bulk, a number of items, or a largest item, depending on the bag. Unequip or uninvest an item before you store it. You can't store or retrieve an item you carried into a running encounter.
 
-%t **Note:** A bag's contents count toward your Bulk, except that a backpack doesn't count the first 2 Bulk it holds, and an extradimensional container, such as a spacious pouch, doesn't count its contents at all. The container's own Bulk always counts.
+%t **Note:** A bag's contents count toward your Bulk, except that the first 2 Bulk in a backpack or chair storage don't count, and an extradimensional container, such as a spacious pouch, doesn't count its contents at all. The container's own Bulk always counts.
+%t **Note:** You get those 2 free Bulk only once, however many backpacks and chair storage you have. `bag <#>` shows a bag's load as if it were your only one.
 
 ## Using Items
 

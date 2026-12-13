@@ -20,7 +20,7 @@ module AresMUSH
       end
 
       def check_valid_category
-        cats = %w(weapons weapon armor shields shield bags bag)
+        cats = %w(weapons weapon armor shields shield bags bag assistive assistiveitems)
 
         return nil if cats.include?(self.category)
         return t('pf2egear.bad_category')

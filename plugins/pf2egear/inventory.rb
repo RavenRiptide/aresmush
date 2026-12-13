@@ -57,6 +57,13 @@ module AresMUSH
         {
           'names' => %w{consumables consumable}, 'config' => 'pf2e_consumables', 'collection' => :consumables, 'in_bag' => :consumables, 'model' => 'PF2Consumable',
           'single' => false, 'stackable' => true, 'investable' => false, 'in_bags' => true
+        },
+        {
+          # A cane, a prosthesis, a wheelchair: each works while it's equipped, so a face mask's bonus counts
+          # only while it's on.
+          'names' => %w{assistiveitems assistive}, 'config' => 'pf2e_assistiveitems', 'collection' => :assistive_items, 'in_bag' => :assistive, 'model' => 'PF2AssistiveItem',
+          'single' => false, 'stackable' => false, 'investable' => false, 'in_bags' => true,
+          'use_needs' => :equipped
         }
       ].freeze
 

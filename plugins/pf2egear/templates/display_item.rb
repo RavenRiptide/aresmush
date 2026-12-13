@@ -149,7 +149,8 @@ module AresMUSH
 
       def magical_properties
 
-        if @category == "magicitem"
+        # An assistive item has no runes; a face mask's bonus against disease is all it can show.
+        if [ "magicitem", "assistive", "assistiveitems" ].include?(@category)
 
           list = []
 

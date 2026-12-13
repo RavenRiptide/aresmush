@@ -13,6 +13,7 @@ module AresMUSH
           shields: listed(char.shields).map { |item| shield(char, item) },
           worn: own(listed(char.magic_items)).map { |item| magic_item(char, item) },
           gear: own(listed(char.gear)).map { |item| counted(item) },
+          assistive: own(listed(char.assistive_items)).map { |item| assistive(item) },
           companion_worn: companion_worn(char),
           consumables: listed(char.consumables).map { |item| counted(item) },
           bags: Array(char.bags.to_a).map { |bag| bag_of(bag) } }
@@ -43,8 +44,9 @@ module AresMUSH
 
       def self.worn_kind(item, facts)
         return 'Barding' if facts['armor']
+        return 'Magic item' if item.is_a?(PF2MagicItem)
 
-        item.is_a?(PF2MagicItem) ? 'Magic item' : 'Adventuring gear'
+        item.is_a?(PF2AssistiveItem) ? 'Assistive item' : 'Adventuring gear'
       end
 
       def self.bulk_word(item)
@@ -80,6 +82,11 @@ module AresMUSH
 
       def self.magic_item(char, item)
         { item: named(item), bulk: bulk_word(item), invested: invested(item), inert: !!Pf2e::BoundItems.inert_for(char, item) }
+      end
+
+      # A cane, a prosthesis, a wheelchair: whether they have it equipped, which is when it works.
+      def self.assistive(item)
+        { item: named(item), bulk: bulk_word(item), equipped: !!item.equipped }
       end
 
       def self.counted(item)

@@ -71,6 +71,21 @@ module AresMUSH
         it "should count an item whose bag has gone as loose" do
           expect(Bulk.tally([ item(3, nil, 7) ], [])).to eq 30
         end
+
+        # Two backpacks, or a backpack and chair storage, take the weight of 2 Bulk between them.
+        it "should take a backpack's bonus once, however many bags have one" do
+          bags = [ bag(7, :bonus => 2), bag(8, :bonus => 2) ]
+
+          expect(Bulk.tally([ item(3, nil, 7), item(2, nil, 8) ], bags)).to eq 30
+        end
+
+        it "should take no more than the bags with a bonus hold" do
+          expect(Bulk.tally([ item(1, nil, 7) ], [ bag(7, :bonus => 2), bag(8, :bonus => 2) ])).to eq 0
+        end
+
+        it "should not take a backpack's bonus from what's in another kind of bag" do
+          expect(Bulk.tally([ item(3, nil, 8) ], [ bag(7, :bonus => 2), bag(8) ])).to eq 30
+        end
       end
 
       describe "the catalogue" do
@@ -95,8 +110,9 @@ module AresMUSH
           expect(bags['Sleeves of Storage (Greater)'].values_at('capacity', 'max_item_bulk')).to eq [ 40, 1 ]
         end
 
-        it "should leave only a backpack with a bonus" do
-          expect(bags.select { |_, one| one['bulk_bonus'].to_f.positive? }.keys).to eq [ 'Backpack' ]
+        # Chair storage takes the weight of what's stowed in a wheelchair as a backpack does.
+        it "should leave only a backpack and chair storage with a bonus" do
+          expect(bags.select { |_, one| one['bulk_bonus'].to_f.positive? }.keys).to contain_exactly('Backpack', 'Chair Storage')
         end
       end
 

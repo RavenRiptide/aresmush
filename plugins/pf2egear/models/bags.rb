@@ -39,6 +39,7 @@ module AresMUSH
     collection :magicitem, "AresMUSH::PF2MagicItem", :bag
     collection :gear, "AresMUSH::PF2Gear", :bag
     collection :consumables, "AresMUSH::PF2Consumable", :bag
+    collection :assistive, "AresMUSH::PF2AssistiveItem", :bag
 
   end
 end

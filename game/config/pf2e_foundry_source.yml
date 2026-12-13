@@ -6,6 +6,10 @@ pf2e_foundry_source:
   repository: https://github.com/foundryvtt/pf2e
   pin: fda67da2ad6be91aa331d35ba903e7e4eee97148
   imports:
+    import_foundry_assistive:
+      commit: fda67da2ad6be91aa331d35ba903e7e4eee97148
+      version: 8.6.1
+      committed: '2026-10-13T23:55:06-04:00'
     import_foundry_familiars:
       commit: d507983d7611aad7bee01b473ba918436c6ea380
       version: 8.7.1
@@ -126,6 +130,9 @@ pf2e_foundry_source:
     game/config/pf2e_armor.yml:
       by: import_foundry_rules
       sha256: 81a0a98e2aeffce5e8ccf45f9ef6d147c9857325cc3ab32e76a71ca1865f1084
+    game/config/pf2e_assistiveitems.yml:
+      by: import_foundry_assistive
+      sha256: e9d362863eac06a69d9130446709ed0752dd0f6be8fd3eb9c7d750b63bac7a0a
     game/config/pf2e_consumables.yml:
       by: import_foundry_rules
       sha256: 2166de86fc3e5c9ede9e0561ae3a69e1b3473e99b5d3371f01289b1ebb64faac

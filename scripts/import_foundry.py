@@ -57,6 +57,8 @@ STEPS = [
     {'name': 'actions', 'script': 'import_foundry_actions.py',
      'whole': lambda: [os.path.join(CONFIG, 'pf2e_actions.yml')]},
     {'name': 'consumables', 'script': 'import_foundry_consumables.py', 'whole': lambda: []},
+    {'name': 'assistive', 'script': 'import_foundry_assistive.py',
+     'whole': lambda: [os.path.join(CONFIG, 'pf2e_assistiveitems.yml')]},
     {'name': 'runes', 'script': 'import_foundry_runes.py',
      'whole': lambda: [os.path.join(CONFIG, 'pf2e_runes.yml'), os.path.join(CONFIG, 'pf2e_fundamental_runes.yml')]},
     {'name': 'rules', 'script': 'import_foundry_rules.py',

@@ -18,7 +18,8 @@ module AresMUSH
           [ 'pf2e_consumables', 'consumable' ],
           [ 'pf2e_gear', 'gear' ],
           [ 'pf2e_bags', 'container' ],
-          [ 'pf2e_magicitem', 'magic item' ]
+          [ 'pf2e_magicitem', 'magic item' ],
+          [ 'pf2e_assistiveitems', 'assistive item' ]
         ].freeze
 
         # Pairs of tables an item may be in at once. Any other pair is a mistake in the data.

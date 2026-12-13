@@ -33,6 +33,12 @@
 <% magic_items.each do |item| -%>
 <%= item %>
 <% end %>
+<%= section_line("Assistive Items") %>
+<%= header_mi %>
+<%= divider %>
+<% assistive_items.each do |item| -%>
+<%= item %>
+<% end %>
 <% if use_encumbrance %>
 <%= divider %>
 <%= center(encumbrance, 78) %>

@@ -50,6 +50,7 @@ module AresMUSH
     collection :magic_items, "AresMUSH::PF2MagicItem", :state
     collection :consumables, "AresMUSH::PF2Consumable", :state
     collection :gear, "AresMUSH::PF2Gear", :state
+    collection :assistive_items, "AresMUSH::PF2AssistiveItem", :state
     collection :bags, "AresMUSH::PF2Bag", :state
 
     index :character_id

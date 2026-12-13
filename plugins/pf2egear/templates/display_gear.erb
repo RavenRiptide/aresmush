@@ -34,6 +34,12 @@
 <% magic_items.each do |item| -%>
 <%= item %>
 <% end %>
+<%= section_line("Assistive Items") %>
+<%= header_assistive %>
+<%= divider %>
+<% assistive_items.each do |item| -%>
+<%= item %>
+<% end %>
 <%= section_line("Bags") %>
 <%= header_bags %>
 <%= divider %>

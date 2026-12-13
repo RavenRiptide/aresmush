@@ -65,6 +65,10 @@ module AresMUSH
         list
       end
 
+      def assistive_items
+        Pf2egear::Inventory.held(@char, 'assistive').each_with_index.map { |item, i| format_assistive(item, i) }
+      end
+
       def bags
         list = []
 
@@ -205,6 +209,20 @@ module AresMUSH
         name = "#{name} #{worn_mark(mi)}" if worn_mark(mi)
         bulk = mi.bulk == 0.1 ? "L" : mi.bulk.to_i
         "%b%b#{left(i, 3)}%b#{left(name, 52)}%b#{left(bulk, 8)}%b#{left(invested(mi), 10)}"
+      end
+
+      def header_assistive
+        "%b%b#{left("#", 3)}%b#{left("Name", 52)}%b#{left("Bulk", 8)}%b#{left("Equip?", 10)}"
+      end
+
+      # One their animal companion wears says so, in place of whether they have it equipped.
+      def format_assistive(item, i)
+        name = Pf2egear.get_item_name(item)
+        mark = worn_mark(item)
+        name = "#{name} #{mark}" if mark
+        bulk = item.bulk == 0.1 ? "L" : item.bulk.to_i
+        equip = mark ? "-" : (item.equipped ? "Yes" : "No")
+        "%b%b#{left(i, 3)}%b#{left(name, 52)}%b#{left(bulk, 8)}%b#{left(equip, 10)}"
       end
 
       def header_bags

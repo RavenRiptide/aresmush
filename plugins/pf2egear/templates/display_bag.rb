@@ -86,6 +86,11 @@ module AresMUSH
         @bag.magicitem.to_a.each_with_index.map { |m,i| format_mi(m,i) }
       end
 
+      # Name and Bulk, as a magic item is listed: nothing in a bag is equipped.
+      def assistive_items
+        @bag.assistive.to_a.each_with_index.map { |item, i| format_mi(item, i) }
+      end
+
       def use_encumbrance
         Global.read_config('pf2e_gear_options', 'use_encumbrance')
       end
