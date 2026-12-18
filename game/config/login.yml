@@ -4,14 +4,6 @@ login:
     minute:
     - 0
   allow_web_registration: true
-  blacklist_cron:
-    day:
-    - 1
-    - 15
-    hour:
-    - 3
-    minute:
-    - 0
   disable_nonadmin_logins: false
   login_not_allowed_message: ''
   notice_cleanup_cron:

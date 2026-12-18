@@ -394,3 +394,10 @@ website:
   public_wiki_folders:
   - misc
   default_public_folder: misc
+  max_body_size_kb: 500
+  permitted_hosts: []
+  allow_html_in_restricted_wiki: false
+  cleanup_sidebar_cache_cron:
+    minute:
+    - 0
+    - 30
