@@ -1,5 +1,6 @@
 ---
 rooms:
+  area_display_sections: true
   room_lock_cron:
     minute:
     - 0
@@ -26,4 +27,6 @@ rooms:
   area_directory_order: []
   icon_types:
     star: fas fa-star
-  icon_legend: {}
+  icon_legend:
+    star: Featured
+  show_exits_on_web: false
