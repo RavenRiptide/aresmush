@@ -15,9 +15,7 @@ module AresMUSH
           ImageMarkdownExtension,
           WikidotEndCenter,
           WikidotHtml,
-          SpeechBracketExtension,
-          StartPreBlockMarkdownExtension,
-          EndPreBlockMarkdownExtension
+          SpeechBracketExtension
         ]
       end
       
@@ -38,10 +36,8 @@ module AresMUSH
           CategoryListMarkdownExtension,
           SceneListMarkdownExtension,
           PlotSceneListMarkdownExtension,
-          StartDivBlockMarkdownExtension,
-          StartSpanBlockMarkdownExtension,
-          EndDivBlockMarkdownExtension,
-          EndSpanBlockMarkdownExtension,
+          StartHtmlBlockMarkdownExtension,
+          EndHtmlBlockMarkdownExtension,
           CreateWikiPageButton,
           *Pf2e::WikiTags::EXTENSIONS # Emblem of Ea: Custom Ares change: Pathfinder Compendium wiki tags (pf2e)
         ]
