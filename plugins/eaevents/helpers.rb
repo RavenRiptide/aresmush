@@ -140,6 +140,41 @@ module AresMUSH
       index ? index + 1 : "?"
     end
 
+    # ---- The event's scene ----------------------------------------------------------------------
+    #
+    # The stock create_event_scene starts a public temp-room scene titled after the event and
+    # invites the roster. These fill in the rest from the event and keep each event to one
+    # unfinished scene.
+
+    # The event's scene while it is still running, or nil when there is none, it has finished,
+    # or it has been deleted, so the next try makes a new one.
+    def self.open_event_scene(event)
+      scene = event.scene
+      scene && !scene.completed ? scene : nil
+    end
+
+    # Adds the enactor to the event's open scene and returns it, or nil when there isn't one.
+    def self.join_open_event_scene(event, enactor)
+      scene = EaEvents.open_event_scene(event)
+      return nil if !scene
+      Scenes.add_participant(scene, enactor, enactor)
+      scene
+    end
+
+    # Copies the event's description, start date (in IC time), content warning, and tags onto a
+    # new scene, makes it an Event scene if the game has that type, and records it on the event.
+    def self.apply_event_details(scene, event)
+      updates = {
+        summary: event.description,
+        content_warning: event.content_warning
+      }
+      updates[:icdate] = ICTime.convert_to_ictime(event.starts).strftime("%Y-%m-%d") if event.starts
+      updates[:scene_type] = "Event" if (Scenes.scene_types || []).include?("Event")
+      scene.update(updates)
+      Website.update_tags(scene, event.content_tags)
+      event.update(scene: scene)
+    end
+
     # ---- What players see -----------------------------------------------------------------------
 
     # What the game says to someone who just signed up (or changed their comment), with a note
@@ -235,6 +270,7 @@ module AresMUSH
       {
         max_players: limit,
         death_consent: !!event.death_consent,
+        open_scene_id: EaEvents.open_event_scene(event)&.id,
         min_level: range ? range[0] : nil,
         max_level: range ? range[1] : nil,
         level_range: EaEvents.level_range_label(range),

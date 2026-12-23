@@ -50,6 +50,8 @@ en:
     moved_to_waitlist_notice: "%{title} now allows %{limit} players. You are on the waitlist (#%{position})."
     death_consent_added_notice: "%{title} is now a Death Consent (DC) event. Characters in it can die or face lasting consequences. For more information, see %{wiki_title} (%{wiki_url}). To withdraw, type event/cancel %{num}."
 
+    event_scene_exists: "%{title} already has a scene (scene %{num}). Joining it instead of creating another."
+
     limit_set: "%{title} now allows %{limit} players."
     limit_removed: "%{title} no longer has a player limit."
     limit_moved_to_waitlist: "Moved to the waitlist: %{names}."

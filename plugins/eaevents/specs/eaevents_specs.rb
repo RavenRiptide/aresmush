@@ -109,6 +109,73 @@ module AresMUSH
         expect(EaEvents.roster(event).map { |s| s.character }).to eq @chars.first(2)
       end
 
+      describe "the event scene" do
+        before(:each) do
+          @scene = Scene.create(:owner => @gm, :title => @event.title, :scene_type => "Social")
+        end
+
+        after(:each) do
+          ContentTag.find_by_model(@scene).each { |t| t.delete } if @scene
+          ContentTag.find_by_model(@event).each { |t| t.delete }
+          @scene.delete if @scene
+        end
+
+        def scene
+          Scene[@scene.id]
+        end
+
+        it "should copy the event's details onto the scene and record it on the event" do
+          event.update(description: "Recover the lost codex.", content_warning: "Drowning")
+          Website.update_tags(event, [ "dungeon", "archive" ])
+          allow(Scenes).to receive(:scene_types) { [ "Social", "Event", "OOC" ] }
+
+          EaEvents.apply_event_details(scene, event)
+
+          expect(scene.summary).to eq "Recover the lost codex."
+          expect(scene.content_warning).to eq "Drowning"
+          expect(scene.icdate).to eq ICTime.convert_to_ictime(event.starts).strftime("%Y-%m-%d")
+          expect(scene.scene_type).to eq "Event"
+          expect(scene.content_tags.sort).to eq [ "archive", "dungeon" ]
+          expect(event.scene).to eq scene
+        end
+
+        it "should keep the scene's type when the game has no Event type" do
+          allow(Scenes).to receive(:scene_types) { [ "Social", "OOC" ] }
+
+          EaEvents.apply_event_details(scene, event)
+
+          expect(scene.scene_type).to eq "Social"
+        end
+
+        it "should not add death consent to the scene's content warning" do
+          event.update(death_consent: true, content_warning: "")
+
+          EaEvents.apply_event_details(scene, event)
+
+          expect(scene.content_warning.to_s).to eq ""
+        end
+
+        it "should count only an unfinished scene as the event's open scene" do
+          expect(EaEvents.open_event_scene(event)).to be_nil
+
+          event.update(scene: scene)
+          expect(EaEvents.open_event_scene(event)).to eq scene
+          expect(EaEvents.event_web_fields(event, [])[:open_scene_id]).to eq scene.id
+
+          scene.update(completed: true)
+          expect(EaEvents.open_event_scene(event)).to be_nil
+          expect(EaEvents.join_open_event_scene(event, @gm)).to be_nil
+        end
+
+        it "should forget a deleted scene" do
+          event.update(scene: scene)
+          @scene.delete
+          @scene = nil
+
+          expect(EaEvents.open_event_scene(event)).to be_nil
+        end
+      end
+
       it "should notify everyone signed up when death consent is turned on, and no one when it is turned off" do
         EaEvents.set_death_consent(event, true)
         expect(event.death_consent).to eq true

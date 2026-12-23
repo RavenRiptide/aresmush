@@ -178,10 +178,13 @@ module AresMUSH
       AresCentral.is_alt?(enactor, char)
     end
     
-    def self.create_event_scene(event, enactor)      
+    def self.create_event_scene(event, enactor)
+      existing = EaEvents.join_open_event_scene(event, enactor) # Emblem of Ea: Custom Ares change: one open scene per event (eaevents)
+      return existing if existing # Emblem of Ea: Custom Ares change: one open scene per event (eaevents)
       scene = Scenes.start_scene(enactor, "Event #{event.title}", false, Scenes.scene_types.first, true)
       scene.update(title: event.title)
-      
+      EaEvents.apply_event_details(scene, event) # Emblem of Ea: Custom Ares change: copy the event's details onto the scene (eaevents)
+
       Scenes.add_participant(scene, enactor, enactor)
       EaEvents.roster(event).each do |signup| # Emblem of Ea: Custom Ares change: invite the roster, not the waitlist (eaevents)
         invitee = signup.character

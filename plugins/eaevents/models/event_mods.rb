@@ -15,5 +15,10 @@ module AresMUSH
     # no range. Informational: anyone can still sign up.
     attribute :min_level, :type => DataType::Integer
     attribute :max_level, :type => DataType::Integer
+
+    # The scene made for the event with `event/scene` or the portal's Create Scene button, so a
+    # second try joins it instead of making another. Only an unfinished scene counts (see
+    # EaEvents.open_event_scene).
+    reference :scene, "AresMUSH::Scene"
   end
 end

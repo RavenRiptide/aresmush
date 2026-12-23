@@ -15,9 +15,16 @@ module AresMUSH
           return { error: t('webportal.not_found') }
         end        
         
+        # Emblem of Ea: Custom Ares change: organizer or staff only, and one open scene per event (eaevents)
+        if (!Events.can_manage_event?(enactor, event))
+          return { error: t('dispatcher.not_allowed') }
+        end
+        existing = EaEvents.open_event_scene(event)
+
         scene = Events.create_event_scene(event, enactor)
         {
-          scene_id: scene.id
+          scene_id: scene.id,
+          existing: !!existing # Emblem of Ea: Custom Ares change: one open scene per event (eaevents)
         }
       end
     end

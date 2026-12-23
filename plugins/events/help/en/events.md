@@ -21,7 +21,8 @@ The events system is an in-game calendar that lets you schedule events.
 `event/edit <#>` - Grabs the current event into your edit buffer (see help edit)
 `event/update <#>=<title>/<date and time>/<description>`
 `event/delete <#>`
-`event/scene <#>` - Creates a scene for the event and invites everyone who signed up to join it. Note: The scene will be PUBLIC, in a temp room, and the event participants will still get the choice whether to join or decline the invitation."
+`event/scene <#>` - Creates an open scene for the event in a temporary room, moves you into it, and invites everyone on the roster. The scene takes the event's title, description (as its summary), start date (as its IC date), content warning, and tags. If the event already has a scene that is still running, you join that scene instead.
+%t **Note:** Only the event's organizer and staff can create the event scene. Invited players can still choose whether to join.
 
 ## Signing Up For Events
 
