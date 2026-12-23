@@ -8,7 +8,8 @@ module AresMUSH
       attr_accessor :target, :figure
 
       def parse_args
-        args = cmd.parse_args(ArgParser.arg1_equals_arg2)
+        # The `=<player>` is optional: without it, the breakdown is of your own sheet.
+        args = cmd.parse_args(ArgParser.arg1_equals_optional_arg2)
 
         self.figure = downcase_arg(args.arg1)
         self.target = trim_arg(args.arg2)
