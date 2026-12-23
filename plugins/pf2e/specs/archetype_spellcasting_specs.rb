@@ -335,7 +335,7 @@ module AresMUSH
         @char.magic.update(:spells_per_day => { 'Wizard Archetype' => { 'cantrip' => 2 } })
 
         Advancement::Apply.all(@char, { 'magic_stats' => { 'Wizard Archetype' => { 'spells_per_day' => { 1 => 1 } } } },
-          :charclass => 'Fighter', :client => nil)
+          :charclass => 'Fighter')
 
         expect(Character[@char.id].magic.spells_per_day).to eq({ 'Wizard Archetype' => { 'cantrip' => 2, '1' => 1 } })
       end

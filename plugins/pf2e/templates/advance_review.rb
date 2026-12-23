@@ -53,68 +53,22 @@ module AresMUSH
       end
 
       def build_advancement
-        adv = annotate_retrains(annotate_feat_choices(prune_open_advancement(@char.pf2_advancement).merge(chosen_assignments)))
+        AdvanceChosen.of(@char).map { |node| draw_chosen(node, 0) }
+      end
 
-        list = []
-
-        adv.each_pair do |key, value|
-          # Process according to the data type of the key.
-          heading = format_stat_heading(key)
-
-          if value.is_a? Array
-            list << "#{item_color}#{heading}:%xn #{format_open_list(value)}" unless value.empty?
-          elsif value.is_a? Hash
-            sublist = []
-            value.each_pair do |subkey, subvalue|
-              subheading = format_stat_heading(subkey)
-              if subvalue.is_a? Array
-                sublist << "%r%b%b#{item_color}#{subheading}:%xn #{format_open_list(subvalue)}"
-              elsif subkey.to_s == 'innate_spell' && subvalue.is_a?(Hash)
-                sublist << "%r%b%b#{item_color}#{subheading}:%xn#{innate_spell_lines(subvalue, 4)}"
-              elsif subvalue.is_a? Hash
-                subsublist = []
-                subvalue.each_pair do |subsubkey, subsubvalue|
-                  subsubheading = format_stat_heading(subsubkey)
-                  if subsubkey.to_s == 'innate_spell' && subsubvalue.is_a?(Hash)
-                    # magic_stats keyed by the granting source (feat, archetype, or class).
-                    subsublist << "%r%b%b%b%b%xh#{subsubheading}:%xn#{innate_spell_lines(subsubvalue, 6)}"
-                  elsif subsubvalue.is_a? Hash
-                    # Go one level deeper for nested hashes
-                    subsubsublist = []
-                    subsubvalue.each_pair do |subsubsubkey, subsubsubvalue|
-                      subsubsubheading = format_stat_heading(subsubsubkey)
-
-                      if subsubsubvalue.is_a? Hash
-                        # Display the properties of this hash
-                        final_list = []
-                        subsubsubvalue.each_pair do |final_key, final_value|
-                          final_list << "%r%b%b%b%b%b%b%b%b%xh#{format_stat_heading(final_key)}:%xn #{format_stat_value(final_value)}"
-                        end
-                        subsubsublist << "%r%b%b%b%b%b%b%xh#{subsubsubheading}:%xn#{final_list.join}"
-                      else
-                        subsubsublist << "%r%b%b%b%b%b%b%xh#{subsubsubheading}:%xn #{format_stat_value(subsubsubvalue)}"
-                      end
-                    end
-                    subsublist << "%r%b%b%b%b%xh#{subsubheading}:%xn#{subsubsublist.join}"
-                  else
-                    subsublist << "%r%b%b%b%b%xh#{subsubheading}:%xn #{format_stat_value(subsubvalue)}"
+      # One node of AdvanceChosen's tree, with the rows under it indented. The two outer levels are in the
+      # item colour and the rest highlighted.
+      def draw_chosen(node, depth)
+        heading = case depth
+                  when 0 then "#{item_color}#{node['heading']}:%xn"
+                  when 1 then "%r%b%b#{item_color}#{node['heading']}:%xn"
+                  else "%r#{'%b' * (2 * depth)}%xh#{node['heading']}:%xn"
                   end
-                end
 
-                sublist << "%r%b%b#{item_color}#{subheading}:%xn #{subsublist.join}"
-              else
-                sublist << "%r%b%b#{item_color}#{subheading}:%xn #{format_stat_value(subvalue)}"
-              end
-            end
+        return "#{heading} #{node['text']}" unless node['rows']
 
-            list << "#{item_color}#{heading}:%xn #{sublist.join}"
-          else
-            list << "#{item_color}#{heading}:%xn #{format_stat_value(value)}"
-          end
-        end
-
-        list
-
+        gap = depth <= 1 && !node['spell'] ? ' ' : ''
+        "#{heading}#{gap}#{node['rows'].map { |row| draw_chosen(row, depth + 1) }.join}"
       end
 
       def has_options
@@ -406,40 +360,6 @@ module AresMUSH
         end
       end
 
-      def chosen_assignments
-        chosen = {}
-
-        archetype = @to_assign['archetype']
-        chosen['archetype'] = archetype unless archetype.blank?
-
-        specialty = @to_assign['archetype_specialty']
-        chosen['archetype_specialty'] = specialty unless specialty.blank? || open_slot?(specialty)
-
-        specialty_choices = @to_assign['archetype specialty choice']
-        if specialty_choices.is_a?(Hash)
-          made = specialty_choices.select do |_archetype, entry|
-            entry.is_a?(Hash) && !open_slot?(entry['choice'])
-          end
-
-          chosen['archetype specialty choice'] = made unless made.empty?
-        end
-
-        chosen
-      end
-
-      def annotate_feat_choices(adv)
-        feats = adv['feats']
-        chosen = @to_assign['feat_choices']
-
-        return adv unless feats.is_a?(Hash) && chosen.is_a?(Hash)
-
-        annotated = feats.each_with_object({}) do |(type, names), hash|
-          hash[type] = Array(names).map { |name| feat_choice_label(name, chosen) }
-        end
-
-        adv.merge('feats' => annotated)
-      end
-
       # Retrains the level owes (`advance/retrain`), each still waiting for its replacement.
       def retrain_option_lines
         Array((@char.pf2_advancement || {})['retrains']).select { |one| one['to'].blank? }.map do |one|
@@ -447,31 +367,13 @@ module AresMUSH
         end
       end
 
-      # The draft holds retrains as hashes. "Options So Far" shows each one made as "Familiar to Reach
-      # Spell", and leaves the open ones to "Options To Choose".
+      # A retrain made, as AdvanceChosen shows it.
       def annotate_retrains(adv)
-        return adv unless adv.key?('retrains')
-
-        made = Array(adv['retrains']).reject { |one| one['to'].blank? }.map { |one| "#{retrained_feat(one)} to #{one['to']}" }
-        pruned = adv.reject { |key, _value| key == 'retrains' }
-
-        made.empty? ? pruned : pruned.merge('retrains' => made)
+        AdvanceChosen.annotate_retrains(adv)
       end
 
-      # The feat retrained, with the feats it gave that go with it: "Animal Accomplice (with Pet)".
       def retrained_feat(one)
-        also = Array(one['also'])
-
-        also.empty? ? one['from'].to_s : "#{one['from']} (with #{also.join(', ')})"
-      end
-
-      def feat_choice_label(name, chosen)
-        key = chosen.keys.find { |k| k.to_s.casecmp?(name.to_s) }
-        labels = key ? Array(chosen[key]) : []
-
-        return name if labels.empty?
-
-        "#{name} (#{labels.join(', ')})"
+        AdvanceChosen.retrained_feat(one)
       end
 
       # What this level does to their animal companion (Companion::Preview.for), or nil when it only
@@ -514,67 +416,7 @@ module AresMUSH
       end
 
       def format_open_list(value)
-        return value.sort.join(", ") if !value.is_a?(Array) || value.empty?
-
-        counts = {
-          'open untrained' => 0,
-          'open lore untrained' => 0,
-          'open lore' => 0,
-          'open' => 0
-        }
-
-        items = []
-        value.each do |item|
-          token = item.to_s.downcase
-          if counts.key?(token)
-            counts[token] += 1
-          else
-            items << item
-          end
-        end
-
-        open_labels = []
-        counts.each_pair do |label, count|
-          next if count.zero?
-          open_labels << "#{count} #{label}"
-        end
-
-        items = items.sort
-        return open_labels.join(", ") if items.empty?
-        return items.join(", ") if open_labels.empty?
-
-        "#{items.join(", ")}, #{open_labels.join(", ")}"
-      end
-
-      # Config key names labels.
-      STAT_HEADING_LABELS = [
-        [ 'charclass', 'class' ],
-        [ 'spells per day', 'spell slots per day' ],
-        [ 'addrepertoire', 'repertoire' ],
-        [ 'addspellbook', 'spellbook' ],
-        [ 'weapon prof', 'weapon proficiencies' ],
-        [ 'armor prof', 'armor proficiencies' ],
-        [ 'spell abil', 'spellcasting attribute modifier' ],
-        [ 'cast stat', 'spellcasting attribute modifier' ],
-        [ 'key abil', 'key attribute' ],
-        [ 'prof', 'proficiency' ]
-      ]
-
-      def format_stat_heading(key)
-        label = format_spell_level_heading(key).to_s.downcase.gsub("_", " ")
-
-        STAT_HEADING_LABELS.each do |find, replace|
-          label = label.gsub(/\b#{find}\b/, replace)
-        end
-
-        label.split.map { |word| word.capitalize }.join(" ").gsub("Dcs", "DCs")
-      end
-
-      def format_stat_value(value)
-        return format_open_list(value) if value.is_a?(Array)
-        return value.titleize if value.is_a?(String)
-
-        value
+        AdvanceChosen.format_open_list(value)
       end
 
       def format_feat_type_heading(key)
@@ -585,7 +427,7 @@ module AresMUSH
       end
 
       def open_slot?(value)
-        Pf2e.open_skill_token?(value)
+        AdvanceChosen.open_slot?(value)
       end
 
       def open_slot_count(value)
@@ -593,72 +435,6 @@ module AresMUSH
         return value.count { |entry| open_slot?(entry) } if value.is_a?(Array)
 
         open_slot?(value) ? 1 : 0
-      end
-
-      def prune_open_advancement(adv)
-        prune_open_class_options(prune_open_slot_lists(prune_open_magic_stats(adv)))
-      end
-
-      OPEN_SLOT_KEYS = %w(repertoire spellbook signature innate feats languages)
-
-      def open_slot_key?(key)
-        OPEN_SLOT_KEYS.include?(key.to_s) || key.to_s.start_with?("raise ")
-      end
-
-      def prune_open_slot_lists(adv)
-        pruned = {}
-
-        adv.each_pair do |key, value|
-          unless open_slot_key?(key)
-            pruned[key] = value
-            next
-          end
-
-          kept = prune_open_slots(value)
-
-          pruned[key] = kept unless kept.nil?
-        end
-
-        pruned
-      end
-
-      CLASS_OPTION_ADV_KEY = 'charclass_feature option'
-
-      def prune_open_class_options(adv)
-        options = adv[CLASS_OPTION_ADV_KEY]
-
-        return adv unless options.is_a?(Hash)
-
-        chosen = options.select { |_feature, option| option.is_a?(String) }
-        pruned = adv.dup
-
-        if chosen.empty?
-          pruned.delete(CLASS_OPTION_ADV_KEY)
-        else
-          pruned[CLASS_OPTION_ADV_KEY] = chosen
-        end
-
-        pruned
-      end
-
-      def prune_open_slots(value)
-        if value.is_a?(Array)
-          kept = value.reject { |entry| open_slot?(entry) }
-
-          return kept.empty? ? nil : kept
-        end
-
-        if value.is_a?(Hash)
-          kept = value.each_with_object({}) do |(key, sub), result|
-            pruned = prune_open_slots(sub)
-
-            result[key] = pruned unless pruned.nil?
-          end
-
-          return kept.empty? ? nil : kept
-        end
-
-        open_slot?(value) ? nil : value
       end
 
       def keep_open_slots(value)
@@ -679,42 +455,6 @@ module AresMUSH
         end
 
         open_slot?(value) ? value : nil
-      end
-
-      def prune_open_magic_stats(adv)
-        magic_stats = adv['magic_stats']
-
-        return adv unless magic_stats.is_a?(Hash)
-
-        pruned = if magic_stats['innate_spell'].is_a?(Hash)
-          chosen_innate_spell?(magic_stats['innate_spell']) ? magic_stats : drop_innate_spell(magic_stats)
-        else
-          magic_stats.each_with_object({}) do |(source, stats), result|
-            if stats.is_a?(Hash) && stats['innate_spell'].is_a?(Hash) && !chosen_innate_spell?(stats['innate_spell'])
-              stats = drop_innate_spell(stats)
-            end
-
-            result[source] = stats unless stats.is_a?(Hash) && stats.empty?
-          end
-        end
-
-        adv = adv.dup
-
-        if pruned.empty?
-          adv.delete('magic_stats')
-        else
-          adv['magic_stats'] = pruned
-        end
-
-        adv
-      end
-
-      def chosen_innate_spell?(info)
-        Array(info['name']).any? { |name| !name.to_s.casecmp?('open') }
-      end
-
-      def drop_innate_spell(stats)
-        stats.reject { |key, _| key.to_s == 'innate_spell' }
       end
 
       def pending_innate_spell(source)
@@ -798,63 +538,14 @@ module AresMUSH
         "#{list[0..-2].join(", ")} or #{list[-1]}"
       end
 
-      INNATE_SPELL_FIELDS = [
-        ['level', 'Spell Rank'],
-        ['tradition', 'Tradition'],
-        ['cast_stat', 'Spellcasting Attribute Modifier']
-      ]
-
-      def innate_spell_lines(info, indent)
-        return "" unless info.is_a?(Hash)
-
-        # Chosen names are left un-titleized; they come from the spell list already correctly cased.
-        chosen = Array(info['name']).reject { |n| n.to_s.casecmp?('open') }
-        name_line = chosen.any? ? "%r#{"%b" * indent}%xhName:%xn #{chosen.join(", ")}" : ""
-
-        "#{name_line}#{innate_spell_detail_lines(info, indent)}"
-      end
-
       # What the slot is, which describes an open slot and a filled one alike.
       def innate_spell_detail_lines(info, indent)
-        return "" unless info.is_a?(Hash)
-
-        pad = "%b" * indent
-
-        lines = INNATE_SPELL_FIELDS.map do |key, label|
-          value = info[key]
-          next if value.nil?
-
-          formatted = if key == 'level'
-            format_spell_level_heading(value)
-          else
-            Array(value).map { |v| v.to_s.titleize }.join(", ")
-          end
-
-          "%r#{pad}%xh#{label}:%xn #{formatted}"
-        end
-
-        lines.compact.join
+        AdvanceChosen.innate_detail_rows(info).map { |row| "%r#{'%b' * indent}%xh#{row['heading']}:%xn #{row['text']}" }.join
       end
 
       def format_spell_level_heading(key)
-        label = key.to_s.strip
-
-        return Pf2emagic.any_rank_heading(label) if Pf2emagic.any_rank?(label)
-        return "Cantrip" if label.casecmp?("cantrip") || label == "0"
-        return "1st-rank" if label == "1"
-        return "2nd-rank" if label == "2"
-        return "3rd-rank" if label == "3"
-        return "4th-rank" if label == "4"
-        return "5th-rank" if label == "5"
-        return "6th-rank" if label == "6"
-        return "7th-rank" if label == "7"
-        return "8th-rank" if label == "8"
-        return "9th-rank" if label == "9"
-        return "10th-rank" if label == "10"
-
-        label
+        AdvanceChosen.format_spell_level_heading(key)
       end
-
     end
   end
 end

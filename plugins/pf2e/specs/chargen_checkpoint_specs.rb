@@ -128,6 +128,56 @@ module AresMUSH
         expect(DraftSnapshot.ability_scores(Character[@char.id]).values.uniq).to eq [ 10 ]
       end
 
+      # Committing base options creates the magic, combat and hit point rows after its checkpoint is
+      # taken, so the checkpoint has no row to put back. A restore that left them as they were kept a
+      # champion's divine spellcasting on a character rebuilt as a ranger, beside the ranger's own.
+      describe "a different class after base options is rewound" do
+        before(:each) do
+          @builder = AutoBuilder.new(@char)
+          @builder.build_level_one('Champion')
+        end
+
+        it "should clear the first class's spellcasting, proficiencies and hit points" do
+          expect(Character[@char.id].magic.tradition).to have_key 'Champion'
+
+          char = restore('info')
+
+          # A fresh magic row holds only the innate entry every character has.
+          expect(char.magic.tradition.keys).to eq [ 'innate' ]
+          expect(char.magic.spell_abil).to be_empty
+          expect(char.combat.armor_prof).to be_empty
+          expect(char.combat.weapon_prof).to be_empty
+          expect(char.hp.charclass_hp).to eq 0
+        end
+
+        it "should leave only the new class's spellcasting" do
+          restore('info')
+
+          @builder.clear
+          @builder.run "cg/set charclass=Ranger"
+          edge = (Global.read_config('pf2e_specialty', 'Ranger') || {}).keys.first
+          @builder.run "cg/set specialize=#{edge}" if edge
+          @builder.run "commit info"
+
+          expect(@builder.failures).to be_empty
+
+          magic = Character[@char.id].magic
+
+          expect(magic.tradition).to_not have_key 'Champion'
+          expect(magic.spell_abil).to_not have_key 'Champion'
+          expect(magic.tradition).to have_key 'Ranger'
+        end
+      end
+
+      it "should clear a rogue's sneak attack when base options is rewound" do
+        @builder = AutoBuilder.new(@char)
+        @builder.build_level_one('Rogue')
+
+        expect(Character[@char.id].combat.sneak_attack).to_not be_blank
+
+        expect(restore('info').combat.sneak_attack).to be_nil
+      end
+
       # A focus spell is held on a spellcasting entry, a collection beside the character rather
       # than one of its attributes. A restore that missed it left Initiate Warden's spell behind
       # when the feat went, and taking the feat again granted another, so a ranger could collect

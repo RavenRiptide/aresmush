@@ -138,40 +138,44 @@ module AresMUSH
     end
 
     def self.dedication_archetype_ready?(char)
-      feat_info = Global.read_config('pf2e_feats') || {}
-      return true if feat_info.empty?
+      short_archetypes(char).empty?
+    end
 
-      feat_name_map = {}
-      feat_info.keys.each { |name| feat_name_map[name.to_s.upcase] = name }
+    # Each archetype the character has started with fewer than two other feats from it, which stops them
+    # selecting another dedication: { 'archetype', 'dedication', 'feats' }, the last the feats they do have.
+    def self.short_archetypes(char)
+      held = archetype_feats_held(char)
+      others = held.reject { |_name, details| details['feat_type']&.include?('Dedication') }
 
-      feat_names = DraftSheet.of(char).feat_names
-
-      dedication_archetypes = []
-      archetype_feat_counts = Hash.new(0)
-
-      feat_names.each do |feat_name|
-        details_key = feat_name_map[feat_name.to_s.upcase]
-        next unless details_key
-
-        details = feat_info[details_key]
-        next unless details
-
-        assoc_archetypes = Array(details['assoc_archetype']).compact
-        next if assoc_archetypes.empty?
-
-        if details['feat_type']&.include?('Dedication')
-          dedication_archetypes << assoc_archetypes
-        else
-          assoc_archetypes.each do |arch|
-            archetype_feat_counts[arch.to_s.downcase] += 1
-          end
+      (held - others).filter_map do |dedication, details|
+        archetypes = Array(details['assoc_archetype']).compact
+        counted = archetypes.map do |archetype|
+          others.select { |_name, other| Array(other['assoc_archetype']).any? { |one| one.to_s.casecmp?(archetype.to_s) } }.map(&:first)
         end
+        next if counted.any? { |feats| feats.size >= 2 }
+
+        { 'archetype' => archetypes.first, 'dedication' => dedication, 'feats' => counted.max_by(&:size) }
       end
+    end
 
-      return true if dedication_archetypes.empty?
+    # The archetypes the character has a dedication for, in the order they hold them.
+    def self.started_archetypes(char)
+      archetype_feats_held(char).select { |_name, details| details['feat_type']&.include?('Dedication') }
+                                .flat_map { |_name, details| Array(details['assoc_archetype']).compact.map(&:to_s) }.uniq
+    end
 
-      dedication_archetypes.all? do |archetypes|
-        archetypes.any? { |arch| archetype_feat_counts[arch.to_s.downcase] >= 2 }
+    # [ name, details ] for each feat the character holds, an open level's included, that belongs to an archetype.
+    def self.archetype_feats_held(char)
+      feats = Global.read_config('pf2e_feats') || {}
+      return [] if feats.empty?
+
+      names = feats.keys.to_h { |name| [ name.to_s.upcase, name ] }
+
+      DraftSheet.of(char).feat_names.filter_map do |held|
+        name = names[held.to_s.upcase]
+        next if name.nil? || Array((feats[name] || {})['assoc_archetype']).compact.empty?
+
+        [ name, feats[name] ]
       end
     end
 
@@ -960,12 +964,13 @@ module AresMUSH
       # Tallied once rather than rebuilt inside the loop by has_feat?. A repeatable feat
       # stays in the list until it is actually maxed out.
       tally = feat_tally(char)
+      level = effective_char_level(char)
 
       Pf2e::SheetReads.holding(char) do
         feats.each_pair do |name, details|
           # Cheap filters first, so most candidates never reach the eligibility check.
           next unless Array(details['feat_type']).include? ftype
-          next if feat_repeat_block(char, name, details, tally[name.to_s.upcase])
+          next if feat_repeat_block(char, name, details, tally[name.to_s.upcase], level)
 
           list << name if can_take_feat_details?(char, name, details)
         end

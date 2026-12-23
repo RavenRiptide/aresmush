@@ -35,6 +35,7 @@ module AresMUSH
         # which is why the mode is `upgrade`: two feats that both train you do not make you an expert.
         {
           'name' => 'skill rank',
+          'sheet' => true,
           'match' => %r{\Asystem\.skills\.([\w-]+)\.rank\z},
           'read' => ->(char, skill) { Paths.rank_number(Pf2eSkills.get_skill_prof(char, Paths.skill_named(skill))) },
           'write' => ->(char, skill, value) {
@@ -75,6 +76,7 @@ module AresMUSH
         # make you trained in heavy armour do not make you an expert.
         {
           'name' => 'armour proficiency',
+          'sheet' => true,
           'match' => %r{\Asystem\.proficiencies\.defenses\.([\w-]+)\.rank\z},
           'read' => ->(char, category) { Paths.rank_number((char.combat&.armor_prof || {})[category]) },
           'write' => ->(char, category, value) { Paths.write_armour(char, category, value) }
@@ -82,6 +84,7 @@ module AresMUSH
         # Proficiency with a named kind of attack, which the attack reader consults by the same key.
         {
           'name' => 'attack proficiency',
+          'sheet' => true,
           'match' => %r{\Asystem\.proficiencies\.attacks\.([\w-]+)\.rank\z},
           'read' => ->(char, key) { Paths.rank_number((char.combat&.weapon_prof || {})[key]) },
           'write' => ->(char, key, value) { Paths.write_weapon_prof(char, key, value) }
@@ -184,16 +187,30 @@ module AresMUSH
       end
 
       # What a path holds for the character now. Derived values are written only when an approved sheet is
-      # built, so in chargen this works out what the character's rules would write to the path, in the order
-      # `apply_all!` runs them, without saving anything.
+      # built, so in chargen and in the middle of a level this works out what the character's rules would
+      # write to the path, in the order `apply_all!` runs them, without saving anything. In the middle of a
+      # level the rules are the ones the level would leave them with, at the level being gained.
+      #
+      # A row marked `sheet` keeps a value the player chose as well (a skill's rank), so it starts from what
+      # the sheet holds, with the rules' writes on top; a derived value starts from nothing.
       def self.current(char, path)
         row, name = self.for(path)
         return nil unless row
-        return row['read'].call(char, name) if char.is_approved?
+        return row['read'].call(char, name) if char.is_approved? && !char.advancing
 
-        Rules.writes(Effects.sources(char), Effects.options(char), Effects.context(char))
-          .select { |write| write['path'] == path && MODES.key?(write['mode'].to_s) }
-          .reduce(nil) { |value, write| MODES[write['mode'].to_s].call(value, write['value']) }
+        ReadCache.kept([ :path_now, char.id.to_s, path.to_s ]) do
+          start = row['sheet'] ? row['read'].call(char, name) : nil
+
+          pending_writes(char)
+            .select { |write| write['path'] == path && MODES.key?(write['mode'].to_s) }
+            .reduce(start) { |value, write| MODES[write['mode'].to_s].call(value, write['value']) }
+        end
+      end
+
+      def self.pending_writes(char)
+        return Rules.writes(Effects.sources(char), Effects.options(char), Effects.context(char)) unless char.advancing
+
+        Rules.writes(Effects.level_up_sources(char), Effects.options(char), Effects.level_up_context(char))
       end
 
       # The row that can write this path, and the name it captured, or nothing.

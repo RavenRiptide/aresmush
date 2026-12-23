@@ -213,8 +213,8 @@ module AresMUSH
             'key' => 'anathema',
             'apply' => lambda { |ctx| Onboarding.bind(ctx, 'anathema') }
           },
-          # Features the archetype grants. Recorded in the draft as well as on the sheet, so
-          # advance/reset knows which ones it put there.
+          # Features the archetype grants, staged in the draft for advance/done to write. Until then
+          # DraftSheet#feature_names counts them, which is what the level's own questions read.
           {
             'key' => 'archetype_feature',
             'apply' => lambda { |ctx|
@@ -222,15 +222,8 @@ module AresMUSH
 
               next [] if wanted.empty?
 
-              features = ctx[:char].pf2_features
-              held = (features['archetype_features'] ||= [])
+              held = Array((ctx[:char].pf2_features || {})['archetype_features']) + Array(ctx[:advancement]['archetype_features'])
               added = wanted.reject { |f| held.any? { |h| h.to_s.casecmp?(f.to_s) } }
-
-              held.concat(added)
-
-              # A character attribute rather than part of the draft, so written now - see the
-              # same note in FeatGain.dedication.
-              ctx[:char].update(:pf2_features => features)
 
               ctx[:advancement]['archetype_features'] = Array(ctx[:advancement]['archetype_features']) + added unless added.empty?
 
@@ -264,8 +257,7 @@ module AresMUSH
         # Applying it
         # ------------------------------------------------------------------------------
 
-        # Returns the messages to speak. Mutates to_assign, advancement and - for features -
-        # the character, which the caller saves.
+        # Returns the messages to speak. Mutates to_assign and advancement, which the caller saves.
         def self.apply(char, archetype, to_assign, advancement)
           info = Global.read_config('pf2e_archetype', archetype) || {}
 

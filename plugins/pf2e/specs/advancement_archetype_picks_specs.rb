@@ -400,6 +400,48 @@ module AresMUSH
             expect(ArchetypePicks.set(mismatched, 'deity', 'Aleria').code).to eq :deity_alignment_mismatch
           end
         end
+
+        # What the tab offers for each pick: the values `set` would take, so it can't offer one it refuses.
+        describe :selectable do
+          it "should list every specialty the archetype has, sorted" do
+            expect(ArchetypePicks.selectable(state(:to_assign => { 'archetype_specialty' => 'open' }), 'specialty')).to eq %w(Animal Leaf)
+          end
+
+          it "should list only the options a specialty's own choice offers" do
+            waiting = state(:to_assign => { 'archetype specialty choice' => { 'Druid Archetype' => { 'specialty' => 'Animal', 'choice' => 'open' } } })
+
+            expect(ArchetypePicks.selectable(waiting, 'specialtychoice')).to eq %w(Bear Wolf)
+          end
+
+          it "should keep the key attributes in the order the archetype offers them" do
+            expect(ArchetypePicks.selectable(state(:to_assign => { 'archetype key ability' => %w(Wisdom Charisma) }), 'key ability'))
+              .to eq %w(Wisdom Charisma)
+          end
+
+          it "should leave out a Champion cause the character's alignment doesn't allow" do
+            waiting = state(:to_assign => { 'archetype' => 'Champion Archetype', 'archetype_specialty' => 'open' },
+                            :faith => { 'alignment' => 'OL' }, :use_alignment => true)
+
+            expect(ArchetypePicks.selectable(waiting, 'specialty')).to eq [ 'Justiciar' ]
+          end
+
+          it "should leave out a deity the character's alignment doesn't allow" do
+            waiting = state(:to_assign => { 'archetype' => 'Cleric Archetype', 'archetype deity' => 'open' },
+                            :faith => { 'alignment' => 'WL' }, :use_alignment => true)
+
+            expect(ArchetypePicks.selectable(waiting, 'deity')).to eq [ 'Aleria' ]
+          end
+
+          it "should answer the refusal when the pick can't be made yet" do
+            waiting = state(:to_assign => { 'archetype' => 'Cleric Archetype', 'archetype_sanctification' => 'open' })
+
+            expect(ArchetypePicks.selectable(waiting, 'sanctification').code).to eq :sanctification_needs_deity
+          end
+
+          it "should answer the refusal when nothing is open" do
+            expect(ArchetypePicks.selectable(state, 'specialty').code).to eq :nothing_to_assign
+          end
+        end
       end
 
       # The other half: what a settled pick hands over. Skills, spellcasting and features are held

@@ -17,9 +17,13 @@ module AresMUSH
 
       FAMILIAR_FIELDS = %w(name species form).freeze
 
-      # A familiar's or companion's detail is a step of the draft in chargen. After approval it isn't: the change
-      # goes to staff in a request, which taking the step back couldn't take back too.
-      BEFORE_APPROVAL = lambda { |char| !char.is_approved? }
+      # A familiar's or companion's detail is a step of the draft in chargen and during a level, when nothing goes
+      # to staff until the draft is finished. Otherwise it isn't: the change goes to staff in a request, which
+      # taking the step back couldn't take back too.
+      IN_A_DRAFT = lambda { |char| !char.is_approved? || char.advancing }
+
+      # Opening, throwing away, or finishing a level isn't a step of its draft: each starts or ends the draft.
+      NEVER = lambda { |_char| false }
 
       # Why a character can't make a pick yet: nil, or the Err the player sees. A row lists its checks in the
       # order they're asked, and the first refusal wins.
@@ -101,6 +105,27 @@ module AresMUSH
         'has_companion' => lambda { |char, _args|
           Err.new(:no_companion, 'pf2e.companion_none_yours') unless Companion.main(char)
         },
+        # A level-up is for an approved character.
+        'approved' => lambda { |char, _args|
+          Err.new(:not_approved, 'pf2e.not_approved') unless char.is_approved?
+        },
+        'advancing' => lambda { |char, _args|
+          Err.new(:not_advancing, 'pf2e.not_advancing') unless char.advancing
+        },
+        # A level's spell swap trades a spell in a repertoire, once a level.
+        'repertoire_only' => lambda { |_char, args|
+          Err.new(:repertoire_only, 'pf2e.swapspell_repertoire_only') unless args['type'].to_s.casecmp?('repertoire')
+        },
+        'swap_unused' => lambda { |char, _args|
+          Err.new(:swap_limit, 'pf2e.swapspell_limit') if (char.pf2_advancement || {})['repertoire_swap']
+        },
+        # Whether they may open the next level. Being in an encounter and having a familiar staff haven't
+        # approved are the parts only the live game can answer.
+        'can_start' => lambda { |char, _args|
+          Advancement::Plan.can_advance(CharState.of(char),
+                                        'in_encounter' => PF2Encounter.in_active_encounter?(char),
+                                        'familiar_waiting' => Familiar.awaiting_approval?(char))
+        },
         'skills_open' => lambda { |char, _args|
           Err.new(:skills_locked, 'pf2e.cg_locked', 'cp' => 'skills') if char.pf2_skills_locked
         },
@@ -141,7 +166,7 @@ module AresMUSH
       #   after   - runs once it's saved
       #   commit  - CharState.commit! options, or a lambda of the args answering them
       #   label   - the journal's words for the step: [ locale key, args ], from the args and, when the
-      #             transformation went through, the state it left
+      #             transformation went through, the state it left. A row that's never a step has none.
       ACTIONS = {
         'set_base_info' => {
           'checks' => %w(base_info_open),
@@ -182,10 +207,7 @@ module AresMUSH
         'select_feat' => {
           'checks' => %w(in_chargen skills_done),
           'perform' => lambda { |char, args| ChargenFeatPicks.select_feat(char, args) },
-          'label' => lambda { |args, state|
-            type = (state ? state['type'] : args['type']).to_s.downcase
-            [ 'pf2e.cg_step_select_feat', { 'feat' => state ? state['feat'] : args['feat'], 'type' => type == 'charclass' ? 'class' : type } ]
-          }
+          'label' => lambda { |args, state| ChargenStep.feat_label(args, state) }
         },
         'choose_option' => {
           'checks' => %w(drafting),
@@ -198,6 +220,79 @@ module AresMUSH
         'advance_option' => {
           'checks' => %w(drafting),
           'label' => lambda { |args, state| ChargenStep.class_option_label(args, state) }
+        },
+        # `advance`: opens the next level's draft.
+        'start_advancement' => {
+          'checks' => %w(approved can_start),
+          'journal' => NEVER,
+          'perform' => lambda { |char, _args| AdvancePicks.start(char) }
+        },
+        'advance_raise' => {
+          'checks' => %w(advancing),
+          'label' => lambda { |args, state| ChargenStep.raise_label(args, state) }
+        },
+        'advance_language' => {
+          'checks' => %w(advancing),
+          'label' => lambda { |args, state|
+            typed = args['language'].to_s
+            held = state ? Array(state['advancement']['languages']).find { |name| name.to_s.casecmp?(typed) } : nil
+
+            [ 'pf2e.cg_step_learn_language', { 'language' => held || typed } ]
+          }
+        },
+        'select_advance_feat' => {
+          'checks' => %w(advancing),
+          'perform' => lambda { |char, args| AdvancePicks.select_feat(char, args) },
+          'label' => lambda { |args, state| ChargenStep.feat_label(args, state) }
+        },
+        'retrain_feat' => {
+          'checks' => %w(advancing),
+          'perform' => lambda { |char, args| AdvancePicks.retrain(char, args) },
+          'label' => lambda { |args, state|
+            [ 'pf2e.cg_step_retrain_feat', state ? state.slice('old', 'new') : { 'old' => '', 'new' => args['feat'] } ]
+          }
+        },
+        # `advance/spell`: a spell for a list, a signature spell, or an innate spell.
+        'advance_spell' => {
+          'needs' => %w(type rank spell),
+          'checks' => %w(advancing),
+          'perform' => lambda { |char, args| AdvanceSpellPicks.spell(char, args) },
+          'label' => lambda { |args, state| ChargenStep.advance_spell_label(args, state) }
+        },
+        # `advance/swapspell`: the one repertoire spell a spontaneous caster may trade each level.
+        'swap_spell' => {
+          'needs' => %w(type rank old new),
+          'checks' => %w(advancing repertoire_only swap_unused),
+          'perform' => lambda { |char, args| AdvanceSpellPicks.swap(char, args) },
+          'label' => lambda { |args, state|
+            [ 'pf2e.cg_step_swap_spell', state ? state.slice('old', 'new') : { 'old' => args['old'], 'new' => args['new'] } ]
+          }
+        },
+        # `advance/archetype`: what an archetype's Dedication left open.
+        'advance_archetype' => {
+          'needs' => %w(type value),
+          'checks' => %w(advancing),
+          'perform' => lambda { |char, args| AdvancePicks.archetype(char, args) },
+          'label' => lambda { |args, state| ChargenStep.archetype_label(args, state) }
+        },
+        # `advance/reset`: throws the level's draft away, and with it every step it held. The advancing flag
+        # isn't state a core writes, and leaving it set would strand the character mid-level. A familiar or
+        # companion the level changed goes back as the level found it.
+        'reset_advancement' => {
+          'checks' => %w(advancing),
+          'journal' => NEVER,
+          'after' => lambda { |char, _args|
+            found = DraftJournal.first_held(char, %w(pf2_familiar pf2_companions))
+            DraftSnapshot.restore!(char, 'attrs' => found) unless found.empty?
+            DraftJournal.clear!(char)
+            char.update(:advancing => false)
+          }
+        },
+        # `advance/done`: the level's commit boundary, which clears the journal.
+        'finish_advancement' => {
+          'checks' => %w(advancing),
+          'journal' => NEVER,
+          'perform' => lambda { |char, _args| AdvancePicks.finish(char) }
         },
         'learn_spell' => {
           'needs' => %w(class rank spell),
@@ -240,7 +335,7 @@ module AresMUSH
         'set_familiar_detail' => {
           'needs' => %w(field value),
           'checks' => %w(familiar_field has_familiar),
-          'journal' => BEFORE_APPROVAL,
+          'journal' => IN_A_DRAFT,
           'perform' => lambda { |char, args| ChargenCreaturePicks.set_familiar_detail(char, args) },
           'label' => lambda { |args, state|
             words = state ? state.slice('creature', 'field', 'value') : { 'creature' => 'familiar', 'field' => args['field'], 'value' => args['value'] }
@@ -250,7 +345,7 @@ module AresMUSH
         'choose_specific_familiar' => {
           'needs' => %w(name),
           'checks' => %w(has_familiar),
-          'journal' => BEFORE_APPROVAL,
+          'journal' => IN_A_DRAFT,
           'perform' => lambda { |char, args| ChargenCreaturePicks.choose_specific_familiar(char, args) },
           'label' => lambda { |args, state|
             next [ 'pf2e.cg_step_familiar_ordinary', {} ] if state && state['cleared']
@@ -261,14 +356,14 @@ module AresMUSH
         'choose_pet_abilities' => {
           'needs' => %w(abilities),
           'checks' => %w(has_familiar),
-          'journal' => BEFORE_APPROVAL,
+          'journal' => IN_A_DRAFT,
           'perform' => lambda { |char, args| ChargenCreaturePicks.choose_pet_abilities(char, args) },
           'label' => lambda { |args, state| [ 'pf2e.cg_step_familiar_pet', { 'abilities' => state ? state['abilities'] : args['abilities'] } ] }
         },
         'make_familiar_choice' => {
           'needs' => %w(choice answer),
           'checks' => %w(has_familiar),
-          'journal' => BEFORE_APPROVAL,
+          'journal' => IN_A_DRAFT,
           'perform' => lambda { |char, args| ChargenCreaturePicks.make_familiar_choice(char, args) },
           'label' => lambda { |args, state|
             [ 'pf2e.cg_step_familiar_choice', state ? state.slice('answer', 'label') : { 'answer' => args['answer'], 'label' => args['choice'] } ]
@@ -277,7 +372,7 @@ module AresMUSH
         'name_companion' => {
           'needs' => %w(name),
           'checks' => %w(has_companion),
-          'journal' => BEFORE_APPROVAL,
+          'journal' => IN_A_DRAFT,
           'perform' => lambda { |char, args| ChargenCreaturePicks.name_companion(char, args) },
           'label' => lambda { |args, state| [ 'pf2e.cg_step_companion_name', { 'name' => state ? state['name'] : args['name'] } ] }
         },
@@ -306,10 +401,18 @@ module AresMUSH
         }
       }.freeze
 
-      # The picks the portal may ask for. Wiping the whole sheet stays in the game, behind `cg/reset`'s
-      # confirmation, so `reset_chargen` has no row at all. A class feature's option comes only during a
-      # level-up, which the chargen tab never sees.
-      WEB = (ACTIONS.keys - [ 'advance_option' ]).freeze
+      # The level-up's rows, which the chargen tab never sees.
+      ADVANCEMENT = %w(advance_option start_advancement advance_raise advance_language select_advance_feat retrain_feat
+                       advance_spell swap_spell advance_archetype reset_advancement finish_advancement).freeze
+
+      # The picks the chargen tab may ask for. Wiping the whole sheet stays in the game, behind `cg/reset`'s
+      # confirmation, so `reset_chargen` has no row at all.
+      WEB = (ACTIONS.keys - ADVANCEMENT).freeze
+
+      # The picks the Level Advancement tab may ask for: the level-up's rows, and the picks chargen and a level-up
+      # make alike: a feat's or class feature's choice, a familiar's details, and an animal companion's name.
+      ADVANCE_WEB = (ADVANCEMENT + %w(choose_option set_familiar_detail choose_specific_familiar choose_pet_abilities
+                                      make_familiar_choice name_companion)).freeze
 
       def self.run(char, action, args = {})
         notices = ChargenNotices.new
@@ -409,6 +512,64 @@ module AresMUSH
         value = feature ? to_assign[slot][feature] : nil
 
         [ 'pf2e.cg_step_choose_option', { 'choice' => feature || args['feature'], 'value' => value.is_a?(String) ? value : args['value'] } ]
+      end
+
+      # A feat and the list it went in, calling a class feat a class feat.
+      def self.feat_label(args, state)
+        type = (state ? state['type'] : args['type']).to_s.downcase
+
+        [ 'pf2e.cg_step_select_feat', { 'feat' => state ? state['feat'] : args['feat'], 'type' => type == 'charclass' ? 'class' : type } ]
+      end
+
+      # A level's spell and the list it went in, or the spell it replaced; a signature or innate spell as one.
+      def self.advance_spell_label(args, state)
+        return [ 'pf2e.cg_step_learn_spell', { 'spell' => args['spell'], 'list' => args['type'] } ] unless state
+
+        case state['kind']
+        when 'signature' then [ 'pf2e.cg_step_signature_spell', state.slice('spell') ]
+        when 'innate'
+          state['old'] ? [ 'pf2e.cg_step_replace_innate', state.slice('spell', 'old') ] : [ 'pf2e.cg_step_learn_innate', state.slice('spell') ]
+        else
+          state['old'] ? [ 'pf2e.cg_step_replace_spell', state.slice('spell', 'old', 'list') ] : [ 'pf2e.cg_step_learn_spell', state.slice('spell', 'list') ]
+        end
+      end
+
+      ARCHETYPE_LABELS = {
+        'specialty' => [ 'pf2e.cg_step_archetype_specialty', %w(value archetype) ],
+        'specialtychoice' => [ 'pf2e.cg_step_archetype_specialty_choice', %w(value specialty) ],
+        'key ability' => [ 'pf2e.cg_step_archetype_key_attribute', %w(value archetype) ],
+        'deity' => [ 'pf2e.cg_step_archetype_deity', %w(value archetype) ],
+        'sanctification' => [ 'pf2e.cg_step_archetype_sanctification', %w(value) ]
+      }.freeze
+
+      # The archetype pick and the value it settled, or what was typed when it didn't go through.
+      def self.archetype_label(args, state)
+        type = (state ? state['type'] : args['type']).to_s.downcase
+        key, words = ARCHETYPE_LABELS[type]
+
+        return [ 'pf2e.cg_step_choose_option', { 'choice' => type, 'value' => args['value'] } ] unless key && state
+
+        [ key, state.slice(*words) ]
+      end
+
+      # A level's attribute boosts, named as the character's own attributes, or the skill its increase raised,
+      # as the draft now holds it.
+      def self.raise_label(args, state)
+        type = args['type'].to_s.downcase
+        typed = args['value'].to_s
+
+        if type == 'attributes'
+          named = typed.split(/[\s,]+/).reject(&:empty?).map do |word|
+            Array(state && state['abilities']).find { |name| name.to_s.casecmp?(word) } || word
+          end
+
+          return [ 'pf2e.cg_step_raise_attributes', { 'attributes' => named.to_sentence } ]
+        end
+
+        slot = (Advancement::Raises::TYPES[type] || {})['slot']
+        held = state && slot ? Array(state['advancement'][slot]).find { |name| name.to_s.casecmp?(typed) } : nil
+
+        [ 'pf2e.cg_step_raise_skill', { 'skill' => held || typed } ]
       end
 
       # What a player calls a piece of basic information. A specialty goes by its class's own word for it,

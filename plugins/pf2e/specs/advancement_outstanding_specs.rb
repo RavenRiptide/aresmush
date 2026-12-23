@@ -9,6 +9,16 @@ module AresMUSH
           CharState.build({ 'to_assign' => to_assign }, :config => ConfigView.fixture({}))
         end
 
+        it "should count an increase any skill can take apart from one for an untrained skill" do
+          [ [ [ 'open' ], %w(pf2e.adv_item_raise) ],
+            [ [ 'open untrained' ], %w(pf2e.adv_item_raise_untrained_skill) ],
+            [ [ 'open', 'open untrained' ], %w(pf2e.adv_item_raise pf2e.adv_item_raise_untrained_skill) ],
+            [ [ 'Arcana', 'open untrained' ], %w(pf2e.adv_item_raise_untrained_skill) ],
+            [ [ 'open', 'Arcana' ], %w(pf2e.adv_item_raise) ] ].each do |slots, keys|
+            expect(Outstanding.messages(state('raise skill' => slots)).map(&:first)).to eq(keys), slots.inspect
+          end
+        end
+
         it "should report nothing outstanding on an empty draft" do
           expect(Outstanding.labels(state({}))).to eq []
           expect(Outstanding.any?(state({}))).to be false

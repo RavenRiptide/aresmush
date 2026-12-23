@@ -69,10 +69,14 @@ module AresMUSH
 
       # Which tabs the profile draws, as `{ sheet: true, spells: false, ... }`, or nil for no section at all.
       # Nothing of the sheet is built here: only enough to decide which tabs to draw.
+      #
+      # Level Advancement isn't a row of TABS, because only the character sees it and its own handler
+      # (`AdvanceWeb`) answers for it.
       def self.flags(char, viewer)
         return nil if refusal(char, viewer, 'sheet')
 
         tabs.to_h { |tab| [ tab.to_sym, refusal(char, viewer, tab).nil? ] }
+          .merge(advance: viewer == char && AdvanceView.tab_for?(char))
       end
 
       # A named thing on the sheet: a feat, a feature, a spell, an item, a trait, a language or a skill. Each

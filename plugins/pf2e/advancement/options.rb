@@ -68,6 +68,14 @@ module AresMUSH
           end
         end
 
+        # The options a pending feature takes, in the order the level lists them.
+        def self.choices(state, feature)
+          slot = SLOTS.find { |key| state['to_assign'][key].is_a?(Hash) && state['to_assign'][key].key?(feature) }
+          return [] unless slot
+
+          option_list(state['to_assign'][slot][feature]).select { |option| allowed?(state, feature, option) }
+        end
+
         # A feature outside any family has no constraint beyond its own option list.
         def self.allowed?(state, feature, option)
           family = FAMILIES[feature.to_s]

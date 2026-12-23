@@ -146,6 +146,38 @@ module AresMUSH
           end
         end
 
+        # A row the step created has no values on the before side to put back, so undoing the step
+        # returns it to its defaults.
+        it "should put a magic row the step created back to its defaults" do
+          DraftJournal.step!(@char, 'commit info') do
+            PF2Magic.update_magic(reread, 'Champion', { 'tradition' => { 'divine' => 'trained' }, 'spell_abil' => 'Charisma' }, nil)
+          end
+
+          expect(reread.magic.tradition).to have_key 'Champion'
+
+          DraftJournal.undo!(reread)
+
+          # A fresh magic row holds only the innate entry every character has.
+          expect(reread.magic.tradition.keys).to eq [ 'innate' ]
+          expect(reread.magic.spell_abil).to be_empty
+        end
+
+        # A row that did exist reads as every one of its attributes, so an attribute the step set
+        # from nil is that one attribute, not a row to reset.
+        it "should not reset a row that existed when the step set an unset attribute" do
+          PF2Magic.update_magic(@char, 'Cleric', { 'tradition' => { 'divine' => 'trained' } }, nil)
+          before = DraftSnapshot.of(reread)
+          reread.magic.update(:divine_font => 'heal')
+
+          delta = DraftSnapshot.diff(before, DraftSnapshot.of(reread))
+
+          expect(delta['magic']).to_not have_key DraftSnapshot::ABSENT
+
+          DraftSnapshot.restore!(reread, delta)
+
+          expect(reread.magic.tradition).to have_key 'Cleric'
+        end
+
         it "should write a delta back" do
           before = DraftSnapshot.of(@char)
           @char.update(:pf2_lang => [ 'Kamin' ])

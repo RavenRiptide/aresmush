@@ -65,12 +65,25 @@ module AresMUSH
         side_attrs(name).each_with_object({}) { |a, h| h[a] = row.send(a) }
       end
 
-      # Nil means the row did not exist when the step ran. Undoing a pick is not a reason to take a
-      # caster's whole spellcasting away, so the attribute is left as it is.
+      # What a side slice's delta holds when the row did not exist on the before side. A string,
+      # because a journal step keeps its deltas as JSON.
+      ABSENT = '_absent'.freeze
+
+      # A row the before side did not have goes back to its factory defaults rather than being
+      # deleted: the character references it, and every other path treats a defaulted row as a
+      # blank one. Leaving it as it was is what let a rewound base options stage keep the first
+      # class's spellcasting, armor and saves when the player picked a different class.
+      #
+      # A nil value on a row that did exist is a single attribute that was unset, and stays as it is.
       def self.write_side(char, name, values)
         row = char.send(name)
 
         return unless row
+
+        if values[ABSENT]
+          AresMUSH.const_get(SIDE_MODELS[name]['model']).factory_default(char)
+          return
+        end
 
         values.each_pair { |a, v| row.update(a.to_sym => v) unless v.nil? }
       end
@@ -221,6 +234,14 @@ module AresMUSH
 
           was = before[name] || {}
           now = after[name] || {}
+
+          # A row that exists reads as every one of its attributes, so an empty side slice is a
+          # row the step created. Its values alone would read as attributes that were nil.
+          if SIDE_MODELS.key?(name) && was.empty? && !now.empty?
+            delta[name] = { ABSENT => true }
+            next
+          end
+
           changed = (was.keys | now.keys).reject { |key| was[key] == now[key] }
 
           next if changed.empty?

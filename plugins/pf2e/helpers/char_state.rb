@@ -235,10 +235,11 @@ module AresMUSH
         outcome.messages.each do |message|
           args = symbolize(message['args'] || {})
 
-          if message['type'] == 'ooc'
-            client.emit_ooc t(message['key'], **args)
-          else
-            client.emit_success t(message['key'], **args)
+          case message['type']
+          when 'ooc' then client.emit_ooc t(message['key'], **args)
+          when 'plain' then client.emit t(message['key'], **args)
+          when 'failure' then client.emit_failure t(message['key'], **args)
+          else client.emit_success t(message['key'], **args)
           end
         end
       end

@@ -70,6 +70,26 @@ module AresMUSH
         end
       end
 
+      # A character in the middle of a level, as the level would leave them: the feats and class features it
+      # adds, at the level being gained. Only what a value worked out before the level is finished reads
+      # (`Paths.current`); everything else describes the sheet as it stands.
+      def self.level_up_sources(char)
+        draft = DraftSheet.of(char)
+        level = draft.level
+
+        conditions(char) + heritage(char) + feats(char, :names => draft.feats_by_bucket.values.flatten, :level => level) +
+          features(char, :names => draft.feature_names, :level => level) + actions(char) + items(char) + runes(char) +
+          ActiveEffects.sources(char) + DailyChoices.sources(char) + ResearchField.sources(char)
+      end
+
+      # What a formula reads about the character in the middle of a level: `@actor.level` is the level being
+      # gained.
+      def self.level_up_context(char)
+        context = build_context(char)
+
+        context.merge('actor' => context['actor'].merge('level' => DraftSheet.of(char).level))
+      end
+
       # A source, with its rules held against what we implement. Checked here rather than where a row
       # is applied, because a kind nothing applies would otherwise never be looked at: the reader
       # filters to the kind it wants first, and a rule nobody wants is exactly the one to complain
@@ -304,9 +324,9 @@ module AresMUSH
 
       # A class feature's rules, from `pf2e_class_features.yml`, as a feat's are, and the character's
       # subclass's - a barbarian's instinct, a ranger's hunter's edge - which the catalogue files under the
-      # class and subclass it is.
-      def self.features(char)
-        named = (char.pf2_features || {}).values.flatten.map { |one| feature_named(one.to_s) }
+      # class and subclass it is. `names` and `level` stand in for the sheet's, as for `feats`.
+      def self.features(char, names: nil, level: nil)
+        named = (names || (char.pf2_features || {}).values.flatten).map { |one| feature_named(one.to_s) }
         names = (named + [ subclass_named(char), subclass_option_named(char) ]).compact.uniq
 
         names.map do |name|
@@ -315,7 +335,7 @@ module AresMUSH
           next nil unless info.is_a?(Hash) && info['rules']
 
           built = source(name, info['rules'], 'id' => Domains.slug(name), 'kind' => DOES,
-                                              'item' => { 'level' => char.pf2_level.to_i },
+                                              'item' => { 'level' => (level || char.pf2_level).to_i },
                                               'chosen' => subclass_choice(char, name))
 
           with_selections(char, built)
@@ -385,14 +405,15 @@ module AresMUSH
         granted.sub(/\s*\(.*\)\z/, '').sub(/\s+\d+d\d+\z/, '').sub(/\s+\d+\z/, '').strip
       end
 
-      def self.feats(char)
-        held = (char.pf2_feats || {}).values.flatten.uniq.map do |name|
+      # `names` and `level` stand in for the sheet's feats and level, as a level still open would have them.
+      def self.feats(char, names: nil, level: nil)
+        held = (names || (char.pf2_feats || {}).values.flatten).uniq.map do |name|
           info = Global.read_config('pf2e_feats', name)
 
           next nil unless info && info['rules']
 
           built = source(name, info['rules'],
-                         'id' => Domains.slug(name), 'kind' => DOES, 'item' => { 'level' => char.pf2_level.to_i })
+                         'id' => Domains.slug(name), 'kind' => DOES, 'item' => { 'level' => (level || char.pf2_level).to_i })
 
           with_selections(char, built)
         end.compact

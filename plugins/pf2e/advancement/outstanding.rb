@@ -147,8 +147,8 @@ module AresMUSH
                 .map { |type, _slots| [ 'pf2e.adv_item_feat', { 'value' => type.to_s.gsub('charclass', 'class') } ] }
             }
           },
-          # Skill increases. An increase restricted to an untrained skill says so, because the
-          # player needs to know why their trained skill was refused.
+          # Skill increases. An increase restricted to an untrained skill has its own line, because the
+          # player needs to know why their trained skill was refused. A level can owe both kinds.
           {
             'kind' => 'raise_skill', 'askable' => false,
             'elements' => lambda { |state|
@@ -164,7 +164,7 @@ module AresMUSH
               untrained = Outstanding.skill_tokens(info) { |e| Pf2e.untrained_only_token?(e) }
               msg = []
 
-              msg << [ 'pf2e.adv_item_raise', { 'item' => 'skill' } ] if open.positive? && untrained.zero?
+              msg << [ 'pf2e.adv_item_raise', { 'item' => 'skill' } ] if open > untrained
 
               if untrained > 1
                 msg << [ 'pf2e.adv_item_raise_untrained_skill_multiple', { 'count' => untrained } ]
@@ -315,7 +315,13 @@ module AresMUSH
         # render. Ordered by the table rather than by whatever order the draft hash happens to be
         # in, so the same draft reads the same way twice.
         def self.messages(state)
-          ALL.flat_map { |source| source['messages'] ? source['messages'].call(state) : [] }
+          messages_by_kind(state).flat_map(&:last)
+        end
+
+        # The same pairs as [ kind, pairs ], for each kind with something open.
+        def self.messages_by_kind(state)
+          ALL.map { |source| [ source['kind'], source['messages'] ? source['messages'].call(state) : [] ] }
+             .reject { |_kind, pairs| pairs.empty? }
         end
 
         def self.any?(state)

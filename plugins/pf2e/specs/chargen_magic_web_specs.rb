@@ -404,7 +404,7 @@ module AresMUSH
         list = controls[:spells][:lists].first
 
         expect(list).to include(list: 'repertoire', class: 'sorcerer', heading: 'Repertoire', title: 'Your Repertoire')
-        expect(list[:line]).to start_with 'You choose the spells in your repertoire: '
+        expect(list[:line]).to start_with 'Choose spells for your repertoire: '
         expect(controls[:left]).to include t('pf2e.cg_web_left_repertoire')
 
         rows = every_row('spell:repertoire:1')

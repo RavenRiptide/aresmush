@@ -139,10 +139,10 @@ module AresMUSH
       end
 
       # rank => [ spells ], for a spontaneous caster's repertoire. Counts the spells this level adds
-      # outright - a mystery's or a bloodline's - as well as the ones picked.
+      # outright - a mystery's or a bloodline's - as well as the ones picked, and the level's swap.
       def repertoire(class_key = nil)
         target = class_key || @char.pf2_base_info['charclass']
-        lists = merge_spell_lists(@char.magic&.repertoire, 'repertoire', class_key)
+        lists = merge_spell_lists(with_swap(@char.magic&.repertoire), 'repertoire', class_key)
         granted = staged_magic_stats_for(target)['addrepertoire']
 
         return lists unless granted.is_a?(Hash) && !granted.empty?
@@ -254,6 +254,20 @@ module AresMUSH
         return staged if staged.keys.all? { |k| Pf2e.level_key?(k) }
 
         staged[class_key] || {}
+      end
+
+      # The stored repertoire with the level's swap made in a copy: the new spell where the old one was.
+      # A swap is always of the character's own class.
+      def with_swap(committed)
+        swap = draft['repertoire_swap']
+        return committed unless swap.is_a?(Hash) && committed
+
+        lists = deep_copy(committed)
+        at_rank = Array((lists[@char.pf2_base_info['charclass']] || {})[swap['level'].to_s])
+        index = at_rank.index { |spell| spell.to_s.casecmp?(swap['old'].to_s) }
+
+        at_rank[index] = swap['new'] if index
+        lists
       end
 
       def merge_spell_lists(committed, key, class_key, file_any: false)

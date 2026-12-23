@@ -138,15 +138,16 @@ module AresMUSH
           Err.new(:any_rank_over_cap, 'pf2e.adv_any_rank_over_cap', 'level' => Pf2emagic.rank_label(cap))
         end
 
-        # Which entry a pick fills: the first open one, or the spell it replaces.
+        # Which entry a pick fills: the spell it replaces, when one is named, or else the first open one.
         #
         # `replacing` is a name the player typed, matched as a name rather than as a pattern - a
         # spell with a bracket in it reached Regexp and raised.
         def self.entry_to_fill(picks, replacing, type)
-          open = Array(picks).find { |entry| entry.to_s.casecmp?('open') }
+          if replacing.to_s.strip.empty?
+            open = Array(picks).find { |entry| entry.to_s.casecmp?('open') }
 
-          return Ok.new(:state => { 'token' => open }) if open
-          return Err.new(:no_free, 'pf2e.no_free', 'element' => Slots.describe(type)) if replacing.to_s.strip.empty?
+            return open ? Ok.new(:state => { 'token' => open }) : Err.new(:no_free, 'pf2e.no_free', 'element' => Slots.describe(type))
+          end
 
           held = Array(picks).find { |entry| entry.to_s.downcase.include?(replacing.to_s.downcase) }
 

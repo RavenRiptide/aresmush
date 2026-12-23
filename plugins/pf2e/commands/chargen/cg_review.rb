@@ -1,12 +1,13 @@
 module AresMUSH
   module Pf2e
+    # Shows the player their own chargen review. It takes no name: one player may not read another character's
+    # sheet in progress.
     class PF2ReviewChargenCmd
       include CommandHandler
 
-      attr_accessor :target
-
-      def parse_args
-        self.target = trim_arg(cmd.args)
+      def check_arguments
+        return nil if cmd.args.to_s.strip.empty?
+        return t('dispatcher.invalid_syntax', :cmd => cmd.root_plus_switch)
       end
 
       def check_in_chargen
@@ -21,12 +22,9 @@ module AresMUSH
       end
 
       def handle
-        char = Pf2e.get_character(self.target, enactor)
+        char = enactor
 
-        if !char
-          client.emit_failure t('pf2e.not_found')
-          return
-        elsif char.is_admin?
+        if char.is_admin?
           client.emit_failure t('pf2e.admin_no_sheet')
           return nil
         end

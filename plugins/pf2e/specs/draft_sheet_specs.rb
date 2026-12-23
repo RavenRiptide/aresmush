@@ -232,6 +232,33 @@ module AresMUSH
           expect(DraftSheet.of(char).repertoire('Sorcerer Archetype')['Sorcerer Archetype']['1']).to eq [ 'Fear' ]
         end
 
+        # advance/swapspell records the swap and advance/done makes it, so until then the repertoire as the
+        # level sees it has the new spell where the old one was.
+        it "should show a recorded swap, with the new spell in the old one's place" do
+          char = caster(:repertoire => { 'Oracle' => { '1' => [ 'Bless', 'Fear' ] } },
+                        :advancement => { 'repertoire_swap' => { 'level' => '1', 'old' => 'Bless', 'new' => 'Heal' } })
+
+          expect(DraftSheet.of(char).repertoire['Oracle']['1']).to eq [ 'Heal', 'Fear' ]
+        end
+
+        it "should show a swap and a pick of the old spell at the same rank together" do
+          char = caster(:repertoire => { 'Oracle' => { '1' => [ 'Bless', 'Fear' ] } },
+                        :advancement => { 'repertoire_swap' => { 'level' => '1', 'old' => 'Bless', 'new' => 'Heal' },
+                                          'repertoire' => { '1' => [ 'Bless' ] } })
+
+          expect(DraftSheet.of(char).repertoire['Oracle']['1']).to eq [ 'Heal', 'Fear', 'Bless' ]
+        end
+
+        it "should leave the character's own repertoire as it was" do
+          stored = { 'Oracle' => { '1' => [ 'Bless', 'Fear' ] } }
+          char = caster(:repertoire => stored,
+                        :advancement => { 'repertoire_swap' => { 'level' => '1', 'old' => 'Bless', 'new' => 'Heal' } })
+
+          DraftSheet.of(char).repertoire
+
+          expect(stored).to eq('Oracle' => { '1' => [ 'Bless', 'Fear' ] })
+        end
+
         it "should add to what the sheet already holds at that rank" do
           char = caster(:repertoire => { 'Oracle' => { '2' => [ 'Silence' ] } },
                         :advancement => { 'magic_stats' => { 'addrepertoire' => { '2' => [ 'Darkness' ] } },

@@ -2101,7 +2101,8 @@ button.pf2-step:focus-visible,
 }
 
 .pf2-chargen-picker-head > h4,
-.pf2-chargen-held > h4 {
+.pf2-chargen-held > h4,
+.pf2-chargen-confirm > h4 {
     font-family: 'Philosopher', serif;
     font-variant: small-caps;
     color: #E1B07E; /* Tumbleweed */
@@ -2159,20 +2160,6 @@ button.pf2-step:focus-visible,
 
 .pf2-chargen-facts dd {
     color: #dbd3c6; /* Bone */
-}
-
-/* Emblem of Ea: the profile's Level Advancement tab. Rows nested under a heading carry a rule on their left. */
-.pf2-advance-rows dt {
-    color: #CBC0AD; /* Dark Vanilla */
-}
-
-.pf2-advance-rows dd,
-.pf2-advance-intro p {
-    color: #dbd3c6; /* Bone */
-}
-
-.pf2-advance-rows .pf2-advance-rows {
-    border-left: 1px solid #594f4f; /* Dark Liver */
 }
 
 /* Emblem of Ea: the Alt Registration tabs (profile and chargen) and Alt Lookup. Theme borders, no shadows. */

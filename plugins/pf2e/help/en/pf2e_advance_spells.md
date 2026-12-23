@@ -17,6 +17,7 @@ A level-up can give you new spells to learn, and `advance/review` lists the open
 `advance/spell <type>/<level>=<spell name>`: Learns a new spell (`<spell name>`) of the rank you specify (`<level>`). `<type>` is `repertoire` or `spellbook`, depending on how you cast. You need an open slot at that rank.
 `advance/spell innate/<level>=<spell name>`: Learns an innate spell (`<spell name>`) of the rank you specify (`<level>`), when a feat gives you an open innate spell.
 `advance/swapspell repertoire/<level>=<old spell>/<spell name>`: Swaps a repertoire spell you know (`<old spell>`) for a new spell (`<spell name>`) of the same rank (`<level>`). You can swap once per level-up, and cantrips count.
+%t **Note:** The new spell enters your repertoire when you finish the level with `advance/done`.
 %t **Note:** You can't swap the spells your bloodline or class gives you.
 `advance/spell signature/<level>=<spell name>`: Makes a repertoire spell (`<spell name>`) a signature spell. `<level>` is the spell's base rank.
 `spell/eligible <level>`: Lists every spell you can take at a rank (`<level>`), for the traditions you cast. Add `=<text>` to narrow the list. For more information about finding spells, see `help spell search`.

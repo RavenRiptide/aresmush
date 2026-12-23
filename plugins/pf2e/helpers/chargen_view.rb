@@ -86,13 +86,13 @@ module AresMUSH
       end
 
       # What Undo and Redo would do now. Undo is refused when something changed the sheet that the journal
-      # didn't record, since taking the last step back would take that change with it.
-      def self.undo(char)
+      # didn't record, since taking the last step back would take that change with it: `stale_key` says so.
+      def self.undo(char, stale_key = 'pf2e.cg_web_undo_stale')
         last = DraftJournal.steps(char).last
         stale = DraftJournal.stale?(char)
 
         note = if stale
-                 t('pf2e.cg_web_undo_stale')
+                 t(stale_key)
                elsif last.nil?
                  t('pf2e.cg_web_undo_none')
                elsif last.described

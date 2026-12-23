@@ -17,8 +17,7 @@ module AresMUSH
           'charclass_feature' => {
             'apply' => lambda { |ctx| Apply.add_features(ctx[:char], 'charclass_features', ctx[:value]) }
           },
-          # Written to the sheet when the archetype was joined, and recorded in the draft so
-          # advance/reset can take it back. Applying it again settles the two.
+          # Staged when the archetype was joined. A feature already held isn't added twice.
           'archetype_features' => {
             'apply' => lambda { |ctx| Apply.add_features(ctx[:char], 'archetype_features', ctx[:value]) }
           },
@@ -34,10 +33,10 @@ module AresMUSH
           'magic_stats' => {
             'apply' => lambda { |ctx|
               if PF2Magic.stats_block?(ctx[:value])
-                PF2Magic.update_magic(ctx[:char], ctx[:charclass], ctx[:value], ctx[:client])
+                PF2Magic.update_magic(ctx[:char], ctx[:charclass], ctx[:value], nil)
               else
                 Array(ctx[:value]).each do |class_key, stats|
-                  PF2Magic.update_magic(ctx[:char], class_key, stats, ctx[:client])
+                  PF2Magic.update_magic(ctx[:char], class_key, stats, nil)
                 end
               end
 
@@ -48,7 +47,7 @@ module AresMUSH
           # handed straight to it.
           'tradition' => {
             'apply' => lambda { |ctx|
-              PF2Magic.update_magic(ctx[:char], ctx[:charclass], { 'tradition' => ctx[:value] }, ctx[:client])
+              PF2Magic.update_magic(ctx[:char], ctx[:charclass], { 'tradition' => ctx[:value] }, nil)
 
               []
             }
@@ -124,7 +123,7 @@ module AresMUSH
           'grants' => {
             'apply' => lambda { |ctx|
               Array(ctx[:value]).each do |feat, info|
-                Pf2e.do_feat_grants(ctx[:char], info, ctx[:charclass], ctx[:client])
+                Pf2e.do_feat_grants(ctx[:char], info, ctx[:charclass], nil)
               end
 
               []
@@ -133,8 +132,8 @@ module AresMUSH
           # An innate spell is granted by the magic_stats entry that opened its slot, which records
           # the chosen spell as its name. Nothing is left to apply.
           'innate' => { 'apply' => lambda { |_ctx| [] } },
-          # Applied when the swap was made, at advance/swapspell.
-          'repertoire_swap' => { 'apply' => lambda { |_ctx| [] } }
+          # The one swap a level allows, recorded by advance/swapspell.
+          'repertoire_swap' => { 'apply' => lambda { |ctx| Apply.swap_repertoire(ctx) } }
         }.freeze
 
         def self.keys
@@ -143,7 +142,7 @@ module AresMUSH
 
         # Writes a whole finished draft. Returns the messages the shell should emit; the character
         # is saved by the caller, once.
-        def self.all(char, draft, charclass:, client:)
+        def self.all(char, draft, charclass:)
           (draft || {}).flat_map do |key, value|
             row = KEYS[key.to_s]
 
@@ -152,8 +151,7 @@ module AresMUSH
               next [ [ 'pf2e.adv_unknown_draft_key', { :key => key }, :ooc ] ]
             end
 
-            Array(row['apply'].call(:char => char, :value => value,
-                                    :charclass => charclass, :client => client))
+            Array(row['apply'].call(:char => char, :value => value, :charclass => charclass))
           end
         end
 
@@ -213,7 +211,7 @@ module AresMUSH
 
               next if found.is_a?(String)
 
-              Pf2e.apply_init_magic_feat(ctx[:char], found[0], found[1], ctx[:client])
+              Pf2e.apply_init_magic_feat(ctx[:char], found[0], found[1], nil)
             end
           end
 
@@ -376,6 +374,34 @@ module AresMUSH
           end
 
           magic.update(attr => held)
+
+          []
+        end
+
+        # Puts the new spell where the old one was, at the rank the swap names. Only the first copy of the
+        # old spell is replaced: a level that picked the swapped-out spell again keeps that pick, whichever
+        # of the two rows runs first.
+        def self.swap_repertoire(ctx)
+          swap = ctx[:value]
+          magic = ctx[:char].magic
+
+          return [] unless swap.is_a?(Hash) && magic
+
+          repertoire = magic.repertoire || {}
+          for_class = repertoire[ctx[:charclass]] || {}
+          at_rank = Array(for_class[swap['level'].to_s]).dup
+          index = at_rank.index { |spell| spell.to_s.casecmp?(swap['old'].to_s) }
+
+          unless index
+            Global.logger.error "#{ctx[:char].name}'s repertoire swap of #{swap['old']} for #{swap['new']} found no #{swap['old']} at rank #{swap['level']}."
+            return []
+          end
+
+          at_rank[index] = swap['new']
+          for_class[swap['level'].to_s] = at_rank
+          repertoire[ctx[:charclass]] = for_class
+
+          magic.update(:repertoire => repertoire)
 
           []
         end

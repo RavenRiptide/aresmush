@@ -166,6 +166,14 @@ module AresMUSH
           .with_ooc('pf2e.draft_steps_left', 'count' => left)
       end
 
+      # What these attributes held before the first step that changed them, for each a step still standing
+      # changed: the draft as it began.
+      def self.first_held(char, names)
+        steps(char).sort_by { |row| row.seq.to_i }.each_with_object({}) do |row, out|
+          ((row.undo || {})['attrs'] || {}).slice(*names).each { |name, value| out[name] = value unless out.key?(name) }
+        end
+      end
+
       def self.clear!(char)
         rows(char).each { |row| row.delete }
       end

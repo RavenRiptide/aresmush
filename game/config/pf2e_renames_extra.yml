@@ -5,6 +5,9 @@
 # a status of renamed, merged or removed, and the name it became unless it was removed outright.
 pf2e_renames:
   spells:
+    "Disjunction":
+      status: renamed
+      to: "Detonate Magic"
     "Ray of Frost":
       status: renamed
       to: "Frostbite"

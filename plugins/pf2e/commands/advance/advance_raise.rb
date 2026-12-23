@@ -3,7 +3,6 @@ module AresMUSH
 
     class PF2AdvanceRaiseCmd
       include CommandHandler
-      prepend Pf2e::RecordsDraftStep
 
       attr_accessor :type, :value
 
@@ -18,19 +17,9 @@ module AresMUSH
         [ self.type, self.value ]
       end
 
-      def check_advancing
-        return nil if enactor.advancing
-        return t('pf2e.not_advancing')
-      end
-
       def handle
-        before = Pf2e::CharState.of(enactor)
-        outcome = Pf2e::CharacterService.call(before, :advance_raise, 'type' => self.type, 'value' => self.value)
-
-        return if Pf2e::CharState.emit_error!(client, outcome)
-
-        Pf2e::CharState.commit!(enactor, before, outcome)
-        Pf2e::CharState.emit_messages!(client, outcome)
+        result = Pf2e::ChargenStep.run(enactor, 'advance_raise', 'type' => self.type, 'value' => self.value)
+        Pf2e::ChargenStep.emit!(client, result)
       end
 
     end

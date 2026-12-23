@@ -28,7 +28,11 @@ For more information about familiars and pets, see `help familiars`.
 
 ## Changing Approved Details
 
-After staff approve your familiar, a change to its details opens a new approval request. Your familiar keeps its approved details until staff approve the change.
+After staff approve your familiar, if you make a change to your familiar's name, species, or form, or to your pet's abilities, opens a new approval request. Your familiar (or pet) keeps previously-approved details from before your edit(s) until staff approve the change.
+
+Making an ordinary familiar a specific familiar, and making a specific familiar's choices, don't need approval. They take effect at once, or when you finish level advancement if you make those choices while advancing.
+
+Switching from one specific familiar to another, or back to an ordinary familiar, opens an approval request, as changing a specific familiar ordinarily means losing the familiar (as per Player Core 2's rules). Talk through the story reasons for the switch with staff in that request.
 
 ## Witch Dedication
 

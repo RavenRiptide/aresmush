@@ -320,19 +320,101 @@ module AresMUSH
 
       # Changes what is pending, already validated, and says so in the request: the block is handed the
       # pending details to change. Returns the request, if one is open or opened.
-      def self.change!(char, comment)
+      #
+      # A change in the middle of a level is part of the level, which undo and reset take back, so nothing
+      # goes to staff until the level is finished: the comment waits in `level_changes` for `after_level!`.
+      # A change that needs no staff (`staff: false`, only during a level) leaves no comment, and the level
+      # approves it when it's finished.
+      def self.change!(char, comment, staff: true)
         held = record(char)
         pending = (held['pending'] || held['approved'] || {}).slice(*DETAILS, *PICKS)
         yield pending
         held['pending'] = pending.reject { |_key, value| value.blank? }
+        held['level_changes'] = Array(held['level_changes']) + [ comment ] if staff && char.is_approved? && char.advancing
         char.update(:pf2_familiar => held)
 
         # Chargen approves the familiar with the application, so there is no request before that.
-        return nil unless char.is_approved?
+        return nil unless char.is_approved? && !char.advancing
 
         found = job(char) || open_request!(char)
         Jobs.comment(found, char, comment, false) if found
         found
+      end
+
+      # Whether making `name` (nil for none) the familiar's specific familiar gives up the one staff approved:
+      # a switch to another, or back to an ordinary familiar. Changing a specific familiar ordinarily means
+      # losing the familiar (Player Core 2), so staff and the player talk a switch through in a request. Making
+      # an ordinary familiar a specific one needs no staff.
+      def self.switch?(char, name)
+        old = (approved_record(char) || {})['specific'].presence
+        !old.nil? && !old.to_s.casecmp?(name.to_s)
+      end
+
+      # Whether a switch waits for staff: the pending specific familiar isn't the approved one.
+      def self.switch_waiting?(char)
+        pending = record(char)['pending']
+        pending.is_a?(Hash) && switch?(char, pending['specific'])
+      end
+
+      # The specific familiar, or the words for an ordinary one.
+      def self.specific_words(name)
+        name.present? ? name.to_s : t('pf2e.familiar_specific_ordinary')
+      end
+
+      # The request comment flagging a switch from the approved specific familiar to `name`.
+      def self.switch_comment(char, name)
+        t('pf2e.familiar_specific_switch_comment', :old => approved_record(char)['specific'], :new => specific_words(name))
+      end
+
+      # Makes a pick that needs no staff, already validated, on an approved familiar outside a level: the block
+      # is handed the approved details, and then any pending ones, to change, so a request already open keeps it
+      # when staff approve the request. Pending details left the same as the approved ones are dropped. The
+      # comment goes to a request already open.
+      def self.apply!(char, comment)
+        held = record(char)
+        held['approved'] = held['approved'].dup.tap { |approved| yield approved }.reject { |_key, value| value.blank? }
+        if held['pending'].is_a?(Hash)
+          held['pending'] = held['pending'].dup.tap { |pending| yield pending }.reject { |_key, value| value.blank? }
+        end
+        held.delete('pending') if same_as_approved?(held)
+        char.update(:pf2_familiar => held)
+
+        found = job(char)
+        Jobs.comment(found, char, comment, false) if found
+      end
+
+      # Gives `hash` the specific familiar `name`. Its choices start again for another one, and come back from the
+      # approved familiar when it's the approved one again.
+      def self.give_specific(hash, name, approved)
+        approved ||= {}
+        if name.present? && name.to_s.casecmp?(approved['specific'].to_s)
+          hash['choices'] = approved['choices']
+        elsif !name.to_s.casecmp?(hash['specific'].to_s)
+          hash.delete('choices')
+        end
+        hash['specific'] = name
+      end
+
+      def self.same_as_approved?(held)
+        pending = held['pending']
+        return true unless pending.is_a?(Hash)
+
+        compared = lambda { |found| (found || {}).slice(*DETAILS, *PICKS).reject { |_key, value| value.blank? } }
+        compared.call(pending) == compared.call(held['approved'])
+      end
+
+      # At the end of a level, the specific familiar and choices the level picked, when they need no staff, go
+      # into the approved familiar. A switch leaves them waiting, for the request.
+      def self.settle_level!(char)
+        held = record(char)
+        return unless held['approved'].is_a?(Hash) && held['pending'].is_a?(Hash) && approved?(char)
+        return if switch_waiting?(char)
+
+        pending = held['pending']
+        held['approved'] = held['approved'].merge('specific' => pending['specific'], 'choices' => pending['choices'])
+                                           .reject { |_key, value| value.blank? }
+        held.delete('pending') if same_as_approved?(held)
+        char.update(:pf2_familiar => held)
       end
 
       def self.request_category
@@ -384,9 +466,15 @@ module AresMUSH
         made[:job]
       end
 
-      # After a level: a familiar that needs approval gets a request. Returns the message for the player, or
-      # nil when there is nothing to say.
+      # After a level: a familiar that needs approval gets a request, and the changes made during the level
+      # go to it. Returns the message for the player, or nil when there is nothing to say.
       def self.after_level!(char)
+        changes = Array(record(char)['level_changes'])
+        forget_level_changes!(char) if changes.any?
+        settle_level!(char)
+        # Nothing left waiting: the level's picks needed no staff, or it switched back to the approved familiar.
+        return nil if approved?(char) && record(char)['pending'].nil?
+        return changed_in_level!(char, changes) if changes.any? && (approved?(char) || job(char))
         return nil unless awaiting_approval?(char)
 
         fresh = job(char).nil?
@@ -400,6 +488,25 @@ module AresMUSH
         end
 
         t('pf2e.familiar_request_opened', :source => main_source(char)['name'], :number => found.id)
+      end
+
+      # A familiar the level changed that staff approved, or that already waits in a request: the changes go
+      # to the request, which a fresh one's summary already shows.
+      def self.changed_in_level!(char, changes)
+        fresh = job(char).nil?
+        found = open_request!(char)
+        return nil unless found
+
+        changes.each { |comment| Jobs.comment(found, char, comment, false) } unless fresh
+        # A fresh request's summary shows the details, but not that they switch the approved specific familiar.
+        Jobs.comment(found, char, switch_comment(char, record(char)['pending']['specific']), false) if fresh && switch_waiting?(char)
+        t('pf2e.familiar_waits_request', :number => found.id)
+      end
+
+      def self.forget_level_changes!(char)
+        held = record(char)
+        held.delete('level_changes')
+        char.update(:pf2_familiar => held)
       end
 
       # Staff approve the details waiting. `by` is the staff character, or nil for the chargen approval.

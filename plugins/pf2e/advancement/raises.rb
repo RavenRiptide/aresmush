@@ -24,6 +24,13 @@ module AresMUSH
           [ false, false ] => [ 'open' ]
         }.freeze
 
+        # Which skill increase a pick is for, when the pick says: any of them, or one only for an untrained skill.
+        # A pick that doesn't say takes the most specific one it can, by SLOT_PREFERENCE.
+        SKILL_SLOTS = {
+          'free' => lambda { |token| !Pf2e.untrained_only_token?(token) },
+          'untrained' => lambda { |token| Pf2e.untrained_only_token?(token) }
+        }.freeze
+
         def self.set(state, args)
           type = args['type'].to_s.downcase
           spec = TYPES[type]
@@ -34,14 +41,14 @@ module AresMUSH
 
           return Err.new(:bad_option, 'pf2e.adv_not_an_option') if state['to_assign'][key].nil?
 
-          spec['spend'].call(state, key, args['value'].to_s)
+          spec['spend'].call(state, key, args['value'].to_s, args['slot'])
         end
 
         # ------------------------------------------------------------------------------
         # Ability boosts: four at once, all different, none already taken this level
         # ------------------------------------------------------------------------------
 
-        def self.boost(state, key, value)
+        def self.boost(state, key, value, _slot = nil)
           wanted = value.split(/[\s,]+/).reject(&:empty?)
 
           return Err.new(:boost_count, 'pf2e.adv_ability_boost_count') unless wanted.size == BOOSTS_PER_LEVEL
@@ -101,30 +108,30 @@ module AresMUSH
         # Skill increases
         # ------------------------------------------------------------------------------
 
-        def self.increase(state, key, value)
+        def self.increase(state, key, value, slot = nil)
           skills = (state['config'].read('pf2e_skills') || {}).keys
           skill = skills.find { |s| s.to_s.casecmp?(value) }
 
           return Err.new(:bad_skill, 'pf2e.bad_skill', 'name' => value) unless skill
 
-          spend_skill_slot(state, key, skill)
+          spend_skill_slot(state, key, skill, slot)
         end
 
         # A slot that came with its own list of allowed skills.
-        def self.increase_choice(state, key, value)
+        def self.increase_choice(state, key, value, _slot = nil)
           allowed = Array(state['to_assign'][key])
           skill = allowed.find { |s| s.to_s.casecmp?(value) }
 
           return Err.new(:bad_skill_choice, 'pf2e.bad_skill_choice', 'options' => allowed.join(", ")) unless skill
 
           # One pick, so an earlier one is being replaced rather than added to.
-          level_failure = too_low?(state, skill, key)
+          level_failure = refusal(state, skill, key)
           return level_failure if level_failure
 
           staged(state, key, skill)
         end
 
-        def self.spend_skill_slot(state, key, skill)
+        def self.spend_skill_slot(state, key, skill, slot = nil)
           slots = Array(state['to_assign'][key])
           open = slots.select { |s| Pf2e.open_skill_token?(s) }
 
@@ -132,7 +139,7 @@ module AresMUSH
           # again replaces it - which is how the command has always behaved.
           replacing = open.empty? ? key : nil
 
-          level_failure = too_low?(state, skill, replacing)
+          level_failure = refusal(state, skill, replacing)
           return level_failure if level_failure
 
           return staged(state, key, skill) if replacing
@@ -142,6 +149,7 @@ module AresMUSH
           # Which markers this skill is allowed to spend, most specific first. Slots.fill takes
           # the first of them that is actually open.
           allowed = SLOT_PREFERENCE[[ Pf2e.lore_skill?(skill), untrained ]]
+          allowed = allowed.select(&SKILL_SLOTS[slot]) if SKILL_SLOTS.key?(slot)
           filled = Slots.apply(state['to_assign'], [ Slots.fill(key, skill, :tokens => allowed) ])
 
           if filled.is_a?(Err)
@@ -168,6 +176,31 @@ module AresMUSH
               'advancement' => state['advancement'].merge(key => value)
             ))
             .with_message('pf2e.adv_raise_selected', 'name' => value)
+        end
+
+        # ------------------------------------------------------------------------------
+        # What an open increase can be spent on
+        # ------------------------------------------------------------------------------
+
+        # Each skill an open increase of the type takes at this level, sorted by name, with the rank it goes from
+        # and the rank it goes to, and whether it's a lore. Asked of `set` itself, so a list never offers a skill the pick would refuse.
+        # A skill already at the highest rank is left out, since an increase would give it nothing. Empty once
+        # the increase is made. `slot` asks about one of SKILL_SLOTS alone.
+        def self.candidates(state, type, slot = nil)
+          key = TYPES[type]['slot']
+          slots = state['to_assign'][key]
+          restricted = type == 'skill choice'
+          return [] unless slots.is_a?(Array) && (restricted || slots.any? { |slot| Pf2e.open_skill_token?(slot) })
+
+          skills = state['config'].read('pf2e_skills') || {}
+          names = restricted ? slots : skills.keys.reject { |name| skills[name].is_a?(Hash) && skills[name]['hidden'] }
+
+          names.sort.filter_map do |name|
+            to = next_prof(state, name)
+            next unless to && set(state, 'type' => type, 'value' => name, 'slot' => slot).ok?
+
+            { 'name' => name, 'from' => level_prof(state, name), 'to' => to, 'lore' => Pf2e.lore_skill?(name, skills[name]) }
+          end
         end
 
         # ------------------------------------------------------------------------------
@@ -230,6 +263,14 @@ module AresMUSH
           Array(state['config'].read('pf2e', 'min_level_for_prof'))[index]
         end
 
+        # Why an increase can't be spent on the skill: it's already legendary, counting this level's other picks, or
+        # the rank it would reach needs a higher level. Nil when it can.
+        def self.refusal(state, skill, replacing = nil)
+          return Err.new(:already_legendary, 'pf2e.adv_already_legendary', 'skill' => skill) unless next_prof(state, skill, replacing)
+
+          too_low?(state, skill, replacing)
+        end
+
         # The raise applies at the level being gained, which is one past where they are now.
         def self.too_low?(state, skill, replacing = nil)
           required = min_level(state, next_prof(state, skill, replacing)).to_i
@@ -243,9 +284,9 @@ module AresMUSH
         # spends, which keeps its stored name: attribute boosts were once typed as `ability`, and
         # drafts in progress and the class table's `raise:` lists still call the slot that.
         TYPES = {
-          'attributes' => { 'slot' => 'raise ability', 'spend' => lambda { |state, key, value| Raises.boost(state, key, value) } },
-          'skill' => { 'slot' => 'raise skill', 'spend' => lambda { |state, key, value| Raises.increase(state, key, value) } },
-          'skill choice' => { 'slot' => 'raise skill choice', 'spend' => lambda { |state, key, value| Raises.increase_choice(state, key, value) } }
+          'attributes' => { 'slot' => 'raise ability', 'spend' => lambda { |state, key, value, slot| Raises.boost(state, key, value, slot) } },
+          'skill' => { 'slot' => 'raise skill', 'spend' => lambda { |state, key, value, slot| Raises.increase(state, key, value, slot) } },
+          'skill choice' => { 'slot' => 'raise skill choice', 'spend' => lambda { |state, key, value, slot| Raises.increase_choice(state, key, value, slot) } }
         }.freeze
       end
     end

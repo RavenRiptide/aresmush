@@ -174,7 +174,7 @@ module AresMUSH
 
       # What advance/done does with the level's grants.
       def finish(advancement)
-        Advancement::Apply.all(@char, { 'grants' => advancement['grants'] }, :charclass => 'Oracle', :client => nil)
+        Advancement::Apply.all(@char, { 'grants' => advancement['grants'] }, :charclass => 'Oracle')
 
         Pf2eCombat[@combat.id]
       end

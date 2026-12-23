@@ -8,7 +8,7 @@ module AresMUSH
     # will give. The player types the source's name, and every other name in the game is matched
     # case-insensitively - so this one must be too, or the preview is missed, the source has no
     # tradition to measure against, and every spell is refused as one the class cannot cast.
-    describe PF2AdvanceSpellCmd do
+    describe AdvanceSpellPicks do
 
       def command(previews, held = {})
         # Entries reads the character off the magic object to merge its stored rows in.
@@ -17,19 +17,17 @@ module AresMUSH
                        :signature_spells => {}, :restricted_spellbook => {}, :daily_pick => {})
         allow(magic).to receive(:tradition=) { |value| allow(magic).to receive(:tradition).and_return(value) }
 
-        enactor = double(:magic => magic, :name => 'Someone')
-        handler = PF2AdvanceSpellCmd.new(double, double(:args => nil), double)
-        allow(handler).to receive(:enactor).and_return(enactor)
+        @char = double(:magic => magic, :name => 'Someone')
         allow(Pf2e).to receive(:preview_magic_tradition).and_return(previews)
 
-        [ handler, magic ]
+        [ AdvanceSpellPicks, magic ]
       end
 
       it "should preview the tradition a new source will grant" do
         handler, magic = command({ 'Oracle Archetype' => [ 'divine', 'trained' ] })
         seen = nil
 
-        handler.with_previewed_tradition('Oracle Archetype') { seen = magic.tradition.dup }
+        handler.with_previewed_tradition(@char, 'Oracle Archetype') { seen = magic.tradition.dup }
 
         expect(seen['Oracle Archetype']).to eq [ 'divine', 'trained' ]
       end
@@ -38,7 +36,7 @@ module AresMUSH
         handler, magic = command({ 'Oracle Archetype' => [ 'divine', 'trained' ] })
         seen = nil
 
-        handler.with_previewed_tradition('oracle archetype') { seen = magic.tradition.dup }
+        handler.with_previewed_tradition(@char, 'oracle archetype') { seen = magic.tradition.dup }
 
         expect(seen.values).to include [ 'divine', 'trained' ]
       end
@@ -46,7 +44,7 @@ module AresMUSH
       it "should put the magic object back afterwards" do
         handler, magic = command({ 'Oracle Archetype' => [ 'divine', 'trained' ] })
 
-        handler.with_previewed_tradition('oracle archetype') { nil }
+        handler.with_previewed_tradition(@char, 'oracle archetype') { nil }
 
         expect(magic.tradition).to eq({})
       end
@@ -54,7 +52,7 @@ module AresMUSH
       it "should put it back even when the block raises" do
         handler, magic = command({ 'Oracle Archetype' => [ 'divine', 'trained' ] })
 
-        expect { handler.with_previewed_tradition('oracle archetype') { raise 'boom' } }.to raise_error('boom')
+        expect { handler.with_previewed_tradition(@char, 'oracle archetype') { raise 'boom' } }.to raise_error('boom')
         expect(magic.tradition).to eq({})
       end
 
@@ -65,7 +63,7 @@ module AresMUSH
                                  { 'Oracle Archetype' => [ 'divine', 'trained' ] })
         seen = nil
 
-        handler.with_previewed_tradition('oracle archetype') { seen = magic.tradition.dup }
+        handler.with_previewed_tradition(@char, 'oracle archetype') { seen = magic.tradition.dup }
 
         expect(seen['Oracle Archetype']).to eq [ 'divine', 'trained' ]
       end
@@ -77,10 +75,9 @@ module AresMUSH
       it "should read the tradition while the preview is still in force" do
         handler, _magic = command({ 'Wizard Archetype' => [ 'arcane', 'trained' ] })
         allow(handler).to receive(:known_for).and_return({})
-        allow(Pf2emagic).to receive(:adapted_spell?).and_return(false)
         allow(Pf2emagic).to receive(:off_list_room?).and_return(false)
 
-        context = handler.spell_check_context('wizard archetype', 'cantrip', 'Light', { 'traits' => [] })
+        context = handler.spell_check_facts(@char, 'spellbook', 'wizard archetype')
 
         expect(context['tradition']).to eq 'arcane'
       end
@@ -88,10 +85,9 @@ module AresMUSH
       it "should leave the preview off again afterwards" do
         handler, magic = command({ 'Wizard Archetype' => [ 'arcane', 'trained' ] })
         allow(handler).to receive(:known_for).and_return({})
-        allow(Pf2emagic).to receive(:adapted_spell?).and_return(false)
         allow(Pf2emagic).to receive(:off_list_room?).and_return(false)
 
-        handler.spell_check_context('wizard archetype', 'cantrip', 'Light', { 'traits' => [] })
+        handler.spell_check_facts(@char, 'spellbook', 'wizard archetype')
 
         expect(magic.tradition).to eq({})
       end
@@ -100,7 +96,7 @@ module AresMUSH
         handler, magic = command({})
         seen = nil
 
-        handler.with_previewed_tradition('Bard Archetype') { seen = magic.tradition.dup }
+        handler.with_previewed_tradition(@char, 'Bard Archetype') { seen = magic.tradition.dup }
 
         expect(seen).to eq({})
       end

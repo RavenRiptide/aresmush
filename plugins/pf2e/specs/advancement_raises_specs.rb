@@ -121,6 +121,16 @@ module AresMUSH
             expect(result.code).to eq :untrained_only
           end
 
+          # The Level Advancement tab lists a free increase and one for an untrained skill apart, and says which it's for.
+          it "should spend only the increase asked for, when one is" do
+            both = { 'raise skill' => [ 'open', 'open untrained' ] }
+            spent = lambda { |slot| Raises.set(state(:to_assign => both), { 'type' => 'skill', 'value' => 'Stealth', 'slot' => slot }.compact).state['to_assign']['raise skill'] }
+
+            expect(spent.call('free')).to eq [ 'Stealth', 'open untrained' ]
+            expect(spent.call('untrained')).to eq [ 'open', 'Stealth' ]
+            expect(spent.call(nil)).to eq [ 'open', 'Stealth' ]
+          end
+
           it "should let an untrained skill take an untrained-only slot" do
             result = Raises.set(state(:to_assign => { 'raise skill' => [ 'open untrained' ] }), 'type' => 'skill', 'value' => 'Stealth')
 
@@ -173,6 +183,56 @@ module AresMUSH
             result = Raises.set(state(:to_assign => { 'raise skill choice' => [ 'Acrobatics', 'Stealth' ] }), 'type' => 'skill choice', 'value' => 'Arcana')
 
             expect(result.code).to eq :bad_skill_choice
+          end
+        end
+
+        # Legendary is the highest rank, so an increase to a legendary skill would be spent for nothing.
+        describe "a skill at the highest rank" do
+          def legendary(key = 'pf2e.adv_already_legendary')
+            YAML.load_file(File.join(__dir__, '..', 'locales', 'locale_en.yml'))['en']['pf2e'][key.delete_prefix('pf2e.')]
+          end
+
+          it "should refuse a skill increase for a legendary skill" do
+            result = Raises.set(state(:to_assign => { 'raise skill' => [ 'open' ] }, :level => 16, :skills => { 'Stealth' => 'legendary' }),
+                                'type' => 'skill', 'value' => 'Stealth')
+
+            expect(result.code).to eq :already_legendary
+            expect(result.key).to eq 'pf2e.adv_already_legendary'
+            expect(result.args).to eq('skill' => 'Stealth')
+          end
+
+          it "should refuse a legendary lore" do
+            result = Raises.set(state(:to_assign => { 'raise skill' => [ 'open' ] }, :level => 16, :lores => { 'Khazadi Lore' => 'legendary' }),
+                                'type' => 'skill', 'value' => 'Khazadi Lore')
+
+            expect(result.code).to eq :already_legendary
+          end
+
+          it "should refuse a restricted increase for a legendary skill" do
+            result = Raises.set(state(:to_assign => { 'raise skill choice' => [ 'Acrobatics', 'Stealth' ] }, :level => 16,
+                                      :skills => { 'Stealth' => 'legendary' }),
+                                'type' => 'skill choice', 'value' => 'Stealth')
+
+            expect(result.code).to eq :already_legendary
+          end
+
+          it "should refuse a second increase for a skill the level already makes legendary" do
+            result = Raises.set(state(:to_assign => { 'raise skill choice' => [ 'Acrobatics', 'Stealth' ] }, :level => 16,
+                                      :skills => { 'Stealth' => 'master' }, :advancement => { 'raise skill' => [ 'Stealth' ] }),
+                                'type' => 'skill choice', 'value' => 'Stealth')
+
+            expect(result.code).to eq :already_legendary
+          end
+
+          it "should still raise a master skill to legendary" do
+            result = Raises.set(state(:to_assign => { 'raise skill' => [ 'open' ] }, :level => 16, :skills => { 'Stealth' => 'master' }),
+                                'type' => 'skill', 'value' => 'Stealth')
+
+            expect(result.ok?).to be true
+          end
+
+          it "should name the skill in the refusal" do
+            expect(legendary).to eq "Your character is already legendary in %{skill}. Choose another skill."
           end
         end
 

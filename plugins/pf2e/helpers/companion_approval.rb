@@ -96,14 +96,17 @@ module AresMUSH
       end
 
       # Sets its name, already checked (Names.name). Returns the request it was written to, if one is open
-      # or opened. In chargen there is no request: staff approve it with the application.
+      # or opened. In chargen there is no request: staff approve it with the application. In the middle of a
+      # level the name is part of the level, which undo and reset take back, so `level_name` marks it for
+      # `after_level!` to send once the level is finished.
       def self.set_name!(char, name)
         companion = main(char)
         held = entry(char, companion)
         held['pending'] = { 'name' => name }
+        held['level_name'] = name if char.is_approved? && char.advancing
         save_entry!(char, companion, held)
 
-        return nil unless char.is_approved?
+        return nil unless char.is_approved? && !char.advancing
 
         found = job(char, companion) || open_request!(char)
         Jobs.comment(found, char, t('pf2e.companion_name_comment', :name => name), false) if found
@@ -152,15 +155,33 @@ module AresMUSH
       # After a level: a companion waiting for approval gets a request. Returns what to tell the player, or
       # nil. Unlike a familiar, a companion waiting doesn't stop their next level.
       def self.after_level!(char)
+        named = forget_level_name!(char)
         return nil unless awaiting_approval?(char)
 
         fresh = job(char).nil?
         found = open_request!(char)
-        return nil unless found && fresh
+        return nil unless found
 
         companion = main(char)
+        if named && !fresh
+          Jobs.comment(found, char, t('pf2e.companion_name_comment', :name => named), false)
+          return t('pf2e.companion_name_set_request', :name => named, :number => found.id)
+        end
+        return nil unless fresh
+
         key = name_of(char, companion) ? 'pf2e.companion_request_opened' : 'pf2e.companion_request_opened_unnamed'
         t(key, :source => companion['source'], :number => found.id)
+      end
+
+      # The name given during the level just finished, if one was, taken off the entry.
+      def self.forget_level_name!(char)
+        companion = main(char)
+        return nil unless companion
+
+        held = entry(char, companion)
+        named = held.delete('level_name')
+        save_entry!(char, companion, held) if named
+        named
       end
 
       # Staff approve its name as it stands, or the replacement waiting. `by` is the staff character, or nil

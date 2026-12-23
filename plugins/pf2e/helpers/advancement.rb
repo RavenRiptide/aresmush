@@ -1,25 +1,6 @@
 module AresMUSH
   module Pf2e
 
-    def self.can_advance(char)
-      # Are they already advancing?
-      return t('pf2e.already_advancing') if char.advancing
-
-      # Do they have enough XP?
-      xp = char.pf2_xp
-      return t('pf2e.not_enough_xp') unless (xp >= 1000)
-
-      # Are they in an active encounter?
-      active_encounter = PF2Encounter.in_active_encounter? char
-      return t('pf2e.already_in_encounter') if active_encounter
-
-      # Can they level?
-      level = char.pf2_level
-      return t('pf2e.already_max_level') if (level == Global.read_config('pf2e', 'max_level'))
-
-      return nil
-    end
-
     def self.level_key?(key)
       key_str = key.to_s.downcase
 
@@ -382,10 +363,9 @@ module AresMUSH
     # The level block's own keys are Advancement::Opens, a row each. What is left here is the three
     # things that come from the character rather than from the table: the choices a feat or feature
     # carries, and the level clauses an earlier pick deferred to this level.
+    #
+    # Whether the character may start the level is `ChargenStep`'s `can_start` check, asked before this runs.
     def self.assess_advancement(char, info)
-      advfail = Pf2e.can_advance(char)
-      return advfail if advfail
-
       to_assign, advancement, pairs = Advancement::Opens.all(char, info)
 
       # A nil key means the row rendered its own sentence, which some of them must: the magic
@@ -430,7 +410,7 @@ module AresMUSH
         next unless grants.is_a?(Hash)
 
         advancement['grants'] ||= {}
-        advancement['grants']["#{choice_name} (#{label})"] = grants
+        advancement['grants']["#{choice_name} (#{label}, level #{new_level})"] = grants
 
         return_msg << t('pf2e.adv_deferred_choice', :choice => "#{choice_name} (#{label})", :level => new_level)
       end
@@ -459,29 +439,28 @@ module AresMUSH
       return_msg
     end
 
-    def self.do_advancement(char, client)
+    # Finishes the open level: an Err naming what's still to choose, or an Ok whose messages are what finishing
+    # it wrote, in the kind of line each is printed as.
+    def self.do_advancement(char)
       # Make sure they don't have anything left to choose.
       messages = advancement_messages(char)
-      return messages.join("%r") if messages
+      return Err.new(:outstanding, 'pf2e.cg_step_text', 'text' => messages.join("%r")) if messages
 
       to_process = char.pf2_advancement
 
-      # What each draft key writes to the sheet is Advancement::Apply, a row per key. The writes are
-      # collected and saved once at the end rather than one attribute at a time.
-      Advancement::Apply.all(char, to_process,
-                             :charclass => char.pf2_base_info['charclass'],
-                             :client => client).each do |(key, args, kind)|
-        rendered = t(key, **(args || {}))
-
-        case kind
-        when :failure then client.emit_failure rendered
-        when :ooc then client.emit_ooc rendered
-        else client.emit rendered
-        end
-      end
-
       # The level this advancement completes.
       new_level = char.pf2_level + 1
+      outcome = Ok.new(:state => { 'level' => new_level })
+
+      # What each draft key writes to the sheet is Advancement::Apply, a row per key. The writes are
+      # collected and saved once at the end rather than one attribute at a time.
+      Advancement::Apply.all(char, to_process, :charclass => char.pf2_base_info['charclass']).each do |(key, args, kind)|
+        outcome = case kind
+                  when :failure then outcome.with_failure(key, args || {})
+                  when :ooc then outcome.with_ooc(key, args || {})
+                  else outcome.with_plain(key, args || {})
+                  end
+      end
 
       # Record what was chosen against the level it was chosen at.
       to_assign = char.pf2_to_assign
@@ -510,7 +489,9 @@ module AresMUSH
 
       # A feat a held feat hands over once its prerequisites are met, which this level may have met. It
       # lands in the draft, so the commit below records it as this level's.
-      Pf2e::EligibleFeats.settle!(char, client).each { |message| client&.emit message }
+      Pf2e::EligibleFeats.settle!(char, nil).each do |message|
+        outcome = outcome.with_plain('pf2e.cg_step_text', 'text' => message)
+      end
 
       # The single commit point for a level-up: everything this advancement produced becomes
       # one level_up transaction attributed to the level just gained, XP spend included.
@@ -524,7 +505,7 @@ module AresMUSH
       char.update(:pf2_to_assign => {})
       char.update(:pf2_advancement => {})
 
-      return nil
+      outcome
     end
 
     # What the review screen says is still outstanding, and the gate advance/done checks.
@@ -533,6 +514,21 @@ module AresMUSH
     # message needs the character to describe itself - the summary of what a feat's choice may be
     # drawn from - so that lookup happens here rather than in the pure table.
     def self.advancement_messages(char)
+      msg = advancement_items(char).map { |(key, args)| t(key, **args.transform_keys(&:to_sym)) }
+
+      return nil if msg.empty?
+
+      msg
+    end
+
+    # What's outstanding as [ locale key, args ] pairs, ready to render: the review screen and the portal's
+    # Level Advancement tab each render them in their own way.
+    def self.advancement_items(char)
+      advancement_kinds(char).flat_map(&:last)
+    end
+
+    # The same pairs grouped by the kind of pick, as [ kind, pairs ], for the tab to put a control beside each.
+    def self.advancement_kinds(char)
       # Only the draft and the config, not a folded sheet: this runs on every review screen and at
       # every advance/done, and Outstanding reads nothing else but the familiar's missing details.
       state = CharState.build({ 'to_assign' => char.pf2_to_assign, 'advancement' => char.pf2_advancement })
@@ -542,15 +538,9 @@ module AresMUSH
       missing = Familiar.unfinished(char)
       state = state.merge('familiar_missing' => missing, 'familiar_pet' => !missing.empty? && Familiar::Choices.plain_pet?(char))
 
-      msg = Advancement::Outstanding.messages(state).map do |(key, args)|
-        args = args.merge('summary' => choice_pending_summary(char, args['choice'])) if args.key?('choice')
-
-        t(key, **args.reject { |k, _v| k == 'choice' }.transform_keys(&:to_sym))
+      Advancement::Outstanding.messages_by_kind(state).map do |kind, pairs|
+        [ kind, pairs.map { |(key, args)| [ key, args.key?('choice') ? args.merge('summary' => choice_pending_summary(char, args['choice'])) : args ] } ]
       end
-
-      return nil if msg.empty?
-
-      msg
     end
 
     # What a feat's open choice is drawn from, in words: "a skill", "a lore". Falls back to a

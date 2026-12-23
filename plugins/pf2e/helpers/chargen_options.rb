@@ -33,7 +33,6 @@ module AresMUSH
       # spell a spell list's pick would take the place of.
       def self.of(char, element, filter = '', page = 1, all = false, replace = nil)
         kind, name = element.to_s.split(':', 2)
-        page = [ page.to_i, 1 ].max
 
         rows = case kind
                when 'feat' then FEAT_LISTS.include?(name.to_s) ? feat_rows(char, name, filter, all) : nil
@@ -43,6 +42,12 @@ module AresMUSH
 
         return Err.new(:no_such_list, 'pf2e.cg_web_no_such_list') unless rows
 
+        page_of(element, rows, page)
+      end
+
+      # One page of a list, working out only the rows it shows.
+      def self.page_of(element, rows, page)
+        page = [ page.to_i, 1 ].max
         shown = rows.slice((page - 1) * PAGE, PAGE) || []
 
         { element: element, rows: shown.map { |row| row.respond_to?(:call) ? row.call : row }, page: page,
@@ -63,7 +68,11 @@ module AresMUSH
       # A row for each feat of the type the character could ever be offered at their level, sorted by name.
       # Rows are lambdas, so a feat's reason and the skills it would reopen are worked out only for the page
       # shown.
-      def self.feat_rows(char, type, filter, all)
+      #
+      # The Level Advancement tab narrows and words its lists with the rest: `only` answers whether a feat belongs
+      # in the list, given its name and details; `unsaid` names gates the tab explains in a note of its own, so a
+      # row gives only its other reasons; and `words` gives the locale key for a note the tab words differently.
+      def self.feat_rows(char, type, filter, all, only: nil, unsaid: [], words: {})
         level = Pf2e.effective_char_level(char)
         tally = Pf2e.feat_tally(char)
         wanted = type.capitalize
@@ -72,14 +81,15 @@ module AresMUSH
           next unless details.is_a?(Hash) && Array(details['feat_type']).include?(wanted)
           next if (details['prereq'] || {})['level'].to_i > level
           next unless matches?(filter, name, details['traits'])
-          next if Pf2e.feat_repeat_block(char, name, details, tally[name.to_s.upcase])
+          next if only && !only.call(name, details)
+          next if Pf2e.feat_repeat_block(char, name, details, tally[name.to_s.upcase], level)
 
           blocks = Pf2e.feat_blocks(char, name, details)
           next if (blocks & NEVER).any?
           next if !all && blocks.any?
           next if blocks.include?('prerequisites') && fixed_prereq_unmet?(char, details['prereq'], level)
 
-          lambda { feat_row(char, name, details, blocks) }
+          lambda { feat_row(char, name, details, blocks, :unsaid => unsaid, :words => words) }
         end
       end
 
@@ -88,11 +98,12 @@ module AresMUSH
         (prereq || {}).slice(*FIXED_PREREQS).any? { |key, value| !Pf2e.meets_prereqs?(char, { key => value }, level) }
       end
 
-      def self.feat_row(char, name, details, blocks)
+      def self.feat_row(char, name, details, blocks, unsaid: [], words: {})
         reopens = reopened_skills(char, details)
+        note = words.fetch(:reopens, 'pf2e.cg_web_feat_reopens')
 
-        { name: name, key: "feat:#{name}", available: blocks.empty?, reason: feat_reason(char, name, details, blocks),
-          reopens: reopens, note: reopens.empty? ? nil : t('pf2e.cg_web_feat_reopens', :skills => reopens.to_sentence) }
+        { name: name, key: "feat:#{name}", available: blocks.empty?, reason: feat_reason(char, name, details, blocks - unsaid),
+          reopens: reopens, note: reopens.empty? ? nil : t(note, :skills => reopens.to_sentence) }
       end
 
       # Why a feat can't be selected yet: the game's own explanation where it has one, else its prerequisites.

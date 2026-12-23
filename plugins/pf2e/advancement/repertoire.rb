@@ -42,7 +42,7 @@ module AresMUSH
           {
             'name' => 'they do not know the new one already',
             'check' => lambda { |ctx|
-              next nil unless ctx[:held].any? { |s| s.to_s.casecmp?(ctx[:new].to_s) }
+              next nil unless ctx[:known].any? { |s| s.to_s.casecmp?(ctx[:new].to_s) }
 
               Err.new(:already_has, 'pf2e.already_has', 'item' => 'spell')
             }
@@ -54,9 +54,12 @@ module AresMUSH
         #   held             the spells they know at that rank
         #   locked           the ones their specialty granted, which cannot be given up
         #   already_swapped  whether this advancement has already used its one swap
-        def self.swap(held, old_spell, new_spell, locked: [], already_swapped: false)
+        #   known            the spells they know at that rank counting this level's picks, which the new spell
+        #                    mustn't be one of; the held ones when not given
+        def self.swap(held, old_spell, new_spell, locked: [], already_swapped: false, known: nil)
           ctx = {
             :held => Array(held),
+            :known => Array(known || held),
             :old => old_spell,
             :new => new_spell,
             :locked => Array(locked),

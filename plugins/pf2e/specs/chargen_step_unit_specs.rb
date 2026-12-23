@@ -48,8 +48,77 @@ module AresMUSH
 
         it "should give every row a label whose words are in the locale" do
           ChargenStep::ACTIONS.each do |name, row|
+            next unless row['label']
+
             key, _words = row['label'].call({ 'element' => 'ancestry', 'stage' => 'info', 'checkpoint' => 'info' }, nil)
             expect(locale).to have_key(key.sub('pf2e.', '')), name
+          end
+        end
+
+        it "should leave a label off only a row that's never a step of the draft" do
+          unlabelled = ChargenStep::ACTIONS.reject { |_name, row| row['label'] }
+
+          expect(unlabelled.keys).to contain_exactly('start_advancement', 'reset_advancement', 'finish_advancement')
+          unlabelled.each_value { |row| expect(ChargenStep.journaled?(row, char(:is_approved? => true))).to be false }
+        end
+
+        describe "a level-up" do
+          it "should run raises, languages, and a reset as CharacterService actions" do
+            %w(advance_raise advance_language reset_advancement).each do |name|
+              expect(ChargenStep::ACTIONS[name]['perform']).to be_nil, name
+              expect(CharacterService::ACTIONS).to have_key(name.to_sym), name
+            end
+          end
+
+          it "should carry out a start, a feat, a retrain, a spell, a swap, an archetype pick, and a finish itself, needing the live sheet" do
+            %w(start_advancement select_advance_feat retrain_feat advance_spell swap_spell advance_archetype finish_advancement).each do |name|
+              expect(ChargenStep::ACTIONS[name]['perform']).to respond_to(:call), name
+            end
+          end
+
+          it "should ask an approved character's start whether they may, and every pick whether they're advancing" do
+            expect(ChargenStep::ACTIONS['start_advancement']['checks']).to eq %w(approved can_start)
+
+            %w(advance_raise advance_language select_advance_feat retrain_feat advance_spell advance_archetype reset_advancement
+               finish_advancement).each do |name|
+              expect(ChargenStep::ACTIONS[name]['checks']).to eq(%w(advancing)), name
+            end
+          end
+
+          it "should ask a swap whether they're advancing, then about the list, then whether they've swapped" do
+            expect(ChargenStep::ACTIONS['swap_spell']['checks']).to eq %w(advancing repertoire_only swap_unused)
+          end
+
+          it "should need a spell's list, rank, and name, a swap's two spells, and an archetype pick's value" do
+            expect(ChargenStep::ACTIONS['advance_spell']['needs']).to eq %w(type rank spell)
+            expect(ChargenStep::ACTIONS['swap_spell']['needs']).to eq %w(type rank old new)
+            expect(ChargenStep::ACTIONS['advance_archetype']['needs']).to eq %w(type value)
+          end
+
+          it "should keep every level-up row off the chargen tab" do
+            expect(ChargenStep::ADVANCEMENT).to contain_exactly('advance_option', 'start_advancement', 'advance_raise', 'advance_language',
+                                                                'select_advance_feat', 'retrain_feat', 'advance_spell', 'swap_spell',
+                                                                'advance_archetype', 'reset_advancement', 'finish_advancement')
+            ChargenStep::ADVANCEMENT.each { |name| expect(ChargenStep::ACTIONS).to have_key(name) }
+            expect(ChargenStep::WEB).to eq ChargenStep::ACTIONS.keys - ChargenStep::ADVANCEMENT
+          end
+
+          it "should offer the Level Advancement tab the level's rows, a choice, and the familiar's and companion's picks" do
+            expect(ChargenStep::ADVANCE_WEB).to contain_exactly(*ChargenStep::ADVANCEMENT, 'choose_option', 'set_familiar_detail',
+                                                                'choose_specific_familiar', 'choose_pet_abilities', 'make_familiar_choice',
+                                                                'name_companion')
+          end
+
+          it "should have the words for a raise, a retrain, a signature spell, a swap, and each archetype pick in the locale" do
+            %w(cg_step_raise_attributes cg_step_raise_skill cg_step_retrain_feat cg_step_signature_spell cg_step_swap_spell
+               cg_step_archetype_specialty cg_step_archetype_specialty_choice cg_step_archetype_key_attribute cg_step_archetype_deity
+               cg_step_archetype_sanctification).each { |key| expect(locale).to have_key(key) }
+          end
+
+          it "should not record a start, a reset, or a finish as a step" do
+            %w(start_advancement reset_advancement finish_advancement).each do |name|
+              expect(ChargenStep.journaled?(ChargenStep::ACTIONS[name], char(:is_approved? => true))).to be(false), name
+            end
           end
         end
 
@@ -72,12 +141,13 @@ module AresMUSH
           end
         end
 
-        it "should record a familiar's or companion's pick as a step only before approval" do
+        it "should record a familiar's or companion's pick as a step before approval and during a level, and not otherwise" do
           %w(set_familiar_detail choose_specific_familiar choose_pet_abilities make_familiar_choice name_companion).each do |name|
             row = ChargenStep::ACTIONS[name]
 
-            expect(ChargenStep.journaled?(row, char)).to be(true), name
-            expect(ChargenStep.journaled?(row, char(:is_approved? => true))).to be(false), name
+            expect(ChargenStep.journaled?(row, char(:advancing => false))).to be(true), name
+            expect(ChargenStep.journaled?(row, char(:is_approved? => true, :advancing => true))).to be(true), name
+            expect(ChargenStep.journaled?(row, char(:is_approved? => true, :advancing => false))).to be(false), name
           end
 
           expect(ChargenStep.journaled?(ChargenStep::ACTIONS['learn_spell'], char(:is_approved? => true))).to be true
@@ -217,6 +287,29 @@ module AresMUSH
           end
         end
 
+        describe "a level-up" do
+          it "should refuse a start before approval" do
+            expect(check('approved', char).key).to eq 'pf2e.not_approved'
+            expect(check('approved', char(:is_approved? => true))).to be_nil
+          end
+
+          it "should refuse a pick while the character isn't advancing" do
+            expect(check('advancing', char(:advancing => false)).key).to eq 'pf2e.not_advancing'
+            expect(check('advancing', char(:advancing => true))).to be_nil
+          end
+
+          it "should swap only in a repertoire" do
+            expect(check('repertoire_only', char, 'type' => 'spellbook').key).to eq 'pf2e.swapspell_repertoire_only'
+            expect(check('repertoire_only', char, 'type' => 'Repertoire')).to be_nil
+          end
+
+          it "should swap once a level" do
+            expect(check('swap_unused', char(:pf2_advancement => { 'repertoire_swap' => { 'old' => 'Alarm' } })).key).to eq 'pf2e.swapspell_limit'
+            expect(check('swap_unused', char(:pf2_advancement => {}))).to be_nil
+            expect(check('swap_unused', char(:pf2_advancement => nil))).to be_nil
+          end
+        end
+
         it "should refuse a familiar detail that isn't a name, species, or form" do
           expect(check('familiar_field', char, 'field' => 'colour').key).to eq 'dispatcher.not_allowed'
           expect(check('familiar_field', char, 'field' => 'species')).to be_nil
@@ -300,6 +393,109 @@ module AresMUSH
           _key, words = ChargenStep::ACTIONS['set_boost']['label'].call({ 'type' => 'charclass', 'ability' => 'Wisdom' }, nil)
 
           expect(words).to eq('source' => 'class', 'attribute' => 'Wisdom')
+        end
+
+        describe "a level-up" do
+          def raised(advancement = {})
+            { 'abilities' => %w(Strength Dexterity Constitution Intelligence Wisdom Charisma), 'advancement' => advancement }
+          end
+
+          it "should name the attributes a level's boosts raised, as a sentence" do
+            key, words = ChargenStep::ACTIONS['advance_raise']['label'].call(
+              { 'type' => 'attributes', 'value' => 'strength dexterity constitution intelligence' }, raised)
+
+            expect(key).to eq 'pf2e.cg_step_raise_attributes'
+            expect(words).to eq('attributes' => 'Strength, Dexterity, Constitution, and Intelligence')
+          end
+
+          it "should name the skill a level's increase raised" do
+            label = ChargenStep::ACTIONS['advance_raise']['label']
+
+            expect(label.call({ 'type' => 'skill', 'value' => 'athletics' }, raised('raise skill' => [ 'Athletics' ])))
+              .to eq [ 'pf2e.cg_step_raise_skill', { 'skill' => 'Athletics' } ]
+            expect(label.call({ 'type' => 'skill choice', 'value' => 'warfare lore' }, raised('raise skill choice' => 'Warfare Lore')))
+              .to eq [ 'pf2e.cg_step_raise_skill', { 'skill' => 'Warfare Lore' } ]
+          end
+
+          it "should name a level's language as the draft holds it" do
+            expect(ChargenStep::ACTIONS['advance_language']['label'].call({ 'language' => 'kamin' }, raised('languages' => [ 'Kamin' ])))
+              .to eq [ 'pf2e.cg_step_learn_language', { 'language' => 'Kamin' } ]
+          end
+
+          it "should name a level's feat and the list it went in" do
+            expect(ChargenStep::ACTIONS['select_advance_feat']['label'].call({ 'type' => 'charclass', 'feat' => 'barbarian dedication' },
+                                                                             { 'feat' => 'Barbarian Dedication', 'type' => 'charclass' }))
+              .to eq [ 'pf2e.cg_step_select_feat', { 'feat' => 'Barbarian Dedication', 'type' => 'class' } ]
+          end
+
+          it "should name the feat retrained and the one that replaced it" do
+            expect(ChargenStep::ACTIONS['retrain_feat']['label'].call({ 'feat' => 'reach spell' }, { 'old' => 'Familiar', 'new' => 'Reach Spell' }))
+              .to eq [ 'pf2e.cg_step_retrain_feat', { 'old' => 'Familiar', 'new' => 'Reach Spell' } ]
+          end
+
+          it "should name a level's spell and the list it went in, or the spell it replaced" do
+            label = ChargenStep::ACTIONS['advance_spell']['label']
+
+            expect(label.call({ 'type' => 'repertoire', 'spell' => 'fear' }, { 'kind' => 'spell', 'spell' => 'Fear', 'list' => 'repertoire' }))
+              .to eq [ 'pf2e.cg_step_learn_spell', { 'spell' => 'Fear', 'list' => 'repertoire' } ]
+            expect(label.call({}, { 'kind' => 'spell', 'spell' => 'Fear', 'old' => 'Alarm', 'list' => 'Sorcerer Archetype repertoire' }))
+              .to eq [ 'pf2e.cg_step_replace_spell', { 'spell' => 'Fear', 'old' => 'Alarm', 'list' => 'Sorcerer Archetype repertoire' } ]
+          end
+
+          it "should name a signature spell and an innate spell as what they are" do
+            label = ChargenStep::ACTIONS['advance_spell']['label']
+
+            expect(label.call({}, { 'kind' => 'signature', 'spell' => 'Haste' })).to eq [ 'pf2e.cg_step_signature_spell', { 'spell' => 'Haste' } ]
+            expect(label.call({}, { 'kind' => 'innate', 'spell' => 'Daze' })).to eq [ 'pf2e.cg_step_learn_innate', { 'spell' => 'Daze' } ]
+            expect(label.call({}, { 'kind' => 'innate', 'spell' => 'Daze', 'old' => 'Shield' }))
+              .to eq [ 'pf2e.cg_step_replace_innate', { 'spell' => 'Daze', 'old' => 'Shield' } ]
+          end
+
+          it "should name a spell by what was typed when the pick didn't go through" do
+            expect(ChargenStep::ACTIONS['advance_spell']['label'].call({ 'type' => 'spellbook', 'spell' => 'Fear' }, nil))
+              .to eq [ 'pf2e.cg_step_learn_spell', { 'spell' => 'Fear', 'list' => 'spellbook' } ]
+          end
+
+          it "should name both spells of a swap" do
+            expect(ChargenStep::ACTIONS['swap_spell']['label'].call({}, { 'old' => 'Alarm', 'new' => 'Fear' }))
+              .to eq [ 'pf2e.cg_step_swap_spell', { 'old' => 'Alarm', 'new' => 'Fear' } ]
+          end
+
+          it "should name each archetype pick and the value it resolved to" do
+            label = ChargenStep::ACTIONS['advance_archetype']['label']
+            state = { 'archetype' => 'Champion Archetype', 'specialty' => 'Animal' }
+
+            { 'specialty' => [ 'pf2e.cg_step_archetype_specialty', { 'value' => 'Redeemer', 'archetype' => 'Champion Archetype' } ],
+              'specialtychoice' => [ 'pf2e.cg_step_archetype_specialty_choice', { 'value' => 'Redeemer', 'specialty' => 'Animal' } ],
+              'key ability' => [ 'pf2e.cg_step_archetype_key_attribute', { 'value' => 'Redeemer', 'archetype' => 'Champion Archetype' } ],
+              'deity' => [ 'pf2e.cg_step_archetype_deity', { 'value' => 'Redeemer', 'archetype' => 'Champion Archetype' } ],
+              'sanctification' => [ 'pf2e.cg_step_archetype_sanctification', { 'value' => 'Redeemer' } ] }.each do |type, expected|
+              expect(label.call({ 'type' => type, 'value' => 'redeemer' }, state.merge('type' => type, 'value' => 'Redeemer'))).to eq(expected), type
+            end
+          end
+        end
+      end
+
+      # A finished level says more than successes and asides: a plain line, and a failure that doesn't stop it.
+      describe "an outcome's kinds of line" do
+        it "should carry plain and failure lines in order, and an Err should ignore them" do
+          outcome = Ok.new(:state => {}).with_plain('pf2e.cg_step_text', 'text' => 'one').with_failure('pf2e.cg_step_text', 'text' => 'two')
+
+          expect(outcome.messages.map { |message| message['type'] }).to eq %w(plain failure)
+          expect(Err.new(:no).with_plain('pf2e.cg_step_text').with_failure('pf2e.cg_step_text')).to be_err
+        end
+
+        it "should print each kind of line the way a command always has" do
+          client = double('Client')
+          outcome = Ok.new(:state => {}).with_message('pf2e.cg_step_text', 'text' => 'a').with_ooc('pf2e.cg_step_text', 'text' => 'b')
+                      .with_plain('pf2e.cg_step_text', 'text' => 'c').with_failure('pf2e.cg_step_text', 'text' => 'd')
+
+          expect(client).to receive(:emit_success).with('a').ordered
+          expect(client).to receive(:emit_ooc).with('b').ordered
+          expect(client).to receive(:emit).with('c').ordered
+          expect(client).to receive(:emit_failure).with('d').ordered
+
+          CharState.emit_messages!(client, outcome)
         end
       end
 

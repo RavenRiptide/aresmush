@@ -599,6 +599,16 @@ module AresMUSH
         return PF2ChargenUndoHandler
       when "pf2ChargenRedo"
         return PF2ChargenRedoHandler
+      when "pf2AdvanceState"
+        return PF2AdvanceStateHandler
+      when "pf2AdvanceAct"
+        return PF2AdvanceActHandler
+      when "pf2AdvanceOptions"
+        return PF2AdvanceOptionsHandler
+      when "pf2AdvanceUndo"
+        return PF2AdvanceUndoHandler
+      when "pf2AdvanceRedo"
+        return PF2AdvanceRedoHandler
       when "pf2Lookup"
         return PF2LookupHandler
       when "pf2Card"

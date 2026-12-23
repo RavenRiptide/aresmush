@@ -114,7 +114,7 @@ module AresMUSH
         pick('Stealth')
         pick('Quick Climb')
 
-        Advancement::Apply.all(char, { 'grants' => char.pf2_advancement['grants'] }, :charclass => 'Fighter', :client => nil)
+        Advancement::Apply.all(char, { 'grants' => char.pf2_advancement['grants'] }, :charclass => 'Fighter')
 
         expect(Pf2eSkills.get_skill_prof(char, 'Athletics')).to eq 'master'
         expect(Pf2eSkills.get_skill_prof(char, 'Stealth')).to eq 'expert'

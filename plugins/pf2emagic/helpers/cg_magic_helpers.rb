@@ -110,9 +110,10 @@ module AresMUSH
     end
 
     # `replacing` is the spell a swap gives up, which may free the room for an off-list spell.
-    def self.check_spell(char, charclass, level, term, common_only=false, replacing=nil)
+    # `pool` is the spells to look the term up in, for a caller asking about many spells at once.
+    def self.check_spell(char, charclass, level, term, common_only=false, replacing=nil, pool=nil)
 
-      hash = common_only ? pickable_spells(char, charclass, level) : Global.read_config('pf2e_spells')
+      hash = pool || (common_only ? pickable_spells(char, charclass, level) : Global.read_config('pf2e_spells'))
       match = hash.keys.select { |s| s.downcase == term.downcase }
 
       return no_such_spell_message(term, hash) if match.empty?

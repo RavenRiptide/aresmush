@@ -47,10 +47,54 @@ module AresMUSH
 
           expect(Global.logger).to receive(:error).with(/nothing applies/)
 
-          messages = Apply.all(char, { 'nonsense' => true }, :charclass => 'Wizard', :client => nil)
+          messages = Apply.all(char, { 'nonsense' => true }, :charclass => 'Wizard')
 
           expect(messages.first[0]).to eq 'pf2e.adv_unknown_draft_key'
           expect(messages.first[2]).to eq :ooc
+        end
+
+        # advance/swapspell only records the swap, so the level's commit is what makes it.
+        describe "a repertoire swap" do
+          # A magic record that keeps what it's saved with.
+          def magic_holding(repertoire)
+            Struct.new(:repertoire) do
+              def update(attrs)
+                self.repertoire = attrs[:repertoire] if attrs.key?(:repertoire)
+              end
+            end.new(repertoire)
+          end
+
+          def swapped(repertoire, swap, others = {})
+            magic = magic_holding(repertoire)
+            char = double(:name => 'Someone', :magic => magic)
+
+            Apply.all(char, others.merge('repertoire_swap' => swap), :charclass => 'Sorcerer')
+
+            magic.repertoire
+          end
+
+          it "should put the new spell in the old one's place" do
+            result = swapped({ 'Sorcerer' => { '1' => [ 'Fear', 'Charm' ] } },
+                             { 'level' => '1', 'old' => 'Fear', 'new' => 'Sleep' })
+
+            expect(result).to eq('Sorcerer' => { '1' => [ 'Sleep', 'Charm' ] })
+          end
+
+          it "should replace only the first, when the level picked the old spell again" do
+            swap = { 'level' => '1', 'old' => 'Fear', 'new' => 'Sleep' }
+
+            result = swapped({ 'Sorcerer' => { '1' => [ 'Fear', 'Charm' ] } }, swap, 'repertoire' => { '1' => [ 'Fear' ] })
+
+            expect(result['Sorcerer']['1']).to eq [ 'Sleep', 'Charm', 'Fear' ]
+          end
+
+          it "should log a swap whose old spell isn't there, and leave the repertoire alone" do
+            expect(Global.logger).to receive(:error).with(/swap/)
+
+            result = swapped({ 'Sorcerer' => { '1' => [ 'Charm' ] } }, { 'level' => '1', 'old' => 'Fear', 'new' => 'Sleep' })
+
+            expect(result).to eq('Sorcerer' => { '1' => [ 'Charm' ] })
+          end
         end
 
         describe "filing spells by rank" do

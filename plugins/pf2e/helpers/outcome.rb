@@ -69,6 +69,16 @@ module AresMUSH
         Ok.new(:state => @state, :grants => @grants, :messages => @messages + [ { 'key' => key, 'args' => args, 'type' => 'ooc' } ], :revocations => @revocations)
       end
 
+      # A line in the plain colour, neither headline nor aside, such as what finishing a level wrote.
+      def with_plain(key, args = {})
+        Ok.new(:state => @state, :grants => @grants, :messages => @messages + [ { 'key' => key, 'args' => args, 'type' => 'plain' } ], :revocations => @revocations)
+      end
+
+      # A failure that doesn't stop the change, such as a level's option that couldn't be applied.
+      def with_failure(key, args = {})
+        Ok.new(:state => @state, :grants => @grants, :messages => @messages + [ { 'key' => key, 'args' => args, 'type' => 'failure' } ], :revocations => @revocations)
+      end
+
       def with_grant(kind, payload = {}, overrides = {})
         grant = { 'kind' => kind, 'payload' => payload }.merge(overrides)
         Ok.new(:state => @state, :grants => @grants + [ grant ], :messages => @messages, :revocations => @revocations)
@@ -135,6 +145,14 @@ module AresMUSH
       end
 
       def with_ooc(_key, _args = {})
+        self
+      end
+
+      def with_plain(_key, _args = {})
+        self
+      end
+
+      def with_failure(_key, _args = {})
         self
       end
     end

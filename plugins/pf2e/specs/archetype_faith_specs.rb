@@ -96,7 +96,7 @@ module AresMUSH
         # Apply writes the attributes and leaves saving to do_advancement, which saves once.
         Advancement::Apply.all(@char,
           { 'archetype_anathema' => [ 'Betray a friend.', 'Lie.' ], 'archetype_edicts' => [ 'Keep your word.' ] },
-          :charclass => 'Fighter', :client => nil)
+          :charclass => 'Fighter')
         @char.save
 
         faith = Character[@char.id].pf2_faith

@@ -40,6 +40,15 @@ module AresMUSH
             expect(Repertoire.swap(held, 'Heal', 'Bless').code).to eq :already_has
           end
 
+          # A spell this level already added to the repertoire is known too, though the sheet doesn't hold it yet.
+          it "should refuse a new spell the level already added" do
+            expect(Repertoire.swap(held, 'Heal', 'Fear', :known => held + [ 'Fear' ]).code).to eq :already_has
+          end
+
+          it "should still take the old spell only from what the sheet holds" do
+            expect(Repertoire.swap(held, 'Fear', 'Bane', :known => held + [ 'Fear' ]).code).to eq :not_in_list
+          end
+
           # In order, so the most relevant complaint wins.
           it "should complain about the limit before anything else" do
             expect(Repertoire.swap(held, 'Fireball', 'Fireball', :already_swapped => true).code).to eq :swap_limit

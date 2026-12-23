@@ -303,6 +303,12 @@ module AresMUSH
             expect(result.state['token']).to eq 'open'
           end
 
+          it "should take the spell being replaced while another is still open" do
+            result = SpellSlots.entry_to_fill([ 'open', 'Magic Missile' ], 'magic missile', 'repertoire')
+
+            expect(result.state['token']).to eq 'Magic Missile'
+          end
+
           it "should take the spell being replaced when nothing is open" do
             result = SpellSlots.entry_to_fill([ 'Magic Missile', 'Shield' ], 'magic missile', 'repertoire')
 

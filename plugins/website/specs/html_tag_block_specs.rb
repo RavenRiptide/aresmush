@@ -28,6 +28,7 @@ module AresMUSH
 
       it "should render several classes through the wiki formatter" do
         allow(Global).to receive(:read_config).and_return(nil)
+        allow(Website).to receive(:get_emoji_regex).and_return(/(\u{2764})/)
         formatter = WikiMarkdownFormatter.new(true, Website)
         html = formatter.to_html("[[div class=\"ea-grid ea-banner\"]]\nSome **bold** text\n[[/div]]")
 

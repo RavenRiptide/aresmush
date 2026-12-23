@@ -237,6 +237,27 @@ module AresMUSH
           pick['apply'].call(ctx)
         end
 
+        # The values `set` would accept for this pick now, each tried through `set` so the list can't offer one
+        # it refuses; or the Err saying why the pick can't be made. Key attributes keep the order the archetype
+        # lists them in.
+        def self.selectable(state, type)
+          pick = PICKS[type.to_s]
+          return Err.new(:bad_option, 'pf2e.bad_option', 'element' => 'archetype assignment', 'options' => PICKS.keys.join(", ")) unless pick
+
+          ctx = context(state, '')
+          return Err.new(:no_archetype, 'pf2e.adv_no_archetype_assigned') if ctx[:archetype].blank?
+
+          blocked = pick['ready'] ? pick['ready'].call(ctx) : nil
+          return blocked if blocked
+          return Err.new(:nothing_to_assign, pick['idle']) unless pick['pending'].call(ctx)
+
+          options = pick['options'].call(ctx)
+          return options if options.is_a?(Err)
+
+          kept = Array(options).map(&:to_s).select { |option| set(state, type, option).ok? }
+          type.to_s == 'key ability' ? kept : kept.sort
+        end
+
         def self.context(state, value)
           {
             :state => state,
