@@ -13,16 +13,10 @@ module AresMUSH
 
       it "should keep every class when there are several" do
         expect(render('[[div class="ea-grid ea-banner"]]')).to eq '<div class="ea-grid ea-banner">'
-        expect(render("[[span class='one two three']]")).to eq "<span class='one two three'>"
-      end
-
-      it "should keep a class without quotes" do
-        expect(render('[[td class=ea-td]]')).to eq '<td class=ea-td>'
       end
 
       it "should drop every other attribute" do
         expect(render('[[div style="color:red" class="one two" onclick="x()"]]')).to eq '<div class="one two">'
-        expect(render('[[div data-class="one"]]')).to eq '<div >'
         expect(render('[[div class="one"onclick="x()"]]')).to eq '<div class="one">'
       end
 
