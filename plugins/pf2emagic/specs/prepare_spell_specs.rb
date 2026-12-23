@@ -126,6 +126,53 @@ module AresMUSH
         end
       end
 
+      # An archetype's slots are kept under its full name, `Druid Archetype`, and a player types it
+      # in lower case.
+      describe "an archetype's spells" do
+        before(:each) do
+          Roles.add_role(@char, 'approved')
+          @magic.update(:tradition => { 'Druid Archetype' => [ 'primal', 'trained' ] },
+                        :spell_abil => { 'Druid Archetype' => 'Wisdom' },
+                        :spells_per_day => { 'Druid Archetype' => { 'cantrip' => 2 } })
+          @char.update(:pf2_base_info => { 'charclass' => 'Fighter' })
+        end
+
+        def run(line, command = PF2PrepareSpellCmd)
+          client = Pf2e::AutoBuilder::CaptureClient.new
+          command.new(client, Command.new(line), Character[@char.id]).on_command
+          client
+        end
+
+        def prepared
+          PF2Magic[@magic.id].spells_prepared.dig('Druid Archetype', 'cantrip')
+        end
+
+        it "should prepare cantrips under the archetype's name" do
+          client = run('prepare druid archetype/cantrip=tangle vine, electric arc')
+
+          expect(client.failures).to be_empty
+          expect(prepared).to eq [ 'Electric Arc', 'Tangle Vine' ]
+        end
+
+        it "should unprepare them" do
+          run('prepare druid archetype/cantrip=tangle vine, electric arc')
+          client = run('unprepare druid archetype/cantrip=tangle vine', PF2UnprepareSpellCmd)
+
+          expect(client.failures).to be_empty
+          expect(prepared).to eq [ 'Electric Arc' ]
+        end
+
+        it "should refuse a spell off the archetype's tradition" do
+          expect(run('prepare druid archetype/cantrip=divine lance').failures)
+            .to eq [ t('pf2emagic.cant_prepare_trad', :cc => 'Druid Archetype') ]
+        end
+
+        it "should not take the class's name for the archetype's" do
+          expect(run('prepare druid/cantrip=tangle vine').failures)
+            .to eq [ t('pf2emagic.not_casting_class', :cc => 'Druid') ]
+        end
+      end
+
       # "Your deity grants you additional spells", which a Cleric prepares as if they were on the
       # divine list. A deity grants the spell, so an uncommon one needs nothing else.
       describe "a deity's cleric spells" do

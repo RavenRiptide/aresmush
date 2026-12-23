@@ -19,6 +19,15 @@ module AresMUSH
       signatures
     end
 
+    # The name a class or archetype is stored under, from the name a player typed. A player types
+    # `druid archetype`, which capitalizing would make `Druid archetype`, and an archetype's slots
+    # and prepared spells are kept under `Druid Archetype`.
+    def self.casting_source_name(magic, castclass)
+      entry = Entries.find(magic, castclass)
+
+      entry ? entry['name'].to_s : castclass.to_s.capitalize
+    end
+
     def self.prepare_spell(spell, char, castclass, level)
       checked = check_preparable(char, castclass, spell, level)
 
@@ -71,12 +80,10 @@ module AresMUSH
 
       magic = char.magic
 
-      cc = castclass.capitalize
+      cc = casting_source_name(magic, castclass)
       return t('pf2emagic.not_casting_class', :cc => cc) unless Entries.casts_from?(magic, cc)
 
-      prepared_cc_list = Global.read_config('pf2e_magic', 'prepared_casters')
-
-      return t('pf2emagic.does_not_prepare') unless prepared_cc_list.include?(cc)
+      return t('pf2emagic.does_not_prepare') unless get_caster_type(cc) == 'prepared'
 
       # Can you prepare the level of spell you asked for?
       max_level = max_spell_level_available(char, cc)
@@ -144,7 +151,7 @@ module AresMUSH
       return t('pf2emagic.not_caster') unless Pf2emagic.is_caster?(char)
 
       magic = char.magic
-      cc = castclass.capitalize
+      cc = casting_source_name(magic, castclass)
 
       prepared_spells = magic.spells_prepared
       prep_spells_class = prepared_spells[cc]

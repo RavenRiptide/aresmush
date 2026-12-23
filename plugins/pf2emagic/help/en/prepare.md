@@ -19,6 +19,7 @@ Some classes record spells and cantrips in a spellbook, or otherwise 'prepare' s
 `unprepare <caster class>/<level> = <spell name>`: Removes `<spell name>` at the defined `<level>` from your prepared list. To remove several spells at that level, separate them with commas.
 `prepare <caster class>/<cantrip> = <spell name>`: Prepares the cantrip `<spell name>`.
 `unprepare <caster class>/<cantrip> = <spell name>`: Removes the cantrip `<spell name>` from your prepared list.
+%t **Note:** If you cast spells through an archetype, specify the archetype as your caster class, such as `prepare druid archetype/cantrip = tangle vine`.
 `prepared [<caster class>]`: Shows how many spell slots you have at each rank and the spells you've prepared in them, including ranks with nothing prepared yet. If `<caster class>` is omitted, it shows all your classes and your daily choices.
 
 Some feats have you make other choices during your daily preparations, such as the skill Ancestral Longevity trains you in. See `help daily_choices`.
