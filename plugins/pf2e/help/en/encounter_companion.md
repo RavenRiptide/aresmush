@@ -52,6 +52,7 @@ Your companion is knocked out and dying at 0 Hit Points, as you would be: dying 
 
 `encounter/act command an animal=<companion>`: Spends 1 of your actions to Command your animal companion, which gives it 2 actions this turn, such as `encounter/act command an animal=Ash`. You don't attempt a Nature check to Command your own companion.
 `encounter/act command an animal=<companion>/actions 2`: Spends 2 of your actions to Command your animal companion, which gives it 3 actions this turn, if you have the Companion's Cry feat.
+`encounter/act companion's cry=<companion>`: Spends 2 of your actions to Command your animal companion with Companion's Cry, which gives it 3 actions this turn, such as `encounter/act companion's cry=Ash`.
 `encounter/as <companion>=strike <attack>=<target>`: Has your Commanded companion Strike, such as `encounter/as Ash=strike jaws=#3`. Its multiple attack penalty is its own, not yours.
 `encounter/as <companion>=act <action>`: Has your Commanded companion take an action, such as `encounter/as Ash=act stride` or `encounter/as #7=act trip=#3`.
 %t **Note:** Your companion acts only on your turn, and only with the actions you give it by Commanding it. You can Command it once each turn. Command a Minion also Commands it, but only Command an Animal works with Companion's Cry.

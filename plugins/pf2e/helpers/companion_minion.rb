@@ -46,6 +46,18 @@ module AresMUSH
           feats(npc).any? { |name, _details| name.casecmp?(CRY) }
         end
 
+        # `e/act companion's cry=<companion>` is Command an Animal for 2 actions.
+        def self.cry_typed?(term)
+          Domains.slug(term) == Domains.slug(CRY)
+        end
+
+        # Companion's Cry aimed at nothing, or at anyone but the actor's own animal companion.
+        def self.cry_refusal(targets)
+          return Err.new(:cry_whom, 'pf2e.companion_cry_whom') if targets.size != 1
+
+          Err.new(:not_your_companion, 'pf2e.companion_command_not_yours', 'target' => targets.first.label)
+        end
+
         # The actions its turn holds: what a Command gave it, or 1 of its own once mature, or none.
         def self.turn_actions(npc)
           return commanded(npc) if commanded?(npc)

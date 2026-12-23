@@ -1247,6 +1247,8 @@ en:
     companion_no_reactions: "%{name} can't use reactions."
     companion_own_action_only: "Without a Command, %{name} can use its own action only to Strike or Stride, or to Burrow, Climb, Fly, or Swim if it has that Speed. Command it to %{action}."
     companion_turn_reminder: "  %{name} acts only when you Command it: '%xwe/act command an animal=%{ref}%xn%xc', then '%xwe/as %{ref}=strike <attack>=<target>%xn%xc' or '%xwe/as %{ref}=act <action>%xn%xc'."
+    companion_turn_reminder_cry: "  With Companion's Cry, spend 2 actions for your animal companion to use an additional action: '%xwe/act companion's cry=%{ref}%xn%xc'."
+    companion_cry_whom: "Specify your animal companion, such as '%xwe/act companion's cry=<companion>%xn%xr'."
     companion_turn_reminder_independent: "  %{name} acts when you Command it: '%xwe/act command an animal=%{ref}%xn%xc'. Without a Command, it can use 1 action of its own to Strike or Stride, such as '%xwe/as %{ref}=strike <attack>=<target>%xn%xc'."
     companion_support_no_master: "%{name} has no master in this encounter to Support."
     companion_support_applied: "%{name} Supports %{master} until the start of their next turn. Add '%xcsupport%xn' to a Strike against a creature in %{name}'s reach, such as '%xce/strike <attack>=<target>/support%xn'."

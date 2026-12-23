@@ -92,7 +92,7 @@ module AresMUSH
                   view_companion_of companion_commanded companion_command_not_yours companion_command_again
                   companion_command_after_own companion_command_actions companion_command_cry companion_not_commanded
                   companion_act_only companion_no_reactions companion_own_action_only companion_turn_reminder
-                  companion_turn_reminder_independent minion_not_master_turn companion_support_no_master
+                  companion_turn_reminder_independent companion_turn_reminder_cry companion_cry_whom minion_not_master_turn companion_support_no_master
                   companion_support_applied companion_support_told companion_support_word_unsupported
                   companion_support_benefit companion_support_damage companion_support_effect
                   companion_support_after_action companion_support_moves_only companion_maneuver_spent

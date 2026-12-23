@@ -410,9 +410,13 @@ module AresMUSH
           t('pf2e.familiar_turn_reminder', :name => one['name'], :ref => "##{one['id']}")
         end
 
-        companions = Combatants.minions_of(found, row['id'], 'companion').map do |one|
-          alone = Companion::Minion.independent?(Combatants.holder_of(one))
-          t(alone ? 'pf2e.companion_turn_reminder_independent' : 'pf2e.companion_turn_reminder', :name => one['name'], :ref => "##{one['id']}")
+        companions = Combatants.minions_of(found, row['id'], 'companion').flat_map do |one|
+          npc = Combatants.holder_of(one)
+          ref = "##{one['id']}"
+          alone = Companion::Minion.independent?(npc)
+          lines = [ t(alone ? 'pf2e.companion_turn_reminder_independent' : 'pf2e.companion_turn_reminder', :name => one['name'], :ref => ref) ]
+          lines << t('pf2e.companion_turn_reminder_cry', :ref => ref) if Companion::Minion.cry?(npc)
+          lines
         end
 
         familiars + companions

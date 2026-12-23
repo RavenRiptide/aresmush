@@ -452,6 +452,39 @@ module AresMUSH
           expect(TurnState.actions(companion)).to eq 3
         end
 
+        it "should take Companion's Cry by name as Command an Animal for 2 actions" do
+          run(PF2EncounterActCmd, "encounter/act companion's cry=Ash", @druid)
+          expect(failures).to include("You need the Companion's Cry feat")
+          expect(master_used).to eq 0
+
+          allow(Companion::Minion).to receive(:cry?).and_return(true)
+          run(PF2EncounterActCmd, "encounter/act companion's cry=Ash", @druid)
+
+          expect(failures).to eq ''
+          expect(said).to include('Ash gains 3 actions this turn')
+          expect(master_used).to eq 2
+          expect(TurnState.actions(companion)).to eq 3
+        end
+
+        it "should refuse Companion's Cry at no one, or at anyone but its own companion" do
+          allow(Companion::Minion).to receive(:cry?).and_return(true)
+
+          run(PF2EncounterActCmd, "encounter/act companion's cry", @druid)
+          expect(failures).to include('Specify your animal companion')
+
+          run(PF2EncounterActCmd, "encounter/act companion's cry=Orc", @druid)
+          expect(failures).to include("Orc isn't your animal companion")
+          expect(master_used).to eq 0
+        end
+
+        it "should remind its master of Companion's Cry only where they have it" do
+          expect(reminder).not_to include("Companion's Cry")
+
+          allow(Companion::Minion).to receive(:cry?).and_return(true)
+          expect(reminder).to include("With Companion's Cry, spend 2 actions for your animal companion to use an additional action: " \
+                                      "'e/act companion's cry=#{@ref}'")
+        end
+
         it "should refuse 2 actions on Command a Minion, and 3 on either" do
           allow(Companion::Minion).to receive(:cry?).and_return(true)
 

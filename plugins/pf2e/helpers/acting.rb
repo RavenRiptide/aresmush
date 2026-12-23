@@ -144,6 +144,12 @@ module AresMUSH
                    'cast-a-spell' => 'e/cast <spell>=<target>' }.freeze
 
       def self.act(scene, term, words, targets: nil)
+        cried = Companion::Minion.cry_typed?(term)
+        if cried
+          term = Companion::Minion::COMMAND
+          words = Array(words) + [ 'actions 2' ]
+        end
+
         follow = Actors.of(scene.actor.holder).follow_up(term)
         name = follow ? follow['action'] : action_named(scene, term, words)
 
@@ -200,6 +206,7 @@ module AresMUSH
 
         companion = Companion::Minion.commanded_one(scene.actor, name, targets)
         return companion_command(scene, name, companion, words) if companion
+        return Companion::Minion.cry_refusal(targets) if cried
 
         if name == Familiar::Minion::COMMAND
           refused = Familiar::Minion.command_refusal(scene.encounter, scene.actor, targets)
