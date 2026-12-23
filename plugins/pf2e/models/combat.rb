@@ -692,6 +692,8 @@ module AresMUSH
       combat.weapon_prof = {}
       combat.weapon_group_prof = {}
       combat.unarmed_attacks = {}
+      combat.defense = {}
+      combat.sneak_attack = nil
 
       combat.save
     end
