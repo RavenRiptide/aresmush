@@ -108,9 +108,11 @@ module AresMUSH
         # Skill increases
         # ------------------------------------------------------------------------------
 
+        # An open increase never goes to a skill marked hidden - those come only from the feat or
+        # feature that grants them (Bardic Lore, for one) - so one is refused as if it weren't there.
         def self.increase(state, key, value, slot = nil)
-          skills = (state['config'].read('pf2e_skills') || {}).keys
-          skill = skills.find { |s| s.to_s.casecmp?(value) }
+          skills = state['config'].read('pf2e_skills') || {}
+          skill = skills.keys.find { |s| s.to_s.casecmp?(value) && !(skills[s].is_a?(Hash) && skills[s]['hidden']) }
 
           return Err.new(:bad_skill, 'pf2e.bad_skill', 'name' => value) unless skill
 

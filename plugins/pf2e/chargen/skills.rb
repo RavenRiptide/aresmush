@@ -98,6 +98,9 @@ module AresMUSH
 
           return Err.new(:bad_option, 'pf2e.bad_option', 'element' => 'skill type', 'options' => TYPES.keys.sort.join(", ")) unless key
           return Err.new(:bad_skill, 'pf2e.bad_option_condensedskill') unless known_skill?(state, skill)
+          # A free pick never goes to a skill marked hidden - those come only from the feat or feature
+          # that grants them (Bardic Lore, for one). A slot with its own list may still name one.
+          return Err.new(:bad_skill, 'pf2e.bad_option_condensedskill') if key == 'open skills' && hidden_skill?(state, skill)
 
           to_assign = deep_copy(state['to_assign'])
           slots = to_assign[key]
@@ -188,6 +191,12 @@ module AresMUSH
 
         def self.known_skill?(state, skill)
           (state['config'].read('pf2e_skills') || {}).key?(skill)
+        end
+
+        def self.hidden_skill?(state, skill)
+          details = (state['config'].read('pf2e_skills') || {})[skill]
+
+          details.is_a?(Hash) && details['hidden'] ? true : false
         end
 
         def self.trained?(state, skill)

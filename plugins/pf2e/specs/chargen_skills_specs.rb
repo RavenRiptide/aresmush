@@ -13,7 +13,8 @@ module AresMUSH
               'Crafting' => { 'key_abil' => 'Intelligence' },
               'Religion' => { 'key_abil' => 'Wisdom' },
               'Stealth' => { 'key_abil' => 'Dexterity' },
-              'Khazadi Lore' => { 'key_abil' => 'Intelligence' }
+              'Khazadi Lore' => { 'key_abil' => 'Intelligence' },
+              'Bardic Lore' => { 'key_abil' => 'Intelligence', 'hidden' => true }
             }
           )
         end
@@ -48,6 +49,22 @@ module AresMUSH
 
             expect(result.code).to eq :bad_skill
             expect(result.key).to eq 'pf2e.bad_option_condensedskill'
+          end
+
+          # A hidden skill comes only from the feat or feature that grants it.
+          it "should refuse a hidden skill for a free slot" do
+            result = Skills.train(state('open skills' => [ 'open' ]), 'type' => 'free', 'skill' => 'Bardic Lore')
+
+            expect(result.code).to eq :bad_skill
+            expect(result.key).to eq 'pf2e.bad_option_condensedskill'
+          end
+
+          it "should still take a hidden skill a slot lists by name" do
+            to_assign = { 'class skill choice' => { 'options' => [ 'Arcana', 'Bardic Lore' ], 'selected' => 'open' } }
+            result = Skills.train(state(to_assign), 'type' => 'classchoice', 'skill' => 'Bardic Lore')
+
+            expect(result.ok?).to be true
+            expect(result.state['to_assign']['class skill choice']['selected']).to eq 'Bardic Lore'
           end
 
           it "should refuse a type the character has nothing to assign for" do

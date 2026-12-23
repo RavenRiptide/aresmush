@@ -298,6 +298,13 @@ module AresMUSH
         end
       end
 
+      # Only the Enigma's feat gives Bardic Lore, so no free skill pick or skill increase may offer it.
+      it "should keep Bardic Lore out of the free skill picks" do
+        skills = YAML.load_file("game/config/pf2e_skills.yml")['pf2e_skills']
+
+        expect(skills['Bardic Lore']['hidden']).to be true
+      end
+
       # A class table sets a rank's slots outright, so a feat adds to them. The rank is a string
       # because the stored slots are keyed by string, and a number would miss them.
       it "should add a 10th-rank slot for each feat whose text gives one" do

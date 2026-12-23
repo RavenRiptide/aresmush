@@ -14,7 +14,7 @@ module AresMUSH
               'min_level_for_prof' => [ 1, 1, 3, 7, 15 ]
             },
             'pf2e_skills' => {
-              'Acrobatics' => {}, 'Arcana' => {}, 'Stealth' => {}, 'Khazadi Lore' => {}
+              'Acrobatics' => {}, 'Arcana' => {}, 'Stealth' => {}, 'Khazadi Lore' => {}, 'Bardic Lore' => { 'hidden' => true }
             }
           )
         end
@@ -105,6 +105,24 @@ module AresMUSH
             result = Raises.set(state(:to_assign => { 'raise skill' => [ 'open' ] }), 'type' => 'skill', 'value' => 'Basketweaving')
 
             expect(result.code).to eq :bad_skill
+          end
+
+          # A hidden skill comes only from the feat or feature that grants it, and rises only by that
+          # feature's own rules - Bardic Lore, for one, can't be increased by any other means.
+          it "should refuse a hidden skill, trained or not" do
+            untrained = Raises.set(state(:to_assign => { 'raise skill' => [ 'open' ] }), 'type' => 'skill', 'value' => 'Bardic Lore')
+            trained = Raises.set(state(:to_assign => { 'raise skill' => [ 'open' ] }, :lores => { 'Bardic Lore' => 'trained' }),
+                                 'type' => 'skill', 'value' => 'Bardic Lore')
+
+            expect(untrained.code).to eq :bad_skill
+            expect(trained.code).to eq :bad_skill
+          end
+
+          it "should still take a hidden skill a restricted increase lists by name" do
+            result = Raises.set(state(:to_assign => { 'raise skill choice' => [ 'Bardic Lore', 'Stealth' ] }, :lores => { 'Bardic Lore' => 'trained' }),
+                                'type' => 'skill choice', 'value' => 'Bardic Lore')
+
+            expect(result.ok?).to be true
           end
 
           it "should refuse a raise the character is not high enough level for" do

@@ -1376,3 +1376,4 @@ pf2e_skills:
   Bardic Lore:
     key_abil: Intelligence
     recall_knowledge: true
+    hidden: true
