@@ -7,11 +7,14 @@ module AresMUSH
       
       def self.parse(matches)
         tag = matches[3]
-        attrs = matches[4][/(?<!\S)class=("[^"]*"|'[^']*'|[^\s"'>]+)/i] # Emblem of Ea: Custom Ares change: keep every class in class="one two"; stock cuts it at the space
+        attrs = matches[4]
+        if (!attrs.blank?)
+          attrs = " #{matches[4][/class\s*=\s*"[^"]+"/]}"
+        end
 
         return "" if !tag
         
-        "<#{tag} #{attrs}>"
+        "<#{tag}#{attrs}>"
       end
     end
     
