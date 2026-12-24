@@ -111,7 +111,7 @@ module AresMUSH
 
         hint = value > dying ? HeroPoints.dying_hint(holder) : nil
 
-        hint ? told << event('pf2e.hero_would_save', hint) : told
+        hint ? told << event(hint['key'], hint['args']) : told
       end
 
       # What a recovery check that would kill is told as.

@@ -22,6 +22,14 @@ module AresMUSH
         found ? CombatantStates.of(found, enactor) : nil
       end
 
+      # The familiar or animal companion of theirs they name, to spend a Hero Point on behalf of; nothing
+      # where they name none.
+      def behalf
+        return Ok.new(:state => nil) unless self.name
+
+        HeroPoints.minion_of(encounter, enactor, self.name)
+      end
+
       def tell_scene(message)
         SystemPrefix.emit(enactor_room, message, 'system', :ooc => true)
         SystemPrefix.log(scene, message, 'system', :ooc => true)
@@ -75,15 +83,26 @@ module AresMUSH
       end
     end
 
-    # `hero/reroll` and `hero/boost` - a Hero Point on your last check: roll it again and keep the second
-    # roll, or add 10 to a roll that came up under 10.
+    # `hero/reroll [<minion>]` and `hero/boost [<minion>]` - a Hero Point on your last check, or your
+    # familiar's or animal companion's: roll it again and keep the second roll, or add 10 to a roll that
+    # came up under 10.
     class PF2HeroFortuneCmd
       include CommandHandler
       include HeroCommand
 
+      attr_accessor :name
+
+      def parse_args
+        self.name = trim_arg(cmd.args)
+      end
+
       def handle
         mode = cmd.switch.to_s.downcase
-        found = HeroFortune.last_check(enactor, encounter, scene)
+        minion = behalf
+
+        return if CharState.emit_error!(client, minion)
+
+        found = HeroFortune.last_check(enactor, encounter, scene, minion.state)
         face = found.ok? ? HeroFortune.face_for(mode, found.state['row']) : found
 
         return if CharState.emit_error!(client, face)
@@ -92,7 +111,9 @@ module AresMUSH
 
         return if CharState.emit_error!(client, spent)
 
-        tell_scene t("pf2e.hero_spends_#{mode}", :name => enactor.name, :die => found.state['row']['faces'].first)
+        die = found.state['row']['faces'].first
+        tell_scene minion.state ? t("pf2e.hero_spends_#{mode}_for", :name => enactor.name, :for => minion.state.name, :die => die) :
+                                  t("pf2e.hero_spends_#{mode}", :name => enactor.name, :die => die)
         made = HeroFortune.again(enactor, found.state, face.state)
 
         if made.err?
@@ -106,14 +127,25 @@ module AresMUSH
       end
     end
 
-    # `hero/survive` - every Hero Point you hold, and at least one, not to die.
+    # `hero/survive [<companion>]` - every Hero Point you hold, and at least one, not to die, or for your
+    # animal companion not to.
     class PF2HeroSurviveCmd
       include CommandHandler
       include HeroCommand
 
+      attr_accessor :name
+
+      def parse_args
+        self.name = trim_arg(cmd.args)
+      end
+
       # Dying happens in an encounter, so it is someone standing in the one here who is saved.
       def handle
-        holder = standing
+        minion = behalf
+
+        return if CharState.emit_error!(client, minion)
+
+        holder = minion.state || standing
 
         return client.emit_failure(t('pf2e.hero_not_dying')) unless holder
 
@@ -128,7 +160,8 @@ module AresMUSH
         made = History.latest(encounter)
         made.update(:hero_spent => { enactor.name => saved.state }) if made && made.said == said
 
-        tell_scene t('pf2e.hero_survives', :name => enactor.name)
+        tell_scene minion.state ? t('pf2e.hero_survives_for', :name => enactor.name, :for => minion.state.name) :
+                                  t('pf2e.hero_survives', :name => enactor.name)
       end
     end
 

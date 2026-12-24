@@ -329,7 +329,7 @@ module AresMUSH
         end
 
         it "should be offered to someone a blow leaves dying, and not to someone with none" do
-          expect(HeroPoints.dying_hint(hero)).to eq('name' => @hero.name, 'count' => 2)
+          expect(HeroPoints.dying_hint(hero)).to eq('key' => 'pf2e.hero_would_save', 'args' => { 'name' => @hero.name, 'count' => 2 })
 
           HeroPoints.write!(scene, @hero.id => 0)
 

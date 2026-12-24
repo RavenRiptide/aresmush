@@ -46,10 +46,13 @@ module AresMUSH
 
       # The check of theirs a Hero Point would change, and where it is: `{ 'row', 'entry' }` in an
       # encounter's history, `{ 'row', 'roll' }` for a `roll`. The later of the two where there are both.
-      def self.last_check(char, encounter, scene)
+      # `behalf` is their familiar or animal companion, where the check is its: it makes none with `roll`,
+      # so only the encounter's is looked at. `who` is whose die it is on the record of the dice.
+      def self.last_check(char, encounter, scene, behalf = nil)
+        who = behalf ? HeroPoints.roller(behalf) : char.name
         entry = encounter ? History.latest(encounter) : nil
-        fought = entry ? DiceTape.last_check(entry.dice, char.name) : nil
-        rolled = (char.pf2_last_check || {})['scene'].to_s == scene&.id.to_s ? char.pf2_last_check : nil
+        fought = entry ? DiceTape.last_check(entry.dice, who) : nil
+        rolled = !behalf && (char.pf2_last_check || {})['scene'].to_s == scene&.id.to_s ? char.pf2_last_check : nil
         plain = rolled ? DiceTape.last_check(rolled['dice'], char.name) : nil
 
         found = if fought && plain
@@ -58,11 +61,13 @@ module AresMUSH
                 elsif plain then { 'row' => plain, 'roll' => rolled }
                 end
 
-        return Err.new(:hero_no_check, 'pf2e.hero_no_check') unless found
+        unless found
+          return behalf ? Err.new(:hero_no_check, 'pf2e.hero_no_check_for', 'name' => behalf.name) : Err.new(:hero_no_check, 'pf2e.hero_no_check')
+        end
         return Err.new(:hero_already, 'pf2e.hero_already') if found['row']['hero']
         return Err.new(:hero_fortune, 'pf2e.hero_fortune') if found['row']['kept']
 
-        Ok.new(:state => found)
+        Ok.new(:state => found.merge('who' => who))
       end
 
       # What a mode would make of that check, or why it may not: 10 is added only to a roll under 10.
@@ -93,7 +98,7 @@ module AresMUSH
       # Makes the check again. Answers the die it was and the die it is.
       def self.again(char, found, face)
         was = found['row']['faces'].first.to_i
-        made = found['entry'] ? fought_again(char, found['entry'], face) : rolled_again(char, found['roll'], face)
+        made = found['entry'] ? fought_again(char, found['entry'], face, found['who'] || char.name) : rolled_again(char, found['roll'], face)
 
         return made if made.err?
 
@@ -103,8 +108,9 @@ module AresMUSH
       # In an encounter: the change is taken back and made again. If that comes to nothing - the command
       # is refused now, or never reaches their check - the encounter is put back as it was. Whoever
       # typed the command has to be where it would still be about this encounter: a GM who has turned to
-      # another would have it made again there.
-      def self.fought_again(char, entry, face)
+      # another would have it made again there. `who` is whose die is rolled again: theirs, or their familiar's
+      # or animal companion's; the Hero Point spent is kept as theirs, so taking the change back gives it them.
+      def self.fought_again(char, entry, face, who = char.name)
         encounter = PF2Encounter[entry.encounter_id]
         kept = %i{seq said before after dice hero_spent created_at}.to_h { |field| [ field, entry.public_send(field) ] }
         command = command_of(entry.said)
@@ -117,7 +123,7 @@ module AresMUSH
         return undone if undone.err?
 
         begin
-          DiceTape.replaying(kept[:dice], :who => char.name, :face => face) { command.on_command }
+          DiceTape.replaying(kept[:dice], :who => who, :face => face) { command.on_command }
         rescue StandardError => e
           Global.logger.error "A Hero Point's replay of '#{kept[:said]}' failed: #{e.message} #{e.backtrace&.first}"
         end
@@ -125,7 +131,7 @@ module AresMUSH
         made = History.latest(PF2Encounter[encounter.id])
         again = made && made.seq == kept[:seq] && made.id != entry.id ? made : nil
 
-        unless again && DiceTape.hero?(again.dice, char.name) && !DiceTape.hero?(kept[:dice], char.name)
+        unless again && DiceTape.hero?(again.dice, who) && !DiceTape.hero?(kept[:dice], who)
           put_back(encounter, kept, again)
 
           return Err.new(:hero_no_replay, 'pf2e.hero_no_replay')
@@ -135,7 +141,7 @@ module AresMUSH
         spent = kept[:hero_spent] || {}
         again.update(:hero_spent => spent.merge(char.name => spent[char.name].to_i + 1), :created_at => kept[:created_at])
 
-        Ok.new(:state => Array(again.dice).select { |row| row['who'] == char.name && row['hero'] }.last)
+        Ok.new(:state => Array(again.dice).select { |row| row['who'] == who && row['hero'] }.last)
       end
 
       # The encounter and its history as an entry left them. Where making it again wrote nothing, the

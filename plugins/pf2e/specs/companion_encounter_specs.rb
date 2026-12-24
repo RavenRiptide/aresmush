@@ -1223,10 +1223,36 @@ module AresMUSH
           expect(failures).to include("Ash can't act: they have no hit points left, or are unconscious")
         end
 
-        it "should offer its master no Hero Point to save it" do
+        it "should offer its master's Hero Points to save it" do
           hurt(most)
 
+          expect(HeroPoints.dying_hint(companion)).to eq('key' => 'pf2e.hero_would_save_for',
+                                                         'args' => { 'name' => 'Ash', 'char' => @druid.name, 'count' => 1 })
+
+          HeroPoints.write!(Scene[@scene.id], @druid.id => 0)
+
           expect(HeroPoints.dying_hint(companion)).to be_nil
+        end
+
+        it "should be kept from dying by its master's Hero Points" do
+          allow_any_instance_of(Room).to receive(:emit_ooc) { |_room, message| @client.emit_ooc(message) }
+          hurt(most)
+
+          run(PF2HeroSurviveCmd, 'hero/survive Ash', @druid)
+
+          expect(failures).to eq ''
+          expect(Pf2e.condition_level(companion, 'Dying')).to eq 0
+          expect(Pf2e.held_conditions(companion)).to have_key('Unconscious')
+          expect(HeroPoints.held(Scene[@scene.id], Character[@druid.id])).to eq 0
+          expect(said).to include('spends all Hero Points to save Ash from death')
+          expect(History.latest(encounter).hero_spent).to eq(@druid.name => 1)
+        end
+
+        it "should not be kept from dying while it isn't dying" do
+          run(PF2HeroSurviveCmd, 'hero/survive Ash', @druid)
+
+          expect(failures).to eq t('pf2e.hero_not_dying_for', :name => 'Ash')
+          expect(HeroPoints.held(Scene[@scene.id], Character[@druid.id])).to eq 1
         end
 
         it "should stay dead in an encounter that carries on" do
@@ -1256,6 +1282,83 @@ module AresMUSH
 
         expect(Companion::Minion.commanded?(Pf2eNpc[theirs['npc']])).to be false
         expect(said + failures).to match(/Nature/i)
+      end
+
+      # Its master may spend a Hero Point on its behalf: its own check is rolled again, and the point is
+      # theirs, so taking the change back gives it them.
+      describe "Hero Points on its behalf" do
+        before(:each) do
+          @dice = 0.05
+          allow(Pf2e).to receive(:throw_dice) { |amount, sides| [ [ (sides.to_i * @dice).ceil, 1 ].max ] * amount.to_i }
+          allow_any_instance_of(Room).to receive(:emit_ooc) { |_room, message| @client.emit_ooc(message) }
+          allow(Login).to receive(:find_game_client).and_return(@client)
+          allow(Global).to receive(:plugin_manager).and_return(double(:sorted_plugins => [ Pf2e, Pf2egear, Pf2emagic ], :shortcuts => {}))
+
+          goblin(500)
+          @master_row = join(@druid, 15)
+          run(PF2EncounterCompanionCmd, 'encounter/companion', @druid)
+          @ref = "##{companion_row['id']}"
+          # The Goblin's turn, then Rowan's.
+          2.times { run(PF2EncounterNextCmd, 'encounter/next', @gm) }
+          run(PF2EncounterActCmd, 'encounter/act command an animal=Ash', @druid)
+          run(PF2EncounterAsCmd, "encounter/as #{@ref}=strike jaws=Goblin", @druid)
+        end
+
+        def gob_damage
+          Combatants.holder_named(encounter, 'Goblin').damage.to_i
+        end
+
+        def points
+          HeroPoints.held(Scene[@scene.id], Character[@druid.id])
+        end
+
+        def hero(text, dice = 0.95)
+          @dice = dice
+          run(Pf2e.get_cmd_handler(@client, Command.new(text), Character[@druid.id]), text, @druid)
+        end
+
+        it "should reroll its Strike on its master's Hero Point" do
+          expect(gob_damage).to eq 0
+
+          hero('hero/reroll Ash')
+
+          expect(failures).to eq ''
+          expect(gob_damage).to be > 0
+          expect(said).to include('spends a Hero Point on behalf of Ash to reroll a check that rolled 1')
+          expect(points).to eq 0
+          expect(History.latest(encounter).hero_spent).to eq(@druid.name => 1)
+          expect(DiceTape.last_check(History.latest(encounter).dice, 'creature:Ash')).to include('faces' => [ 19 ], 'hero' => true)
+        end
+
+        it "should give the Hero Point back to its master when the GM takes the Strike back" do
+          hero('hero/reroll Ash')
+          run(PF2EncounterUndoCmd, 'encounter/undo', @gm)
+
+          expect(points).to eq 1
+          expect(gob_damage).to eq 0
+        end
+
+        it "should add 10 to its roll under 10, found by its id too" do
+          hero("hero/boost #{@ref}")
+
+          expect(failures).to eq ''
+          expect(DiceTape.last_check(History.latest(encounter).dice, 'creature:Ash')['faces']).to eq [ 11 ]
+          expect(points).to eq 0
+        end
+
+        it "should not be its master's own check" do
+          hero('hero/reroll')
+
+          expect(failures).to eq t('pf2e.hero_no_check')
+          expect(points).to eq 1
+        end
+
+        it "should be refused for a creature that isn't theirs" do
+          hero('hero/reroll Goblin')
+
+          expect(failures).to eq t('pf2e.hero_not_minion', :name => 'Goblin')
+          expect(points).to eq 1
+        end
       end
 
       describe "riding" do

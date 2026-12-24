@@ -1820,7 +1820,7 @@ module AresMUSH
         end
 
         hint = HeroPoints.dying_hint(whom.holder)
-        out['lines'] << told('pf2e.hero_would_save', :name => hint['name'], :count => hint['count']) if hint
+        out['lines'] << told(hint['key'], hint['args']) if hint
 
         # The encounter as whoever is telling this holds it, so what is written to it here is not written
         # over by what they write next.

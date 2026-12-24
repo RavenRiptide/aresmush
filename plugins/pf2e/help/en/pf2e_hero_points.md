@@ -30,6 +30,15 @@ Spend a Hero Point right after your roll. Once someone else has acted, it's too 
 
 If the GM uses `encounter/undo` on a change you spent a Hero Point on, you get the Hero Point back, and `encounter/redo` spends it again. The same goes for `hero/survive`.
 
+## Familiars and animal companions
+
+You can spend your Hero Points on behalf of your familiar or animal companion:
+
+`hero/reroll <familiar/animal companion name>`: Rerolls your familiar's or animal companion's last check in the encounter.
+`hero/boost <familiar/animal companion name>`: Adds 10 to your familiar's or animal companion's last check in the encounter, if the die rolled under 10.
+`hero/survive <familiar/animal companion name>`: Spends all your Hero Points (you need at least one) to keep your animal companion from dying.
+%t **Note:** The rules for using Hero Points apply when using Hero Points for your familiar or animal companion's checks: spend the Hero Point right after the roll, and only one per check. If the GM undoes your reroll or your survival Hero Point spend, the Hero Point(s) will come back to you.
+
 ## Avoiding death
 
 `hero/survive`: Spends all your Hero Points (you need at least one) to keep you from dying. You stop dying and are unconscious at 0 HP, and your Wounded value doesn't go up.

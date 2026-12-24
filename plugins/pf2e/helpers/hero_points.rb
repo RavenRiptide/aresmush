@@ -6,7 +6,8 @@ module AresMUSH
     # They are a scene's: each player character in a scene starts it with one, may hold three, and takes
     # none to the next. Whoever runs the scene holds none, and awards one to the whole party at a time.
     # A player spends one to roll a check again or to add 10 to one that rolled low (`HeroFortune`), all
-    # they hold to stop dying, or 3 RPP to buy one; and may give one to someone who has none.
+    # they hold to stop dying, or 3 RPP to buy one; and may give one to someone who has none. They may
+    # spend theirs on behalf of their familiar or animal companion, as the rules allow.
     #
     # The count is kept for the scene by character id (`Pf2eHeroPool`). Someone not written there yet
     # holds what a scene starts them with, so nobody has to be dealt in.
@@ -44,15 +45,40 @@ module AresMUSH
         Gm.encounter_of(holder)&.scene || scene_of(character(holder))
       end
 
-      # What to tell someone who is dying or has died and holds a Hero Point: that it would save them.
-      # Nothing for a creature, or for someone with none.
+      # What to tell someone who is dying or has died and holds a Hero Point: that it would save them, as
+      # `{ 'key', 'args' }`. An animal companion is saved with its master's. Nothing for any other creature,
+      # or for someone with none.
       def self.dying_hint(holder)
-        return nil if Actors.of(holder).creature? || !dying?(holder)
+        actor = Actors.of(holder)
+        return nil unless dying?(holder)
+        return nil if actor.creature? && actor.minion_kind != 'companion'
 
-        scene = scene_for(holder)
-        count = scene ? held(scene, character(holder)) : 0
+        char = actor.creature? ? holder.master&.character : character(holder)
+        scene = char ? scene_for(holder) : nil
+        count = scene ? held(scene, char) : 0
 
-        count.positive? ? { 'name' => holder.name, 'count' => count } : nil
+        return nil unless count.positive?
+        return { 'key' => 'pf2e.hero_would_save', 'args' => { 'name' => holder.name, 'count' => count } } unless actor.creature?
+
+        { 'key' => 'pf2e.hero_would_save_for', 'args' => { 'name' => holder.name, 'char' => char.name, 'count' => count } }
+      end
+
+      # Their own familiar or animal companion in an encounter, by name or `#id`: a Hero Point may be spent
+      # on its behalf.
+      def self.minion_of(encounter, char, name)
+        name = name.to_s.strip
+        mine = encounter ? Combatants.rows(encounter).find { |row| row['char'].to_s == char.id.to_s } : nil
+        id = name[Combatants::ID, 1]
+        row = (mine ? Combatants.minions_of(encounter, mine['id']) : [])
+              .find { |one| id ? one['id'].to_i == id.to_i : one['name'].to_s.casecmp?(name) }
+        holder = row ? Combatants.holder_of(row) : nil
+
+        holder ? Ok.new(:state => holder) : Err.new(:hero_not_minion, 'pf2e.hero_not_minion', 'name' => name)
+      end
+
+      # Whose checks they are on the record of the dice, as `Resolve.roller` writes them.
+      def self.roller(holder)
+        Actors.of(holder).creature? ? "creature:#{holder.name}" : character(holder).name
       end
 
       # What a sheet says of them: what they hold in the scene they are in, or that they are in none.
@@ -182,9 +208,13 @@ module AresMUSH
 
       # Someone dying, or dead in the encounter they stand in, spends every Hero Point they hold - at
       # least one - not to die: no longer dying, unconscious with no Hit Points, and no more wounded
-      # than they were. Answers how many it cost.
+      # than they were. `holder` may be their animal companion, saved with their Hero Points. Answers how
+      # many it cost.
       def self.survive!(scene, char, holder)
-        return Err.new(:hero_not_dying, 'pf2e.hero_not_dying') unless dying?(holder)
+        unless dying?(holder)
+          return Actors.of(holder).creature? ? Err.new(:hero_not_dying, 'pf2e.hero_not_dying_for', 'name' => holder.name) :
+                                               Err.new(:hero_not_dying, 'pf2e.hero_not_dying')
+        end
 
         cost = held(scene, char)
         spent = spend!(scene, char, :all)
