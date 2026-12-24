@@ -113,9 +113,9 @@ module AresMUSH
         it "should offer the common types, the Horse in each size, and no uncommon type without access" do
           offered = Companion.type_labels(@catalogue)
 
-          expect(offered).to include('Wolf', 'Horse (Medium)', 'Horse (Large)')
+          expect(offered).to include('Wolf', 'Horse (Medium)', 'Horse (Large)', 'Bassin Riding Dog', 'Bassin Riding Dog (Medium)')
           expect(offered).not_to include('Horse', 'Riding Drake', 'Arboreal Sapling')
-          expect(offered.size).to eq 15
+          expect(offered.size).to eq 17
         end
 
         it "should offer Arboreal Sapling to the leaf order, and never Riding Drake" do
@@ -126,8 +126,9 @@ module AresMUSH
         end
 
         it "should offer a faithful steed only mounts, and a Rough Rider's wolf" do
-          expect(Companion.type_labels(@catalogue, :mount_only => true)).to eq [ 'Horse (Medium)', 'Horse (Large)' ]
-          expect(Companion.type_labels(@catalogue, :mount_only => true, :mounts => [ 'Wolf' ])).to eq [ 'Horse (Medium)', 'Horse (Large)', 'Wolf' ]
+          dogs = [ 'Bassin Riding Dog', 'Bassin Riding Dog (Medium)' ]
+          expect(Companion.type_labels(@catalogue, :mount_only => true)).to eq dogs + [ 'Horse (Medium)', 'Horse (Large)' ]
+          expect(Companion.type_labels(@catalogue, :mount_only => true, :mounts => [ 'Wolf' ])).to eq dogs + [ 'Horse (Medium)', 'Horse (Large)', 'Wolf' ]
         end
       end
 

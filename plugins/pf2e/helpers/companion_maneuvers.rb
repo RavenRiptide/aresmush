@@ -195,6 +195,15 @@ module AresMUSH
               use.strike(target, 'stinger', false)
             end
           },
+          # Slobbering Bite: a jaws Strike, after which a hit target can't use reactions until it Interacts to wipe
+          # the drool away. The encounter can't tell when it does, so that is told.
+          'slobbering-bite' => {
+            'refusal' => ->(use) { needs_target(use) },
+            'run' => lambda do |use|
+              target = use.targets.first
+              told(use, 'pf2e.companion_maneuver_slobber', :target => target.label) if use.strike(target, 'jaws', false)
+            end
+          },
           # Wing Thrash: a wing Strike at each of up to three foes, the penalty moving on once they are all made.
           'wing-thrash' => {
             'several' => true,

@@ -38,6 +38,7 @@ module AresMUSH
           'Bird' => { 'persistent' => 'bleed', 'die' => 'd4', 'dazzled' => true },
           'Ape' => { 'condition' => { 'condition' => 'Frightened', 'value' => 1 } },
           'Cat' => { 'condition' => { 'condition' => 'Off-Guard', 'until' => 'next-turn-end' } },
+          'Bassin Riding Dog' => { 'condition' => { 'condition' => 'Sickened', 'value' => 1, 'until' => 'next-turn-start' } },
           'Wolf' => { 'effect' => 'Effect: Wolf Support', 'critical' => 'Effect: Wolf Support (Critical)' }
         }.freeze
 

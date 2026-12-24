@@ -167,9 +167,12 @@ module AresMUSH
           ranks
         end
 
+        # A type that `stays` at the size chosen keeps it through every stage, the book's "you can choose for
+        # it to remain Medium" when it matures.
         def self.size_of(info, chosen, reached, held)
           sizes = Array(info['sizes'])
           size = sizes.include?(chosen.to_s) ? chosen.to_s : info['size'].to_s
+          return info['stays'].to_s if info['stays'] && chosen.to_s == info['stays'].to_s
 
           reached.each do |stage|
             next unless ((held['stages'] || {})[stage] || {})['grow']

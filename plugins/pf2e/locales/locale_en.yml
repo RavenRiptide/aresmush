@@ -1297,6 +1297,7 @@ en:
     companion_maneuver_moves: "%{name} makes its %{move} as part of it. Describe where it goes in your pose."
     companion_maneuver_display: "While %{target} is frightened by this display, it's off-guard to %{name}."
     companion_maneuver_released: "%{name} misses and lets go of %{target}."
+    companion_maneuver_slobber: "%{target} is covered in %{name}'s drool and can't use reactions until it Interacts to wipe the drool away."
     companion_constrict_too_big: "%{name} can Constrict only a smaller creature, and %{target} isn't smaller."
     companion_raging_concentrate: "%{name} is raging, so it can't use %{action}, which has the concentrate trait. A raging companion can still Seek."
     companion_badger_cannot_rage: "%{name} can't rage while it's fatigued or already raging."

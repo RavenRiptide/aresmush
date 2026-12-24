@@ -751,6 +751,15 @@ module AresMUSH
           expect(Pf2e.held_conditions(gob)).to have_key('Off-Guard')
         end
 
+        it "should leave a bassin riding dog's Sickened 1 until the start of its master's next turn" do
+          as_type('Bassin Riding Dog')
+          support!
+          strike!
+
+          expect(Pf2e.condition_level(gob, 'Sickened')).to eq 1
+          expect(said).to include('Sickened 1')
+        end
+
         it "should give a shark's damage only to a slashing or piercing Strike" do
           as_type('Shark')
           support!
@@ -943,6 +952,21 @@ module AresMUSH
 
           expect(failures).to eq ''
           expect(said).to include('Ash makes its Stride as part of it')
+        end
+
+        it "should tell a bassin riding dog's Slobbering Bite on a jaws hit, and not on a miss" do
+          savage('Bassin Riding Dog')
+
+          expect(Acting).to receive(:strike).with(anything, 'jaws', [], anything).twice.and_call_original
+          as('act slobbering bite=Goblin')
+          expect(failures).to eq ''
+          expect(said).to include("Goblin is covered in Ash's drool and can't use reactions")
+
+          @d20 = 1
+          3.times { run(PF2EncounterNextCmd, 'encounter/next', @gm) }
+          run(PF2EncounterActCmd, 'encounter/act command an animal=Ash', @druid)
+          as('act slobbering bite=Goblin')
+          expect(said).not_to include("Goblin is covered in Ash's drool")
         end
 
         it "should give Boar Charge its +2 only with the word" do

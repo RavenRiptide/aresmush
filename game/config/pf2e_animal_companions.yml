@@ -1,8 +1,10 @@
 ---
 # Animal companions, hand-written from Player Core pp. 206-211 and Player Core 2's Auspicious Mount. The
-# numbers are the books'; the descriptions are our own wording. Read by Pf2e::Companion::Stats.
+# numbers are the books'; the descriptions are our own wording. Read by Pf2e::Companion::Stats. The Bassin
+# Riding Dog is our retheme of the goblin dog (Cheliax, Infernal Inheritance p. 200).
 #
-# types: each companion type. `size` (and `sizes` when it's chosen), `attributes` (modifiers), `hp`
+# types: each companion type. `size` (and `sizes` when it's chosen, or `stays`, a size the player may choose
+#   to keep it at instead of growing), `attributes` (modifiers), `hp`
 #   (ancestry Hit Points), `skill` (the one it's trained in from its type), `senses`, `speeds` (feet),
 #   `attacks` (`die`, `damage_type`, `traits`, and `extra` damage that grows to `specialized_dice` once
 #   specialized), `mount`, `special`, `support` (its support benefit), `maneuver` (its advanced maneuver),
@@ -76,6 +78,27 @@ pf2e_animal_companions:
         actions: 1
         traits: [ concentrate, emotion, mental ]
         description: "**Requirements** The badger isn't Fatigued or raging.%rThe badger enters a state of pure rage that lasts for 1 minute, until there are no enemies it can perceive, or until it falls unconscious, whichever comes first. It can't voluntarily stop raging. While raging, the badger is affected in the following ways.%r%r%t- It deals 4 additional damage with its bite attacks and 2 additional damage with its claw attacks.%r%t- It takes a –1 penalty to AC.%r%t- It can't use actions that have the concentrate trait. The animal companion can Seek even while raging.%r%rAfter it has stopped raging, it can't use Badger Rage again for 1 minute."
+    Bassin Riding Dog:
+      source: Cheliax, Infernal Inheritance
+      rarity: common
+      quadruped: true
+      traits: [ animal ]
+      size: Medium
+      stays: Medium
+      attributes: { Strength: 3, Dexterity: 2, Constitution: 2, Intelligence: -4, Wisdom: 1, Charisma: 0 }
+      hp: 6
+      skill: Stealth
+      senses: []
+      speeds: { land: 40 }
+      attacks:
+        - { name: Jaws, die: d6, damage_type: piercing }
+      mount: true
+      special: "When a bassin riding dog becomes a mature animal companion, you can choose for it to remain Medium."
+      support: "Your bassin riding dog shakes itself, spreading goopy drool through the air. Until the start of your next turn, if you hit and deal damage to a creature within your bassin riding dog's reach, the creature is sickened 1 until the start of your next turn or until it Interacts to brush off the drool."
+      maneuver:
+        name: Slobbering Bite
+        actions: 2
+        description: "Your bassin riding dog makes a jaws Strike. If the Strike hits, the target is covered in viscous saliva and can't use reactions until it Interacts to wipe away the drool."
     Bat:
       source: Player Core
       rarity: common

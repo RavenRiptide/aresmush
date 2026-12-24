@@ -84,12 +84,14 @@ module AresMUSH
       end
 
       # The type choice's labels: each type a player may choose, "Horse (Medium)" and "Horse (Large)" for a
-      # type with sizes. `mount_only` keeps types with the mount special and those `mounts` names. `allowed`
+      # type with sizes, and "Bassin Riding Dog" beside "Bassin Riding Dog (Medium)", one that never grows, for
+      # a type that `stays`. `mount_only` keeps types with the mount special and those `mounts` names. `allowed`
       # says whether an uncommon type's `access` is met; an uncommon type without `access` is never offered.
       def self.type_labels(catalogue, mount_only: false, mounts: [], allowed: ->(_access) { false })
         (catalogue['types'] || {}).sort.flat_map do |name, info|
           next [] if mount_only && info['mount'] != true && !Array(mounts).include?(name)
           next [] if info['rarity'].to_s == 'uncommon' && !(info['access'] && allowed.call(info['access']))
+          next [ name, "#{name} (#{info['stays']})" ] if info['stays']
 
           sizes = Array(info['sizes'])
           sizes.empty? ? [ name ] : sizes.map { |size| "#{name} (#{size})" }

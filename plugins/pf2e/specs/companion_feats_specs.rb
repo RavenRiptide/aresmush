@@ -238,7 +238,7 @@ module AresMUSH
 
           expect(DraftSheet.of(@char).feat_names).to include('ROUGH RIDER', 'FAITHFUL STEED')
           expect(companion['type']).to eq 'Wolf'
-          expect(offered + [ 'Wolf' ]).to match_array [ 'Horse (Medium)', 'Horse (Large)', 'Wolf' ]
+          expect(offered + [ 'Wolf' ]).to match_array [ 'Bassin Riding Dog', 'Bassin Riding Dog (Medium)', 'Horse (Medium)', 'Horse (Large)', 'Wolf' ]
           expect(Companion.stats(@char, companion)['mount']).to be true
         end
       end

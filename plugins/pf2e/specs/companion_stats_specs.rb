@@ -24,11 +24,11 @@ module AresMUSH
       end
 
       describe "the catalogue" do
-        it "should hold Player Core's sixteen types" do
-          expect(@catalogue['types'].keys.sort).to eq [ 'Ape', 'Arboreal Sapling', 'Badger', 'Bat', 'Bear', 'Bird', 'Boar',
+        it "should hold Player Core's sixteen types and the Bassin Riding Dog" do
+          expect(@catalogue['types'].keys.sort).to eq [ 'Ape', 'Arboreal Sapling', 'Badger', 'Bassin Riding Dog', 'Bat', 'Bear', 'Bird', 'Boar',
                                                        'Cat', 'Crocodile', 'Dromaeosaur', 'Horse', 'Riding Drake',
                                                        'Scorpion', 'Shark', 'Snake', 'Wolf' ]
-          expect(@catalogue['types'].values.map { |info| info['source'] }.uniq).to eq [ 'Player Core' ]
+          expect(@catalogue['types'].values.map { |info| info['source'] }.uniq).to eq [ 'Player Core', 'Cheliax, Infernal Inheritance' ]
         end
 
         it "should give every type its stat block, support benefit and advanced maneuver" do
@@ -198,6 +198,13 @@ module AresMUSH
           expect(stats('Horse', 4, :size => 'Large', :mature => true)['size']).to eq 'Large'
           expect(stats('Horse', 4, :size => 'Medium', :mature => true)['size']).to eq 'Large'
           expect(stats('Horse', 1)['size']).to eq 'Medium'
+        end
+
+        it "should grow a Bassin Riding Dog unless it was chosen to stay Medium" do
+          expect(stats('Bassin Riding Dog', 1)['size']).to eq 'Medium'
+          expect(stats('Bassin Riding Dog', 4, :mature => true)['size']).to eq 'Large'
+          expect(stats('Bassin Riding Dog', 4, :size => 'Medium', :mature => true)['size']).to eq 'Medium'
+          expect(stats('Bassin Riding Dog', 10, :size => 'Medium', :mature => true, :path => 'savage')['size']).to eq 'Medium'
         end
 
         it "should ignore a size the type can't choose" do
