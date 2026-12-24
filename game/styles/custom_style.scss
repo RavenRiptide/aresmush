@@ -1949,6 +1949,34 @@ table.trait-table.pf2-card-traits td:last-child {
     padding: 0.15em 1em 0.15em 0;
 }
 
+/* A table in a card's rules text, written in config as " | " rows. Its box scrolls sideways, so a narrow
+   card doesn't squash the columns. */
+.pf2-card-table-wrap {
+    overflow-x: auto;
+    margin: 0.25em 0 0.75em;
+}
+
+.pf2-card-table {
+    border-collapse: collapse;
+}
+
+.pf2-card-table th,
+.pf2-card-table td {
+    border: 1px solid #594f4f; /* Dark Liver */
+    padding: 0.2em 0.75em;
+    text-align: left;
+    vertical-align: top;
+}
+
+.pf2-card-table th {
+    color: #CBC0AD; /* Dark Vanilla */
+    border-bottom: 2px solid #CBC0AD;
+}
+
+.pf2-card-table tbody tr:nth-child(even) {
+    background-color: #ffffff0a;
+}
+
 .pf2-card-link {
     color: #74a7bb; /* Moonstone Blue */
     text-decoration: underline;

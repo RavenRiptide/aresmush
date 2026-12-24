@@ -2,10 +2,10 @@ module AresMUSH
   module Pf2e
     module Lookup
 
-      # Game text to HTML for a card: `%r` line breaks (two make a paragraph), `%t`, `**bold**`, `*italic*`,
-      # `` `code` ``, and the action tokens `[1]` `[2]` `[3]` `[r]` `[f]`. Everything else is escaped, and
-      # colour codes are dropped. It deliberately skips the wiki's markdown, which runs every wiki extension
-      # and the site's HTML setting over the text.
+      # Game text to HTML for a card: `%r` line breaks (two make a paragraph), table rows (`a | b`), `%t`,
+      # `**bold**`, `*italic*`, `` `code` ``, and the action tokens `[1]` `[2]` `[3]` `[r]` `[f]`. Everything
+      # else is escaped, and colour codes are dropped. It deliberately skips the wiki's markdown, which runs
+      # every wiki extension and the site's HTML setting over the text.
       module Text
 
         ICONS = {
@@ -110,11 +110,12 @@ module AresMUSH
           /\b(?:(?<condition>(?i:#{names.call('condition')}))(?:\s\d+)?|(?<action>#{names.call('action')})(?:e?s|e?d)?)\b/
         end
 
-        # Every line of text that opens with a leader, its leader in bold.
+        # Every line of text that opens with a leader, its leader in bold. A sample tasks heading is bold too, and
+        # opens a paragraph of its own, apart from the degrees of success above it.
         def self.bold_leaders(html)
           pattern = /^(#{LEADERS.map { |one| Regexp.escape(one) }.join('|')})(?= )/
 
-          html.gsub(pattern) { "<strong>#{$1}</strong>" }.gsub(SAMPLE_TASKS) { |line| "<strong>#{line}</strong>" }
+          html.gsub(pattern) { "<strong>#{$1}</strong>" }.gsub(SAMPLE_TASKS) { |line| "\n<strong>#{line}</strong>" }
         end
 
         def self.italic(inner, link_spells)
@@ -127,7 +128,38 @@ module AresMUSH
         end
 
         def self.paragraphs(html)
-          html.strip.split(/\n{2,}/).map { |para| "<p>#{para.strip.gsub("\n", '<br>')}</p>" }.join
+          html.strip.split(/\n{2,}/).map { |para| blocks(para.strip.split("\n")) }.join
+        end
+
+        # A table row in config text: its cells parted by " | " ("**1** | You spin just like the top.").
+        TABLE_CELL = ' | '.freeze
+
+        # A cell that is all bold, as a table's heading row writes each of its cells.
+        BOLD_CELL = /\A<strong>(?:(?!<\/strong>).)*<\/strong>\z/
+
+        # One paragraph's lines: a run of two or more table rows as a table, the lines around it as text.
+        def self.blocks(lines)
+          pieces = lines.chunk_while { |one, two| row?(one) && row?(two) }.map { |run| [ run.size > 1, run ] }
+
+          pieces.chunk_while { |one, two| !one.first && !two.first }.map do |group|
+            group.first.first ? table(group.first.last) : "<p>#{group.flat_map(&:last).join('<br>')}</p>"
+          end.join
+        end
+
+        def self.row?(line)
+          line.include?(TABLE_CELL)
+        end
+
+        # A first row whose cells are all bold is the heading. The table sits in a box that scrolls sideways, so
+        # a narrow card doesn't squash its columns.
+        def self.table(lines)
+          rows = lines.map { |line| line.split(TABLE_CELL).map(&:strip) }
+          head = rows.first.all? { |cell| cell.match?(BOLD_CELL) } ? rows.shift : nil
+
+          heading = head ? "<thead><tr>#{head.map { |cell| "<th>#{cell.delete_prefix('<strong>').delete_suffix('</strong>')}</th>" }.join}</tr></thead>" : ''
+          body = rows.map { |row| "<tr>#{row.map { |cell| "<td>#{cell}</td>" }.join}</tr>" }.join
+
+          "<div class=\"pf2-card-table-wrap\"><table class=\"pf2-card-table\">#{heading}<tbody>#{body}</tbody></table></div>"
         end
 
         # The lines that open `text` with one of `labels` written in bold (`**Trigger** ...`), lifted out as

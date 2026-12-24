@@ -777,8 +777,44 @@ module AresMUSH
                              '<strong>Master</strong> tightrope</p>'
         end
 
+        it "should start a paragraph at the sample tasks heading, apart from the degrees of success" do
+          html = Lookup::Text.to_html('Failure You fall.%rSample Balance Tasks%rUntrained tangled roots', :leaders => true)
+
+          expect(html).to eq '<p><strong>Failure</strong> You fall.</p><p><strong>Sample Balance Tasks</strong><br>' \
+                             '<strong>Untrained</strong> tangled roots</p>'
+        end
+
         it "should make paragraphs and icons" do
           expect(Lookup::Text.to_html('One [1]%r%rTwo')).to eq '<p>One <img class="pf2-action" src="/game/uploads/theme_images/1action-w.webp" alt="One action"></p><p>Two</p>'
+        end
+
+        it "should make a table of rows, with an all-bold first row as its heading" do
+          html = Lookup::Text.to_html('Roll it.%r**d20** | **Effect**%r**1** | *slow* affects the target.%r**2** | Nothing.%rDone.')
+
+          expect(html).to eq '<p>Roll it.</p><div class="pf2-card-table-wrap"><table class="pf2-card-table">' \
+                             '<thead><tr><th>d20</th><th>Effect</th></tr></thead><tbody>' \
+                             '<tr><td><strong>1</strong></td><td><em>slow</em> affects the target.</td></tr>' \
+                             '<tr><td><strong>2</strong></td><td>Nothing.</td></tr></tbody></table></div><p>Done.</p>'
+        end
+
+        it "should give a table with no bold first row no heading" do
+          html = Lookup::Text.to_html('Acting | visual%rDance | move')
+
+          expect(html).to eq '<div class="pf2-card-table-wrap"><table class="pf2-card-table"><tbody>' \
+                             '<tr><td>Acting</td><td>visual</td></tr><tr><td>Dance</td><td>move</td></tr></tbody></table></div>'
+        end
+
+        it "should leave a lone line with a bar in it as text" do
+          expect(Lookup::Text.to_html('One%rA | B%rTwo')).to eq '<p>One<br>A | B<br>Two</p>'
+        end
+
+        it "should show Perform's performances as a table on its card" do
+          perform = YAML.load_file('game/config/pf2e_actions.yml')['pf2e_actions']['Perform']
+          html = Lookup::Text.to_html(perform['description'], :leaders => true)
+
+          expect(html).to include '<th>Performance</th><th>Additional Traits</th><th>Examples</th>'
+          expect(html.scan('<tr>').size).to eq 10
+          expect(html).to include '<strong>Critical Success</strong>'
         end
       end
 
