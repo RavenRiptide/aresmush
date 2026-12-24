@@ -31,12 +31,15 @@ module AresMUSH
           return
         end
 
-        initlist = Pf2e::Combatants.in_order(encounter)
-
         # Whose turn is ending, before the order moves: an effect that lasts until the end of someone's
         # turn ends now.
         ending = Pf2e::ActiveEffects.current_turn(encounter)
         ending_round = encounter.round
+
+        # Someone delaying until that turn ends comes back directly after it, so theirs is the turn next.
+        Pf2e::Delay.bring_back(encounter, ending) if ending
+
+        initlist = Pf2e::Combatants.in_order(encounter)
 
         moved = Pf2e::Encounters::Turn.move('next', :size => initlist.size,
                                            :at => encounter.next_init, :round => encounter.round)

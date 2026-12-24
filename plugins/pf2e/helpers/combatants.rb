@@ -231,8 +231,8 @@ module AresMUSH
       end
 
       # Someone moved to act directly before whoever's turn it is, from here on: who was reduced to no hit
-      # points in that turn, or returns from a Delay. Answers whose turn that is where they were moved, and
-      # nothing where it is their own or they already act directly before it.
+      # points in that turn. Answers whose turn that is where they were moved, and nothing where it is their
+      # own or they already act directly before it.
       def self.before_current(encounter, label)
         order = order(encounter)
         familiars = rows(encounter).select { |row| row['master'] }
@@ -252,6 +252,37 @@ module AresMUSH
                          familiars)
 
         current
+      end
+
+      # Someone moved to act directly after another, from here on: who comes back from a Delay as that
+      # one's turn ends. The turn stays with whoever held it, so where that is `anchor`, theirs is next.
+      # Answers whether they moved.
+      def self.after(encounter, label, anchor)
+        order = order(encounter)
+        familiars = rows(encounter).select { |row| row['master'] }
+        moved = order.find { |row| row['name'] == label }
+        rest = order.reject { |row| row['name'] == label }
+        at = rest.index { |row| row['name'] == anchor }
+
+        return false unless moved && at
+
+        following = rest[at + 1]
+        theirs = rest[at]['init'].to_f
+        init = following ? (theirs + following['init'].to_f) / 2 : theirs - 1
+
+        # Placed, and not only counted: between two on the same count, the count alone does not say where.
+        write(encounter, rest.take(at + 1) + [ moved.merge('init' => init) ] + rest.drop(at + 1) + familiars)
+
+        true
+      end
+
+      # Whose turn comes directly before this combatant's, counting on into the next round: for the first
+      # in the order, the last.
+      def self.directly_before(encounter, label)
+        order = order(encounter)
+        at = order.index { |row| row['name'] == label }
+
+        at && order.size > 1 ? order[at - 1]['name'] : nil
       end
 
       # `next_init` is one past whoever's turn it is. It follows them wherever a sort puts them; if they

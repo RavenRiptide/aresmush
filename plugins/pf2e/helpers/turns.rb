@@ -26,6 +26,10 @@ module AresMUSH
       end
 
       def self.turn_started(encounter, participant, round)
+        # Back from a Delay: their turn had already started before they waited.
+        back = Combatants.holder_named(encounter, participant)
+        return Delay.returned(encounter, participant, back, round) if back && Delay.returning?(back)
+
         events = ActiveEffects.expire(encounter, 'turn-start', participant, round) +
                  conditions_ended(encounter, 'turn-start', participant, round)
         holder = Combatants.holder_named(encounter, participant)
@@ -113,22 +117,27 @@ module AresMUSH
       # What a recovery check that would kill is told as.
       FATES = { :dead => 'pf2e.recovery_dead', :spared => 'pf2e.recovery_spared' }.freeze
 
-      # The order moves on from a turn. Whoever delayed in it has had it end already.
+      # The order moves on from a turn. Whoever delayed in it has had it end already. The end of a turn
+      # someone came back to from a Delay ends only what was timed to it, or went unsustained: what comes
+      # once with a turn's end came as they delayed.
       def self.turn_ended(encounter, participant, round)
         holder = Combatants.holder_named(encounter, participant)
 
-        holder && Delay.passing?(holder) ? [] : ending(encounter, participant, round)
+        return [] if holder && Delay.passing?(holder)
+
+        ending(encounter, participant, round, !(holder && Delay.returned_turn_ends?(holder)))
       end
 
       # What the end of a turn brings: effects that last until then, fear easing, what burns, a hold's
-      # damage, an affliction's next stage.
-      def self.ending(encounter, participant, round)
+      # damage, an affliction's next stage. Without `once`, only the effects and conditions timed to it,
+      # and what went unsustained.
+      def self.ending(encounter, participant, round, once = true)
         events = ActiveEffects.expire(encounter, 'turn-end', participant, round) +
                  ActiveEffects.unsustained(encounter, participant, round) +
                  conditions_ended(encounter, 'turn-end', participant, round)
         holder = Combatants.holder_named(encounter, participant)
 
-        return events unless holder
+        return events unless holder && once
 
         ([ [ participant, holder ] ] + familiars(encounter, participant)).each do |label, one|
           events += holder_ending(encounter, label, one, round)

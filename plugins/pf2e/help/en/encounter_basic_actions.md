@@ -20,7 +20,11 @@ These basic actions take more syntax than `encounter/act <action>=<target>`. For
 
 ## Your turn and your effects
 
-`encounter/act delay`: Waits for a better moment, at the start of your turn. Your end-of-turn effects happen right away, and the GM moves on initiative. To come back into initiative, use `encounter/act delay` again after anyone else's turn: you act then, and keep that new place in the order. If a full round passes without you coming back, you lose that turn.
+`encounter/act delay=<target>`: Delays your turn until the end of your specified target's turn. Use this command at the start of your turn. Your end-of-turn effects happen right away. You can't use reactions while you wait. When your specified target's turn ends, your turn begins, and your initiative moves to directly after theirs for the rest of the encounter.
+%t **Example:** `encounter/act delay=#3` delays your turn until #3's turn ends.
+%t **Note:** While you're delaying, you can use `encounter/act delay=<target>` again to change whose turn you come back after.
+`encounter/act delay`: Delays your turn without choosing a combatant as your target. Enter this command again during someone else's turn to come back when the combatant's turn ends.
+%t **Note:** You can't delay until after the combatant directly before you in initiative, because that would skip your whole turn. If a full round passes and you haven't come back, you lose that turn, and your initiative doesn't change.
 `encounter/act sustain[/<effect>]`: Keeps an effect you sustain going through the end of your next turn. You can leave off the effect's name if you have only one effect to sustain.
 %t **Note:** An effect you don't sustain ends at the end of your next turn. If sustaining it does something more, the GM takes care of that part.
 `encounter/act dismiss/<effect>`: Ends an effect that can be dismissed, on everyone you put it on. You can also dismiss an effect a GM put on you.
