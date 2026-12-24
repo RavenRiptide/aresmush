@@ -143,6 +143,7 @@ pf2e_spells:
     heighten: "**3rd:** You can specify a trigger for which types of creatures sound the alarm spell."
   Allegro:
     base_level: cantrip
+    cantrip_rank: 7
     traits:
       - bard
       - cantrip
@@ -2019,6 +2020,7 @@ pf2e_spells:
     heighten: "**5th:** Your battle form is Huge and your attacks have 15-foot reach, or 20-foot reach if they started with 15-foot reach. You instead gain 20 temporary HP, an attack modifier of +18, a damage bonus of +6, double the damage dice, and Athletics +21.%r**7th:** Your battle form is Gargantuan and your attacks have 20-foot reach, or 25-foot reach if they started with 15-foot reach. You instead gain AC = 21 + your level, 25 temporary HP, an attack modifier of +25, a damage bonus of +15, double the damage dice, and Athletics +25."
   Dirge of Doom:
     base_level: cantrip
+    cantrip_rank: 3
     traits:
       - bard
       - cantrip

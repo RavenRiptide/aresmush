@@ -242,9 +242,10 @@ module AresMUSH
           expect(found[:links]).to eq [ 'spell:Fireball' ]
         end
 
-        it "should call a cantrip a cantrip, with a rank only where the data gives one, and a focus spell a focus spell" do
-          expect(card('spell:Shield')[:label]).to eq 'Cantrip'
-          expect(Lookup::SpellCard.label('base_level' => 3, 'traits' => [ 'cantrip', 'composition' ])).to eq 'Cantrip 3'
+        it "should call a cantrip a cantrip with its rank, 1 unless the data gives another, and a focus spell a focus spell" do
+          expect(card('spell:Shield')[:label]).to eq 'Cantrip 1'
+          expect(Lookup::SpellCard.label('base_level' => 'cantrip', 'cantrip_rank' => 7, 'traits' => [ 'cantrip', 'composition' ]))
+            .to eq 'Cantrip 7'
           expect(card('spell:Lay on Hands')[:label]).to eq 'Focus 1'
         end
 
@@ -695,9 +696,12 @@ module AresMUSH
           expect(tag.('_category' => 'shield', 'level' => 0)).to be_nil
         end
 
-        it "should put every cantrip at 0, before rank 1, even one the data gives a rank" do
-          expect(Lookup.index['rows']).to include [ 'spell', 'Shield', 0, '1', 'common', [ 'cantrip', 'force' ], [ 'arcane' ] ]
-          expect(Lookup::SpellCard.row('Song of Marching', 'base_level' => 3, 'traits' => [ 'cantrip' ])[2]).to eq 0
+        it "should put every cantrip at 0, before rank 1, with its own rank last" do
+          expect(Lookup.index['rows']).to include [ 'spell', 'Shield', 0, '1', 'common', [ 'cantrip', 'force' ], [ 'arcane' ], 1 ]
+          row = Lookup::SpellCard.row('Song of Marching', 'base_level' => 'cantrip', 'cantrip_rank' => 3, 'traits' => [ 'cantrip' ])
+          expect(row[2]).to eq 0
+          expect(row[7]).to eq 3
+          expect(Lookup::SpellCard.row('Fireball', 'base_level' => 3, 'traits' => [ 'fire' ]).size).to eq 7
         end
 
         it "should code a long casting time, a range and a choice" do

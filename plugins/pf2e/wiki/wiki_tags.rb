@@ -153,12 +153,13 @@ module AresMUSH
           true
         end
 
-        rows.sort_by { |row| [ row[2] || 0, row[1].downcase ] }
+        # Cantrips, all at 0, go by their own rank, which only a cantrip's row carries.
+        rows.sort_by { |row| [ row[2] || 0, row[7] || 0, row[1].downcase ] }
       end
 
       # A condition has no level, action cost, or traits, so its table is its names alone. An action has no level,
-      # and a minion neither a level nor an action cost. A cantrip's rank shows as "Cantrip", and traits are capitalized
-      # as cards show them.
+      # and a minion neither a level nor an action cost. A cantrip's rank shows as "Cantrip 3", and traits are
+      # capitalized as cards show them.
       def self.list_table(kind, rows)
         level = kind == 'spell' ? 'Rank' : 'Level'
         levels = ![ 'action', 'condition', 'minion' ].include?(kind)
@@ -167,7 +168,7 @@ module AresMUSH
 
         body = rows.map do |row|
           cells = [ "<td>#{Lookup.link(kind, row[1])}</td>" ]
-          cells << "<td>#{kind == 'spell' && row[2] == 0 ? 'Cantrip' : row[2]}</td>" if levels
+          cells << "<td>#{kind == 'spell' && row[2] == 0 ? "Cantrip #{row[7] || 1}" : row[2]}</td>" if levels
           cells << "<td>#{Lookup::Html.code_icons(row[3])}</td>" if costs
           cells << "<td>#{CGI.escapeHTML(Array(row[5]).map { |one| Lookup.trait_name(one) }.join(', '))}</td>" if traits
           "<tr>#{cells.join}</tr>"

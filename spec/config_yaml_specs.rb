@@ -102,7 +102,7 @@ module AresMUSH
     # The fields a spell may have. A name outside this set is almost always an entry that slipped
     # a level and became a field of the spell above it.
     SPELL_FIELDS = %w{
-      base_level traits actions effect range duration tradition heighten
+      base_level cantrip_rank traits actions effect range duration tradition heighten
       target area bloodline mystery trigger requirements defense
     }.freeze
 

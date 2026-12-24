@@ -9,7 +9,7 @@ module AresMUSH
           (Global.read_config('pf2e_spells') || {}).select { |_name, details| details.is_a?(Hash) }
         end
 
-        # The rank the data gives, or nil. Most cantrips give none: their `base_level` is the word "cantrip".
+        # The rank the data gives, or nil. A cantrip's `base_level` is the word "cantrip".
         def self.given_rank(details)
           level = details['base_level']
 
@@ -20,7 +20,13 @@ module AresMUSH
           traits(details).include?('cantrip') || details['base_level'].to_s.casecmp?('cantrip')
         end
 
-        # A spell's place in a list. Cantrips are a group of their own at 0, before rank 1, whatever rank they give.
+        # A cantrip's own rank: 1, or `cantrip_rank` for the few that start higher, such as Allegro at 7. It is
+        # kept apart from `base_level` because the magic code reads any number there as a ranked spell.
+        def self.cantrip_rank(details)
+          (details['cantrip_rank'] || 1).to_i
+        end
+
+        # A spell's place in a list. Cantrips are a group of their own at 0, before rank 1, whatever their rank.
         def self.rank(details)
           cantrip?(details) ? 0 : (given_rank(details) || 1)
         end
@@ -29,10 +35,10 @@ module AresMUSH
           Array(details['traits']).map { |one| one.to_s.downcase }
         end
 
-        # "Spell 3", "Focus 1", or "Cantrip", with the cantrip's rank only where the data gives one.
+        # "Spell 3", "Focus 1", or "Cantrip 1", as Archives of Nethys labels them.
         def self.label(details)
           return "Focus #{given_rank(details) || 1}" if traits(details).include?('focus')
-          return [ 'Cantrip', given_rank(details) ].compact.join(' ') if cantrip?(details)
+          return "Cantrip #{cantrip_rank(details)}" if cantrip?(details)
 
           "Spell #{rank(details)}"
         end
@@ -41,12 +47,15 @@ module AresMUSH
           Array(details['tradition']).map { |one| one.to_s.downcase }
         end
 
+        # A cantrip's row ends with its own rank, for the lists to show and to order cantrips by.
         def self.row(name, details)
           tags = traditions(details)
           tags << details['defense'].to_s.downcase if details['defense']
 
-          [ 'spell', name, rank(details), Lookup.action_code(details['actions']), Lookup.rarity(details),
-            Lookup.trait_keys(details), tags ]
+          row = [ 'spell', name, rank(details), Lookup.action_code(details['actions']), Lookup.rarity(details),
+                  Lookup.trait_keys(details), tags ]
+          row << cantrip_rank(details) if cantrip?(details)
+          row
         end
 
         def self.text(value)

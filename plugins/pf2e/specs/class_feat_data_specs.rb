@@ -253,6 +253,16 @@ module AresMUSH
             expect(traits(name)).to include('cantrip', 'composition'), name
           end
         end
+
+        # Player Core's ranks. A cantrip's base_level stays the word, since the magic code reads any number there
+        # as a ranked spell; its rank goes in cantrip_rank, which only the lookup cards and lists read.
+        it "should give a composition cantrip above rank 1 its rank" do
+          { 'Rallying Anthem' => 2, 'Triple Time' => 2, 'Dirge of Doom' => 3, 'Song of Marching' => 3,
+            'House of Imaginary Walls' => 5, 'Allegro' => 7 }.each do |name, rank|
+            expect(spell(name)['base_level']).to eq('cantrip'), name
+            expect(spell(name)['cantrip_rank']).to eq(rank), name
+          end
+        end
       end
 
       describe "order spells" do

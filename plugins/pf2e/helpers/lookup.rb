@@ -9,8 +9,8 @@ module AresMUSH
     #
     # Two answers:
     #
-    # - `index`: one compact row per entry, `[kind, name, level, action_code, rarity, [traits], [tags]]`,
-    #   and a `version` that changes whenever a row does. Built once per config load and kept until the
+    # - `index`: one compact row per entry, `[kind, name, level, action_code, rarity, [traits], [tags]]`
+    #   (a cantrip's row adds its own rank at the end, as its level is 0), and a `version` that changes whenever a row does. Built once per config load and kept until the
     #   config reloads (`clear!`, from `LookupConfigHandler`).
     # - `card(kind, name)`: one card hash, worked out when asked. A card reads config only.
     #

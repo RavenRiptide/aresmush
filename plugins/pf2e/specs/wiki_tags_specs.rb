@@ -14,6 +14,8 @@ module AresMUSH
           'Haste' => { 'base_level' => 3, 'traits' => [], 'tradition' => [ 'arcane' ], 'actions' => 2, 'effect' => 'Faster.' },
           'Light' => { 'base_level' => 'cantrip', 'traits' => [ 'cantrip', 'light' ], 'tradition' => [ 'arcane', 'divine' ],
                        'actions' => 2, 'effect' => 'Glow.' },
+          'Allegro' => { 'base_level' => 'cantrip', 'cantrip_rank' => 7, 'traits' => [ 'cantrip', 'composition' ],
+                         'actions' => 1, 'effect' => 'Faster ally.' },
           'Augury' => { 'base_level' => 2, 'traits' => [ 'uncommon', 'prediction' ], 'tradition' => [ 'divine' ],
                         'actions' => '10 minutes', 'effect' => 'A glimpse.' },
           'Force Barrage' => { 'base_level' => 1, 'traits' => [ 'force' ], 'tradition' => [ 'arcane' ], 'actions' => '1 to 3',
@@ -169,8 +171,11 @@ module AresMUSH
           expect(html).to include '<td>1</td><td><img class="pf2-action" src="/game/uploads/theme_images/1action-w.webp" alt="One action"> to '
         end
 
-        it "should show a cantrip's rank as Cantrip" do
-          expect(render('[[pf2list kind=spell trait=cantrip]]')).to include '>Light</a></td><td>Cantrip</td>'
+        it "should show a cantrip's rank as Cantrip and its rank" do
+          html = render('[[pf2list kind=spell trait=cantrip]]')
+
+          expect(html).to include '>Light</a></td><td>Cantrip 1</td>'
+          expect(html).to include '>Allegro</a></td><td>Cantrip 7</td>'
         end
 
         it "should list conditions by name alone, with no level, actions or traits" do
@@ -206,9 +211,9 @@ module AresMUSH
           expect(render('[[pf2list kind=spell rank=1-2]]').scan(/data-pf2-key="spell:([^"]+)"/).flatten).to eq [ 'Force Barrage', 'Augury' ]
         end
 
-        it "should list cantrips with rank=cantrip, and leave them out of rank 1" do
-          expect(render('[[pf2list kind=spell rank=cantrip]]').scan(/data-pf2-key="spell:([^"]+)"/).flatten).to eq [ 'Light' ]
-          expect(render('[[pf2list kind=spell rank=Cantrip]]').scan(/data-pf2-key="spell:([^"]+)"/).flatten).to eq [ 'Light' ]
+        it "should list cantrips with rank=cantrip, by their own rank, and leave them out of rank 1" do
+          expect(render('[[pf2list kind=spell rank=cantrip]]').scan(/data-pf2-key="spell:([^"]+)"/).flatten).to eq [ 'Light', 'Allegro' ]
+          expect(render('[[pf2list kind=spell rank=Cantrip]]').scan(/data-pf2-key="spell:([^"]+)"/).flatten).to eq [ 'Light', 'Allegro' ]
           expect(render('[[pf2list kind=spell rank=1]]').scan(/data-pf2-key="spell:([^"]+)"/).flatten).to eq [ 'Force Barrage' ]
         end
 
