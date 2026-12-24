@@ -59,6 +59,57 @@ module AresMUSH
           to_html(text, link_spells: link_spells).gsub('</p><p>', '<br>').delete_prefix('<p>').delete_suffix('</p>')
         end
 
+        # Each condition and basic action the Compendium has, named in card HTML, as a link to its card, as Archives of
+        # Nethys links them. A condition matches in any case and takes its value with it ("frightened 1"). An action
+        # matches only capitalized, as rules text writes one, and with an -s, -es, -d or -ed ending ("Strides"), so
+        # "aid" in running text stays a word; and not right after another capitalized word, where it is part of a longer
+        # name ("Badger Rage"). Tags, and text already inside a link, are left alone.
+        def self.link_rules(html)
+          pattern = rules_pattern
+          return html.to_s unless pattern
+
+          linked = 0
+          html.to_s.split(/(<[^>]+>)/).map do |piece|
+            if piece.start_with?('<')
+              linked += 1 if piece =~ /\A<a[\s>]/i
+              linked -= 1 if piece =~ /\A<\/a>/i
+              next piece
+            end
+            next piece if linked.positive?
+
+            piece.gsub(pattern) do
+              found = Regexp.last_match
+              if found[:condition]
+                Lookup.link('condition', CGI.unescapeHTML(found[:condition]), CGI.unescapeHTML(found[0]))
+              elsif found.pre_match =~ /[A-Z][\w'-]*\s\z/
+                found[0]
+              else
+                Lookup.link('action', CGI.unescapeHTML(found[:action]), CGI.unescapeHTML(found[0]))
+              end
+            end
+          end.join
+        end
+
+        # Longest names first, so "Command an Animal" isn't read as a shorter one. Nil when there are no names. Kept
+        # until the index changes.
+        def self.rules_pattern
+          version = Lookup.version
+          return @rules_pattern.last if @rules_pattern && @rules_pattern.first == version
+
+          @rules_pattern = [ version, build_rules_pattern ]
+          @rules_pattern.last
+        end
+
+        def self.build_rules_pattern
+          names = lambda do |kind|
+            found = Lookup.names_of(kind).sort_by { |one| -one.size }.map { |one| Regexp.escape(CGI.escapeHTML(one)) }
+            found.empty? ? '(?!)' : found.join('|')
+          end
+          return nil if Lookup.names_of('condition').empty? && Lookup.names_of('action').empty?
+
+          /\b(?:(?<condition>(?i:#{names.call('condition')}))(?:\s\d+)?|(?<action>#{names.call('action')})(?:e?s|e?d)?)\b/
+        end
+
         # Every line of text that opens with a leader, its leader in bold.
         def self.bold_leaders(html)
           pattern = /^(#{LEADERS.map { |one| Regexp.escape(one) }.join('|')})(?= )/

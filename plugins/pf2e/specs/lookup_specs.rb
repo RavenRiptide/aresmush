@@ -158,6 +158,34 @@ module AresMUSH
           'Prone' => { 'short_descr' => "You're lying on the ground.", 'value' => false, 'override' => false,
                        'description' => "You're lying on the ground. You are off-guard." },
           'Controlled' => { 'short_descr' => 'You are no longer in control of your own actions.', 'value' => false }
+        },
+        'pf2e_animal_companions' => {
+          'types' => {
+            'Scorpion' => {
+              'rarity' => 'common', 'traits' => [ 'animal' ], 'size' => 'Small', 'hp' => 6, 'skill' => 'Stealth',
+              'attributes' => { 'Strength' => 3, 'Dexterity' => 1, 'Constitution' => 2, 'Intelligence' => -4, 'Wisdom' => 1, 'Charisma' => 0 },
+              'senses' => [ 'darkvision' ], 'speeds' => { 'land' => 40, 'climb' => 20 },
+              'attacks' => [ { 'name' => 'Stinger', 'die' => 'd6', 'damage_type' => 'piercing',
+                               'extra' => { 'dice' => 1, 'die' => 'd4', 'damage_type' => 'poison' } },
+                             { 'name' => 'Pincer', 'die' => 'd6', 'damage_type' => 'slashing', 'traits' => [ 'agile' ] } ],
+              'special' => 'The stinger deals poison.', 'support' => 'Your foe takes **poison**.',
+              'maneuver' => { 'name' => 'Grab and Sting', 'actions' => 2, 'traits' => [ 'attack' ],
+                              'description' => '**Requirements** It is adjacent.%rIt grabs, then stings.' }
+            },
+            'Horse' => {
+              'rarity' => 'common', 'traits' => [ 'animal' ], 'size' => 'Medium', 'sizes' => [ 'Medium', 'Large' ], 'hp' => 8,
+              'skill' => 'Survival', 'attributes' => {}, 'speeds' => { 'land' => 40 }, 'mount' => true,
+              'attacks' => [ { 'name' => 'Hoof', 'die' => 'd6', 'damage_type' => 'bludgeoning' } ],
+              'support' => 'The foe becomes frightened 1.', 'maneuver' => { 'name' => 'Gallop', 'actions' => 2, 'frequency' => 'once per hour',
+                                                                             'description' => 'It runs, then Demoralizes.' }
+            },
+            'Riding Drake' => { 'rarity' => 'uncommon', 'traits' => [ 'dragon' ], 'size' => 'Large' }
+          },
+          'stages' => { 'mature' => { 'grow' => true, 'description' => 'It grows.%r- It gets stronger.' } },
+          'specializations' => {
+            'Auspice' => { 'only_for' => [ 'Auspicious Mount' ], 'description' => 'It looks like a servitor.' },
+            'Racer' => { 'description' => 'It races.' }
+          }
         }
       }.freeze
 
@@ -494,6 +522,79 @@ module AresMUSH
 
         it "should fall back on its one-line summary when it has no rules text" do
           expect(card('condition:Controlled')[:body]).to eq '<p>You are no longer in control of your own actions.</p>'
+        end
+      end
+
+      describe "a minion" do
+        it "should show a companion type's template, as the book prints it" do
+          found = card('minion:Scorpion')
+
+          expect(found).to include(:kind => 'minion', :label => 'Animal Companion', :actions => '', :rarity => 'common',
+                                   :traits => [ 'Animal', 'Minion' ])
+          expect(found[:stats].map(&:first)).to eq [ 'Size', 'Melee', 'Str', 'Hit Points', 'Skill', 'Senses', 'Speed',
+                                                    'Special', 'Support Benefit', 'Advanced Maneuver' ]
+          expect(stat(found, 'Str')).to eq '+3, <strong>Dex</strong> +1, <strong>Con</strong> +2, <strong>Int</strong> −4, ' \
+                                           '<strong>Wis</strong> +1, <strong>Cha</strong> +0'
+          expect(stat(found, 'Advanced Maneuver')).to eq 'Grab and Sting'
+          expect(stat(found, 'Speed')).to eq '40 feet, climb 20 feet'
+          expect(stat(found, 'Support Benefit')).to eq 'Your foe takes <strong>poison</strong>.'
+          expect(stat(found, 'Melee')).to eq "#{Lookup::Text.icon('1')} stinger, <strong>Damage</strong> 1d6 piercing plus 1d4 poison<br>" \
+                                             "#{Lookup::Text.icon('1')} pincer (agile), <strong>Damage</strong> 1d6 slashing"
+        end
+
+        it "should put its advanced maneuver in its text, with its actions, traits and requirements" do
+          body = card('minion:Scorpion')[:body]
+
+          expect(body).to start_with "<p><strong>Grab and Sting</strong> #{Lookup::Text.icon('2')} (attack)</p>"
+          expect(body).to include '<strong>Requirements</strong> It is adjacent.'
+        end
+
+        it "should show a chosen size, the mount special and a maneuver's frequency, and leave out what the type lacks" do
+          found = card('minion:Horse')
+
+          expect(stat(found, 'Size')).to eq 'Medium or Large'
+          expect(stat(found, 'Special')).to eq 'Mount.'
+          expect(stat(found, 'Str')).to start_with '+0, <strong>Dex</strong> +0'
+          expect(found[:stats].map(&:first)).not_to include 'Senses'
+          expect(found[:body]).to include '<p><strong>Frequency</strong> once per hour</p>'
+        end
+
+        it "should link the conditions and actions its text names" do
+          found = card('minion:Horse')
+          link = ->(kind, name, text) { "<a class=\"pf2-card-link\" href=\"/pf2/compendium/#{kind}/#{name}\" data-pf2-key=\"#{kind}:#{name}\">#{text}</a>" }
+
+          expect(stat(found, 'Support Benefit')).to eq "The foe becomes #{link.call('condition', 'Frightened', 'frightened 1')}."
+          expect(found[:body]).to include "<p>It runs, then #{link.call('action', 'Demoralize', 'Demoralizes')}.</p>"
+        end
+
+        it "should link a condition in any case and an action only as rules text writes one" do
+          link = ->(kind, name, text) { "<a class=\"pf2-card-link\" href=\"/pf2/compendium/#{kind}/#{name}\" data-pf2-key=\"#{kind}:#{name}\">#{text}</a>" }
+          html = Lookup::Text.link_rules('<p>It falls PRONE and is Frightened 2. It can aid you, or Aid you, or use Badger Aid. ' \
+                                         '<a href="/x">Prone</a> <strong>Demoralize</strong></p>')
+
+          expect(html).to eq "<p>It falls #{link.call('condition', 'Prone', 'PRONE')} and is #{link.call('condition', 'Frightened', 'Frightened 2')}. " \
+                             "It can aid you, or #{link.call('action', 'Aid', 'Aid')} you, or use Badger Aid. " \
+                             "<a href=\"/x\">Prone</a> <strong>#{link.call('action', 'Demoralize', 'Demoralize')}</strong></p>"
+        end
+
+        it "should show a stage and a specialization as their text" do
+          stage = card('minion:Mature Animal Companion')
+          special = card('minion:Auspice')
+
+          expect(stage).to include(:label => 'Advancement', :traits => [], :stats => [])
+          expect(stage[:body]).to eq '<p>It grows.<br>- It gets stronger.</p>'
+          expect(special).to include(:label => 'Specialization')
+          expect(stat(special, 'Only For')).to eq 'Auspicious Mount'
+          expect(card('minion:Racer')[:stats]).to eq []
+        end
+
+        it "should list each with its part as its tag, and only a type's rarity and traits" do
+          rows = Lookup.index['rows']
+
+          expect(rows).to include [ 'minion', 'Scorpion', nil, nil, 'common', [ 'animal', 'minion' ], [ 'animal companion' ] ]
+          expect(rows).to include [ 'minion', 'Riding Drake', nil, nil, 'uncommon', [ 'dragon', 'minion' ], [ 'animal companion' ] ]
+          expect(rows).to include [ 'minion', 'Mature Animal Companion', nil, nil, 'common', [], [ 'companion advancement' ] ]
+          expect(rows).to include [ 'minion', 'Auspice', nil, nil, 'common', [], [ 'specialization' ] ]
         end
       end
 

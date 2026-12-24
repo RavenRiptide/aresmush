@@ -4,7 +4,7 @@
 # Riding Dog is our retheme of the goblin dog (Cheliax, Infernal Inheritance p. 200).
 #
 # types: each companion type. `size` (and `sizes` when it's chosen, or `stays`, a size the player may choose
-#   to keep it at instead of growing), `attributes` (modifiers), `hp`
+#   to keep it at when it matures instead of growing), `attributes` (modifiers), `hp`
 #   (ancestry Hit Points), `skill` (the one it's trained in from its type), `senses`, `speeds` (feet),
 #   `attacks` (`die`, `damage_type`, `traits`, and `extra` damage that grows to `specialized_dice` once
 #   specialized), `mount`, `special`, `support` (its support benefit), `maneuver` (its advanced maneuver),

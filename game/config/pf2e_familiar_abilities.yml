@@ -1,7 +1,8 @@
 ---
-# Familiar and master abilities, written by scripts/import_foundry_familiars.py. Don't edit by hand:
-# the descriptions and rules are Foundry's, and the kind, prerequisites and choices are the HAND table in
-# that script. Specific familiars are hand-written in pf2e_specific_familiars.yml.
+# Familiar and master abilities, written by scripts/import_foundry_familiars.py. Don't edit by hand, except a
+# description: the descriptions and rules are Foundry's, and the kind, prerequisites and choices are the HAND
+# table in that script. A row marked `text_by_hand: true` has its description rewritten from the book, and the
+# importer keeps it. Specific familiars are hand-written in pf2e_specific_familiars.yml.
 pf2e_familiar_abilities:
   Absorb Familiar:
     kind: master
@@ -15,7 +16,8 @@ pf2e_familiar_abilities:
     kind: familiar
     pet: true
     source: Player Core
-    shortdesc: It gains the amphibious trait, allowing it to breathe in both air and water, and has both a land Speed and a swim Speed, each equal to its highest land Speed or swim Speed.
+    text_by_hand: true
+    shortdesc: Your familiar gains the amphibious trait, allowing it to breathe in both air and water, and has both a land Speed and a swim Speed, each equal to its highest land Speed or swim Speed.
     rules:
     - key: BaseSpeed
       selector: land
@@ -30,7 +32,8 @@ pf2e_familiar_abilities:
     kind: familiar
     pet: true
     source: Player Core
-    shortdesc: It gains a burrow Speed of 5 feet, allowing it to dig Tiny holes.
+    text_by_hand: true
+    shortdesc: Your familiar gains a burrow Speed of 5 feet, allowing it to dig Tiny holes.
     rules:
     - key: BaseSpeed
       selector: burrow
@@ -48,7 +51,8 @@ pf2e_familiar_abilities:
     kind: familiar
     pet: true
     source: Player Core
-    shortdesc: It gains a climb Speed of 25 feet.
+    text_by_hand: true
+    shortdesc: Your familiar gains a climb Speed of 25 feet.
     rules:
     - key: BaseSpeed
       selector: climb
@@ -113,7 +117,8 @@ pf2e_familiar_abilities:
     kind: familiar
     pet: true
     source: Player Core
-    shortdesc: It gains darkvision.
+    text_by_hand: true
+    shortdesc: Your familiar gains darkvision.
     rules:
     - key: Sense
       selector: darkvision
@@ -130,7 +135,8 @@ pf2e_familiar_abilities:
     kind: familiar
     pet: true
     source: Player Core
-    shortdesc: It can use hearing as a precise sense within 20 feet.
+    text_by_hand: true
+    shortdesc: Your familiar can use hearing as a precise sense within 20 feet.
     rules:
     - key: Sense
       acuity: precise
@@ -189,13 +195,15 @@ pf2e_familiar_abilities:
     prereq:
       feature: Advanced Alchemy
     source: Player Core 2
-    shortdesc: 'Your familiar helps you brew items at the start of the day. You can create one additional item with Advanced Alchemy during your daily preparations. You must have the Advanced Alchemy ability to select this ability.%rEffect: Extra Alchemy'
+    text_by_hand: true
+    shortdesc: 'Your familiar helps you brew items at the start of the day. You can create one additional item with advanced alchemy during your daily preparations.'
   Extra Vial:
     kind: master
     prereq:
       feature: Versatile Vials
     source: Player Core 2
-    shortdesc: Your familiar accretes alchemical liquids in its body. Once per day, you can Interact when your familiar is adjacent to you to gain a versatile vial. You must have the Versatile Vials ability to select this ability.
+    text_by_hand: true
+    shortdesc: Your familiar accretes alchemical liquids in its body. Once per day, you can Interact when your familiar is adjacent to you to gain a versatile vial.
   Familiar Focus:
     kind: master
     prereq:
@@ -271,7 +279,8 @@ pf2e_familiar_abilities:
     kind: familiar
     pet: true
     source: Player Core
-    shortdesc: It gains a fly Speed of 25 feet.
+    text_by_hand: true
+    shortdesc: Your familiar gains a fly Speed of 25 feet.
     rules:
     - key: BaseSpeed
       selector: fly
@@ -293,7 +302,7 @@ pf2e_familiar_abilities:
     kind: familiar
     pool: leshy
     source: Player Core
-    shortdesc: Prerequisites Leshy Familiar Secrets%rYour familiar can extend vines or similar tendrils, increasing its reach to 15 feet.
+    shortdesc: Your familiar can extend vines or similar tendrils, increasing its reach to 15 feet.
   Independent:
     kind: familiar
     source: Player Core
@@ -319,7 +328,8 @@ pf2e_familiar_abilities:
       level: 6
       trait: animal
     source: Player Core
-    shortdesc: It can understand and speak with animals of the same species. To select this, your familiar must be an animal, it must have the speech ability, and you must be at least 6th level.
+    text_by_hand: true
+    shortdesc: Your familiar can understand and speak with animals of the same species. To select this, your familiar must be an animal, it must have the speech ability, and you must be at least 6th level.
   Lifelink:
     kind: master
     source: Player Core
@@ -343,7 +353,8 @@ pf2e_familiar_abilities:
     kind: familiar
     pet: true
     source: Player Core
-    shortdesc: It can use up to two of its limbs as if they were hands to perform manipulate actions.
+    text_by_hand: true
+    shortdesc: Your familiar can use up to two of its limbs as if they were hands to perform manipulate actions.
   Master's Form:
     kind: familiar
     prereq:
@@ -376,12 +387,13 @@ pf2e_familiar_abilities:
     prereq:
       specific: Homunculus
     source: Player Core 2
-    shortdesc: Your familiar has a reservoir for poison, allowing it to apply an injury poison to an adjacent ally's exposed weapon with a single Interact action. You must supply the poison and instill it into this reservoir using two consecutive Interact actions. You must have a homunculus familiar to select this ability
+    text_by_hand: true
+    shortdesc: Your familiar has a reservoir for poison, allowing it to apply an injury poison to an adjacent ally's exposed weapon with a single Interact action. You must supply the poison and instill it into this reservoir using two consecutive Interact actions. You must have a homunculus familiar to select this ability.
   Purify Air:
     kind: familiar
     pool: leshy
     source: Player Core
-    shortdesc: Prerequisites Leshy Familiar Secrets%rYour familiar recycles air, providing enough oxygen for a Medium creature in areas with stale air, such as a sealed chamber or extradimensional space. If the leshy is within the area of an inhaled poison effect or an effect that relies on smell, creatures within a 15-foot emanation from the leshy gain a +2 circumstance bonus to their saving throws against the effect.
+    shortdesc: Your familiar recycles air, providing enough oxygen for a Medium creature in areas with stale air, such as a sealed chamber or extradimensional space. If the leshy is within the area of an inhaled poison effect or an effect that relies on smell, creatures within a 15-foot emanation from the leshy gain a +2 circumstance bonus to their saving throws against the effect.
   Recall Familiar:
     kind: master
     source: Player Core
@@ -470,7 +482,8 @@ pf2e_familiar_abilities:
     kind: familiar
     pet: true
     source: Player Core
-    shortdesc: It can use scent as an imprecise sense within 30 feet.
+    text_by_hand: true
+    shortdesc: Your familiar can use scent as an imprecise sense within 30 feet.
     rules:
     - key: Sense
       acuity: imprecise
@@ -538,7 +551,8 @@ pf2e_familiar_abilities:
     choice:
       from: languages
     source: Player Core
-    shortdesc: It understands and speaks a language you know.
+    text_by_hand: true
+    shortdesc: Your familiar understands and speaks a language you know.
   Spell Battery:
     kind: master
     prereq:
@@ -589,4 +603,4 @@ pf2e_familiar_abilities:
     prereq:
       slot_rank: 2
     source: Player Core
-    shortdesc: Prerequisites Leshy Familiar Secrets%rWhen your familiar dies, it releases its primal energy to cast the 3-action version of Heal, heightened to a rank 1 lower than your highest-rank spell slot. The heal spell gains a status bonus equal to twice the spell's rank to the Hit Points it restores to plants. You must be able to cast 2nd-rank spells using spell slots to select this familiar ability.
+    shortdesc: When your familiar dies, it releases its primal energy to cast the 3-action version of Heal, heightened to a rank 1 lower than your highest-rank spell slot. The heal spell gains a status bonus equal to twice the spell's rank to the Hit Points it restores to plants. You must be able to cast 2nd-rank spells using spell slots to select this familiar ability.

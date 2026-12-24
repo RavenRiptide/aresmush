@@ -13,6 +13,8 @@
 #   reinforce   one of its daily abilities may be spent to suppress a special ability for the day
 #   specials    its own abilities, shown on its sheet: %{name} is the familiar's name, and %{skill},
 #               %{language} and %{ability} the choices made for it (familiar/choose)
+#   compendium_specials   a special's words on the Pathfinder Compendium card, for one whose text holds a
+#               choice made for a familiar; %{name} is "the homunculus" there
 #   actions     what it can use in an encounter, written as a bestiary stat block writes an action, so the
 #               creature-ability code runs it; %{name} is its name and %{dc} the higher of its master's
 #               class DC and spell DC (Familiar::Block)
@@ -53,6 +55,8 @@ pf2e_specific_familiars:
     specials:
       Blood Link: "%{name} shares a telepathic link with you out to 1,500 feet, and the two of you can share what you know and what it hears. If you are unconscious and dying, %{name} acts on its next turn as if you had Commanded it. If %{name} is destroyed, you take 2d10 mental damage."
       Porter: "%{name} has the %{ability} ability, chosen from item delivery and valet when it was approved."
+    compendium_specials:
+      Porter: "%{name} has the item delivery or valet ability, chosen when staff approve it."
   Pipefox:
     traits: [ beast ]
     uses: 5
@@ -60,6 +64,8 @@ pf2e_specific_familiars:
     choices: [ Skilled, linguist ]
     specials:
       Scholarly Linguist: "%{name} speaks and understands every language you know, plus one common language you don't: %{language}."
+    compendium_specials:
+      Scholarly Linguist: "%{name} speaks and understands every language you know, plus one common language you don't, chosen when staff approve it."
   Poppet:
     traits: [ construct ]
     uses: 1

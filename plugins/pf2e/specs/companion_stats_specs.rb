@@ -200,11 +200,12 @@ module AresMUSH
           expect(stats('Horse', 1)['size']).to eq 'Medium'
         end
 
-        it "should grow a Bassin Riding Dog unless it was chosen to stay Medium" do
+        it "should grow a Bassin Riding Dog when mature unless it was chosen to stay Medium, and when savage either way" do
           expect(stats('Bassin Riding Dog', 1)['size']).to eq 'Medium'
           expect(stats('Bassin Riding Dog', 4, :mature => true)['size']).to eq 'Large'
           expect(stats('Bassin Riding Dog', 4, :size => 'Medium', :mature => true)['size']).to eq 'Medium'
-          expect(stats('Bassin Riding Dog', 10, :size => 'Medium', :mature => true, :path => 'savage')['size']).to eq 'Medium'
+          expect(stats('Bassin Riding Dog', 10, :size => 'Medium', :mature => true, :path => 'savage')['size']).to eq 'Large'
+          expect(stats('Bassin Riding Dog', 10, :mature => true, :path => 'savage')['size']).to eq 'Large'
         end
 
         it "should ignore a size the type can't choose" do

@@ -52,6 +52,10 @@ module AresMUSH
         'pf2e_conditions' => {
           'Frightened' => { 'short_descr' => 'Afraid.', 'value' => true, 'description' => "You're gripped by fear." },
           'Off-Guard' => { 'short_descr' => 'Distracted.', 'value' => false, 'description' => 'You take a -2 penalty to AC.' }
+        },
+        'pf2e_animal_companions' => {
+          'types' => { 'Wolf' => { 'rarity' => 'common', 'traits' => [ 'animal' ], 'size' => 'Small', 'hp' => 6 } },
+          'stages' => { 'mature' => { 'description' => 'It grows.' } }
         }
       }.freeze
 
@@ -176,6 +180,21 @@ module AresMUSH
             '<tr><td><a class="pf2-card-link" href="/pf2/compendium/condition/Off-Guard" data-pf2-key="condition:Off-Guard">Off-Guard</a></td></tr>' \
             '</tbody></table>'
           )
+        end
+
+        it "should list minions with their traits, and no level or actions" do
+          expect(render('[[pf2list kind=minion]]')).to eq(
+            '<table class="pf2-table pf2-wiki-list"><thead><tr><th>Name</th><th>Traits</th></tr></thead><tbody>' \
+            '<tr><td><a class="pf2-card-link" href="/pf2/compendium/minion/Mature%20Animal%20Companion" ' \
+            'data-pf2-key="minion:Mature Animal Companion">Mature Animal Companion</a></td><td></td></tr>' \
+            '<tr><td><a class="pf2-card-link" href="/pf2/compendium/minion/Wolf" data-pf2-key="minion:Wolf">Wolf</a></td>' \
+            '<td>Animal, Minion</td></tr>' \
+            '</tbody></table>'
+          )
+        end
+
+        it "should draw a minion's card" do
+          expect(render('[[pf2 minion=Wolf]]')).to include '<h4 class="pf2-card-name">Wolf </h4>'
         end
 
         it "should draw every condition as a card with style=cards" do

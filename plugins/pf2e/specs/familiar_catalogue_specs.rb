@@ -20,6 +20,17 @@ module AresMUSH
         expect(bad.keys).to be_empty
       end
 
+      # The importer keeps a description marked `text_by_hand: true`, so a misspelt marker would let a re-import
+      # overwrite the book's wording without a word.
+      it "should mark hand-written descriptions only with text_by_hand: true, and use no key the importer doesn't write" do
+        known = %w{kind pet changes_trait pool patron repeatable prereq choice actions frequency source shortdesc rules text_by_hand}
+        bad = @abilities.select do |_name, info|
+          (info.keys - known).any? || (info.key?('text_by_hand') && info['text_by_hand'] != true)
+        end
+
+        expect(bad.keys).to eq []
+      end
+
       it "should take abilities only from Player Core and Player Core 2" do
         expect(@abilities.values.map { |info| info['source'] }.uniq.sort).to eq [ 'Player Core', 'Player Core 2' ]
       end

@@ -4,7 +4,7 @@ require 'cgi'
 module AresMUSH
   module Pf2e
 
-    # The Pathfinder Compendium: a card for every spell, feat, item, action and condition, built from the tables the
+    # The Pathfinder Compendium: a card for every spell, feat, item, action, condition and minion, built from the tables the
     # game plays by. The profile sheet, the compendium page, search and wiki tags all draw these cards.
     #
     # Two answers:
@@ -17,7 +17,7 @@ module AresMUSH
     # The builders contain no rules. They read fields and format them.
     module Lookup
 
-      KINDS = %w{spell feat item action condition}.freeze
+      KINDS = %w{spell feat item action condition minion}.freeze
 
       RARITIES = %w{uncommon rare unique}.freeze
 
@@ -34,7 +34,8 @@ module AresMUSH
           'feat' => FeatCard,
           'item' => ItemCard,
           'action' => ActionCard,
-          'condition' => ConditionCard
+          'condition' => ConditionCard,
+          'minion' => MinionCard
         }
       end
 
@@ -77,6 +78,11 @@ module AresMUSH
       # One entry's config, by the name as the game spells it, or nil.
       def self.entry(kind, name)
         (built[:entries][kind.to_s] || {})[name]
+      end
+
+      # Every name a kind has, as the game spells it.
+      def self.names_of(kind)
+        (built[:names][kind.to_s] || {}).values
       end
 
       # The name as the game spells it, or nil.

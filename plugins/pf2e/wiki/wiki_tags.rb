@@ -24,10 +24,10 @@ module AresMUSH
     # it is. A mistake in a tag shows on the page as a box, so it gets noticed and fixed.
     module WikiTags
 
-      KINDS = %w{spell feat item action condition}.freeze
+      KINDS = %w{spell feat item action condition minion}.freeze
 
       NOUNS = { 'spell' => 'spells', 'feat' => 'feats', 'item' => 'items', 'action' => 'actions',
-                'condition' => 'conditions' }.freeze
+                'condition' => 'conditions', 'minion' => 'minions' }.freeze
 
       # The filters a pf2list tag takes, besides kind and style. `tradition` is each kind's tag, as in the compendium.
       # `skill` takes feats, by their `assoc_skill`, and actions, by the skill's `actions` in pf2e_skills.
@@ -156,23 +156,25 @@ module AresMUSH
         rows.sort_by { |row| [ row[2] || 0, row[1].downcase ] }
       end
 
-      # A condition has no level, action cost, or traits, so its table is its names alone. An action has no level.
-      # A cantrip's rank shows as "Cantrip".
+      # A condition has no level, action cost, or traits, so its table is its names alone. An action has no level,
+      # and a minion neither a level nor an action cost. A cantrip's rank shows as "Cantrip", and traits are capitalized
+      # as cards show them.
       def self.list_table(kind, rows)
         level = kind == 'spell' ? 'Rank' : 'Level'
-        levels = ![ 'action', 'condition' ].include?(kind)
-        costs_and_traits = kind != 'condition'
+        levels = ![ 'action', 'condition', 'minion' ].include?(kind)
+        costs = ![ 'condition', 'minion' ].include?(kind)
+        traits = kind != 'condition'
 
         body = rows.map do |row|
           cells = [ "<td>#{Lookup.link(kind, row[1])}</td>" ]
           cells << "<td>#{kind == 'spell' && row[2] == 0 ? 'Cantrip' : row[2]}</td>" if levels
-          cells << "<td>#{Lookup::Html.code_icons(row[3])}</td>" if costs_and_traits
-          cells << "<td>#{CGI.escapeHTML(Array(row[5]).join(', '))}</td>" if costs_and_traits
+          cells << "<td>#{Lookup::Html.code_icons(row[3])}</td>" if costs
+          cells << "<td>#{CGI.escapeHTML(Array(row[5]).map { |one| Lookup.trait_name(one) }.join(', '))}</td>" if traits
           "<tr>#{cells.join}</tr>"
         end
 
-        head = [ '<th>Name</th>', levels ? "<th>#{level}</th>" : nil, costs_and_traits ? '<th>Actions</th>' : nil,
-                 costs_and_traits ? '<th>Traits</th>' : nil ].compact.join
+        head = [ '<th>Name</th>', levels ? "<th>#{level}</th>" : nil, costs ? '<th>Actions</th>' : nil,
+                 traits ? '<th>Traits</th>' : nil ].compact.join
 
         "<table class=\"pf2-table pf2-wiki-list\"><thead><tr>#{head}</tr></thead><tbody>#{body.join}</tbody></table>"
       end

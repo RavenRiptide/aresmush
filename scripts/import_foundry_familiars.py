@@ -18,6 +18,7 @@ import collections
 import glob
 import json
 import os
+import re
 import sys
 
 import yaml
@@ -45,6 +46,10 @@ SKILLED = {'from': 'skills', 'except': ['Acrobatics', 'Stealth']}
 RESISTED = {'from': 'list', 'options': ['acid', 'cold', 'electricity', 'fire', 'poison', 'sonic'], 'count': 2}
 ELEMENTS = {'from': 'list', 'options': ['air', 'earth', 'fire', 'metal', 'water', 'wood']}
 SAVES = {'from': 'list', 'options': ['Fortitude', 'Reflex', 'Will']}
+
+# The prerequisites line some descriptions open with ("Prerequisites Leshy Familiar Secrets%r"). A
+# prerequisite belongs in HAND's prereq or pool, not in the text.
+PREREQUISITES_LINE = re.compile(r'^Prerequisites? [^%]*%r')
 
 # kind: familiar | master | patron. pet: one of the Pet feat's abilities. changes_trait: replaces the
 # animal trait, and a familiar may have only one. prereq keys: abilities (all of these picked too), level,
@@ -129,10 +134,35 @@ HAND = {
 }
 
 HEADER = """\
-# Familiar and master abilities, written by scripts/import_foundry_familiars.py. Don't edit by hand:
-# the descriptions and rules are Foundry's, and the kind, prerequisites and choices are the HAND table in
-# that script. Specific familiars are hand-written in pf2e_specific_familiars.yml.
+# Familiar and master abilities, written by scripts/import_foundry_familiars.py. Don't edit by hand, except a
+# description: the descriptions and rules are Foundry's, and the kind, prerequisites and choices are the HAND
+# table in that script. A row marked `text_by_hand: true` has its description rewritten from the book, and the
+# importer keeps it. Specific familiars are hand-written in pf2e_specific_familiars.yml.
 """
+
+
+def keep_hand_text(catalogue, path):
+    """Each row the current catalogue marks `text_by_hand: true` keeps its description, which was rewritten
+    from the book; Foundry's replaces every other. Returns the names kept."""
+    if not os.path.exists(path):
+        return []
+
+    with open(path, encoding='utf-8') as handle:
+        current = (yaml.safe_load(handle) or {}).get(SECTION) or {}
+
+    kept = []
+    for name, row in current.items():
+        if not (isinstance(row, dict) and row.get('text_by_hand')) or name not in catalogue:
+            continue
+
+        fresh = {key: value for key, value in catalogue[name].items() if key != 'shortdesc'}
+        rules_at = list(fresh).index('rules') if 'rules' in fresh else len(fresh)
+        items = list(fresh.items())
+        items[rules_at:rules_at] = [('text_by_hand', True), ('shortdesc', row.get('shortdesc', ''))]
+        catalogue[name] = dict(items)
+        kept.append(name)
+
+    return sorted(kept)
 
 
 def in_scope(doc, path):
@@ -177,7 +207,7 @@ def entry(name, doc, words, refused):
 
     book = (system.get('publication') or {}).get('title', '')
     out['source'] = 'Player Core' if name in ALSO else book.replace('Pathfinder ', '')
-    out['shortdesc'] = rules.plain((system.get('description') or {}).get('value'))
+    out['shortdesc'] = PREREQUISITES_LINE.sub('', rules.plain((system.get('description') or {}).get('value')))
 
     # Rules the description states and Foundry's rules don't.
     taken = list(hand.get('rules') or [])
@@ -220,6 +250,11 @@ def main():
     refused = collections.Counter()
     catalogue = {name: entry(name, theirs[name], words, refused) for name in sorted(theirs)}
 
+    path = os.path.join(CONFIG, OUT)
+    kept = keep_hand_text(catalogue, path)
+    if kept:
+        print(f"kept {len(kept)} hand-written descriptions: " + ', '.join(kept))
+
     kinds = collections.Counter(one['kind'] for one in catalogue.values())
     print(f"{len(catalogue)} abilities: " + ', '.join(f'{count} {kind}' for kind, count in sorted(kinds.items())))
     for reason, count in sorted(refused.items()):
@@ -229,7 +264,6 @@ def main():
         print('(dry run; pass --write to write the catalogue)')
         return
 
-    path = os.path.join(CONFIG, OUT)
     body = yaml.safe_dump({SECTION: catalogue}, sort_keys=False, default_flow_style=False, width=1000,
                           allow_unicode=True)
     with open(path, 'w', encoding='utf-8', newline='\n') as handle:
