@@ -62,6 +62,10 @@ module AresMUSH
             'from' => 'action', 'type' => 'action', 'cost' => 1, 'traits' => [ 'auditory', 'mental' ], 'category' => 'interaction',
             'frequency' => { 'max' => 1, 'per' => 'PT10M' }, 'description' => 'You shout.%rCritical Failure Nothing.'
           },
+          'Drive' => { 'from' => 'action', 'type' => 'action', 'cost' => '1 to 3', 'traits' => [ 'move' ], 'category' => 'interaction',
+                       'description' => 'You pilot your vehicle.' },
+          'Quick Tincture' => { 'from' => 'action', 'type' => 'action', 'cost' => 1, 'traits' => [], 'category' => 'interaction',
+                                'description' => 'Cost 1 versatile vial%rRequirements You have a free hand.%rYou brew.' },
           'Battle Medicine' => { 'from' => 'feat', 'type' => 'action', 'cost' => 1, 'traits' => [] },
           'Shield Block' => { 'from' => 'feat', 'type' => 'reaction', 'traits' => [] }
         },
@@ -495,8 +499,27 @@ module AresMUSH
           )
         end
 
+        it "should lift a Cost line that comes before its Requirements" do
+          found = card('action:Quick Tincture')
+
+          expect(stat(found, 'Cost')).to eq '1 versatile vial'
+          expect(stat(found, 'Requirements')).to eq 'You have a free hand.'
+          expect(found[:body]).to eq '<p>You brew.</p>'
+        end
+
         it "should put its frequency in words" do
           expect(stat(card('action:Demoralize'), 'Frequency')).to eq 'once every 10 minutes'
+        end
+
+        it "should put a range of actions on an Actions line, as two icons" do
+          found = card('action:Drive')
+
+          expect(found[:actions]).to eq ''
+          expect(stat(found, 'Actions')).to match(/1action-w.webp.* to .*3action-w.webp/)
+        end
+
+        it "should have no Actions line for a single action" do
+          expect(stat(card('action:Demoralize'), 'Actions')).to be_nil
         end
 
         it "should leave out a feat's action row, which is the feat's card" do
@@ -583,7 +606,7 @@ module AresMUSH
           special = card('minion:Auspice')
 
           expect(stage).to include(:label => 'Advancement', :traits => [], :stats => [])
-          expect(stage[:body]).to eq '<p>It grows.<br>- It gets stronger.</p>'
+          expect(stage[:body]).to eq '<p>It grows.</p><ul class="pf2-card-list"><li>It gets stronger.</li></ul>'
           expect(special).to include(:label => 'Specialization')
           expect(stat(special, 'Only For')).to eq 'Auspicious Mount'
           expect(card('minion:Racer')[:stats]).to eq []
@@ -806,6 +829,33 @@ module AresMUSH
 
         it "should leave a lone line with a bar in it as text" do
           expect(Lookup::Text.to_html('One%rA | B%rTwo')).to eq '<p>One<br>A | B<br>Two</p>'
+        end
+
+        it "should make a list of lines that open with a dash" do
+          html = Lookup::Text.to_html('Choose one.%r- **Stabilize** Roll.%r- **Stop Bleeding** Roll again.%rDone.')
+
+          expect(html).to eq '<p>Choose one.</p><ul class="pf2-card-list"><li><strong>Stabilize</strong> Roll.</li>' \
+                             '<li><strong>Stop Bleeding</strong> Roll again.</li></ul><p>Done.</p>'
+        end
+
+        it "should not bold a leader that is a table row's first cell" do
+          html = Lookup::Text.to_html('**Rank** | **DC**%rTrained | 15%rExpert | 20', :leaders => true)
+
+          expect(html).to include '<td>Trained</td><td>15</td>'
+          expect(html).to include '<td>Expert</td><td>20</td>'
+        end
+
+        it "should leave a dash inside a line as text" do
+          expect(Lookup::Text.to_html('One - two%r-three')).to eq '<p>One - two<br>-three</p>'
+        end
+
+        it "should show Administer First Aid's two uses as a list on its card" do
+          aid = YAML.load_file('game/config/pf2e_actions.yml')['pf2e_actions']['Administer First Aid']
+          html = Lookup::Text.to_html(aid['description'], :leaders => true)
+
+          expect(html).to include '<ul class="pf2-card-list"><li><strong>Stabilize</strong> Attempt'
+          expect(html).to include '<li><strong>Stop Bleeding</strong> Attempt'
+          expect(html).to include '<p><strong>Success</strong> If you'
         end
 
         it "should show Perform's performances as a table on its card" do

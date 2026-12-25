@@ -18,7 +18,7 @@ pf2e_actions:
     cost: 2
     traits: ["manipulate"]
     check: {"slug": "administer-first-aid", "statistic": "medicine", "options": ["action:administer-first-aid"], "variants": {"stabilize": {"name": "Stabilize", "notes": {"criticalSuccess": "The target loses the dying condition (but remains unconscious).", "success": "The target loses the dying condition (but remains unconscious).", "criticalFailure": "The target's dying value increases by 1."}}, "stop-bleeding": {"name": "Stop Bleeding", "notes": {"criticalSuccess": "The target benefits from an assisted recovery with the lowered DC for particularly appropriate help.", "success": "The target benefits from an assisted recovery with the lowered DC for particularly appropriate help.", "criticalFailure": "The target immediately takes an amount of damage equal to its persistent bleed damage."}}}}
-    description: "Requirements You're wearing or holding a Healer's Toolkit.%rYou perform first aid on an adjacent creature that is Dying or Bleeding. If a creature is both dying and bleeding, choose which ailment you're trying to treat before you roll. You can Administer First Aid again to attempt to remedy the other effect.%rStabilize Attempt a Medicine check on a creature that has 0 Hit Points and the dying condition. The DC is equal to 5 + that creature's recovery roll DC (typically 15 + its dying value).%rStop Bleeding Attempt a Medicine check on a creature that is taking persistent bleed damage. The DC is usually the DC of the effect that caused the bleed.%rSuccess If you're trying to stabilize, the target loses the dying condition (but remains Unconscious). If you're trying to stop bleeding, the target benefits from an assisted recovery with the lowered DC for particularly appropriate help.%rCritical Failure If you were trying to stabilize, the target's dying value increases by 1. If you were trying to stop bleeding, the target immediately takes an amount of damage equal to its persistent bleed damage."
+    description: "Requirements You're wearing or holding a Healer's Toolkit.%rYou perform first aid on an adjacent creature that is Dying or Bleeding. If a creature is both dying and bleeding, choose which ailment you're trying to treat before you roll. You can Administer First Aid again to attempt to remedy the other effect.%r%r- **Stabilize** Attempt a Medicine check on a creature that has 0 Hit Points and the dying condition. The DC is equal to 5 + that creature's recovery roll DC (typically 15 + its dying value).%r- **Stop Bleeding** Attempt a Medicine check on a creature that is taking persistent bleed damage. The DC is usually the DC of the effect that caused the bleed.%r%rSuccess If you're trying to stabilize, the target loses the dying condition (but remains Unconscious). If you're trying to stop bleeding, the target benefits from an assisted recovery with the lowered DC for particularly appropriate help.%rCritical Failure If you were trying to stabilize, the target's dying value increases by 1. If you were trying to stop bleeding, the target immediately takes an amount of damage equal to its persistent bleed damage."
   "Advantageous Assault":
     from: "feat"
     type: "action"
@@ -69,30 +69,6 @@ pf2e_actions:
     cost: 1
     category: "class"
     traits: ["rogue"]
-  "Anchor":
-    from: "action"
-    source: "Pathfinder Player Core"
-    for: "ancestry"
-    type: "action"
-    cost: 1
-    category: "offensive"
-    traits: ["leshy"]
-    description: "Requirements You're on a solid surface%rEffect You send your roots into or across the ground, making it harder for you to stumble. Until you move, you gain a +2 circumstance bonus to your Fortitude or Reflex DC against attempts to Reposition, Shove, or Trip you (or a +4 circumstance bonus if you're a root leshy). This bonus also applies to saving throws against spells or effects that attempt to move you or knock you Prone. If an effect forces you to move, you move only half the normal distance, as some of the effort goes to tearing loose the roots."
-    rules:
-      - key: "RollOption"
-        option: "anchor"
-        toggleable: true
-      - key: "FlatModifier"
-        selector: "saving-throw"
-        type: "circumstance"
-        value: 2
-        predicate: [{"or": ["action:reposition", "action:shove", "action:trip", "inflicts:prone", "forced-movement"]}]
-      - key: "AdjustModifier"
-        mode: "add"
-        selector: "saving-throw"
-        value: 2
-        slug: "anchor"
-        predicate: ["heritage:root-leshy"]
   "Animalistic Brutality":
     from: "feat"
     type: "action"
@@ -588,7 +564,7 @@ pf2e_actions:
     category: "interaction"
     traits: ["auditory", "concentrate", "emotion", "exploration", "linguistic", "mental"]
     check: {"slug": "coerce", "statistic": "intimidation", "options": ["action:coerce"], "against": "will", "notes": {"criticalSuccess": "The target gives you the information you seek or agrees to follow your directives so long as they aren't likely to harm the target in any way. The target continues to comply for an amount of time determined by the GM but not exceeding 1 day, at which point the target becomes unfriendly (if it wasn't already unfriendly or hostile). However, the target is too scared of you to retaliate—at least in the short term.", "success": "As critical success, but once the target becomes unfriendly, they might decide to act against you—for example, by reporting you to the authorities or assisting your enemies.", "failure": "The target doesn't do what you say, and if they were not already unfriendly or hostile, they become unfriendly.", "criticalFailure": "The target refuses to comply, becomes hostile if they weren't already, and is temporarily immune to your Coercion for at least 1 week."}}
-    description: "With threats either veiled or overt, you attempt to bully a creature into doing what you want. You must spend at least 1 minute of conversation with the creature. At the end of the conversation, attempt an Intimidation check against the target's Will DC, modified by any circumstances the GM determines. (The attitudes referenced in the effects below are summarized in the Changing Attitudes section at the bottom)%rCritical Success The target gives you the information you seek or agrees to follow your directives so long as they aren't likely to harm the target in any way. The target continues to comply for an amount of time determined by the GM but not exceeding 1 day, at which point the target becomes unfriendly (if it wasn't already unfriendly or hostile). However, the target is too scared of you to retaliate—at least in the short term.%rSuccess As critical success, but once the target becomes unfriendly, they might decide to act against you—for example, by reporting you to the authorities or assisting your enemies.%rFailure The target doesn't do what you say, and if they were not already unfriendly or hostile, they become unfriendly.%rCritical Failure The target refuses to comply, becomes hostile if they weren't already, and is temporarily immune to your Coercion for at least 1 week.%rChanging Attitudes%rYour influence on NPCs is measured with a set of attitudes that reflect how they view your character. These are only a brief summary of a creature's disposition. The GM will supply additional nuance based on the history and beliefs of the characters you're interacting with, and their attitudes can change in accordance with the story. The attitudes are detailed in the Conditions Appendix and are summarized here.%rHelpful: Willing to help you and responds favorably to your requests.%rFriendly: Has a good attitude toward you, but won't necessarily stick their neck out to help you.%rIndifferent: Doesn't care about you either way. (Most NPCs start out indifferent.)%rUnfriendly: Dislikes you and doesn't want to help you.%rHostile: Actively works against you—and might attack you just because of their dislike.%rNo one can ever change the attitude of a player character with these skills. You can roleplay interactions with player characters, and even use Diplomacy results if the player wants a mechanical sense of how convincing or charming a character is, but players make the ultimate decisions about how their characters respond."
+    description: "With threats either veiled or overt, you attempt to bully a creature into doing what you want. You must spend at least 1 minute of conversation with the creature. At the end of the conversation, attempt an Intimidation check against the target's Will DC, modified by any circumstances the GM determines. (The attitudes referenced in the effects below are summarized in the Changing Attitudes section at the bottom)%rCritical Success The target gives you the information you seek or agrees to follow your directives so long as they aren't likely to harm the target in any way. The target continues to comply for an amount of time determined by the GM but not exceeding 1 day, at which point the target becomes unfriendly (if it wasn't already unfriendly or hostile). However, the target is too scared of you to retaliate—at least in the short term.%rSuccess As critical success, but once the target becomes unfriendly, they might decide to act against you—for example, by reporting you to the authorities or assisting your enemies.%rFailure The target doesn't do what you say, and if they were not already unfriendly or hostile, they become unfriendly.%rCritical Failure The target refuses to comply, becomes hostile if they weren't already, and is temporarily immune to your Coercion for at least 1 week.%r%r**Changing Attitudes**%rYour influence on NPCs is measured with a set of attitudes that reflect how they view your character. These are only a brief summary of a creature's disposition. The GM will supply additional nuance based on the history and beliefs of the characters you're interacting with, and their attitudes can change in accordance with the story. The attitudes are detailed in the Conditions Appendix and are summarized here.%r%r- **Helpful:** Willing to help you and responds favorably to your requests.%r- **Friendly:** Has a good attitude toward you, but won't necessarily stick their neck out to help you.%r- **Indifferent:** Doesn't care about you either way. (Most NPCs start out indifferent.)%r- **Unfriendly:** Dislikes you and doesn't want to help you.%r- **Hostile:** Actively works against you—and might attack you just because of their dislike.%r%rNo one can ever change the attitude of a player character with these skills. You can roleplay interactions with player characters, and even use Diplomacy results if the player wants a mechanical sense of how convincing or charming a character is, but players make the ultimate decisions about how their characters respond."
   "Cognitive Loophole":
     from: "feat"
     type: "reaction"
@@ -779,7 +755,7 @@ pf2e_actions:
     category: "interaction"
     traits: ["downtime", "secret"]
     check: {"slug": "create-forgery", "statistic": "society", "options": ["action:create-forgery"], "dc": 20, "modifiers": [{"label": "Unspecific Handwriting", "value": 4, "type": "circumstance", "predicate": ["action:create-forgery:unspecific-handwriting"]}], "notes": {"criticalSuccess": "The observer does not detect the forgery.", "success": "The observer does not detect the forgery.", "failure": "The observer knows your document is a forgery.", "criticalFailure": "The observer knows your document is a forgery."}}
-    description: "Requirements You provide the proper writing materials for your forgery.%rYou create a forged document, usually over the course of a day or a week. The GM rolls a secret DC 20 Society check. If you need to forge a specific person's handwriting, you need a sample of that person's handwriting. Otherwise, you need only to have seen a similar document, and you gain up to a +4 circumstance bonus to the check (the GM determines the bonus).%rSuccess The forgery is of good enough quality that passive observers can't notice the fake (but see Examining Forgeries).%rFailure The forgery has some obvious signs of being a fake, potentially allowing passive observers to detect it. Each time a passive observer sees the document, the GM compares your check result to the observer's Perception DC or Society DC, whichever is higher. If your result doesn't exceed a passive observer's DC, that observer knows the document is a forgery.%rExamining Forgeries%rA creature on the lookout for forgeries, even one who was fooled on a passive glance, can take time to closely examine a document to see if it's a forgery. They apply different techniques and analysis methods to look beyond the surface elements and attempt a secret Perception or Society check against the forger's Society DC; any bonus you had to create the forgery initially applies to this DC. On a success, the examiner knows the document is a forgery. On a failure, they think the document is genuine and can't try again unless they get a new reason to be suspicious of the document. If a PC examines a genuine document, the GM might still pretend to roll a secret check before revealing the document is genuine."
+    description: "Requirements You provide the proper writing materials for your forgery.%rYou create a forged document, usually over the course of a day or a week. The GM rolls a secret DC 20 Society check. If you need to forge a specific person's handwriting, you need a sample of that person's handwriting. Otherwise, you need only to have seen a similar document, and you gain up to a +4 circumstance bonus to the check (the GM determines the bonus).%rSuccess The forgery is of good enough quality that passive observers can't notice the fake (but see Examining Forgeries).%rFailure The forgery has some obvious signs of being a fake, potentially allowing passive observers to detect it. Each time a passive observer sees the document, the GM compares your check result to the observer's Perception DC or Society DC, whichever is higher. If your result doesn't exceed a passive observer's DC, that observer knows the document is a forgery.%r%r**Examining Forgeries**%rA creature on the lookout for forgeries, even one who was fooled on a passive glance, can take time to closely examine a document to see if it's a forgery. They apply different techniques and analysis methods to look beyond the surface elements and attempt a secret Perception or Society check against the forger's Society DC; any bonus you had to create the forgery initially applies to this DC. On a success, the examiner knows the document is a forgery. On a failure, they think the document is genuine and can't try again unless they get a new reason to be suspicious of the document. If a PC examines a genuine document, the GM might still pretend to roll a secret check before revealing the document is genuine."
   "Create a Diversion":
     from: "action"
     source: "Pathfinder Player Core"
@@ -854,7 +830,7 @@ pf2e_actions:
     type: "free"
     category: "offensive"
     traits: ["rogue"]
-    description: "Trigger Your Strike hits an off-guard creature and deals damage%rYou apply one of the following debilitations, which lasts until the end of your next turn:%rDebilitation The target takes a –10-foot status penalty to its Speeds.%rDebilitation The target becomes Enfeebled 1."
+    description: "Trigger Your Strike hits an off-guard creature and deals damage%rYou apply one of the following debilitations, which lasts until the end of your next turn:%r- **Debilitation:** The target takes a –10-foot status penalty to its Speeds.%r- **Debilitation:** The target becomes Enfeebled 1."
   "Deceptive Sidestep":
     from: "action"
     source: "Pathfinder GM Core"
@@ -995,7 +971,7 @@ pf2e_actions:
     traits: ["concentrate", "investigator"]
     frequency: {"max": 1, "per": "round"}
     self_effect: "Effect: Devise a Stratagem"
-    description: "Frequency once per round%rYou assess a foe's weaknesses in combat and use them to formulate a plan of attack. Choose a creature you can see. You can Devise a Stratagem as a free action if you're aware that creature could help answer the question at the heart of one of your active investigations. Roll a d20, then decide on an attack stratagem or skill stratagem.%rAttack Stratagem If you Strike the chosen creature before the start of your next turn, your Strike gains the fortune trait and you must use the result of the d20 roll for your Strike's attack roll instead of rolling. You make this substitution only for the first Strike you make against the creature this round, not any subsequent ones. When you make this substitution, you can add your Intelligence modifier to your attack roll instead of your Strength or Dexterity modifier. If you Strike with a melee weapon, melee unarmed attack, or thrown weapon, it must have the agile or finesse trait to benefit from the substitution.%rSkill Stratagem You can't attempt to Strike the target until the start of your next turn. You gain a +1 circumstance bonus to your next Intelligence-, Wisdom-, or Charisma-based skill check or Perception check involving the target before the start of your next turn. If you would gain your Pursue a Lead investigation bonus to such a check, that bonus increases by 1 instead of you gaining the +1 bonus listed."
+    description: "Frequency once per round%rYou assess a foe's weaknesses in combat and use them to formulate a plan of attack. Choose a creature you can see. You can Devise a Stratagem as a free action if you're aware that creature could help answer the question at the heart of one of your active investigations. Roll a d20, then decide on an attack stratagem or skill stratagem.%r%r**Attack Stratagem** If you Strike the chosen creature before the start of your next turn, your Strike gains the fortune trait and you must use the result of the d20 roll for your Strike's attack roll instead of rolling. You make this substitution only for the first Strike you make against the creature this round, not any subsequent ones. When you make this substitution, you can add your Intelligence modifier to your attack roll instead of your Strength or Dexterity modifier. If you Strike with a melee weapon, melee unarmed attack, or thrown weapon, it must have the agile or finesse trait to benefit from the substitution.%r%r**Skill Stratagem** You can't attempt to Strike the target until the start of your next turn. You gain a +1 circumstance bonus to your next Intelligence-, Wisdom-, or Charisma-based skill check or Perception check involving the target before the start of your next turn. If you would gain your Pursue a Lead investigation bonus to such a check, that bonus increases by 1 instead of you gaining the +1 bonus listed."
     rules:
       - key: "RollOption"
         option: "target:mark:devise-a-stratagem"
@@ -1025,7 +1001,7 @@ pf2e_actions:
     category: "offensive"
     traits: ["attack"]
     check: {"slug": "disarm", "statistic": "athletics", "options": ["action:disarm"], "against": "reflex", "weapon_traits": ["disarm"], "notes": {"criticalSuccess": "You knock the item out of the target's grasp. It falls to the ground in the target's space.", "success": "You weaken your target's grasp on the item. Further attempts to Disarm the target of that item gain a +2 circumstance bonus, and the target takes a –2 circumstance penalty to attacks with the item or other checks requiring a firm grasp on the item. The creature can end the effect by Interacting to change its grip on the item; otherwise, it lasts as long as the creature holds the item.%rEffect: Disarm (Success)", "criticalFailure": "You lose your balance and become Off-Guard until the start of your next turn."}}
-    description: "Requirements You have at least one hand free. The target can't be more than one size larger than you.%rYou try to knock an item out of a creature's grasp. Attempt an Athletics check against the target's Reflex DC.%rCritical Success You knock the item out of the target's grasp. It falls to the ground in the target's space.%rSuccess You weaken your target's grasp on the item. Further attempts to Disarm the target of that item gain a +2 circumstance bonus, and the target takes a –2 circumstance penalty to attacks with the item or other checks requiring a firm grasp on the item. The creature can end the effect by Interacting to change its grip on the item; otherwise, it lasts as long as the creature holds the item.%rEffect: Disarm (Success)%rCritical Failure You lose your balance and become Off-Guard until the start of your next turn."
+    description: "Requirements You have at least one hand free. The target can't be more than one size larger than you.%rYou try to knock an item out of a creature's grasp. Attempt an Athletics check against the target's Reflex DC.%rCritical Success You knock the item out of the target's grasp. It falls to the ground in the target's space.%rSuccess You weaken your target's grasp on the item. Further attempts to Disarm the target of that item gain a +2 circumstance bonus, and the target takes a –2 circumstance penalty to attacks with the item or other checks requiring a firm grasp on the item. The creature can end the effect by Interacting to change its grip on the item; otherwise, it lasts as long as the creature holds the item.%rCritical Failure You lose your balance and become Off-Guard until the start of your next turn."
   "Disarming Assault":
     from: "feat"
     type: "action"
@@ -1178,7 +1154,7 @@ pf2e_actions:
     cost: 2
     category: "offensive"
     traits: []
-    description: "You exhale deadly magical energy in an area, dealing 10d6 untyped damage to each creature in the area with a basic save against your spell DC. The shape, damage type, and save type match that of your chosen dragon's breath. If the chosen dragon's breath can deal more than one type of damage, choose one when you cast dragon form . The shape is a 30-foot cone or a 100-foot line. Once activated, Dragon Breath can't be used again for 1d4 rounds. Dragon Breath has the tradition trait matching the type of dragon and the damage trait matching the type of damage it deals, if applicable."
+    description: "You exhale deadly magical energy in an area, dealing 10d6 untyped damage to each creature in the area with a basic save against your spell DC. The shape, damage type, and save type match that of your chosen dragon's breath. If the chosen dragon's breath can deal more than one type of damage, choose one when you cast dragon form. The shape is a 30-foot cone or a 100-foot line. Once activated, Dragon Breath can't be used again for 1d4 rounds. Dragon Breath has the tradition trait matching the type of dragon and the damage trait matching the type of damage it deals, if applicable."
   "Dragon Roar":
     from: "feat"
     type: "action"
@@ -1227,11 +1203,11 @@ pf2e_actions:
     source: "Pathfinder GM Core"
     for: "vehicles"
     type: "action"
-    cost: 1
+    cost: "1 to 3"
     category: "interaction"
     traits: ["move"]
     check: {"slug": "drive", "statistic": "piloting", "options": ["action:drive", "action:drive"], "variants": {"drive1": {"name": "Drive1", "notes": {"criticalSuccess": "The vehicle moves up to its Speed and can turn normally.", "success": "The vehicle moves up to its Speed and can turn normally.", "failure": "The vehicle moves its Speed in a straight line.", "criticalFailure": "The vehicle moves its Speed in a straight line and becomes uncontrolled."}}, "drive2": {"name": "Drive2", "notes": {"criticalSuccess": "The vehicle moves up to twice its Speed in a straight line at the vehicle's current heading.", "success": "The vehicle moves up to twice its Speed in a straight line at the vehicle's current heading.", "failure": "The vehicle moves its Speed in a straight line along its most recent heading, drifting up to 45 degrees at the GM's discretion, and becomes uncontrolled.", "criticalFailure": "The vehicle moves its Speed in a straight line along its most recent heading, drifting up to 45 degrees at the GM's discretion, and becomes uncontrolled."}}, "drive3": {"name": "Drive3", "notes": {"criticalSuccess": "The vehicle moves up to three times its Speed in a straight line at the vehicle's current heading.", "success": "The vehicle moves up to three times its Speed in a straight line at the vehicle's current heading.", "failure": "The vehicle moves its Speed in a straight line along its most recent heading, drifting up to 45 degrees at the GM's discretion, and becomes uncontrolled.", "criticalFailure": "The vehicle moves its Speed in a straight line along its most recent heading, drifting up to 45 degrees at the GM's discretion, and becomes uncontrolled."}}}}
-    description: "Requirements You are piloting a vehicle.%rYou pilot your vehicle to move. Decide how many actions you intend to spend before you begin Driving. The effects depend on the number of actions you spend. You can't Drive through spaces occupied by creatures, even if they are allies.%r1 Attempt a piloting check. On a success, the vehicle moves up to its Speed and can turn normally. On a failure, the vehicle moves its Speed in a straight line. On a critical failure, the vehicle moves its Speed in a straight line and becomes uncontrolled%r2 (reckless) The vehicle moves up to twice its Speed in a straight line at the vehicle's current heading.%r3 (reckless) You take a –5 penalty on your piloting check to maintain control of the vehicle. The vehicle moves up to three times its Speed in a straight line at the vehicle's current heading."
+    description: "Requirements You are piloting a vehicle.%rYou pilot your vehicle to move. Decide how many actions you intend to spend before you begin Driving. The effects depend on the number of actions you spend. You can't Drive through spaces occupied by creatures, even if they are allies.%r%r[1] Attempt a piloting check. On a success, the vehicle moves up to its Speed and can turn normally. On a failure, the vehicle moves its Speed in a straight line. On a critical failure, the vehicle moves its Speed in a straight line and becomes uncontrolled.%r%r[2] (reckless) The vehicle moves up to twice its Speed in a straight line at the vehicle's current heading.%r%r[3] (reckless) You take a –5 penalty on your piloting check to maintain control of the vehicle. The vehicle moves up to three times its Speed in a straight line at the vehicle's current heading."
   "Drop Prone":
     from: "action"
     source: "Pathfinder Player Core"
@@ -1285,7 +1261,7 @@ pf2e_actions:
     from: "feat"
     type: "reaction"
     category: "ancestry"
-    traits: ["concentrate", "divine", "tengu"]
+    traits: ["concentrate", "divine", "egalrin"]
     frequency: {"max": 1, "per": "day"}
   "Ebb and Flow":
     from: "feat"
@@ -1785,7 +1761,7 @@ pf2e_actions:
     type: "reaction"
     category: "defensive"
     traits: ["champion", "divine"]
-    description: "Trigger An enemy damages your ally, and both are in your champion's aura%rEffect Your enemy hesitates under the weight of sin as visions of redemption play in their mind's eye. The enemy must choose to repent or refuse, with the following effects. If the enemy is mindless or otherwise unable to repent, use the refuse result.%rRepent The ally is unharmed by the triggering damage.%rRefuse The ally gains resistance to all damage against the triggering damage equal to 2 + your level. After the damaging effect is applied, the enemy becomes Enfeebled 2 until the end of its next turn.%rEffect: Champion's Resistance"
+    description: "Trigger An enemy damages your ally, and both are in your champion's aura%rYour enemy hesitates under the weight of sin as visions of redemption play in their mind's eye. The enemy must choose to repent or refuse, with the following effects. If the enemy is mindless or otherwise unable to repent, use the refuse result.%r%r- **Repent** The ally is unharmed by the triggering damage.%r- **Refuse** The ally gains resistance to all damage against the triggering damage equal to 2 + your level. After the damaging effect is applied, the enemy becomes Enfeebled 2 until the end of its next turn.%rEffect: Champion's Resistance"
   "Go Invisible":
     from: "action"
     source: "Pathfinder GM Core"
@@ -1868,7 +1844,7 @@ pf2e_actions:
     from: "feat"
     type: "reaction"
     category: "ancestry"
-    traits: ["auditory", "divine", "misfortune", "tengu"]
+    traits: ["auditory", "divine", "misfortune", "egalrin"]
     frequency: {"max": 1, "per": "day"}
   "Harmonize":
     from: "feat"
@@ -2136,7 +2112,7 @@ pf2e_actions:
     category: "offensive"
     traits: ["fortune", "linguistic"]
     frequency: {"max": 1, "per": "PT1H"}
-    description: "Trigger An ally you reviewed stratagems with is about to attempt an attack roll or skill check%rEffect The ally rolls the triggering check twice and takes the better of the two results. That ally then becomes temporarily immune to your Inspired Stratagem until your next daily preparations.%rEffect: Inspired Stratagem"
+    description: "Trigger An ally you reviewed stratagems with is about to attempt an attack roll or skill check%rThe ally rolls the triggering check twice and takes the better of the two results. That ally then becomes temporarily immune to your Inspired Stratagem until your next daily preparations.%rEffect: Inspired Stratagem"
   "Instant Opening":
     from: "feat"
     type: "action"
@@ -2192,14 +2168,6 @@ pf2e_actions:
     category: "interaction"
     traits: ["concentrate", "exploration"]
     description: "You seek out information about your surroundings while traveling at half speed. You use Recall Knowledge as a secret check to discover clues among the various things you can see and engage with as you journey along. You can use any skill that has a Recall Knowledge action while Investigating, but the GM determines whether the skill is relevant to the clues you could find."
-  "Iron Command":
-    from: "action"
-    source: "Pathfinder Player Core 2"
-    for: "class"
-    type: "reaction"
-    category: "offensive"
-    traits: ["champion", "divine", "emotion", "mental"]
-    description: "Trigger An enemy in your champion's aura damages you%rEffect You put an impertinent foe who dared harm you in their proper place. You command your enemy to kneel before you in obedience. If they dare to refuse, they must pay the price in pain and anguish. The enemy must choose one of the following options.%rKneel The enemy drops Prone as a free action.%rRefuse You deal 1d6 (2d6 at 5th level, 3d6 at 9th level, 4d6 at 12th level, 5d6 at 16th level, 6d6 at 19th level) mental damage to the enemy. This damage increases to 2d6 at 5th level, 3d6 at 9th level, 4d6 at 12th level, 5d6 at 16th level, and 6d6 at 19th level.%rRegardless of which option the enemy chose, your Strikes against it deal 1 extra spirit damage until the end of your next turn. This extra damage increases to 2 at 9th level and 3 at 16th level.%rEffect: Champion's Extra Damage"
   "Ironblood Stance":
     from: "feat"
     type: "action"
@@ -2222,7 +2190,7 @@ pf2e_actions:
     category: "offensive"
     traits: ["curse", "occult"]
     frequency: {"max": 1, "per": "day"}
-    description: "Frequency once per day%rEffect You can curse another creature with clumsiness. This curse has a range of 30 feet, and you must be able to see your target. The target gets a Will saving throw against your class DC or spell DC, whichever is higher.%rSuccess The target is unaffected and temporarily immune for 24 hours.%rFailure The target is Clumsy 1 for 1 minute.%rCritical Failure The target is Clumsy 2 for 1 minute."
+    description: "Frequency once per day%rYou can curse another creature with clumsiness. This curse has a range of 30 feet, and you must be able to see your target. The target gets a Will saving throw against your class DC or spell DC, whichever is higher.%rSuccess The target is unaffected and temporarily immune for 24 hours.%rFailure The target is Clumsy 1 for 1 minute.%rCritical Failure The target is Clumsy 2 for 1 minute."
   "Just One More Thing":
     from: "feat"
     type: "action"
@@ -2285,7 +2253,7 @@ pf2e_actions:
     cost: 1
     category: "interaction"
     traits: ["move"]
-    description: "You take a short horizontal or vertical jump. Jumping a greater distance requires using the Athletics skill for a High Jump or Long Jump.%rHorizontal Jump up to 10 feet horizontally if your Speed is at least 15 feet, or up to 15 feet horizontally if your speed is at least 30 feet. You land in the space where your Leap ends (meaning you can typically clear a 5-foot gap, or a 10-foot gap if your Speed is 30 feet or more). You can't make a horizontal Leap if your Speed is less than 15 feet.%rVertical Jump up to 3 feet vertically and 5 feet horizontally onto an elevated surface."
+    description: "You take a short horizontal or vertical jump. Jumping a greater distance requires using the Athletics skill for a High Jump or Long Jump.%r%r- **Horizontal Jump** up to 10 feet horizontally if your Speed is at least 15 feet, or up to 15 feet horizontally if your Speed is at least 30 feet. You land in the space where your Leap ends (meaning you can typically clear a 5-foot gap, or a 10-foot gap if your Speed is 30 feet or more). You can't make a horizontal Leap if your Speed is less than 15 feet.%r- **Vertical Jump** up to 3 feet vertically and 5 feet horizontally onto an elevated surface."
   "Learn a Spell":
     from: "action"
     source: "Pathfinder Player Core"
@@ -2293,8 +2261,8 @@ pf2e_actions:
     type: "passive"
     category: "interaction"
     traits: ["concentrate", "exploration"]
-    check: {"slug": "learn-a-spell", "statistic": ["arcana", "nature", "occultism", "religion"], "options": ["action:learn-a-spell"], "notes": {"criticalSuccess": "You expend half the materials and learn the spell.", "success": "You expend the materials and learn the spell.", "failure": "You fail to learn the spell but can try again after you gain a level. The materials aren't expended.", "criticalFailure": "You fail to learn the spell but can try again after you gain a level. You expend half the materials."}}
-    description: "Magical Traditions and Skills%rEach magical tradition has a corresponding skill, as shown on the table below. You must have the trained proficiency rank in a skill to use it to Identify Magic or Learn a Spell. Something without a specific tradition, such as an item with the magical trait, can be identified using any of these skills.%rMagical Tradition Corresponding Skill Arcane Arcana Divine Religion Occult Occultism Primal Nature%rRequirements You have a spellcasting class feature, and the spell you want to learn is on your magical tradition's spell list.%rYou can gain access to a new spell of your tradition from someone who knows that spell or from magical writing like a spellbook or scroll. If you can cast spells of multiple traditions, you can Learn a Spell of any of those traditions, but you must use the corresponding skill to do so. For example, if you were a cleric with the bard multiclass archetype, you couldn't use Religion to add an occult spell to your bardic spell repertoire.%rTo learn the spell, you must do the following:%rSpend 1 hour per spell rank, during which you must remain in conversation with a person who knows the spell or have the magical writing in your possession.%rHave materials with the Price indicated in the Learning a Spell table.%rAttempt a skill check for the skill corresponding to your tradition (DC determined by the GM, often close to the DC on the Learning a Spell Table). Uncommon or rare spells have higher DCs; full guidelines for the GM appear on page 52 of GM Core.%rLearning a Spell%rSpell Rank Price Typical DC 1st or cantrip 2 gp 15 2nd 6 gp 18 3rd 16 gp 20 4th 36 gp 23 5th 70 gp 26 6th 140 gp 28 7th 300 gp 31 8th 650 gp 34 9th 1,500 gp 36 10th 7,000 gp 41%rCritical Success You expend half the materials and learn the spell.%rSuccess You expend the materials and learn the spell.%rFailure You fail to learn the spell but can try again after you gain a level. The materials aren't expended.%rCritical Failure As failure, except you expend half the materials."
+    check: {"slug": "learn-a-spell", "statistic": ["arcana", "nature", "occultism", "religion"], "options": ["action:learn-a-spell"], "notes": {"criticalSuccess": "You pay half the Price and learn the spell.", "success": "You pay the full Price and learn the spell.", "failure": "You fail to learn the spell and pay nothing. You can try that spell again after you gain a level.", "criticalFailure": "You fail to learn the spell and pay half the Price. You can try that spell again after you gain a level."}}
+    description: "Requirements You keep a spellbook, and the spell you want to learn is a common spell on that book's tradition list.%rIf you keep a spellbook, you can use the skill that matches its magical tradition to learn a new spell of that tradition and add it to the book. The Learning a Spell table lists the Price and the DC for each spell rank.%r%rIn Emblem of Ea, these count as spellbooks:%r- A wizard's spellbook.%r- A witch's familiar.%r- The book of occult spells from the bard feat Esoteric Polymath.%r- The list of arcane spells from the sorcerer feat Arcane Evolution.%r%rOther spellcasters don't Learn a Spell. They gain new spells when they level up.%r%rEach spellbook has one tradition, and you use the skill for that tradition. If you keep more than one spellbook, you choose which one the spell goes into.%r%rTo learn the spell, you must do the following:%r- Have money equal to the Price in the table. You need the full Price to make the attempt, even if you end up paying less.%r- Attempt a skill check for the book's tradition against the DC in the table for the spell's rank.%r%r**Learning a Spell**%r**Spell Rank** | **Price** | **DC**%r1st or cantrip | 2 gp | 15%r2nd | 6 gp | 18%r3rd | 16 gp | 20%r4th | 36 gp | 23%r5th | 70 gp | 26%r6th | 140 gp | 28%r7th | 300 gp | 31%r8th | 650 gp | 34%r9th | 1,500 gp | 36%r10th | 7,000 gp | 41%r%rYou can't Learn a Spell while you're in the middle of leveling up.%r%rCritical Success You pay half the Price and learn the spell.%rSuccess You pay the full Price and learn the spell.%rFailure You fail to learn the spell and pay nothing. You can try that spell again after you gain a level.%rCritical Failure As failure, but you pay half the Price."
   "Leech-Clip":
     from: "feat"
     type: "action"
@@ -2380,7 +2348,7 @@ pf2e_actions:
     type: "action"
     cost: 1
     category: "ancestry"
-    traits: ["concentrate", "polymorph", "primal", "tengu"]
+    traits: ["concentrate", "polymorph", "primal", "egalrin"]
   "Lunge":
     from: "feat"
     type: "action"
@@ -2407,7 +2375,7 @@ pf2e_actions:
     type: "action"
     cost: 2
     category: "ancestry"
-    traits: ["tengu"]
+    traits: ["egalrin"]
   "Make an Impression":
     from: "action"
     source: "Pathfinder Player Core"
@@ -2416,7 +2384,7 @@ pf2e_actions:
     category: "interaction"
     traits: ["auditory", "concentrate", "exploration", "linguistic", "mental"]
     check: {"slug": "make-an-impression", "statistic": "diplomacy", "options": ["action:make-an-impression"], "against": "will", "notes": {"criticalSuccess": "The target's attitude toward you improves by two steps.", "success": "The target's attitude toward you improves by one step.", "criticalFailure": "The target's attitude toward you decreases by one step."}}
-    description: "With at least 1 minute of conversation, during which you engage in charismatic overtures, flattery, and other acts of goodwill, you seek to make a good impression on someone to make them temporarily agreeable. At the end of the conversation, attempt a Diplomacy check against the Will DC of one target. You can instead choose up to five targets if you take a –2 penalty. The GM might add other bonuses or penalties based on the situation. Any impression you make lasts for only the current social interaction unless the GM decides otherwise. See Changing Attitudes below for a summary of the attitude conditions.%rCritical Success The target's attitude toward you improves by two steps.%rSuccess The target's attitude toward you improves by one step.%rCritical Failure The target's attitude toward you decreases by one step.%rChanging Attitudes%rYour influence on NPCs is measured with a set of attitudes that reflect how they view your character. These are only a brief summary of a creature's disposition. The GM will supply additional nuance based on the history and beliefs of the characters you're interacting with, and their attitudes can change in accordance with the story. The attitudes are detailed in the Conditions Appendix and are summarized here.%rHelpful: Willing to help you and responds favorably to your requests.%rFriendly: Has a good attitude toward you, but won't necessarily stick their neck out to help you.%rIndifferent: Doesn't care about you either way. (Most NPCs start out indifferent.)%rUnfriendly: Dislikes you and doesn't want to help you.%rHostile: Actively works against you—and might attack you just because of their dislike.%rNo one can ever change the attitude of a player character with these skills. You can roleplay interactions with player characters, and even use Diplomacy results if the player wants a mechanical sense of how convincing or charming a character is, but players make the ultimate decisions about how their characters respond."
+    description: "With at least 1 minute of conversation, during which you engage in charismatic overtures, flattery, and other acts of goodwill, you seek to make a good impression on someone to make them temporarily agreeable. At the end of the conversation, attempt a Diplomacy check against the Will DC of one target. You can instead choose up to five targets if you take a –2 penalty. The GM might add other bonuses or penalties based on the situation. Any impression you make lasts for only the current social interaction unless the GM decides otherwise. See Changing Attitudes below for a summary of the attitude conditions.%rCritical Success The target's attitude toward you improves by two steps.%rSuccess The target's attitude toward you improves by one step.%rCritical Failure The target's attitude toward you decreases by one step.%r%r**Changing Attitudes**%rYour influence on NPCs is measured with a set of attitudes that reflect how they view your character. These are only a brief summary of a creature's disposition. The GM will supply additional nuance based on the history and beliefs of the characters you're interacting with, and their attitudes can change in accordance with the story. The attitudes are detailed in the Conditions Appendix and are summarized here.%r%r- **Helpful:** Willing to help you and responds favorably to your requests.%r- **Friendly:** Has a good attitude toward you, but won't necessarily stick their neck out to help you.%r- **Indifferent:** Doesn't care about you either way. (Most NPCs start out indifferent.)%r- **Unfriendly:** Dislikes you and doesn't want to help you.%r- **Hostile:** Actively works against you—and might attack you just because of their dislike.%r%rNo one can ever change the attitude of a player character with these skills. You can roleplay interactions with player characters, and even use Diplomacy results if the player wants a mechanical sense of how convincing or charming a character is, but players make the ultimate decisions about how their characters respond."
   "Maneuver in Flight":
     from: "action"
     source: "Pathfinder Player Core"
@@ -2643,7 +2611,7 @@ pf2e_actions:
     type: "action"
     cost: 1
     category: "ancestry"
-    traits: ["tengu"]
+    traits: ["egalrin"]
   "Opening Stance":
     from: "feat"
     type: "free"
@@ -2751,7 +2719,7 @@ pf2e_actions:
     category: "offensive"
     traits: []
     frequency: {"max": 1, "per": "PT1H"}
-    description: "Frequency once per hour%rEffect Your familiar's mouth opens impossibly wide before your patron's grasping limb stretches forth from it at a creature within 30 feet, dealing 10d10 spirit damage with a basic Fortitude save against your spell DC. If the creature fails its save and takes damage, it is also Drained 2 (or Drained 4 on a critical failure) and you regain 1 Focus Point, up to your usual maximum, as your patron grants you additional magic in exchange for your gift of your opponent's spirit."
+    description: "Frequency once per hour%rYour familiar's mouth opens impossibly wide before your patron's grasping limb stretches forth from it at a creature within 30 feet, dealing 10d10 spirit damage with a basic Fortitude save against your spell DC. If the creature fails its save and takes damage, it is also Drained 2 (or Drained 4 on a critical failure) and you regain 1 Focus Point, up to your usual maximum, as your patron grants you additional magic in exchange for your gift of your opponent's spirit."
   "Patron's Presence":
     from: "action"
     source: "Pathfinder Player Core"
@@ -2761,7 +2729,7 @@ pf2e_actions:
     category: "offensive"
     traits: ["aura"]
     frequency: {"max": 1, "per": "PT1H"}
-    description: "Frequency once per hour%rEffect A palpable weight extends from your familiar in a 15-foot emanation. Enemies who enter or start their turn within the aura must succeed at a Will save against your spell DC or become Stupefied 2 as long as they remain within the aura, or Stupefied 3 on a critical failure. The aura lasts until the end of your next turn, but the familiar can Sustain it up to 1 minute."
+    description: "Frequency once per hour%rA palpable weight extends from your familiar in a 15-foot emanation. Enemies who enter or start their turn within the aura must succeed at a Will save against your spell DC or become Stupefied 2 as long as they remain within the aura, or Stupefied 3 on a critical failure. The aura lasts until the end of your next turn, but the familiar can Sustain it up to 1 minute."
   "Penetrating Projectile":
     from: "feat"
     type: "action"
@@ -2959,7 +2927,7 @@ pf2e_actions:
     category: "interaction"
     traits: ["concentrate", "exploration", "investigator"]
     frequency: {"max": 1, "per": "PT10M"}
-    description: "Frequency once per 10 minutes%rYou name one detail you've identified that you think is part of a larger mystery, then spend 1 minute examining it. The detail is typically either obvious or something you've already discovered using Recall Knowledge, Sense Motive, Gather Information, or a similar action. After the minute passes, the GM either confirms there's a larger mystery or tells you there's nothing more to learn (the detail is inconsequential or you know all the information already). If there is in fact a larger mystery at play, you can't Pursue a Lead again for 10 minutes, but you can choose to open an investigation. To do so, define the question at the heart of the mystery, such as \"Where has the priceless work of art that was supposed to hang here been taken?\" or \"Who or what killed this priest?\" Work with your GM to refine the question if need be. You can also give your investigation a name to better keep track of it (such as \"The Case of the Cheated Goblin\" or \"The Skinsaw Murders\").%rInvestigation Bonus Whenever you attempt a Perception check or skill check to attempt to get closer to answering the question at the heart of an active investigation, you gain a +1 circumstance bonus to the check. The exact checks this applies to depend on the actions you use to investigate and are determined by the GM, but checks to investigate are typically Perception checks or skill checks that use Intelligence, Wisdom, or Charisma.%rActive Investigations You can maintain two active investigations at a time. If you Pursue another Lead after that, the case must be different from any of your current investigations (as far as you are aware), and you give up on a current investigation of your choice. Once you've given up pursuit of an investigation, you can't Pursue a Lead into it again until after the next time you make your daily preparations.%rSolving an Investigation If you answer the question at the heart of your investigation, the GM tells you that you've done so. You don't lose the bonus or other benefits until you choose to close the investigation by Pursuing a Lead again or voluntarily Dismissing it. If what you discover points to an even larger mystery, you can work with the GM to adapt the question and name of the investigation to the new information."
+    description: "Frequency once per 10 minutes%rYou name one detail you've identified that you think is part of a larger mystery, then spend 1 minute examining it. The detail is typically either obvious or something you've already discovered using Recall Knowledge, Sense Motive, Gather Information, or a similar action. After the minute passes, the GM either confirms there's a larger mystery or tells you there's nothing more to learn (the detail is inconsequential or you know all the information already). If there is in fact a larger mystery at play, you can't Pursue a Lead again for 10 minutes, but you can choose to open an investigation. To do so, define the question at the heart of the mystery, such as \"Where has the priceless work of art that was supposed to hang here been taken?\" or \"Who or what killed this priest?\" Work with your GM to refine the question if need be. You can also give your investigation a name to better keep track of it (such as \"The Case of the Cheated Goblin\" or \"The Skinsaw Murders\").%r%r**Investigation Bonus** Whenever you attempt a Perception check or skill check to attempt to get closer to answering the question at the heart of an active investigation, you gain a +1 circumstance bonus to the check. The exact checks this applies to depend on the actions you use to investigate and are determined by the GM, but checks to investigate are typically Perception checks or skill checks that use Intelligence, Wisdom, or Charisma.%r%r**Active Investigations** You can maintain two active investigations at a time. If you Pursue another Lead after that, the case must be different from any of your current investigations (as far as you are aware), and you give up on a current investigation of your choice. Once you've given up pursuit of an investigation, you can't Pursue a Lead into it again until after the next time you make your daily preparations.%r%r**Solving an Investigation** If you answer the question at the heart of your investigation, the GM tells you that you've done so. You don't lose the bonus or other benefits until you choose to close the investigation by Pursuing a Lead again or voluntarily Dismissing it. If what you discover points to an even larger mystery, you can work with the GM to adapt the question and name of the investigation to the new information."
     rules:
       - key: "RollOption"
         option: "pursue-a-lead"
@@ -2992,7 +2960,7 @@ pf2e_actions:
     cost: 1
     category: "interaction"
     traits: ["alchemist", "manipulate"]
-    description: "Requirements You're either holding or wearing an Alchemist's Toolkit. and you have a free hand.%rYou can either use up a versatile vial to make another alchemical consumable at a moment's notice or create an especially short-lived versatile vial. Any effect created by an item made with Quick Alchemy that would have a duration longer than 10 minutes lasts for 10 minutes instead.%rCreate Consumable You expend one of your versatile vials to create a single alchemical consumable item of your level or lower that's in your formula book. You don't have to spend the normal monetary cost in alchemical raw materials or need to attempt a Crafting check. This item has the infused trait, but it remains potent only until the start of your next turn. (As normal, you need only one formula for an item to create any level of that item.)%rQuick Vial You create a versatile vial that can be used only as a bomb or for the versatile vial option from your research field (it can't be used to create a consumable, for example). This item has the infused trait, but it remains potent only until the end of your current turn."
+    description: "Requirements You're either holding or wearing an Alchemist's Toolkit and you have a free hand.%rYou can either use up a versatile vial to make another alchemical consumable at a moment's notice or create an especially short-lived versatile vial. Any effect created by an item made with Quick Alchemy that would have a duration longer than 10 minutes lasts for 10 minutes instead.%r%r- **Create Consumable** You expend one of your versatile vials to create a single alchemical consumable item of your level or lower that's in your formula book. You don't have to spend the normal monetary cost in alchemical raw materials or need to attempt a Crafting check. This item has the infused trait, but it remains potent only until the start of your next turn. (As normal, you need only one formula for an item to create any level of that item.)%r- **Quick Vial** You create a versatile vial that can be used only as a bomb or for the versatile vial option from your research field (it can't be used to create a consumable, for example). This item has the infused trait, but it remains potent only until the end of your current turn."
   "Quick Bomber":
     from: "feat"
     type: "action"
@@ -3060,7 +3028,7 @@ pf2e_actions:
     category: "offensive"
     traits: ["barbarian", "concentrate", "emotion", "mental"]
     self_effect: "Effect: Rage"
-    description: "Requirements You aren't Fatigued or raging.%rYou tap into your inner fury and begin raging. You gain a number of temporary Hit Points equal to your level plus your Constitution modifier. While you are raging:%rYou deal 2 additional damage on melee Strikes. This additional damage is halved if your weapon or unarmed attack is agile.%rYou can't use actions with the concentrate trait unless they also have the rage trait. You can Seek while raging.%rRage lasts for 1 minute, until you fall Unconscious, or until the encounter ends, whichever comes first. You can't voluntarily stop raging. When you stop raging, you lose any remaining temporary Hit Points from Rage, and can't gain temporary Hit Points from using the Rage action again for 1 minute.%rEffect: Rage Temporary Hit Points Immunity"
+    description: "Requirements You aren't Fatigued or raging.%rYou tap into your inner fury and begin raging. You gain a number of temporary Hit Points equal to your level plus your Constitution modifier. While you are raging:%r- You deal 2 additional damage on melee Strikes. This additional damage is halved if your weapon or unarmed attack is agile.%r- You can't use actions with the concentrate trait unless they also have the rage trait. You can Seek while raging.%r%rRage lasts for 1 minute, until you fall Unconscious, or until the encounter ends, whichever comes first. You can't voluntarily stop raging. When you stop raging, you lose any remaining temporary Hit Points from Rage, and can't gain temporary Hit Points from using the Rage action again for 1 minute.%rEffect: Rage Temporary Hit Points Immunity"
     rules:
       - key: "FlatModifier"
         selector: "strike-damage"
@@ -3439,9 +3407,9 @@ pf2e_actions:
     type: "action"
     cost: 3
     category: "offensive"
-    traits: ["move"]
+    traits: ["move", "reckless"]
     check: {"slug": "run-over", "statistic": "piloting", "options": ["action:run-over", "action:run-over"], "notes": {"failure": "The vehicle moves its Speed in a straight line along its most recent heading, drifting up to 45 degrees at the GM's discretion, and becomes uncontrolled.", "criticalFailure": "The vehicle moves its Speed in a straight line along its most recent heading, drifting up to 45 degrees at the GM's discretion, and becomes uncontrolled."}}
-    description: "Requirements You are piloting a vehicle.%r(reckless) You try to run over creatures with your vehicle, possibly also ramming one larger creature or object. If you maintain control of your vehicle, the vehicle moves up to twice its Speed in a straight line at the vehicle's current heading. You attempt to run over any creatures in your path two sizes smaller than the vehicle or smaller, and you can attempt to ram one target creature or object in your path one size smaller than the vehicle or larger.%rEach creature in your path, including a rammed target, takes the vehicle's collision damage (basic Reflex save at vehicle's collision DC). If the rammed target is a vehicle, its pilot can attempt a piloting check in place of this Reflex save, with the same results. If the target of your ram takes damage, you and your vehicle each take collision damage (no save) and your movement ends."
+    description: "Requirements You are piloting a vehicle.%rYou try to run over creatures with your vehicle, possibly also ramming one larger creature or object. If you maintain control of your vehicle, the vehicle moves up to twice its Speed in a straight line at the vehicle's current heading. You attempt to run over any creatures in your path two sizes smaller than the vehicle or smaller, and you can attempt to ram one target creature or object in your path one size smaller than the vehicle or larger.%rEach creature in your path, including a rammed target, takes the vehicle's collision damage (basic Reflex save at vehicle's collision DC). If the rammed target is a vehicle, its pilot can attempt a piloting check in place of this Reflex save, with the same results. If the target of your ram takes damage, you and your vehicle each take collision damage (no save) and your movement ends."
   "Running Reload":
     from: "feat"
     type: "action"
@@ -3821,11 +3789,11 @@ pf2e_actions:
     source: "Pathfinder Player Core 2"
     for: "ancestry"
     type: "action"
-    cost: 2
+    cost: 1
     category: "interaction"
-    traits: ["morph", "primal", "tengu"]
+    traits: ["egalrin"]
     frequency: {"max": 1, "per": "day"}
-    description: "Frequency Once per day%rTo be a tengu is to be unburdened by the concerns of the world below. You grow a pair of magical wings or expand your existing ones. For 5 minutes, you gain a Fly Speed equal to your land Speed or 20 feet, whichever is greater."
+    description: "Frequency Once per day%rTo be an egalrin is to be unburdened by the concerns of the world below. You grow a pair of magical wings or expand your existing ones. For 5 minutes, you gain a Fly Speed equal to your land Speed or 20 feet, whichever is greater."
   "Sow Spell":
     from: "feat"
     type: "action"
@@ -3900,7 +3868,7 @@ pf2e_actions:
     from: "feat"
     type: "reaction"
     category: "ancestry"
-    traits: ["tengu"]
+    traits: ["egalrin"]
   "Squeeze":
     from: "action"
     source: "Pathfinder Player Core"
@@ -4156,17 +4124,6 @@ pf2e_actions:
     type: "free"
     category: "class"
     traits: ["rogue"]
-  "Tail Toxin":
-    from: "action"
-    source: "Pathfinder Player Core 2"
-    for: "ancestry"
-    type: "action"
-    cost: 1
-    category: "interaction"
-    traits: ["kobold", "poison"]
-    frequency: {"max": 1, "per": "day"}
-    self_effect: "Effect: Tail Toxin"
-    description: "Frequency once per day%rRequirements You are wielding a piercing or slashing weapon%rYou apply your tail's venom to a piercing or slashing weapon. If your next Strike with that weapon before the end of your next turn hits and deals damage, you deal persistent poison damage equal to your level to the target."
   "Take Control":
     from: "action"
     source: "Pathfinder GM Core"
@@ -4289,15 +4246,6 @@ pf2e_actions:
     category: "class"
     traits: ["monk", "stance"]
     self_effect: "Stance: Tiger Stance"
-  "Toxic Skin":
-    from: "action"
-    source: "Pathfinder Player Core 2"
-    for: "ancestry"
-    type: "reaction"
-    category: "defensive"
-    traits: ["poison", "tripkee"]
-    frequency: {"max": 1, "per": "PT1H"}
-    description: "Frequency once per hour%rTrigger A creature touches you, such as by Grappling you, successfully hitting you with an unarmed attack, or using a touch-range spell against you%rEffect You exude a deadly toxin. The triggering creature takes 1d4 poison damage (basic Fortitude save using your class DC or spell DC, whichever is higher). At 3rd level and every 2 levels thereafter, the damage increases by 1d4."
   "Track":
     from: "action"
     source: "Pathfinder Player Core"
@@ -4315,7 +4263,7 @@ pf2e_actions:
     category: "offensive"
     traits: ["magical"]
     frequency: {"max": 1, "per": "round"}
-    description: "Frequency once per round%rEffect You transform a non-magical arrow or bolt on your person into a piece of magical ammunition of one type you chose for the Magic Ammunition feat. You must shoot the ammunition before the end of your turn or the magic dissipates. If the ammunition has an Activate entry, you still need to spend the required actions to activate the ammunition before shooting it.%rYou can choose a type of magical ammunition that is typically not available to the type of ammunition you're using—for example, you can use Climbing Bolt on an arrow, even though that magical ammunition is normally only found on bolts."
+    description: "Frequency once per round%rYou transform a non-magical arrow or bolt on your person into a piece of magical ammunition of one type you chose for the Magic Ammunition feat. You must shoot the ammunition before the end of your turn or the magic dissipates. If the ammunition has an Activate entry, you still need to spend the required actions to activate the ammunition before shooting it.%rYou can choose a type of magical ammunition that is typically not available to the type of ammunition you're using—for example, you can use Climbing Bolt on an arrow, even though that magical ammunition is normally only found on bolts."
   "Travel":
     from: "action"
     source: "Pathfinder GM Core"
@@ -4351,7 +4299,7 @@ pf2e_actions:
     category: "interaction"
     traits: ["exploration", "healing", "manipulate"]
     check: {"slug": "treat-wounds", "statistic": "medicine", "options": ["action:treat-wounds"], "dc": 15}
-    description: "Requirements You're wearing or holding a Healer's Toolkit.%rYou spend 10 minutes treating one injured living creature (targeting yourself, if you so choose). The target is then temporarily immune to Treat Wounds actions for 1 hour, but this interval overlaps with the time you spent treating (so a patient can be treated once per hour, not once per 70 minutes).%rThe Medicine check DC is usually 15, though the GM might adjust it based on the circumstances, such as treating a patient outside in a storm, or treating magically cursed wounds. If you're an expert in Medicine, you can instead attempt a DC 20 check to increase the Hit Points regained by 10; if you're a master of Medicine, you can instead attempt a DC 30 check to increase the Hit Points regained by 30; and if you're legendary, you can instead attempt a DC 40 check to increase the Hit Points regained by 50. The damage dealt on a critical failure remains the same.%rIf you succeed at your check, you can continue treating the target to grant additional healing. If you treat it for a total of 1 hour, double the Hit Points it regains from Treat Wounds.%rThe result of your Medicine check determines how many Hit Points the target regains.%rCritical Success The target regains 4d8 healing Hit Points and loses the Wounded condition.%rSuccess The target regains 2d8 healing Hit Points, and loses the wounded condition.%rCritical Failure The target takes 1d8 untyped damage."
+    description: "Requirements You're wearing or holding a Healer's Toolkit.%rYou spend 10 minutes treating one injured living creature (targeting yourself, if you so choose). The target is then temporarily immune to Treat Wounds actions for 1 hour, but this interval overlaps with the time you spent treating (so a patient can be treated once per hour, not once per 70 minutes).%rThe Medicine check DC is usually 15, though the GM might adjust it based on the circumstances, such as treating a patient outside in a storm, or treating magically cursed wounds. If you're an expert in Medicine, you can instead attempt a DC 20 check to increase the Hit Points regained by 10; if you're a master of Medicine, you can instead attempt a DC 30 check to increase the Hit Points regained by 30; and if you're legendary, you can instead attempt a DC 40 check to increase the Hit Points regained by 50. The damage dealt on a critical failure remains the same.%rIf you succeed at your check, you can continue treating the target to grant additional healing. If you treat it for a total of 1 hour, double the Hit Points it regains from Treat Wounds.%rThe result of your Medicine check determines how many Hit Points the target regains.%r%r**Treat Wounds**%r**Proficiency** | **DC** | **Success Healing** | **Critical Healing**%rTrained | 15 | 2d8 | 4d8%rExpert* | 20 | 2d8+10 | 4d8+10%rMaster* | 30 | 2d8+30 | 4d8+30%rLegendary* | 40 | 2d8+50 | 4d8+50%r* Rolling against a higher DC is optional.%r%rCritical Success The target regains 4d8 healing Hit Points and loses the Wounded condition.%rSuccess The target regains 2d8 healing Hit Points, and loses the wounded condition.%rCritical Failure The target takes 1d8 untyped damage."
   "Trial by Skyfire":
     from: "feat"
     type: "action"
@@ -4405,7 +4353,7 @@ pf2e_actions:
     category: "offensive"
     traits: ["concentrate"]
     frequency: {"max": 1, "per": "PT1H"}
-    description: "Requirements You're under the effects of Untamed Form%rEffect You change into any other shape on your untamed form list. If the duration of that shape is different from the one you were previously in, use the shorter duration to determine your duration remaining."
+    description: "Requirements You're under the effects of Untamed Form%rYou change into any other shape on your untamed form list. If the duration of that shape is different from the one you were previously in, use the shorter duration to determine your duration remaining."
   "True Shapeshifter":
     from: "feat"
     type: "action"
@@ -4594,7 +4542,7 @@ pf2e_actions:
     category: "defensive"
     traits: ["concentrate"]
     frequency: {"max": 1, "per": "PT1M"}
-    description: "Frequency once per minute%rTrigger You attempt a saving throw against a magical effect, but you haven't rolled yet%rEffect You call on the power of a personal, eldritch sign of protection, which flares brightly before slowly fading. You gain a +2 circumstance bonus to the triggering saving throw, or a +3 circumstance bonus if the effect is a curse."
+    description: "Frequency once per minute%rTrigger You attempt a saving throw against a magical effect, but you haven't rolled yet%rYou call on the power of a personal, eldritch sign of protection, which flares brightly before slowly fading. You gain a +2 circumstance bonus to the triggering saving throw, or a +3 circumstance bonus if the effect is a curse."
   "Watch Your Back":
     from: "feat"
     type: "action"

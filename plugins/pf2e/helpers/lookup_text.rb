@@ -110,10 +110,10 @@ module AresMUSH
           /\b(?:(?<condition>(?i:#{names.call('condition')}))(?:\s\d+)?|(?<action>#{names.call('action')})(?:e?s|e?d)?)\b/
         end
 
-        # Every line of text that opens with a leader, its leader in bold. A sample tasks heading is bold too, and
-        # opens a paragraph of its own, apart from the degrees of success above it.
+        # Every line of text that opens with a leader, its leader in bold, but not a table row's first cell ("Trained | 15").
+        # A sample tasks heading is bold too, and opens a paragraph of its own, apart from the degrees of success above it.
         def self.bold_leaders(html)
-          pattern = /^(#{LEADERS.map { |one| Regexp.escape(one) }.join('|')})(?= )/
+          pattern = /^(#{LEADERS.map { |one| Regexp.escape(one) }.join('|')})(?= (?!\| ))/
 
           html.gsub(pattern) { "<strong>#{$1}</strong>" }.gsub(SAMPLE_TASKS) { |line| "\n<strong>#{line}</strong>" }
         end
@@ -137,17 +137,40 @@ module AresMUSH
         # A cell that is all bold, as a table's heading row writes each of its cells.
         BOLD_CELL = /\A<strong>(?:(?!<\/strong>).)*<\/strong>\z/
 
-        # One paragraph's lines: a run of two or more table rows as a table, the lines around it as text.
-        def self.blocks(lines)
-          pieces = lines.chunk_while { |one, two| row?(one) && row?(two) }.map { |run| [ run.size > 1, run ] }
+        # A list item in config text: a line that opens with "- ".
+        LIST_ITEM = /\A- /
 
-          pieces.chunk_while { |one, two| !one.first && !two.first }.map do |group|
-            group.first.first ? table(group.first.last) : "<p>#{group.flat_map(&:last).join('<br>')}</p>"
+        # One paragraph's lines: a run of list items as a list, a run of two or more table rows as a table, the
+        # lines around them as text.
+        def self.blocks(lines)
+          runs = lines.chunk_while { |one, two| kind(one) == kind(two) }.map do |run|
+            type = kind(run.first)
+            [ type == :row && run.size < 2 ? :text : type, run ]
+          end
+
+          runs.chunk_while { |one, two| one.first == :text && two.first == :text }.map do |group|
+            type, run = group.first
+            case type
+            when :item then list(run)
+            when :row then table(run)
+            else "<p>#{group.flat_map(&:last).join('<br>')}</p>"
+            end
           end.join
+        end
+
+        def self.kind(line)
+          return :item if line.match?(LIST_ITEM)
+          return :row if row?(line)
+
+          :text
         end
 
         def self.row?(line)
           line.include?(TABLE_CELL)
+        end
+
+        def self.list(lines)
+          "<ul class=\"pf2-card-list\">#{lines.map { |line| "<li>#{line.sub(LIST_ITEM, '')}</li>" }.join}</ul>"
         end
 
         # A first row whose cells are all bold is the heading. The table sits in a box that scrolls sideways, so

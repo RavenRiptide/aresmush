@@ -9503,7 +9503,7 @@ pf2e_effects:
     level: 1
     duration: {"unit": "rounds", "value": 1, "expiry": "turn-start", "sustained": false}
     traits: []
-    description: "Granted by Devise a Stratagem%rChoose a creature you can see. Roll a d20, then decide on an attack stratagem or skill stratagem.%rAttack Stratagem If you Strike the chosen creature before the start of your next turn, your Strike gains the fortune trait and you must use the result of the d20 roll for your next Strike's attack roll this round instead of rolling. When you make this substitution, you can add your Intelligence modifier to your attack roll instead of your Strength or Dexterity modifier.%rSkill Stratagem You gain a +1 circumstance bonus to your next Intelligence-, Wisdom-, or…"
+    description: "Granted by Devise a Stratagem%rChoose a creature you can see. Roll a d20, then decide on an attack stratagem or skill stratagem.%r%r**Attack Stratagem** If you Strike the chosen creature before the start of your next turn, your Strike gains the fortune trait and you must use the result of the d20 roll for your next Strike's attack roll this round instead of rolling. When you make this substitution, you can add your Intelligence modifier to your attack roll instead of your Strength or Dexterity modifier.%r%r**Skill Stratagem** You gain a +1 circumstance bonus to your next Intelligence-, Wisdom-, or…"
     rules:
       - key: "RollOption"
         option: "devise-a-stratagem"
@@ -30560,21 +30560,6 @@ pf2e_effects:
         type: "circumstance"
         value: -2
         removeAfterRoll: true
-  "Effect: Tail Toxin":
-    pack: "feat-effects"
-    level: 1
-    duration: {"unit": "rounds", "value": 1, "expiry": "turn-end", "sustained": false}
-    traits: []
-    description: "Granted by Tail Toxin%rYou apply your tail's venom to a piercing or slashing weapon. If your next Strike with that weapon before the end of your next turn hits and deals damage, you deal persistent poison damage equal to your level to the target."
-    rules:
-      - key: "ChoiceSet"
-        prompt: "Select a weapon."
-        choices: {"ownedItems": true, "predicate": [{"or": ["item:damage:type:slashing", "item:damage:type:piercing"]}], "types": ["weapon"]}
-      - key: "FlatModifier"
-        selector: "{item|flags.system.rulesSelections.effectTailToxin}-damage"
-        value: "@actor.level"
-        damageType: "poison"
-        damageCategory: "persistent"
   "Effect: Take Them Down!":
     pack: "bestiary-effects"
     level: 2

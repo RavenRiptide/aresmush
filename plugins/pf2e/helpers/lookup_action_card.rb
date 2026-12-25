@@ -6,7 +6,7 @@ module AresMUSH
       # feat's card, so it isn't listed here. An action card has no label.
       module ActionCard
 
-        LIFTED = [ 'Frequency', 'Trigger', 'Requirements' ].freeze
+        LIFTED = [ 'Frequency', 'Trigger', 'Requirements', 'Cost' ].freeze
 
         def self.entries
           (Global.read_config('pf2e_actions') || {}).select do |_name, details|
@@ -37,8 +37,11 @@ module AresMUSH
           lifted = lifted.to_h
           frequency = lifted['Frequency'] || (details['frequency'] ? Lookup.frequency(details['frequency']) : nil)
 
+          # A cost of more than one icon ("1 to 3") goes on an Actions line, as a spell's goes on its Cast line.
           stats = [
+            [ 'Actions', Lookup.cast_html(cost(details)) ],
             [ 'Frequency', Text.inline(frequency) ],
+            [ 'Cost', Text.inline(lifted['Cost']) ],
             [ 'Trigger', Text.inline(lifted['Trigger']) ],
             [ 'Requirements', Text.inline(lifted['Requirements']) ]
           ]
