@@ -68,7 +68,7 @@ module AresMUSH
         strike = Pf2eCombat.attack_descriptor(char, weapon)
         damage = Pf2eCombat.damage_breakdown(char, weapon.name, weapon)
 
-        { name: weapon.nickname.presence || weapon.name, item: ProfileSheet.item(weapon.name, 'item'),
+        { name: weapon.nickname.presence || Pf2egear::Oversized.label(weapon), item: ProfileSheet.item(weapon.name, 'item'),
           attack: Pf2eCombat.get_wpattack_bonus(char, weapon), rank: Pf2eCombat.get_weapon_prof(char, weapon.name),
           damage: damage['formula'], critical: damage['critical'],
           range: strike['range'].to_i.positive? ? strike['range'].to_i : nil,

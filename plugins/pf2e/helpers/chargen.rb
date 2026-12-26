@@ -397,7 +397,8 @@ module AresMUSH
 
       class_feats = class_features_info["feat"] ? class_features_info["feat"] : []
       subclass_feats = subclass_features_info.blank? ? [] : subclass_features_info["feat"] || []
-      heritage_feats = heritage_info["feat"] ? heritage_info["feat"] : []
+      # One written as a hash comes with its choice already made, and is given with the background's below.
+      heritage_named, heritage_feats = Array(heritage_info["feat"]).partition { |feat| feat.is_a?(Hash) }
       subclass_info_feats = subclassopt_features_info.blank? ? [] : subclassopt_features_info["feat"] || []
 
       # A granted feat goes under the heading its own data names, not under the heading of
@@ -422,12 +423,13 @@ module AresMUSH
       # approval, from the fold. Recorded rather than assigned, so what is already there stays.
       feats.each_pair { |bucket, held| Array(held).each { |feat| Pf2e.record_feat(enactor, bucket, feat) } }
 
-      # Check for feat choices the class, subclass, or specialty option opens at chargen.
+      # Check for choices the class, subclass, specialty option, or heritage opens at chargen.
 
       choice_names = []
       choice_names.concat(Pf2e.granted_choice_names(class_features_info))
       choice_names.concat(Pf2e.granted_choice_names(subclass_features_info)) unless subclass_features_info.blank?
       choice_names.concat(Pf2e.granted_choice_names(subclassopt_features_info)) unless subclassopt_features_info.blank?
+      choice_names.concat(Pf2e.granted_choice_names(heritage_info))
 
       choice_names.uniq!
 
@@ -465,12 +467,16 @@ module AresMUSH
         notices.concat(Pf2e.resolve_granted_choice(enactor, info[0], details, nil, nil))
       end
 
-      # Background feats come last, so the loop above cannot grant them a second time.
-      bg_feats.each do |entry|
+      # Background feats, and a heritage's that name their choice, come last, so the loop above cannot grant them
+      # a second time.
+      named_feats = heritage_named.map { |entry| [ "Heritage '#{heritage}'", entry ] } +
+                    bg_feats.map { |entry| [ "Background '#{background}'", entry ] }
+
+      named_feats.each do |giver, entry|
         parsed = Pf2e.granted_feat_entry(entry)
 
         unless parsed
-          Global.logger.error "Background '#{background}' has a feat entry naming no feat."
+          Global.logger.error "#{giver} has a feat entry naming no feat."
           next
         end
 
@@ -478,7 +484,7 @@ module AresMUSH
         found = Pf2e.get_feat_details(fname)
 
         if found.is_a?(String)
-          Global.logger.error "Background '#{background}' grants '#{fname}', which did not resolve (#{found})."
+          Global.logger.error "#{giver} grants '#{fname}', which did not resolve (#{found})."
           next
         end
 

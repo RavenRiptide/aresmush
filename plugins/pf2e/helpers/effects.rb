@@ -76,9 +76,10 @@ module AresMUSH
       def self.level_up_sources(char)
         draft = DraftSheet.of(char)
         level = draft.level
+        held = draft.feats_by_bucket.values.flatten
 
-        conditions(char) + heritage(char) + feats(char, :names => draft.feats_by_bucket.values.flatten, :level => level) +
-          features(char, :names => draft.feature_names, :level => level) + actions(char) + items(char) + runes(char) +
+        conditions(char) + heritage(char) + feats(char, :names => held, :level => level) +
+          features(char, :names => draft.feature_names, :level => level, :feats => held) + actions(char) + items(char) + runes(char) +
           ActiveEffects.sources(char) + DailyChoices.sources(char) + ResearchField.sources(char)
       end
 
@@ -163,7 +164,7 @@ module AresMUSH
           named('class', [ info['charclass'] ]) +
           named('background', [ info['background'] ]) +
           named('feat', Pf2e.feats_in_play(char)) +
-          named('feature', (char.pf2_features || {}).values.flatten) +
+          named('feature', (char.pf2_features || {}).values.flatten + subclass_features(char) + chosen_options(char)) +
           sanctification_facts(char) +
           skill_facts(char) +
           proficiency_facts(char) +
@@ -306,7 +307,7 @@ module AresMUSH
       # Every condition the character has, including the ones another brought with it: a grabbed
       # character is off-guard, and Off-Guard's own rule is what lowers their AC.
       def self.conditions(char)
-        Pf2e.held_conditions(char).map do |name, held|
+        sources = Pf2e.held_conditions(char).map do |name, held|
           info = Global.read_config('pf2e_conditions', name)
 
           next nil unless info && info['rules']
@@ -316,6 +317,15 @@ module AresMUSH
                              'badge' => { 'value' => held['value'].to_i },
                              'level' => char.pf2_level.to_i })
         end.compact
+
+        # A larger weapon's clumsy counts whatever else lets them ignore the clumsy condition.
+        larger = Pf2egear::Oversized.wielded(char)
+
+        return sources unless larger
+
+        sources + [ source(Pf2egear::Oversized.label(larger), Pf2egear::Oversized.penalty_rules,
+                           'item' => { 'id' => 'larger-weapon', 'badge' => { 'value' => 1 },
+                                       'level' => char.pf2_level.to_i }) ]
       end
 
       # What a feat, a class feature or an action is: something the character does, whose toggles are off
@@ -324,10 +334,14 @@ module AresMUSH
 
       # A class feature's rules, from `pf2e_class_features.yml`, as a feat's are, and the character's
       # subclass's - a barbarian's instinct, a ranger's hunter's edge - which the catalogue files under the
-      # class and subclass it is. `names` and `level` stand in for the sheet's, as for `feats`.
-      def self.features(char, names: nil, level: nil)
+      # class and subclass it is. An archetype's subclass counts where a feat gives its ability (Instinct
+      # Ability), and an option they chose counts as the feature it is (`chosen_options`). `names`, `level` and
+      # `feats` stand in for the sheet's, as for `feats`.
+      def self.features(char, names: nil, level: nil, feats: nil)
         named = (names || (char.pf2_features || {}).values.flatten).map { |one| feature_named(one.to_s) }
-        names = (named + [ subclass_named(char), subclass_option_named(char) ]).compact.uniq
+        joined = archetype_subclasses(char, feats || (char.pf2_feats || {}).values.flatten)
+        names = (named + chosen_options(char, :names => names) +
+                 [ subclass_named(char), subclass_option_named(char) ] + joined.keys).compact.uniq
 
         names.map do |name|
           info = Global.read_config('pf2e_class_features', name)
@@ -336,7 +350,7 @@ module AresMUSH
 
           built = source(name, info['rules'], 'id' => Domains.slug(name), 'kind' => DOES,
                                               'item' => { 'level' => (level || char.pf2_level).to_i },
-                                              'chosen' => subclass_choice(char, name))
+                                              'chosen' => subclass_choice(char, name) || joined[name])
 
           with_selections(char, built)
         end.compact
@@ -353,6 +367,20 @@ module AresMUSH
         [ source(name, info['rules'], 'id' => Domains.slug(name), 'kind' => DOES, 'item' => { 'level' => char.pf2_level.to_i }) ]
       end
 
+      # The options they chose that are features of their own, which the catalogue marks `chosen_option`: a
+      # champion's Blessed Shield. One is chosen with a class feature, which the sheet records as "Blessing of the
+      # Devoted (Blessed Shield)", or with a feat (Second Blessing, Devout Blessing). `names` stand in for the
+      # sheet's features in the middle of a level, whose feat choices then count too.
+      def self.chosen_options(char, names: nil)
+        catalogue = Global.read_config('pf2e_class_features') || {}
+        features = names || (char.pf2_features || {}).values.flatten
+        picked = names ? Pf2e.choice_labels(char) : Pf2e.recorded_choices(char).map { |_name, label, _level| label }
+
+        (features.map { |one| one.to_s[/\(([^()]+)\)\z/, 1] } + picked).compact.map(&:to_s).uniq.select do |name|
+          catalogue[name].is_a?(Hash) && catalogue[name]['chosen_option']
+        end
+      end
+
       # What a subclass's own question was answered with at chargen: which dragon a Dragon Instinct is.
       def self.subclass_choice(char, name)
         picked = (char.pf2_base_info || {})['specialize_info']
@@ -363,11 +391,61 @@ module AresMUSH
       def self.subclass_named(char)
         info = char.pf2_base_info || {}
 
-        return nil if info['specialize'].to_s.empty?
+        subclass_feature(info['charclass'], info['specialize'])
+      end
+
+      # The subclass features whose rules they have, which the sheet doesn't list: a Giant barbarian's features say
+      # Instinct, and a rule asks for `feature:giant-instinct`.
+      def self.subclass_features(char)
+        [ subclass_named(char), subclass_option_named(char) ].compact +
+          archetype_subclasses(char, (char.pf2_feats || {}).values.flatten).keys
+      end
+
+      # The class feature a class's subclass is filed under: Barbarian and Animal are Animal Instinct.
+      def self.subclass_feature(charclass, subclass)
+        return nil if subclass.to_s.empty?
 
         (Global.read_config('pf2e_class_features') || {}).find do |_name, entry|
-          entry.is_a?(Hash) && entry['charclass'] == info['charclass'] && entry['subclass'] == info['specialize']
+          entry.is_a?(Hash) && entry['charclass'] == charclass && entry['subclass'] == subclass
         end&.first
+      end
+
+      # The subclass features these feats give through their archetype, each with what its own question was
+      # answered with: `{ 'Animal Instinct' => [ 'Ape' ] }`. A dedication alone names the subclass and gives
+      # none of its abilities; a feat with `gives_archetype_subclass` does.
+      def self.archetype_subclasses(char, feats)
+        feats.uniq.each_with_object({}) do |feat, out|
+          info = Global.read_config('pf2e_feats', feat)
+
+          next unless info.is_a?(Hash) && info['gives_archetype_subclass']
+
+          Array(info['assoc_archetype']).each do |archetype|
+            name, answers = archetype_subclass(char, archetype)
+
+            out[name] = answers if name
+          end
+        end
+      end
+
+      # The subclass feature one archetype's specialty names, and what its question was answered with, or nil:
+      # `[ 'Dragon Instinct', [ 'Brine' ] ]`.
+      def self.archetype_subclass(char, archetype)
+        held = char.pf2_archetypeinfo || {}
+        slot = Advancement::Archetypes.index_of(held, archetype)
+        name = slot && subclass_feature(Pf2e.mirrored_class(archetype), held["archetype_specialty#{slot}"])
+
+        name && [ name, [ held["archetype_specialty_choice#{slot}"] ].reject { |one| one.to_s.empty? }.presence ]
+      end
+
+      # That feature with its answer worked out, for a feat that asks which subclass someone has and not for its
+      # abilities: which dragon an archetype barbarian breathes as. Nil unless the archetype names this one.
+      def self.archetype_subclass_source(char, archetype, name)
+        found, answers = archetype_subclass(char, archetype)
+        info = found == name ? Global.read_config('pf2e_class_features', name) : nil
+
+        return nil unless info.is_a?(Hash) && info['rules']
+
+        with_selections(char, source(name, info['rules'], 'chosen' => answers))
       end
 
       # The entry for the option their subclass's question was answered with, where their pack holds it as a

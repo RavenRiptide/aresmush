@@ -68,9 +68,21 @@ module AresMUSH
         held[ENCUMBERED] = { 'value' => nil, 'granted_by' => CARRYING_TOO_MUCH, 'derived' => true }
       end
 
+      # A weapon built for a larger creature makes its wielder clumsy 1 until they put it away.
+      larger = Pf2egear::Oversized.wielded(char)
+      clumsy = Pf2egear::Oversized::CLUMSY
+
+      if larger && held.dig(clumsy, 'value').to_i < 1
+        held[clumsy] = { 'value' => 1, 'granted_by' => Pf2egear::Oversized.label(larger), 'derived' => true }
+      end
+
       derive_conditions(held, held.keys).to_h do |name, one|
-        # What an effect does to a condition's value while it lasts.
-        [ name, one['value'] ? one.merge('value' => Alterations.condition(char, name, one['value'])) : one ]
+        # What an effect does to a condition's value while it lasts. Nothing takes a larger weapon's clumsy
+        # below 1.
+        value = one['value'] ? Alterations.condition(char, name, one['value']) : nil
+        value = [ value.to_i, 1 ].max if larger && name == clumsy
+
+        [ name, value ? one.merge('value' => value) : one ]
       end
     end
 

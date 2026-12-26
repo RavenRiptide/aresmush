@@ -177,6 +177,40 @@ module AresMUSH
           expect(refused.join).to include 'rag'
         end
 
+        # The dedication gives the instinct "for all purposes", so no Instinct Ability is needed.
+        describe "for an archetype barbarian" do
+          def join(instinct, dragon)
+            @hero.update(:pf2_feats => { 'charclass' => [ 'Barbarian Dedication', "Dragon's Rage Breath" ] },
+                         :pf2_base_info => { 'charclass' => 'Fighter' },
+                         :pf2_archetypeinfo => { 'archetype1' => 'Bard Archetype', 'archetype_specialty1' => 'Enigma',
+                                                 'archetype2' => 'Barbarian Archetype', 'archetype_specialty2' => instinct,
+                                                 'archetype_specialty_choice2' => dragon })
+            ActiveEffects.apply(hero, RAGE, :encounter => encounter)
+          end
+
+          it "should breathe as the dragon chosen with the archetype" do
+            join('Dragon', 'Brine')
+
+            hero_types("e/act dragon's rage breath=##{goblin.number}", FightBench::LOW)
+
+            expect(refused).to eq []
+            expect(heard).to include 'bludgeoning', 'Reflex', '30-foot cone'
+          end
+
+          it "should use their barbarian class DC" do
+            join('Dragon', 'Brine')
+            allow(Pf2eCombat).to receive(:get_archetype_class_dcs).and_return('Barbarian Archetype' => { 'dc' => 33 })
+
+            expect(DragonBreath.from_rage(hero).state['dc']).to eq 33
+          end
+
+          it "should refuse another instinct" do
+            join('Animal', 'Ape')
+
+            expect(DragonBreath.from_rage(hero).code).to eq :no_dragon
+          end
+        end
+
         it "should not belong to someone without the feat" do
           @hero.update(:pf2_feats => {})
           ActiveEffects.apply(hero, RAGE, :encounter => encounter)

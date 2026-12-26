@@ -1089,6 +1089,17 @@ module AresMUSH
           messages
         }
       },
+      # More to assign for a character of one heritage: Multilingual's extra language for a Nomadic bassin,
+      # `assign_heritage: { Nomadic: [ open languages ] }`.
+      'assign_heritage' => {
+        'timing' => 'assign',
+        'apply' => lambda { |ctx|
+          own = (ctx[:char].pf2_base_info || {})['heritage'].to_s
+          _named, items = (ctx[:value] || {}).find { |name, _items| name.to_s.casecmp?(own) }
+
+          items ? GRANTS['assign']['apply'].call(ctx.merge(:value => items)) : []
+        }
+      },
       'feat' => {
         'timing' => 'advance',
         'apply' => lambda { |ctx| Pf2e.grant_feats(ctx) }
@@ -1099,7 +1110,12 @@ module AresMUSH
           to_assign = ctx[:char].pf2_to_assign
 
           Array(ctx[:value]).compact.each do |name|
-            Pf2e.open_feat_choice(to_assign, name.to_s, Pf2e.choice_count(ctx[:char], Pf2e.find_choice_block(ctx[:char], name.to_s)))
+            block = Pf2e.find_choice_block(ctx[:char], name.to_s)
+
+            # A choice with prerequisites of its own opens only for a character who meets them.
+            next if block && !Pf2e.feat_choice_open_to?(ctx[:char], block)
+
+            Pf2e.open_feat_choice(to_assign, name.to_s, Pf2e.choice_count(ctx[:char], block))
           end
 
           ctx[:char].update(:pf2_to_assign => to_assign)
@@ -1121,7 +1137,11 @@ module AresMUSH
             next if Array((to_assign['feat choice'] || {})[key]).include?('open')
             next if Pf2e.choice_labels_for(ctx[:char], key).any?
 
-            Pf2e.open_feat_choice(to_assign, key, Pf2e.choice_count(ctx[:char], Pf2e.find_choice_block(ctx[:char], key)))
+            block = Pf2e.find_choice_block(ctx[:char], key)
+
+            next if block && !Pf2e.feat_choice_open_to?(ctx[:char], block)
+
+            Pf2e.open_feat_choice(to_assign, key, Pf2e.choice_count(ctx[:char], block))
           end
 
           ctx[:char].update(:pf2_to_assign => to_assign)
@@ -2085,6 +2105,24 @@ module AresMUSH
       end
     end
 
+    # A level clause as it applies to this character, for the pick it follows. `raise_to: { expert: [ chosen ] }`
+    # makes them an expert in a skill they are only trained in, and does nothing for one already that high. It
+    # becomes the `raise_skill` every reader of a waiting grant already counts.
+    def self.level_clause(char, payload, label)
+      payload = substitute_choice_label(payload, label)
+      return payload unless payload.is_a?(Hash) && payload['raise_to'].is_a?(Hash)
+
+      sheet = DraftSheet.of(char)
+
+      short = payload['raise_to'].flat_map do |rank, skills|
+        Array(skills).select { |skill| (prof_rank(sheet.skill_prof(skill)) || 0) < prof_rank(rank) }
+      end
+
+      rest = payload.reject { |key, _| key == 'raise_to' }
+
+      short.empty? ? rest : rest.merge('raise_skill' => Array(rest['raise_skill']) + short)
+    end
+
     # The single payload a resolved choice owes on advancing into a level, or nil.
     def self.choice_at_level(block, label, level)
       due = at_level_due(choice_option_at_level(block, label), level)
@@ -2119,7 +2157,7 @@ module AresMUSH
       feat_choice_def(details[1])
     end
 
-    # A choice block declared on a class, subclass, or specialty entry, named by the key it
+    # A choice block declared on a class, subclass, specialty, or heritage entry, named by the key it
     # appears under there.
     def self.class_choice_block_for(char, choice_name)
       blocks = class_choice_blocks(char)
@@ -2198,6 +2236,11 @@ module AresMUSH
           end
         end
       end
+
+      heritage = char.pf2_base_info['heritage']
+
+      # Whatever a heritage's choice grants belongs to their class, as a feat's does.
+      entries << [ charclass, Global.read_config('pf2e_heritage', heritage) ] unless heritage.blank?
 
       held_archetypes(char).each do |archetype|
         entries << [ archetype, Global.read_config('pf2e_archetype', archetype) ]
@@ -2639,6 +2682,16 @@ module AresMUSH
         list = list.select { |name| wanted.include?(skill_info.call(name)['key_abil'].to_s.downcase) }
       end
 
+      # Skills marked hidden come only from what grants them, so a free choice leaves them out.
+      list = list.reject { |name| skill_info.call(name)['hidden'] } if filter['hidden'] == false
+
+      # Only the skills the feat names: Consult the Spirits asks for Nature, Occultism, or Religion.
+      if filter['skills']
+        named = Array(filter['skills']).compact.map { |s| s.to_s.downcase }
+
+        list = list.select { |name| named.include?(name.to_s.downcase) }
+      end
+
       # Skills with the Recall Knowledge action, as pf2e_skills marks them: the knowledge skills and
       # every lore.
       list = list.select { |name| skill_info.call(name)['recall_knowledge'] } if filter['recall_knowledge']
@@ -2657,9 +2710,10 @@ module AresMUSH
     # Whether a feat that picks a skill when taken has a skill left to pick - Assurance with no
     # trained skill it does not already cover, say. True for a feat with no such choice.
     def self.skill_choice_open?(char, feat, details)
-      return true unless skill_choice_feat?(details)
+      block = feat_choice_def(details)
+      return true unless block && block['from_skills'].is_a?(Hash)
 
-      choice_options(char, feat, feat_choice_def(details)).any?
+      choice_options(char, feat, block).any?
     end
 
     def self.choice_spell_pool(char, filter, choice_name = nil)
@@ -2847,9 +2901,19 @@ module AresMUSH
       advanced_ok = gate.blank? ||
                     Pf2e.prof_at_least?(((char.combat&.weapon_prof) || {})[gate.to_s.downcase], 'trained')
 
+      # A larger weapon is one they could buy at its usual size: common, or theirs by a feat or a class.
+      access = filter['larger'] ? ItemAccess.of(char) : nil
+
       list = weapons.keys.select do |name|
         details = weapons[name]
         next false unless details.is_a?(Hash)
+
+        next false if filter['max_price'] && details['price'].to_i > filter['max_price'].to_i
+
+        if filter['larger']
+          next false unless Pf2egear::Oversized.comes_in_sizes?(details)
+          next false unless ItemAccess.allows?(access, 'weapons', name, details)
+        end
 
         if filter['category']
           wanted = Array(filter['category']).compact.map { |c| c.to_s.downcase }
@@ -2889,11 +2953,12 @@ module AresMUSH
 
     # Weapon names the character has chosen through any feat whose choice draws from the
     # weapon list for the `chosen` proficiency, such as Weapon Proficiency. A choice that gives
-    # familiarity instead is read by familiar_weapon_categories.
+    # familiarity instead is read by familiar_weapon_categories, and one that gives the weapon itself
+    # (`gives_item`) by BoundItems.
     def self.chosen_weapons(char)
       recorded_choices(char).filter_map do |name, label, _level|
         block = find_choice_block(char, name)
-        next unless block.is_a?(Hash) && block['from_weapons'] && !block['familiarity']
+        next unless block.is_a?(Hash) && block['from_weapons'] && !block['familiarity'] && !block['gives_item']
 
         label
       end.uniq
@@ -3323,7 +3388,7 @@ module AresMUSH
 
         return [ t('pf2e.choice_opened',
           :choice => fname,
-          :summary => choice_summary(block),
+          :summary => with_article(choice_summary(block)),
           :cmd => choice_info_cmd(char)) ]
       end
 
@@ -3374,7 +3439,7 @@ module AresMUSH
           nested_count.times { store_choice_filter(nested_assign, fname, narrowing) }
           char.update(pf2_to_assign: nested_assign)
 
-          msgs << t('pf2e.choice_opened', :choice => fname, :summary => choice_summary(nested), :cmd => choice_info_cmd(char))
+          msgs << t('pf2e.choice_opened', :choice => fname, :summary => with_article(choice_summary(nested)), :cmd => choice_info_cmd(char))
         end
 
         # A familiar or pet to set up, as a feat taken directly says.
@@ -3388,7 +3453,8 @@ module AresMUSH
       end
 
       at_level_caught_up(choice_option_at_level(block, value), char.pf2_level).each do |lvl, payload|
-        payload = substitute_choice_label(payload, value)
+        payload = level_clause(char, payload, value)
+        next if payload.blank?
 
         msgs.concat(do_feat_grants(char, payload, char.pf2_base_info['charclass'], client))
         msgs << t('pf2e.choice_level_clause_applied', :choice => choice_name, :value => value, :level => lvl)
@@ -3491,8 +3557,11 @@ module AresMUSH
       new_level = char.pf2_level + 1
 
       at_level_caught_up(choice_option_at_level(block, value), new_level).each do |lvl, payload|
+        payload = level_clause(char, payload, value)
+        next if payload.blank?
+
         adv_grants = advancement['grants'] || {}
-        adv_grants["#{choice_name} (#{value}, level #{lvl})"] = substitute_choice_label(payload, value)
+        adv_grants["#{choice_name} (#{value}, level #{lvl})"] = payload
         advancement['grants'] = adv_grants
 
         msgs << t('pf2e.choice_level_clause_applied', :choice => choice_name, :value => value, :level => lvl)
@@ -3541,7 +3610,7 @@ module AresMUSH
 
       [ t('pf2e.choice_opened',
         :choice => choice_name,
-        :summary => choice_summary(nxt),
+        :summary => with_article(choice_summary(nxt)),
         :cmd => choice_info_cmd(char)) ]
     end
 

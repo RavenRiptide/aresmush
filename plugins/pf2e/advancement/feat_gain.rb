@@ -515,7 +515,7 @@ module AresMUSH
 
             [ 'pf2e.choice_opened', {
                 :choice => name,
-                :summary => Pf2e.choice_summary(block),
+                :summary => Pf2e.with_article(Pf2e.choice_summary(block)),
                 :cmd => Pf2e.choice_info_cmd(ctx[:char])
               } ]
           end
@@ -524,7 +524,7 @@ module AresMUSH
         def self.opened(ctx, block)
           [ [ 'pf2e.choice_opened', {
                 :choice => ctx[:feat],
-                :summary => Pf2e.choice_summary(block),
+                :summary => Pf2e.with_article(Pf2e.choice_summary(block)),
                 :cmd => Pf2e.choice_info_cmd(ctx[:char])
               } ] ]
         end

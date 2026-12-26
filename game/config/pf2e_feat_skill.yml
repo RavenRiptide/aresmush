@@ -22,7 +22,7 @@ pf2e_feats:
       - Skill
       - General
     feat_choice:
-      summary: Lore subcategory
+      summary: a Lore subcategory
       from_lores:
       at_level:
         3:
@@ -458,6 +458,9 @@ pf2e_feats:
       assign:
         - open languages
         - open languages
+      assign_heritage:
+        Nomadic:
+          - open languages
     shortdesc: "You easily pick up new languages. You learn two new languages, chosen from common languages, uncommon languages, and any others you have access to. You learn an additional language if you are or become a master in Society and again if you are or become legendary.%r%r**Special** You can select this feat multiple times. Each time, you learn additional languages."
     prereq:
       level: 1
@@ -1639,6 +1642,15 @@ pf2e_feats:
         - Occultism/master
         - Religion/master
   Consult the Spirits:
+    repeatable: 3
+    feat_choice:
+      summary: a skill you're a master in, from Nature, Occultism, and Religion
+      from_skills:
+        min_prof: master
+        skills:
+          - Nature
+          - Occultism
+          - Religion
     frequency: "once per day"
     feat_type:
       - Skill

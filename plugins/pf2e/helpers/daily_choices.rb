@@ -149,6 +149,10 @@ module AresMUSH
           'options' => lambda { |char, block| DailySpells.focus_offer(char, block) },
           'detail' => lambda { |char, block, spell, said| DailySpells.focus_detail(char, block, spell, said) }
         },
+        # An innate cantrip changed for another of its tradition (a Fey-Touched gnome's).
+        'innate_cantrip' => {
+          'options' => lambda { |char, block| DailySpells.cantrip_offer(char, block) }
+        },
         # Temporary scrolls, `<spell> <rank>, …`, made at each rest (Scroll Adept).
         'scrolls' => {
           'options' => lambda { |char, block| DailySpells.scroll_offer(char, block) },
@@ -211,16 +215,16 @@ module AresMUSH
         Array(found).select { |one| one.is_a?(Hash) }
       end
 
-      # Whether any feat or class declares this switch, for routing `prepare/<switch>`.
+      # Whether any feat, class, or heritage declares this switch, for routing `prepare/<switch>`.
       def self.switch?(switch)
         return false if switch.blank?
 
         declared.any? { |_source, block| block['switch'].to_s.casecmp?(switch.to_s) }
       end
 
-      # Every block in config, with the feat or class declaring it: [ [ source, block ] ].
+      # Every block in config, with the feat, class, or heritage declaring it: [ [ source, block ] ].
       def self.declared
-        [ 'pf2e_feats', 'pf2e_class' ].flat_map do |section|
+        [ 'pf2e_feats', 'pf2e_class', 'pf2e_heritage' ].flat_map do |section|
           (Global.read_config(section) || {}).flat_map do |name, info|
             blocks_of(info).map { |block| [ name, block ] }
           end
@@ -228,7 +232,7 @@ module AresMUSH
       end
 
       # The daily choices open to the character: { switch => block, with 'source' }. Their feats' blocks,
-      # and their class's blocks for the features and thesis they hold.
+      # their heritage's, and their class's blocks for the features and thesis they hold.
       def self.held(char)
         SheetReads.memo(char, :daily_choices_held) do
           feats = (char.pf2_feats || {}).values.flatten.map(&:to_s).uniq.flat_map do |name|
@@ -243,7 +247,10 @@ module AresMUSH
                            .map { |block| [ block['feature'] || block['subclass_option'] || name, block ] }
           end
 
-          (feats + klass).each_with_object({}) do |(source, block), out|
+          heritage = (char.pf2_base_info || {})['heritage'].to_s
+          inborn = heritage.empty? ? [] : blocks_of(Global.read_config('pf2e_heritage', heritage)).map { |block| [ heritage, block ] }
+
+          (feats + inborn + klass).each_with_object({}) do |(source, block), out|
             next unless open_to?(char, block)
 
             out[block['switch'].to_s.downcase] = block.merge('source' => source)

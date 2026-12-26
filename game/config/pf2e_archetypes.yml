@@ -60,6 +60,8 @@ pf2e_archetype:
       - Strength
       - Dexterity
     initial_dedication:
+      archetype_feature:
+        - Champion's Aura
       skills:
         - Religion
       combat_stats:

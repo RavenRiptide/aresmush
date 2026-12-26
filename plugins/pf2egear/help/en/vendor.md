@@ -28,9 +28,11 @@ Emblem of Ea's inventory system allows characters to buy and sell items from and
 
 `buy <category> = <name>[/<quantity>]`: Buys item in <category> named <name>. Quantity is optional, default is 1.
 `buy magicitem = <name>/<deity>`: Buys a magic item made for one deity, such as a Helm of Zeal, made for the deity you specify (`<deity>`). The item's bonus goes to that deity's Divine Skill, whatever your own deity is.
+`buy weapons = <name>/large`: Buys a weapon built for a Large creature, such as `buy weapons=Greataxe/large`, if you're a barbarian with the Giant instinct.
+%t **Note:** A Large weapon costs twice as much and has twice the Bulk. Light Bulk becomes 1 Bulk, and negligible Bulk becomes light. A magic weapon has its listed price at any size.
 `sell <category> = <name>[/quantity>]`: Sells item in <category> named <name> for half of its purchase price. Quantity is optional, default is 1.
 %t **Note:** You can shorten a category to its first few letters, such as `buy magic=Ring of Lies` or `browse cons`.
-%t **Note:** You can't sell an item a feat or class feature gave you, such as an egalrin feather fan.
+%t **Note:** You can't sell an item a feat or class feature gave you, such as an egalrin feather fan. The Large weapon you receive from Titan Mauler sells for half of what you paid for its runes, and for nothing without them.
 
 ## Scrolls and wands
 
@@ -61,6 +63,8 @@ Emblem of Ea's inventory system allows characters to buy and sell items from and
 
 `browse material`: Lists the precious materials, with the level and price of each grade for weapons, armor, shields, bucklers, and tower shields.
 `buy/material <category> = <item>/<material>/<grade>`: Buys a weapon, armor, or shield made of a precious material, at the grade you specify (low, standard, or high), such as `buy/material weapons=Longsword/cold iron/low` or `buy/material shields=Steel Shield/adamantine/standard`.
+`buy/material weapons = <item>/<material>/<grade>/large`: Buys a precious material weapon built for a Large creature, such as `buy/material weapons=Greataxe/cold iron/low/large`, if you're a barbarian with the Giant instinct.
+%t **Note:** A Large precious material weapon's price isn't doubled. It's worked out from the weapon's Large Bulk, and the RPP cost stays the same.
 %t **Note:** An uncommon material (adamantine, dawnsilver, or duskwood) costs 2 RPP as well as its price, and a rare material (orichalcum) costs 4 RPP. The item itself follows the usual rules: you can buy an uncommon or rare weapon, armor, or shield only if a feat or class you have names it.
 %t **Note:** A metal weapon or armor can be made of any material except duskwood, and a wooden weapon only of duskwood. Leather and cloth armor, slings, saps, bolas, and whips can't be made of a precious material. A wooden shield or tower shield can only be made of duskwood, a steel shield of any material except duskwood, and a buckler of any material.
 %t **Note:** You choose an item's material when you buy it, and you can't change it later. `item/view` shows the material and grade.

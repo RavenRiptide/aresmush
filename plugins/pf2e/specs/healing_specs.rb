@@ -109,6 +109,48 @@ module AresMUSH
         expect(rest).to eq 2 * (2 * 5)
       end
 
+      describe "with conditions" do
+        def rested(conditions, feats = [])
+          @char.update(:pf2_feats => { 'general' => feats })
+          conditions.each_pair { |name, value| Pf2e.set_condition(reread, name, value) }
+          before = Pf2eHP.get_current_hp(reread)
+          Pf2e.ease_conditions_overnight(reread)
+
+          [ before, Pf2eHP.get_current_hp(reread) ]
+        end
+
+        def held
+          reread.pf2_conditions.transform_values { |one| one['value'] }
+        end
+
+        it "should lower Drained and Doomed by 1, end Fatigued, and leave the rest" do
+          rested({ 'Drained' => 3, 'Doomed' => 2, 'Fatigued' => nil, 'Wounded' => 2 })
+
+          expect(held).to eq({ 'Drained' => 2, 'Doomed' => 1, 'Wounded' => 2 })
+        end
+
+        it "should end Drained and Doomed at 1" do
+          rested({ 'Drained' => 1, 'Doomed' => 1 })
+
+          expect(held).to eq({})
+        end
+
+        it "should lower Drained by 2 with Fast Recovery, and Doomed still by 1" do
+          rested({ 'Drained' => 3, 'Doomed' => 2 }, [ 'Fast Recovery' ])
+
+          expect(held).to eq({ 'Drained' => 1, 'Doomed' => 1 })
+        end
+
+        it "should raise the maximum as Drained eases, and give back no Hit Points" do
+          max = Pf2eHP.get_max_hp(reread)
+          before, after = rested({ 'Drained' => 2 })
+
+          expect(before).to eq max - 10
+          expect(after).to eq before
+          expect(Pf2eHP.get_max_hp(reread)).to eq max - 5
+        end
+      end
+
       it "should be back to once as much when the feat goes" do
         @char.update(:pf2_feats => { 'general' => [ 'Fast Recovery' ] })
         Pf2e::Paths.apply_all!(reread)

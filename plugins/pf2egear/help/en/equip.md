@@ -25,6 +25,8 @@ A few things to be aware of:
 ## Commands
 
 `gear/equip <category> = <item number>`: Equips the specified item in `<category>`. (Alias: `equip`)
+%t **Note:** While you have a Large weapon equipped, you're clumsy 1. The condition ends when you unequip the weapon. Only a barbarian with the Giant instinct can equip one.
+%t **Note:** If you have Blessed Shield, the shield you have equipped gains its Reinforcing rune, or its +1 Hardness, right away. `gear` and `item/view` show it. When you unequip the shield, it goes back to its own Hardness and Hit Points, and it can show 0 Hit Points if it was damaged. Equip it again to bring back the rest.
 `gear/unequip <category> = <item number>`: Unequips the specified item in `<category>`. (Alias: `unequip`)
 
 `gear/invest <category> = <item number>`: Invests the item numbered `<item number>` in `<category>`, now and at each day's preparations. List several items separated by spaces to invest them all at once. (Alias: `invest`)

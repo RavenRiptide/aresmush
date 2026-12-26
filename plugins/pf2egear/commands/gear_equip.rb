@@ -54,6 +54,9 @@ module AresMUSH
         # A companion chair their animal companion wears is the companion's until it comes off.
         return if Pf2e::CharState.emit_error!(client, Pf2e::Companion::Gear.worn_refusal(item))
 
+        # Only a Giant barbarian can use a weapon built for a Large creature.
+        return if Pf2e::CharState.emit_error!(client, Pf2egear::Oversized.equip_refusal(holder, item))
+
         # They ride one wheelchair at a time, and only the one they ride carries its own Bulk.
         if Pf2egear::Bulk.wheelchair?(item)
           riding = Pf2egear::Inventory.held(holder, self.category).find { |one| one.id != item.id && Pf2egear::Bulk.ridden?(one) }
@@ -66,7 +69,7 @@ module AresMUSH
 
         item.update(equipped: true)
 
-        iname = item.nickname ? item.nickname : item.name
+        iname = item.nickname ? item.nickname : Pf2egear::Oversized.label(item)
 
         client.emit_success t('pf2egear.item_equip_ok', :name => iname)
 

@@ -68,11 +68,11 @@ module AresMUSH
         (held.is_a?(Hash) ? held.values.flatten : Array(held)).map(&:to_s)
       end
 
-      # A common arcane cantrip, for a Fey-Touched gnome's innate spell.
-      def an_arcane_cantrip
+      # A common primal cantrip, for a Fey-Touched gnome's innate spell.
+      def a_primal_cantrip
         Pf2emagic.find_common_spells(reread).keys.sort.find do |name|
           details = Pf2emagic.find_common_spells(reread)[name]
-          details['base_level'].to_i.zero? && Array(details['tradition']).include?('arcane') &&
+          details['base_level'].to_i.zero? && Array(details['tradition']).include?('primal') &&
             Array(details['traits']).map(&:downcase).include?('cantrip')
         end
       end
@@ -180,7 +180,7 @@ module AresMUSH
         before(:each) { to_feats('Witch', ancestry: 'Gnome', heritage: 'Fey-Touched') }
 
         it "should say the spell was added, and name the step in words" do
-          spell = an_arcane_cantrip
+          spell = a_primal_cantrip
           run "addspell innate/0 = #{spell}"
 
           expect(@builder.failures).to eq []
@@ -199,7 +199,7 @@ module AresMUSH
         end
 
         it "should hand back with no client what the command prints" do
-          spell = an_arcane_cantrip
+          spell = a_primal_cantrip
           run "addspell innate/0 = #{spell}"
           printed = @builder.client.successes + @builder.client.oocs
 

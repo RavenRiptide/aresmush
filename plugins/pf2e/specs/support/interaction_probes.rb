@@ -297,7 +297,8 @@ module AresMUSH
           end
         end
 
-        # A night's rest restores Constitution times level, at least level, and ends what a fight left.
+        # A night's rest restores Constitution times level, at least level, and ends what a fight left. It restores
+        # no more than the maximum before it: a maximum that rises because Drained eased brings no Hit Points.
         probe('the GM\'s rest restores a night\'s hit points and clears what the fight left') do
           # Nothing more happens to the dead, so they are brought back. Someone alive at 0 stays there, and
           # the night has to get them up.
@@ -309,10 +310,15 @@ module AresMUSH
           end
 
           before = @party.to_h { |char| [ char.name, hp_of(char) ] }
+          most = @party.to_h { |char| [ char.name, max_hp_of(char) ] }
+          drained = @party.to_h { |char| [ char.name, value_of(state_of(char), 'Drained') ] }
           type(@gm, 'e/rest')
           wrong = @party.filter_map do |char|
             con = Pf2eAbilities.abilmod(Pf2eAbilities.get_score(Character[char.id], 'Constitution'))
-            wanted = [ before[char.name] + [ con, 1 ].max * Character[char.id].pf2_level.to_i, max_hp_of(char) ].min
+            wanted = [ before[char.name] + [ con, 1 ].max * Character[char.id].pf2_level.to_i, most[char.name] ].min
+            eased = [ drained[char.name] - (Pf2e.has_feat?(Character[char.id], 'Fast Recovery') ? 2 : 1), 0 ].max
+            next "#{char.name} Drained #{drained[char.name]} -> #{value_of(state_of(char), 'Drained')}, not #{eased}" unless value_of(state_of(char), 'Drained') == eased
+
             "#{char.name} #{before[char.name]} -> #{hp_of(char)}, not #{wanted}" unless hp_of(char) == wanted
           end
           lingering = @party.select { |char| (conditions_of(state_of(char)).keys & %w{Dying Unconscious Frightened}).any? }.map(&:name)

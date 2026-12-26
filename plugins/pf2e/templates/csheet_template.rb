@@ -303,7 +303,7 @@ module AresMUSH
       end
 
       def format_weapon(char,w,i)
-        name = w.nickname ? "#{w.nickname} (#{w.name})" : w.name
+        name = Pf2egear.get_item_name(w)
         strike = Pf2eCombat.attack_descriptor(char, w)
         bonus = Pf2eCombat.get_wpattack_bonus(char, w)
         prof = Pf2eCombat.get_weapon_prof(char, w.name)[0].upcase

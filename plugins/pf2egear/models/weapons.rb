@@ -40,6 +40,10 @@ module AresMUSH
     # (`Pf2e::Staves`).
     attribute :staff_charges, :type => DataType::Integer, :default => 0
 
+    # The size of creature it was built for, where that isn't Small or Medium: `large` for a Giant barbarian's
+    # weapon (`Pf2egear::Oversized`).
+    attribute :built_for
+
     # The weapon it was bought as, while a shifting rune has its encounter copy in another shape
     # (`Pf2e::ShiftingRune`). Empty in its own shape.
     attribute :shape_of

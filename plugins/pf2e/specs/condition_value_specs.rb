@@ -12,10 +12,12 @@ module AresMUSH
     describe :condition_level do
 
       # Nothing alters a condition's value here: that is `Alterations`' own to answer, and this is about
-      # the arithmetic. Nor is anyone carrying too much, or holding a feat that grants a condition.
+      # the arithmetic. Nor is anyone carrying too much, wielding a weapon too large for them, or holding a
+      # feat that grants a condition.
       before(:each) do
         allow(Pf2e::Alterations).to receive(:condition) { |_char, _name, value| value }
         allow(Pf2egear::Bulk).to receive(:encumbered?).and_return(false)
+        allow(Pf2egear::Oversized).to receive(:wielded).and_return(nil)
         allow(Pf2e::Effects).to receive(:held_condition_grants).and_return([])
       end
 

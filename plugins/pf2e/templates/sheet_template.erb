@@ -46,6 +46,9 @@
 <%= "For conditional movement, see '%x172csheet%xn'." %>
 <% end %>
 <%= "#{item_color}Senses and Special Abilities%xn: #{specials}" %>
+<% heritage_reminders.each do |reminder| %>
+<%= "#{item_color}Heritage%xn: #{reminder}" %>
+<% end %>
 <%= section_line("Proficiencies") %>
 <%= "#{item_color}Weapons%xn: #{weapon_prof}" %>
 <% unless individual_weapon_prof.blank? %>

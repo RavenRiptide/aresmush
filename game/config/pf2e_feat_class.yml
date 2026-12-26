@@ -3773,8 +3773,10 @@ pf2e_feats:
         suboptions: [{"label": "{item|name}", "value": "melodious-spell"}]
         label: "Spellshape"
   Mercy:
+    repeatable: 3
     feat_choice:
-      summary: a mercy
+      summary: a Mercy
+      entry_lead: Conditions you can counteract
       options:
         Mercy of the Body: {}
         Mercy of Grace: {}
@@ -6860,6 +6862,7 @@ pf2e_feats:
     repeatable: 2
     feat_choice:
       summary: a type of invigoration
+      entry_lead: Conditions the elixir can counteract
       options:
         Mental Invigoration: {}
         Physical Invigoration: {}
@@ -6922,7 +6925,7 @@ pf2e_feats:
       options:
         Nimble: {}
         Savage: {}
-      summary: nimble or savage for your animal companion
+      summary: Nimble or Savage for your animal companion
     assoc_charclass:
       - Druid
     feat_type:
@@ -7351,7 +7354,7 @@ pf2e_feats:
   Second Blessing:
     # A blessing the champion holds already, from Blessing of the Devoted, is not offered again.
     feat_choice:
-      summary: a second blessing of the devoted
+      summary: a second Blessing of the Devoted
       options:
         Blessed Armament:
           prereq:
@@ -8215,7 +8218,7 @@ pf2e_feats:
       options:
         Nimble: {}
         Savage: {}
-      summary: nimble or savage for your animal companion
+      summary: Nimble or Savage for your animal companion
     assoc_charclass:
       - Champion
     feat_type:
@@ -8243,7 +8246,7 @@ pf2e_feats:
       options:
         Nimble: {}
         Savage: {}
-      summary: nimble or savage for your animal companion
+      summary: Nimble or Savage for your animal companion
     assoc_charclass:
       - Ranger
     feat_type:
@@ -8317,7 +8320,7 @@ pf2e_feats:
         prompt: "Select a lesson."
         choices: {"filter": ["item:tag:witch-lesson", {"lte": ["item:level", 10]}]}
     feat_choice:
-      summary: a major, greater or basic lesson
+      summary: a major, greater, or basic lesson
       from: lessons
       tiers:
         - basic

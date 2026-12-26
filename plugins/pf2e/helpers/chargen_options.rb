@@ -5,7 +5,8 @@ module AresMUSH
     # (`feat:<type>`), the options a feat or class choice offers (`choice:<name>`), or the spells a spell pick
     # could name (`spell:<list>:<rank>`). Each row is
     # `{ name, key, available, reason }`, where `key` opens the option's compendium card and `reason` says why
-    # an unavailable one can't be selected yet.
+    # an unavailable one can't be selected yet. A choice's rows also have `text` and `facts`, what an option without
+    # a card offers: `facts` are `{ label, value }`, each on a line of its own.
     #
     # A list holds what the game offers and nothing more. A feat for another ancestry or class, above the
     # character's level, or needing another heritage, subclass, or deity is left out rather than shown as
@@ -137,12 +138,16 @@ module AresMUSH
 
         choice, block = found
         rows = Pf2e.choice_options(char, choice, block).map do |option|
-          { name: option.to_s, key: option_key(block, option), available: true, reason: nil }
+          key = option_key(block, option)
+          { name: option.to_s, key: key, text: key ? nil : OptionText.of(char, choice, block, option),
+            facts: key ? [] : OptionText.facts(block, option), available: true, reason: nil }
         end
         rows.concat(locked_types(char, choice)) if companion_types?(block)
 
         rows.select { |row| matches?(filter, row[:name]) }
       end
+
+      COMPANION_TYPES = { 'from' => 'companion_types' }.freeze
 
       def self.companion_types?(block)
         block.is_a?(Hash) && block['from'].to_s == 'companion_types'
@@ -153,7 +158,7 @@ module AresMUSH
 
         Companion.locked_types(char, choice).map do |label, access|
           needs = PrereqWords.lines(access, [ charclass ]).map(&:last).to_sentence
-          { name: label, key: nil, available: false, reason: t('pf2e.cg_web_companion_needs', :type => label, :needs => needs) }
+          { name: label, key: option_key(COMPANION_TYPES, label), available: false, reason: t('pf2e.cg_web_companion_needs', :type => label, :needs => needs) }
         end
       end
 
@@ -233,12 +238,72 @@ module AresMUSH
         book.reject { |spell| spell.casecmp?(replace.to_s) }.sort.select { |spell| Staves.makeshift_choice(char, rank, replace, spell).ok? }
       end
 
-      # The card an option opens: a feat's or a spell's, or none.
+      # ------------------------------------------------------------------------------
+      # Cards
+      # ------------------------------------------------------------------------------
+
+      # The kind of card the options of a list have, by the list's own key in the choice.
+      POOL_CARDS = { 'from_feats' => 'feat', 'from_spells' => 'spell', 'from_formulas' => 'item', 'from_weapons' => 'item' }.freeze
+
+      # The same for a list worked out from the character, by its `from`. Domains, lessons, ancestries, skills,
+      # and the rest have no card.
+      SOURCE_CARDS = {
+        'subclass_spell' => 'spell', 'deity_cleric_spells' => 'spell', 'secondary_gift_spells' => 'spell',
+        'devotion_spells' => 'spell', 'companion_types' => 'minion', 'companion_specializations' => 'minion'
+      }.freeze
+
+      # The card an option opens, or nil: the one thing the option hands over. A shared name isn't enough, since
+      # Armor Proficiency's Light isn't the spell and Ciith Armaments' Fangs isn't the feat.
       def self.option_key(block, option)
-        return "spell:#{option}" if block.is_a?(Hash) && block['from_spells'].is_a?(Hash)
-        return "feat:#{option}" if Pf2e.choice_grants_feat?(block) || Global.read_config('pf2e_feats', option.to_s)
+        return nil unless block.is_a?(Hash)
+
+        kind = card_kind(block, option.to_s)
+        # A companion type's sizes share its card: "Horse (Large)" opens Horse.
+        option, = Companion.split_label(option) if companion_types?(block)
+        name = kind && Lookup.canonical(kind, option)
+
+        name ? Lookup.key(kind, name) : stage_key(block, option)
+      end
+
+      # The card of the advanced animal companion a named option makes the character's: Nimble opens Nimble Animal
+      # Companion.
+      def self.stage_key(block, option)
+        return nil unless Pf2e.choice_option_def(block, option)&.empty?
+
+        name = Lookup.canonical('minion', "#{option} Animal Companion")
+
+        name && Lookup.key('minion', name)
+      end
+
+      def self.card_kind(block, option)
+        pool = POOL_CARDS.keys.find { |key| block[key].is_a?(Hash) }
+        return POOL_CARDS[pool] if pool
+        return SOURCE_CARDS[block['from'].to_s.downcase] if block['from']
+
+        named = Pf2e.choice_option_def(block, option)
+        named && named_card_kind(named, option)
+      end
+
+      # A named option's kind: the feat or spell its grants name, or an action when it gives nothing of its own
+      # (Champion's Reaction).
+      def self.named_card_kind(named, option)
+        return 'action' if (named.keys - [ 'prereq' ]).empty?
+
+        grants = named['grants'].is_a?(Hash) ? named['grants'] : {}
+
+        return 'feat' if names?(grants['feat'], option)
+        return 'spell' if names?(grants['magic_stats'], option)
 
         nil
+      end
+
+      # Whether a grant names the option anywhere in it.
+      def self.names?(grant, option)
+        case grant
+        when Hash then grant.values.any? { |inner| names?(inner, option) }
+        when Array then grant.any? { |inner| names?(inner, option) }
+        else grant.to_s.casecmp?(option)
+        end
       end
     end
   end

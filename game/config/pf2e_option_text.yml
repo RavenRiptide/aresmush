@@ -1,0 +1,11 @@
+---
+# What an option of a choice offers, where the game's other data can't say it. The portal shows it with the option.
+# An entry is by the option's name, or by the choice's name and then the option's. A choice's own entry follows
+# whatever the option's grants already say (Sil Atavism).
+pf2e_option_text:
+  Blessed Armament: "Select one weapon or handwraps of mighty blows. You gain that armament's critical specialization effect, and you grant the armament a property rune of your choice from the following list: fearsome, ghost touch, returning, shifting, or vitalizing. During your daily preparations, you can change the spirit to inhabit a different armament, grant a different rune, or both."
+  Blessed Shield: "In your hands, a shield gains the minor reinforcing rune. As you go up in level, the shield gains the reinforcing rune of your level (lesser at 7th level, moderate at 10th level, greater at 13th level, major at 16th level, and supreme at 19th level). If your shield already has the appropriate reinforcing rune for your level, or if it's a sturdy shield of the same level as the appropriate reinforcing rune, the shield's Hardness instead increases by 1."
+  Blessed Swiftness: "You gain a +5-foot status bonus to Speed. If you're mounted, your mount gains the bonus instead. In addition, when the movement of one of your allies triggers an enemy's reaction while the ally is in your champion's aura, the ally gains a +2 status bonus to all defenses against that reaction."
+  Sil Atavism:
+    Arctic: "You gain cold resistance equal to half your level (minimum 1)."
+    Seer: "You also gain a +1 circumstance bonus to checks to Identify Magic and to Decipher Writing of a magical nature."

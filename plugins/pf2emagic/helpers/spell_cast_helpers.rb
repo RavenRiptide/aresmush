@@ -444,6 +444,35 @@ module AresMUSH
       caster_stats
     end
 
+    # The tradition an innate spell is cast as, where its caster may decide each time: a Mountainkeeper egalrin
+    # casts a spell from their heritage or an egalrin ancestry feat as divine or primal. A heritage says so with
+    # `casts_as: { traditions: [ divine, primal ], trait: egalrin }`, the trait being the one its ancestry's feats
+    # have. `words` is what the caster said; answers nil where they said neither or have no such choice.
+    def self.innate_cast_as(char, spell, words)
+      heritage = Global.read_config('pf2e_heritage', (char.pf2_base_info || {})['heritage'].to_s)
+      choice = heritage.is_a?(Hash) ? heritage['casts_as'] : nil
+      said = choice && Array(words).map { |word| word.to_s.downcase }.find { |word| Array(choice['traditions']).include?(word) }
+
+      return nil unless said
+
+      feats = Pf2e.feats_in_play(char).uniq.filter_map { |name| Global.read_config('pf2e_feats', name) }
+                  .select { |info| info.is_a?(Hash) && Array(info['traits']).include?(choice['trait']) }
+
+      innate_names([ heritage ] + feats).any? { |name| name.casecmp?(spell.to_s) } ? said : nil
+    end
+
+    # Every innate spell named anywhere in this config, whichever way a feat gives it.
+    def self.innate_names(info)
+      case info
+      when Hash
+        info.flat_map { |key, value| key == 'innate_spell' && value.is_a?(Hash) ? Array(value['name']).map(&:to_s) : innate_names(value) }
+      when Array
+        info.flat_map { |one| innate_names(one) }
+      else
+        []
+      end
+    end
+
     def self.cast_innate_spell(char, spell, target_list)
       return t('pf2emagic.not_caster') unless Pf2emagic.is_caster?(char)
       magic = char.magic

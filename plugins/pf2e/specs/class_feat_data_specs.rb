@@ -856,7 +856,8 @@ module AresMUSH
       end
 
       {
-        'condition_rules' => [ 'Khazadi Doughtiness', 'Aura of Courage', 'Vigorous Health', 'Stubborn Persistence' ],
+        'condition_rules' => [ 'Khazadi Doughtiness', 'Aura of Courage', 'Vigorous Health', 'Stubborn Persistence', 'Fast Recovery' ],
+        'affliction_recovery' => [ 'Fast Recovery' ],
         'concealment' => [ 'Blind-Fight', 'Supernatural Senses' ],
         'map_counts' => [ 'Furious Focus' ],
         'map_repeats_free' => [ 'Slippery Prey' ],
@@ -872,7 +873,7 @@ module AresMUSH
       it "should name real conditions, each with something to do" do
         rows('condition_rules').each do |name, row|
           expect(@conditions).to have_key(row['condition']), name
-          expect(row.keys & %w{eases_by gained_less flat_check}).not_to be_empty, name
+          expect(row.keys & %w{eases_by rest_eases_by gained_less flat_check}).not_to be_empty, name
         end
       end
 

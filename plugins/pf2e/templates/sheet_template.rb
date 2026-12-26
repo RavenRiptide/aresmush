@@ -234,6 +234,10 @@ module AresMUSH
         held.empty? ? "None." : held.sort.join(", ")
       end
 
+      def heritage_reminders
+        HeritageReminder.of(@char)
+      end
+
       # Including the ones another brought with it, and saying which: a grabbed character is off-guard,
       # and the sheet should say why.
       def conditions

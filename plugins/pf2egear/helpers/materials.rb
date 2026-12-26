@@ -115,10 +115,10 @@ module AresMUSH
                                  'rpp' => ((table['rpp'] || {})[rarity]).to_i })
       end
 
-      # What `buy/material` would sell this character: `{ 'category', 'name', 'info', 'material', 'cost',
-      # 'rpp' }`, or an Err. The item's own rarity goes through item access as any purchase does. The
+      # What `buy/material` would sell this character: `{ 'category', 'name', 'label', 'info', 'material', 'cost',
+      # 'rpp' }`, or an Err. A larger weapon's price comes from its larger Bulk and isn't doubled as well. The item's own rarity goes through item access as any purchase does. The
       # material's rarity doesn't block it, and costs RPP instead (house rule).
-      def self.quote(char, typed_category, typed_name, typed_material, typed_grade)
+      def self.quote(char, typed_category, typed_name, typed_material, typed_grade, typed_size = nil)
         category = Inventory.shop_category(typed_category)
 
         return Pf2e::Err.new(:bad_category, 'pf2egear.material_category') unless %w{weapons armor shields}.include?(category)
@@ -133,12 +133,23 @@ module AresMUSH
           return Pf2e::Err.new(:no_access, 'pf2egear.no_access', 'item' => name, 'rarity' => Pf2e::ItemAccess.rarity(info))
         end
 
+        size = nil
+
+        if typed_size
+          found = Oversized.ordered(char, category, name, info, typed_size)
+
+          return found if found.err?
+
+          size = found.state
+          info = Oversized.sized(info, size)
+        end
+
         made = prepare(category, name, info, typed_material, typed_grade)
 
         return made if made.err?
 
         level = made.state['info']['level'].to_i
-        label = label(name, made.state['material'])
+        label = label(Oversized.name(name, size), made.state['material'])
 
         return Pf2e::Err.new(:too_high, 'pf2egear.material_too_high', 'item' => label, 'level' => level) if level > char.pf2_level.to_i
 
@@ -153,7 +164,7 @@ module AresMUSH
         return Pf2e::Err.new(:no_rpp, 'pf2egear.material_needs_rpp', 'item' => label, 'rpp' => rpp,
                              'rarity' => made.state['rarity'], 'held' => held) if rpp > held
 
-        Pf2e::Ok.new(:state => made.state.merge('category' => category, 'name' => name, 'cost' => cost))
+        Pf2e::Ok.new(:state => made.state.merge('category' => category, 'name' => name, 'label' => label, 'cost' => cost))
       end
 
       # "Longsword (cold iron, standard grade)".

@@ -30,3 +30,5 @@ At the start of your turn, the game tells you your actions, your effects and how
 
 `encounter/enter <aura>=<target>,<target>`: Marks which combatants are inside one of your auras. They get the aura's effects, following its rules for allies and enemies.
 `encounter/leave <aura>=<target>`: Marks that a combatant has left your aura, which ends its effects on them.
+%t **Note:** Use `encounter/enter champions-aura=<target>` for a champion's aura, whether you're a champion or have Champion Dedication.
+`encounter/option <target>=blessed-swiftness/on`: **GM.** Turns on an ally's +2 from a champion's Blessed Swiftness before you roll a reaction that the ally's movement triggered. The ally must be inside the aura. Use `/off` after the reaction. For more information about `encounter/option`, see `help encounter/as`.

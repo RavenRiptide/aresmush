@@ -12,7 +12,7 @@ module AresMUSH
       # What the two commands printed before they went through the runner.
       KHAZADI_LORE_SAID = [
         "This feat grants the skill Khazad Lore.",
-        "Your background grants you Additional Lore, with Khazad Lore already chosen for it.",
+        "You gain Additional Lore, with Khazad Lore already chosen for it.",
         "You are already trained in Crafting and Religion, so this feat gives you 2 free skills to assign instead. Your skills have been unlocked. Assign them using '%xwskill/set free=<skill>%xn%xc', then enter '%xwcommit featskills%xn%xc' to lock your skills again. You must do this before you can take another feat."
       ].freeze
       VOICE_OF_NATURE_SAID = [].freeze

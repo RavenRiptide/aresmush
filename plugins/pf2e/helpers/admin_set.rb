@@ -154,7 +154,8 @@ module AresMUSH
       end
 
       # What a character chose for a feat or a class, which staff restore where it was lost. It is
-      # recorded against a feat or feature they hold, or a choice they have already made.
+      # recorded against a feat or feature they hold, a choice their heritage carries, or a choice they have
+      # already made.
       def self.plan_choice(words, state, target)
         deleting = words.first.to_s.casecmp?('delete')
         name, label = (deleting ? words.drop(1) : words).join(' ').split(':', 2).map { |part| part.to_s.strip }
@@ -163,7 +164,7 @@ module AresMUSH
 
         sheet = state['sheet'] || {}
         holding = (sheet['feats'] || {}).values.flatten + (sheet['features'] || {}).values.flatten +
-                  (sheet['feat_choices'] || {}).keys
+                  (sheet['feat_choices'] || {}).keys + heritage_choices(state)
         held = holding.find { |one| one.to_s.casecmp?(name) }
 
         return Err.new(:not_in_list, 'pf2e.not_in_list', 'option' => name) unless held
@@ -171,6 +172,13 @@ module AresMUSH
         return ok(state, 'Choice').with_grant('make_choice', 'choice' => held, 'label' => label) unless deleting
 
         ok(state, 'Choice').with_revocation('make_choice', 'choice' => held, 'label' => label)
+      end
+
+      def self.heritage_choices(state)
+        heritage = (state['base_info'] || {})['heritage'].to_s
+        return [] if heritage.empty?
+
+        Pf2e.level_feat_choices((state['config'].read('pf2e_heritage') || {})[heritage]).keys
       end
 
       def self.plan_spell_list(words, state, target)

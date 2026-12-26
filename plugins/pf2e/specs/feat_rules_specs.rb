@@ -159,7 +159,7 @@ module AresMUSH
       # Two grants of the same kind are the better of the two, not the sum.
       it "should take the better of two grants" do
         @char.update(:pf2_feats => { 'general' => [ 'Cave Climber' ], 'ancestry' => [ "Gecko's Grip" ] },
-                     :pf2_base_info => { 'heritage' => 'Cliffscale Lizardfolk' })
+                     :pf2_base_info => { 'heritage' => 'Pantli' })
 
         expect(Pf2e::Stat.total(reread, 'speed', 'climb')).to eq 15
       end

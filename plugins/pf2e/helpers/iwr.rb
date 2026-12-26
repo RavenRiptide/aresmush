@@ -252,7 +252,7 @@ module AresMUSH
       end
 
       def self.label(entry)
-        type = Array(entry['type']).join('/')
+        type = entry['label'] || Array(entry['type']).join('/')
         excepted = Array(entry['exceptions']).map { |one| one.is_a?(Hash) ? (one['label'].to_s.split('.').last || 'some') : one }
 
         doubled = Array(entry['doubleVs']).map { |one| one.is_a?(Hash) ? (one['label'].to_s.split('.').last || 'some') : one }

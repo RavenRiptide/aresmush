@@ -63,11 +63,12 @@ module AresMUSH
       char.save
     end
 
-    # A shield's Hit Points as plain data: `{ current:, max:, broken: }`.
+    # A shield's Hit Points as plain data: `{ current:, max:, broken: }`. Damage taken while Blessed Shield
+    # raised its Hit Points can be more than it has without the blessing, which leaves it at 0.
     def self.shield_hp(item)
       max = ShieldRunes.max_hp(item)
 
-      { current: max - item.damage.to_i, max: max, broken: Pf2e::ShieldBlock.broken?(item) }
+      { current: [ max - item.damage.to_i, 0 ].max, max: max, broken: Pf2e::ShieldBlock.broken?(item) }
     end
 
     # The same, for a game screen: the current Hit Points turn red once the shield is broken.
@@ -138,7 +139,9 @@ module AresMUSH
     def self.get_item_name(item)
       nickname = item.respond_to?(:nickname) ? item.nickname : nil
 
-      nickname ? "#{nickname} (#{item.name})" : item.name
+      name = Oversized.label(item)
+
+      nickname ? "#{nickname} (#{name})" : name
     end
 
     def self.get_rune_value(object, type, subtype)

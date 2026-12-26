@@ -1,7 +1,7 @@
 module AresMUSH
   module Pf2e
 
-    # The daily choices that change a character's spells, three kinds of pick in `DailyChoices::KINDS`:
+    # The daily choices that change a character's spells, four kinds of pick in `DailyChoices::KINDS`:
     #
     #   daily_choice:                # Versatile Signature: one signature spell swapped for another
     #     switch: versatile          # spell of its rank from the repertoire, as `<signature>: <new>`
@@ -24,9 +24,14 @@ module AresMUSH
     #     count: { trained: 2, master: 3, legendary: 4 }   # how many, by spell DC rank
     #     lasts: until_changed
     #
-    # A swapped signature spell and a lent focus spell are laid over the character's spellcasting entries
-    # as they are read (`adjust`, from `Pf2emagic::Entries.for_magic`), so casting, the magic display and
-    # the focus pool all see them, and nothing is written to the sheet. The scrolls are items, made by
+    #   daily_choice:                # a Fey-Touched gnome: their innate cantrip changed for another
+    #     switch: feytouched         # the innate spell grant this changes says `daily: feytouched`
+    #     pick: innate_cantrip
+    #     lasts: until_changed
+    #
+    # A swapped signature spell, a lent focus spell, and a changed cantrip are laid over the character's entries
+    # as they are read (`adjust`, from `Pf2emagic::Entries.for_magic`, and `innate_changed`), so casting, the
+    # magic display and the focus pool all see them, and nothing is written to the sheet. The scrolls are items, made by
     # `DailyChoices.brew!` beside Cauldron's batch and gone at the next rest.
     module DailySpells
 
@@ -41,6 +46,7 @@ module AresMUSH
         forces = DailyChoices.in_force(char).values
         swaps = forces.filter_map { |pick, block| block['pick'].to_s == 'signature' ? pick['swap'] : nil }
         lent = forces.filter_map { |pick, block| block['pick'].to_s == 'focus_spell' ? pick['lent'] : nil }
+        entries = innate_entries(magic, entries) if forces.any? { |_pick, block| block['pick'].to_s == INNATE_CANTRIP }
 
         return entries if swaps.empty? && lent.empty?
 
@@ -48,6 +54,65 @@ module AresMUSH
           entry = swapped(entry, swaps)
           lent_to(entry, lent)
         end
+      end
+
+      # ------------------------------------------------------------------------------
+      # An innate cantrip changed for another
+
+      INNATE_CANTRIP = 'innate_cantrip'.freeze
+
+      # Innate grants with each cantrip a pick in force has changed. A grant says which daily choice may change
+      # it, by its switch.
+      def self.innate_changed(magic, grants)
+        return grants unless grants.any? { |grant| grant['daily'] }
+
+        char = magic.respond_to?(:character) ? magic.character : nil
+        return grants unless char && !DailyChoices.picks(char).empty?
+
+        forces = DailyChoices.in_force(char)
+
+        grants.map do |grant|
+          pick, block = forces[grant['daily'].to_s]
+
+          block && block['pick'].to_s == INNATE_CANTRIP ? grant.merge('name' => pick['pick']) : grant
+        end
+      end
+
+      # The innate entries, with the changed cantrips in place of the ones they replaced.
+      def self.innate_entries(magic, entries)
+        stored = Pf2emagic::Entries.innate_grants(magic)
+        moved = stored.zip(innate_changed(magic, stored)).reject { |before, after| before == after }
+
+        entries.map do |entry|
+          next entry unless entry['category'].to_s == Pf2emagic::Entries::INNATE
+
+          known = (entry['known'] || {}).transform_values { |spells| Array(spells).dup }
+
+          moved.each do |before, after|
+            next unless [ before['tradition'], before['cast_stat'] ] == [ entry['tradition'], entry['ability'] ]
+
+            spells = known[before['level'].to_s]
+            at = spells&.index(before['name'])
+            spells[at] = after['name'] if at
+          end
+
+          entry.merge('known' => known)
+        end
+      end
+
+      # The cantrips a pick may change it to: any their grant's tradition allows, but the ones they already have
+      # innately from elsewhere.
+      def self.cantrip_offer(char, block)
+        grants = Pf2emagic::Entries.innate_grants(char.magic)
+        changing, others = grants.partition { |grant| grant['daily'].to_s == block['switch'].to_s }
+        return [] if changing.empty?
+
+        held = others.map { |grant| grant['name'].to_s.downcase }
+
+        Pf2emagic.find_common_spells(char).reject { |name, _info| held.include?(name.to_s.downcase) }.select do |_name, info|
+          Pf2emagic::SpellPick.check_innate('rank' => 'cantrip', 'granted_rank' => changing.first['level'],
+                                            'tradition' => changing.first['tradition'], 'details' => info).nil?
+        end.keys.map(&:to_s).sort
       end
 
       def self.swapped(entry, swaps)

@@ -36,6 +36,17 @@ module AresMUSH
         hp.update(:damage => [ hp.damage.to_i + amount, max ].min)
       end
 
+      # Runs a change that can raise the maximum, and leaves current Hit Points where they were.
+      def self.keeping_current(char)
+        before = max_hp(char)
+        done = yield
+        rise = before ? max_hp(char) - before : 0
+
+        char.hp.update(:damage => char.hp.damage.to_i + rise) if rise.positive?
+
+        done
+      end
+
       def self.max_hp(char)
         char.hp ? Pf2eHP.get_max_hp(char) : nil
       end

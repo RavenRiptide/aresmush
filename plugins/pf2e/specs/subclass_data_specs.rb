@@ -29,24 +29,59 @@ module AresMUSH
         [ [ 1, info['chargen'] ] ] + (info['advance'] || {}).map { |level, block| [ level.to_i, block ] }
       end
 
+      # Every block that gives spells: the specialty's own levels, and those of each option it offers (Wild's
+      # Granted Spell), as [ where, level, magic_stats ].
+      def spell_blocks
+        @specialty.flat_map do |charclass, specialties|
+          (specialties || {}).flat_map do |name, info|
+            options = ((info || {})['choose'] || {})['options'] || {}
+            sources = [ [ "#{charclass} #{name}", info ] ] +
+                      options.map { |option, given| [ "#{charclass} #{name} (#{option})", given ] }
+
+            sources.flat_map do |where, given|
+              level_blocks(given || {}).map { |level, block| [ where, level, (block || {})['magic_stats'] || {} ] }
+            end
+          end
+        end
+      end
+
       # A spell a specialty hands over by a name the game no longer has is learned and then cannot be
       # cast: Enigma's muse granted True Strike, which the remaster calls Sure Strike.
       it "should give only spells the game has" do
-        missing = @specialty.flat_map do |charclass, specialties|
-          specialties.flat_map do |name, info|
-            level_blocks(info || {}).flat_map do |level, block|
-              stats = (block || {})['magic_stats'] || {}
-
-              %w(addrepertoire addspellbook addspell).flat_map do |key|
-                (stats[key] || {}).values.flatten.compact
-                                  .reject { |spell| @spells.key?(spell) || spell.to_s.casecmp?('open') }
-                                  .map { |spell| "#{charclass} #{name} level #{level}: #{spell}" }
-              end
-            end
+        missing = spell_blocks.flat_map do |where, level, stats|
+          %w(addrepertoire addspellbook addspell).flat_map do |key|
+            (stats[key] || {}).values.flatten.compact
+                              .reject { |spell| @spells.key?(spell) || spell.to_s.casecmp?('open') }
+                              .map { |spell| "#{where} level #{level}: #{spell}" }
           end
         end
 
         expect(missing).to eq []
+      end
+
+      # Locking a character goes through each rank's spells one by one, so a bare name there raises.
+      it "should list the spells it adds at each rank" do
+        bare = spell_blocks.flat_map do |where, level, stats|
+          %w(addrepertoire addspellbook).flat_map do |key|
+            (stats[key] || {}).reject { |_rank, spells| spells.is_a?(Array) }
+                              .map { |rank, spells| "#{where} level #{level} #{key} #{rank}: #{spells}" }
+          end
+        end
+
+        expect(bare).to eq []
+      end
+
+      # Each patron teaches the familiar a 1st-rank spell, either outright or through every option of its choice.
+      it "should give every witch patron a 1st-rank spell for the familiar" do
+        spells = lambda { |info| ((((info || {})['chargen'] || {})['magic_stats'] || {})['addspellbook'] || {})[1] }
+
+        without = @specialty['Witch'].reject do |_name, info|
+          options = ((info['choose'] || {})['options'] || {}).values
+
+          spells.call(info).present? || (options.any? && options.all? { |option| spells.call(option).present? })
+        end
+
+        expect(without.keys).to eq []
       end
 
       describe "sorcerous gifts that follow a bloodline's 1st-level choice" do

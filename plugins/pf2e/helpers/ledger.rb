@@ -209,9 +209,10 @@ module AresMUSH
       end
 
       # `below_top` is an at-will grant's rank, counted down from the highest the character casts
-      # (Grown of Oak). Every other grant leaves it out, so it is in a record only when it is given.
-      INNATE_FIELDS = %w(name level tradition cast_stat below_top).freeze
-      INNATE_OPTIONAL = %w(below_top).freeze
+      # (Grown of Oak), and `daily` the daily choice that may change the spell (a Fey-Touched gnome's cantrip).
+      # Every other grant leaves them out, so each is in a record only when it is given.
+      INNATE_FIELDS = %w(name level tradition cast_stat below_top daily).freeze
+      INNATE_OPTIONAL = %w(below_top daily).freeze
 
       # An innate spell grant in a fixed shape: the fields the magic object keeps, with a rank written
       # as a number ("1" and 1 are the same rank) and 'cantrip' left as a word.

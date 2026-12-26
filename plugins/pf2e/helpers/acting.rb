@@ -807,7 +807,8 @@ module AresMUSH
 
         if dc.nil? && against && scene.target
           defence = Resolve.defence(scene.target.holder, against,
-                                    :options => attacker_seen(scene) + Resolve.statistic_option(kind, stat_name),
+                                    :options => attacker_seen(scene) + Resolve.statistic_option(kind, stat_name) +
+                                                Resolve.attempted(against, check['options']),
                                     :extra => defender_extra(scene, said, against))
           dc = defence && defence['dc']
         end
@@ -1208,6 +1209,7 @@ module AresMUSH
         end
 
         return nil unless weapon
+        return nil if !weapon.equipped && Pf2egear::Oversized.equip_refusal(holder, weapon)
 
         weapon.update(:equipped => true) unless weapon.equipped
         weapon
@@ -1972,7 +1974,7 @@ module AresMUSH
           mechanics = DragonBreath.typed(scene.actor.holder, spell, mechanics)
           mechanics = Companion::Riding.heal_mount(scene, spell, mechanics, target)
           attack = mechanics['attack']
-          out['about'] = DamageAbout.of_spell(mechanics, spell)
+          out['about'] = DamageAbout.of_spell(mechanics, spell, casting)
 
           next if immune?(mechanics['traits'], out, target, DamageAbout.spell(spell))
           formulas = Adjustments.spell_damage(scene.actor.holder, mechanics, spell_damage(mechanics, rank))
@@ -2075,13 +2077,13 @@ module AresMUSH
         end
 
         unless held.empty?
-          out['about'] = pieces.flat_map { |piece| DamageAbout.of_spell(piece['mechanics'], piece['spell']) }.uniq
+          out['about'] = pieces.flat_map { |piece| DamageAbout.of_spell(piece['mechanics'], piece['spell'], casting) }.uniq
           deal(each, target, held, out, :critical => degree == (attack ? Degree::CRITICAL_SUCCESS : Degree::CRITICAL_FAILURE))
         end
 
         pieces.each do |piece|
           mechanics, formulas = piece.values_at('mechanics', 'formulas')
-          out['about'] = DamageAbout.of_spell(mechanics, piece['spell'])
+          out['about'] = DamageAbout.of_spell(mechanics, piece['spell'], casting)
 
           case piece['way']
           when :attack then outcome(each, mechanics, degree, formulas, out) if degree
@@ -2440,9 +2442,9 @@ module AresMUSH
         end
 
         # A save against a spell knows it is one (`item:type:spell`), which a bonus to saves against spells
-        # asks: Root Magic, and the like.
-        check = Check.of(target.holder, 'save', save, Resolve.seen_as(scene.actor.holder, 'origin') + Array(mechanics['traits']) +
-                                                      Array(spell).flat_map { |one| DamageAbout.spell(one) })
+        # asks: Root Magic, and the like. Every spell is magical, which Superstitious Resilience asks.
+        check = Check.of(target.holder, 'save', save, Resolve.seen_as(scene.actor.holder, 'origin') + Resolve.save_facts(mechanics['traits']) +
+                                                      [ 'magical' ] + inflicted(mechanics) + Array(spell).flat_map { |one| DamageAbout.spell(one) })
         # Standard or greater cover helps a Reflex save against an area.
         extra = save == 'reflex' && mechanics['area'] ? [ Resolve.cover_modifier(cover_of(scene, {}), 'reflex') ].compact : []
         spared = Incapacitation.spares?(mechanics['traits'], target.holder, :rank => mechanics['cast_rank'],
@@ -2456,6 +2458,13 @@ module AresMUSH
         out['detail'] += detail_lines("#{target.label}'s #{save}", save, result, nil)
 
         result['degree']
+      end
+
+      # The conditions a failed save would leave, as a rule about saves against them asks: `inflicts:prone`,
+      # for a Rock khazad.
+      def self.inflicted(mechanics)
+        (mechanics['outcomes'] || {}).values.flatten.grep(Hash).filter_map { |one| one['condition'] }.uniq
+                                     .map { |one| "inflicts:#{Domains.slug(one)}" }
       end
 
       # What an outcome leaves on the target. Where it leaves nothing the engine can set and deals no

@@ -3417,11 +3417,12 @@ pf2e_effects:
     level: 1
     duration: {"unit": "unlimited", "value": -1, "expiry": null, "sustained": false}
     traits: []
-    description: "Granted by Blessed Swiftness%rYou gain a +2 status bonus to all defenses against reactions triggered by your movement."
+    description: "Granted by Blessed Swiftness%rWhile you're in the champion's aura, you gain a +2 status bonus to all defenses against reactions triggered by your movement."
     rules:
       - key: "RollOption"
         option: "blessed-swiftness"
         toggleable: true
+        value: false
         label: "Defending against a reaction triggered by your movement"
       - key: "FlatModifier"
         selector: ["ac", "fortitude", "reflex", "will"]

@@ -161,6 +161,11 @@ pf2e_feats:
         path: "system.attributes.hp.recoveryMultiplier"
         mode: "add"
         value: 1
+    affliction_recovery:
+      - { trait: disease, extra: 1, save: fortitude }
+      - { trait: poison, extra: 1, save: fortitude }
+    condition_rules:
+      - { condition: Drained, rest_eases_by: 2 }
   Feather Step:
     feat_type:
       - General

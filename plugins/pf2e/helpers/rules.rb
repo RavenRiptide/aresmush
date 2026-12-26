@@ -582,6 +582,12 @@ module AresMUSH
           # physical damage from an unholy source. Tested against the damage's own facts.
           'definition' => row['definition'],
           'value' => row['value'] ? Formula.value(row['value'], context) : nil }
+          .merge(custom?(row) ? { 'label' => row['label'] } : {})
+      end
+
+      # A `custom` type is known only by its description, so its label is what a sheet calls it.
+      def self.custom?(row)
+        row['label'] && Array(row['type']).any? { |type| type.to_s == 'custom' }
       end
 
       # Every declaration of a kind whose circumstances are met. Neither a modifier nor a write, so it

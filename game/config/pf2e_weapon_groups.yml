@@ -51,5 +51,5 @@ pf2e_weapon_groups:
     crit_spec: "The weapon pierces the target, weakening its attacks. The target is clumsy 1 until the start of your next turn."
     crit_spec_effects: [{"condition": "Clumsy", "value": 1, "until": "next-turn-start"}]
   Sword:
-    crit_spec: "The target is made off-balance by your attack, becoming flat-footed until the start of your next turn."
+    crit_spec: "The target is made off-balance by your attack, becoming off-guard until the start of your next turn."
     crit_spec_effects: [{"condition": "Off-Guard", "until": "next-turn-start"}]

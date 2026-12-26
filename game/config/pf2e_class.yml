@@ -252,6 +252,20 @@ pf2e_class:
     key_abil:
       - Strength
     HP: 12
+    feat_choice:
+      # The Giant instinct's free larger weapon. Giant opens it in chargen, and Instinct Ability opens it for an
+      # archetype barbarian. The weapon is made when the character is approved or finishes the level.
+      Titan Mauler:
+        summary: a Large weapon worth 9 gp or less at its usual size
+        prereq:
+          specialize:
+            - Giant
+        from_weapons:
+          max_price: 900
+          larger: true
+        gives_item:
+          category: weapons
+          size: large
     chargen:
       choose_feat:
         - charclass
@@ -1674,7 +1688,7 @@ pf2e_class:
   Investigator:
     feat_choice:
       Skillful Lessons:
-        summary: skill feat for a skill with an Intelligence, Wisdom, or Charisma key ability
+        summary: skill feat for a skill with Intelligence, Wisdom, or Charisma as its key attribute
         from_feats:
           feat_type: Skill
           skill_key_abil:
@@ -1936,7 +1950,7 @@ pf2e_class:
     HP: 10
     feat_choice:
       Qi Tradition:
-        summary: divine or occult qi spells
+        summary: a tradition for your qi spells, divine or occult
         options:
           Divine:
             grants:
@@ -3166,7 +3180,7 @@ pf2e_class:
         source: Vivacious Speed
     feat_choice:
       Stylish Tricks:
-        summary: Acrobatics or style skill feat
+        summary: an Acrobatics or style skill feat
         from_feats:
           feat_type: Skill
           assoc_skill:

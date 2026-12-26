@@ -132,6 +132,27 @@ module AresMUSH
         degree == Degree::CRITICAL_SUCCESS || successes.positive? ? -1 : 0
       end
 
+      # How many more stages than usual each success moves a holder's affliction, from `affliction_recovery` rows
+      # on a feat or heritage: `{ trait: poison, extra: 1 }` for a Strong-Blooded khazad. A row naming a `save`, as
+      # Fast Recovery's do, counts only for an affliction that asks for that one. The most any row gives counts.
+      def self.extra_recovery(holder, entry)
+        FeatKeys.rows(holder, 'affliction_recovery')
+                .select { |_from, row| Array(entry['traits']).include?(row['trait'].to_s) }
+                .select { |_from, row| row['save'].nil? || row['save'].to_s.casecmp?(entry['save'].to_s) }
+                .map { |_from, row| row['extra'].to_i }.max.to_i
+      end
+
+      # `step`, with what the holder's extra recovery makes of a success. A virulent affliction then eases on
+      # every success, by 1 fewer than another would: 1 stage for a success and 2 for a critical success.
+      def self.recovered(holder, entry, degree)
+        extra = extra_recovery(holder, entry)
+        usual = step(degree, entry['virulent'], entry['successes'].to_i)
+
+        return usual if extra.zero? || degree < Degree::SUCCESS
+
+        step(degree, false, 0) - extra + (entry['virulent'] ? 1 : 0)
+      end
+
       # ------------------------------------------------------------------------------
       # Catching one, and its course
 
@@ -166,7 +187,7 @@ module AresMUSH
       def self.save(encounter, target, entry, out)
         source = encounter && entry['by'] ? Combatants.find(encounter, entry['by']) : nil
         origin = source&.ok? ? source.state.holder : nil
-        check = Check.of(target.holder, 'save', entry['save'], (origin ? Resolve.seen_as(origin, 'origin') : []) + entry['traits'])
+        check = Check.of(target.holder, 'save', entry['save'], (origin ? Resolve.seen_as(origin, 'origin') : []) + Resolve.save_facts(entry['traits']))
         spared = origin ? Incapacitation.spares?(entry['traits'], target.holder, :source => origin) : false
         result = Resolve.roll(check, :dc => entry['dc'], :shift => Incapacitation.shift(spared, :theirs))
 
@@ -246,7 +267,7 @@ module AresMUSH
 
       def self.again(encounter, target, entry, round, out)
         degree = save(encounter, target, entry, out)
-        moved = step(degree, entry['virulent'], entry['successes'].to_i)
+        moved = recovered(target.holder, entry, degree)
         entry = entry.merge('successes' => degree >= Degree::SUCCESS && moved.zero? ? entry['successes'].to_i + 1 : 0)
 
         stage(encounter, target, entry, entry['stage'].to_i + moved, out, round)

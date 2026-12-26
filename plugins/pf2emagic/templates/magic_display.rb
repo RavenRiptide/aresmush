@@ -182,7 +182,7 @@ module AresMUSH
       end
 
       def innate_spells
-        spell_list = Pf2emagic::Entries.innate_grants(@magic)
+        spell_list = Pf2emagic::Entries.innate_in_play(@magic)
         prof = @magic.tradition['innate'][1]
 
         spell_list.map { |grant| format_innate_spells(@char, grant['name'], grant, prof) }

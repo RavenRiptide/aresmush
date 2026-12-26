@@ -316,7 +316,7 @@ module AresMUSH
 
           rows = ChargenOptions.choice_rows(char, name, '')
 
-          choice.merge(line: t('pf2e.cg_web_choice_line', :choice => name, :summary => Pf2e.choice_summary(block)),
+          choice.merge(line: t('pf2e.cg_web_choice_line', :choice => name, :summary => Pf2e.with_article(Pf2e.choice_summary(block))),
                        left_line: left > 1 ? t('pf2e.cg_web_choice_left', :count => left) : nil,
                        rows: choice[:companion] || rows.size <= Pf2e::CHOICE_INLINE_LIMIT ? rows : nil)
         end

@@ -1,19 +1,20 @@
 module AresMUSH
   module Pf2egear
 
-    # `buy/material <category>=<item>/<material>/<grade>`: buys a weapon, armor, or shield made of a precious
-    # material (`Pf2egear::Materials`). An uncommon material costs 2 RPP on top of the price, and a rare one 4.
+    # `buy/material <category>=<item>/<material>/<grade>[/<size>]`: buys a weapon, armor, or shield made of a
+    # precious material (`Pf2egear::Materials`). An uncommon material costs 2 RPP on top of the price, and a rare
+    # one 4. A weapon can be built for a larger creature (`Pf2egear::Oversized`).
     class PF2BuyMaterialCmd
       include CommandHandler
 
-      attr_accessor :category, :item_name, :material, :grade
+      attr_accessor :category, :item_name, :material, :grade, :size
 
       def parse_args
         args = cmd.parse_args(ArgParser.arg1_equals_arg2)
         self.category = downcase_arg(args.arg1)
 
-        parts = args.arg2.to_s.split('/').map(&:strip)
-        self.item_name, self.material, self.grade = parts.map { |one| one.empty? ? nil : one }
+        parts = args.arg2.to_s.split('/', 4).map(&:strip)
+        self.item_name, self.material, self.grade, self.size = parts.map { |one| one.empty? ? nil : one }
       end
 
       def required_args
@@ -28,12 +29,12 @@ module AresMUSH
       end
 
       def handle
-        quote = Materials.quote(enactor, self.category, self.item_name, self.material, self.grade)
+        quote = Materials.quote(enactor, self.category, self.item_name, self.material, self.grade, self.size)
 
         return if Pf2e::CharState.emit_error!(client, quote)
 
         state = quote.state
-        label = Materials.label(state['name'], state['material'])
+        label = state['label']
 
         if state['rpp'].positive?
           refused = Player.spend_rpp(enactor, state['rpp'], "Precious material: #{label}")

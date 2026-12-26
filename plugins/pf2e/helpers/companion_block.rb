@@ -35,7 +35,7 @@ module AresMUSH
             # Only what it is trained in: a skill a stat block leaves out is read as its attribute, which is
             # what an untrained companion's skill is.
             'skills' => stats['skills'].to_h { |skill, held| [ skill, held['value'] ] },
-            'speeds' => stats['speeds'],
+            'speeds' => Riding.speeds(npc, stats['speeds']),
             'senses' => stats['senses'],
             'immunities' => [],
             'resistances' => {},

@@ -94,6 +94,7 @@ A nimble or savage companion has its type's advanced maneuver, which `sheet/comp
 %t **Note:** While you're mounted, you take a -2 circumstance penalty to Reflex saves, and Mount is the only move action you can use.
 %t **Note:** When you ride your own companion, you and it share one multiple attack penalty. If you Strike and then your companion Strikes, its Strike takes a -5 penalty.
 %t **Note:** A companion carrying a rider can use only its land Speed, and can't move in a turn it Supports you. A companion with the mount special, such as a horse, can do both.
+%t **Note:** With Blessed Swiftness, your mount gains the bonus to Speed while you ride it, and you don't.
 %t **Note:** If your mount leaves the encounter, falls unconscious, or dies, you're no longer mounted. `encounter/view` shows who is riding whom.
 %t **Note:** A horse's support adds damage to a melee Strike you make while riding it after moving at least 10 feet. Add `moved` to the Strike, such as `encounter/strike lance=#3/support/moved`. A riding drake's support deals its fire damage only while you're riding it.
 %t **Note:** With Fell Rider, your first Demoralize in a turn your mount Supports you gains a +1 circumstance bonus. With Heal Mount, *lay on hands* cast on your companion restores 10 Hit Points, plus 10 for each rank above 1st.

@@ -127,10 +127,10 @@ pf2e_specialty:
           Deer:
             attack:
               Deer Antler:
-                damage: d8
+                damage: d10
                 damage_type: P
                 traits:
-                - charge
+                - grapple
                 - unarmed
           Frog:
             attack:
@@ -140,7 +140,7 @@ pf2e_specialty:
                 traits:
                 - unarmed
               Frog Tongue:
-                damage: d4
+                damage: d6
                 damage_type: B
                 traits:
                 - agile
@@ -209,28 +209,33 @@ pf2e_specialty:
       instinct_ability: Unstoppable Frenzy
     Giant:
       instinct_ability: Titan Mauler
+      chargen:
+        grant_choice:
+          - Titan Mauler
       choose:
         choice_name: Rage Resistance Element
         choice_description: Choose the element to which your rage resistance applies.
         options:
           Cold:
-            defense:
-              resistance:
-                cold: 1
           Electricity:
-            defense:
-              resistance:
-                electricity: 1
           Fire:
-            defense:
-              resistance:
-                fire: 1
     Spirit:
       instinct_ability: Spirit Rage
     Superstition:
       anathema:
       - "Your deep superstition means it's anathema for you to learn or Cast a Spell, or to wield or use an item that can be activated to Cast a Spell."
       instinct_ability: Superstitious Resilience
+      advance:
+        9:
+          feat_choice:
+            # Named for the class feature whose rules read the answer, in pf2e_class_features.yml.
+            Superstition Instinct:
+              summary: pair of magical traditions your Raging Resistance applies to
+              options:
+                Arcane and Occult: {}
+                Arcane and Primal: {}
+                Divine and Occult: {}
+                Divine and Primal: {}
   Bard:
     Enigma:
       chargen:
@@ -2960,7 +2965,17 @@ pf2e_specialty:
         choice_type: spell
         options:
           Summon Animal:
+            chargen:
+              magic_stats:
+                addspellbook:
+                  1:
+                  - Summon Animal
           Summon Plant or Fungus:
+            chargen:
+              magic_stats:
+                addspellbook:
+                  1:
+                  - Summon Plant or Fungus
       advance:
         7:
           magic_stats:
@@ -2988,7 +3003,8 @@ pf2e_specialty:
             hex:
             - Clinging Ice
           addspellbook:
-            1: Gust of Wind
+            1:
+            - Gust of Wind
       advance:
         7:
           magic_stats:

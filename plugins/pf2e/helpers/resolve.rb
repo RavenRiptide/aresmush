@@ -153,6 +153,20 @@ module AresMUSH
         statistic ? [ "check:statistic:#{Domains.slug(statistic)}" ] : []
       end
 
+      # What is being tried against a save's DC, which a defender's rules may ask: a Rock khazad is harder to
+      # Trip, Shove, or Reposition. Only for a save, since any other DC is a figure whose own bonuses to the same
+      # action are for the one doing it.
+      def self.attempted(against, options)
+        Pf2e::SAVES.include?(against.to_s.downcase) ? Array(options) : []
+      end
+
+      # The traits of what is saved against, both ways a rule asks for one: `emotion` and `item:trait:emotion`.
+      def self.save_facts(traits)
+        slugs = Array(traits).map { |trait| Domains.slug(trait) }
+
+        (Array(traits) + slugs).uniq + DamageAbout.traits(slugs)
+      end
+
       # What is true of one side, as the other's rules ask about it: Foundry spells what an attacker knows
       # of its target `target:` and what a defender knows of its attacker `origin:`.
       def self.seen_as(holder, prefix)

@@ -719,7 +719,7 @@ pf2e_feats:
     traits:
       - ciith
     feat_choice:
-      summary: primal or occult innate spells
+      summary: a tradition for your innate spells, primal or occult
       options:
         Primal:
           grants:
@@ -986,7 +986,7 @@ pf2e_feats:
         - occult
     # The tradition is the gnome's own: each option is open only to a gnome with an innate spell of it.
     feat_choice:
-      summary: arcane or occult innate spells
+      summary: a tradition for your innate spells, arcane or occult
       options:
         Arcane:
           prereq:
@@ -1286,7 +1286,7 @@ pf2e_feats:
         selectors: ["society", "survival"]
         value: 1
         slug: "scavenger-subsist"
-        predicate: ["heritage:irongut-goblin"]
+        predicate: ["heritage:irongut"]
   Clever Improviser:
     feat_type:
       - Ancestry
@@ -2178,11 +2178,11 @@ pf2e_feats:
       - key: "AdjustDegreeOfSuccess"
         selector: "athletics"
         adjustment: {"success": "one-degree-better"}
-        predicate: ["action:climb", {"not": "heritage:cliffscale-lizardfolk"}]
+        predicate: ["action:climb", {"not": "heritage:pantli"}]
       - key: "BaseSpeed"
         selector: "climb"
         value: 15
-        predicate: ["heritage:cliffscale-lizardfolk"]
+        predicate: ["heritage:pantli"]
   General Training:
     repeatable: true
     feat_type:
@@ -4503,7 +4503,8 @@ pf2e_feats:
       heritage: Silyara
     # A sildanyar heritage's benefits, not the heritage itself: their heritage stays Silyara. Versatile heritages,
     # and Silyara and Ghaluch, are not sildanyar heritages. Whisper's and Woodland's benefits are played at the
-    # table, as they are for a sildanyar of that heritage.
+    # table, as they are for a sildanyar of that heritage, so the sheet shows the chosen heritage's reminder.
+    heritage_reminder: chosen
     feat_choice:
       summary: a sildanyar heritage
       options:
@@ -4532,6 +4533,11 @@ pf2e_feats:
         type: "cold"
         value: "max(1,floor(@actor.level/2))"
         predicate: ["sil-atavism:arctic"]
+      - key: "FlatModifier"
+        selector: "skill-check"
+        type: "circumstance"
+        value: 1
+        predicate: ["sil-atavism:seer", {"or": ["action:identify-magic", {"and": ["action:decipher-writing", "magical"]}]}]
   Sildanyari Lore:
     feat_type:
       - Ancestry
@@ -5178,7 +5184,7 @@ pf2e_feats:
       - key: "BaseSpeed"
         selector: "swim"
         value: 25
-        predicate: ["heritage:wetlander-lizardfolk"]
+        predicate: ["heritage:makar"]
   Symphony of Blood:
     feat_type:
       - Ancestry

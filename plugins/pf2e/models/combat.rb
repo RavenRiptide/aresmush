@@ -483,6 +483,7 @@ module AresMUSH
         "item:hands-held:#{[ descriptor['hands'].to_i, 1 ].max}",
         "item:reload:#{descriptor['reload'].to_i}",
         "item:proficiency:rank:#{Pf2e::Paths.rank_number(descriptor['prof'])}",
+        descriptor['oversized'] ? 'item:oversized' : nil,
         favored?(char, descriptor) ? 'item:deity-favored' : nil ].compact +
         Array(descriptor['traits']).map { |trait| "item:trait:#{Pf2e::Domains.slug(trait)}" } +
         Array(descriptor['materials']).map { |one| "item:material:#{Pf2e::Domains.slug(one)}" } +
@@ -586,6 +587,8 @@ module AresMUSH
         'die' => damage, 'damage_type' => weapon.wp_damage_type,
         'range' => weapon.range.to_i, 'reload' => weapon.reload.to_i,
         'hands' => twohand ? 2 : weapon.hands.to_i,
+        # Built for a larger creature, which Giant Instinct's Rage damage asks about.
+        'oversized' => Pf2egear::Oversized.oversized?(weapon),
         # A catalogue row's own material (Chalice of Justice), and the precious material this one was made of.
         'materials' => Array(info['materials']) | Pf2egear::Materials.slugs(weapon),
         'material_hardness' => Pf2egear::Materials.weapon_hardness(weapon),

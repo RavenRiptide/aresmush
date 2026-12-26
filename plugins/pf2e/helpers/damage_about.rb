@@ -43,9 +43,12 @@ module AresMUSH
         [ 'item:type:spell', "item:slug:#{Domains.slug(name)}" ]
       end
 
-      # A spell's: magical, with its traits, and dealt to an area where it has one.
-      def self.of_spell(mechanics, name = nil)
-        (name ? spell(name) : [ 'item:type:spell' ]) + [ 'item:magical' ] + traits(mechanics['traits']) +
+      # A spell's: magical, with its traits and the tradition it was cast from, and dealt to an area where it
+      # has one. `casting` is what it was cast with: a caster's stats, or a creature's spellcasting entry.
+      def self.of_spell(mechanics, name = nil, casting = nil)
+        tradition = Array((casting || {})['tradition']).map(&:to_s).reject(&:empty?)
+
+        (name ? spell(name) : [ 'item:type:spell' ]) + [ 'item:magical' ] + traits(Array(mechanics['traits']) | tradition) +
           (mechanics['area'].to_s.empty? ? [] : [ 'area-damage' ])
       end
 

@@ -372,10 +372,10 @@ module AresMUSH
           innate = controls[:spells][:innate]
           expect(innate).to include(heading: 'Innate Spells', title: 'Your Innate Spells')
           expect(innate[:open].first).to include(rank: 'cantrip', element: 'spell:innate:cantrip', heading: 'Choose an Innate Spell',
-                                                 line: t('pf2e.cg_web_innate_left_cantrip', :tradition => 'arcane'))
+                                                 line: t('pf2e.cg_web_innate_left_cantrip', :tradition => 'primal'))
 
           rows = every_row('spell:innate:cantrip')
-          rows.each { |row| expect(Array(Global.read_config('pf2e_spells', row[:name])['tradition'])).to include('arcane') }
+          rows.each { |row| expect(Array(Global.read_config('pf2e_spells', row[:name])['tradition'])).to include('primal') }
 
           answer = act!('learn_innate_spell', { 'rank' => 'cantrip', 'spell' => rows.first[:name] }, nil)
           expect(answer[:notices]).to eq [ "You chose #{rows.first[:name]} as an innate spell." ]

@@ -39,6 +39,14 @@ module AresMUSH
         expect(template.specials).to eq 'Darkvision, Low-Light Vision'
       end
 
+      it "should show what a heritage reminds the player of with the special abilities, headed Heritage" do
+        erb = File.read(File.join(Pf2e.plugin_dir, 'templates', 'sheet_template.erb'))
+        sheet = SectionSheet.new('combat')
+        sheet.define_singleton_method(:heritage_reminders) { [ "You aren't off-guard while you Climb." ] }
+
+        expect(Erubis::Eruby.new(erb, :bufvar => '@output').evaluate(sheet)).to include "Heritage%xn: You aren't off-guard while you Climb."
+      end
+
       it "should list what a bucket holds, in order" do
         template = rendered_for('charclass_features' => [ 'Rage', 'Bravery' ],
                                 'archetype_features' => [ 'Basic Bard Spellcasting' ])
@@ -82,7 +90,7 @@ module AresMUSH
 
       # The template's own words, with every value it asks for stubbed.
       class SectionSheet
-        LISTS = %i{abilities skills saves resistances known_for spell_dcs feat_levels feature_levels history_lines}.freeze
+        LISTS = %i{abilities skills saves resistances heritage_reminders known_for spell_dcs feat_levels feature_levels history_lines}.freeze
 
         attr_reader :section
 

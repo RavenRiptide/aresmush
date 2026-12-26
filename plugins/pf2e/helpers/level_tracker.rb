@@ -108,8 +108,8 @@ module AresMUSH
         block = find_choice_block(char, choice_name)
         next unless block
 
-        grants = choice_at_level(block, label, level)
-        next unless grants
+        grants = level_clause(char, choice_at_level(block, label, level), label)
+        next if grants.blank?
 
         [ choice_name, label, grants ]
       end

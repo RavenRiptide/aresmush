@@ -393,7 +393,7 @@ module AresMUSH
     end
 
     # Fronts a noun phrase with 'a' or 'an' so it can be dropped into a sentence.
-    ARTICLE_DETERMINERS = %w(a an the your our their his her its this that these those one any each every some no)
+    ARTICLE_DETERMINERS = %w(a an the your our their his her its this that these those one two any each every another some no)
 
     def self.with_article(phrase)
       text = phrase.to_s.strip

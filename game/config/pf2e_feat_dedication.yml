@@ -1758,6 +1758,7 @@ pf2e_feats:
           - Alchemist
         max_level: half_level
         ignore_charclass: true
+    repeatable: true
     assoc_archetype:
       - Alchemist Archetype
     feat_type:
@@ -2137,7 +2138,7 @@ pf2e_feats:
       - archetype
   Devout Blessing:
     feat_choice:
-      summary: a blessing of the devoted
+      summary: a Blessing of the Devoted
       options:
         Blessed Armament: {}
         Blessed Shield: {}
@@ -2164,8 +2165,13 @@ pf2e_feats:
         prompt: "Select a divine ally."
         choices: [{"value": "Compendium.pf2e.classfeatures.Item.Blessed Armament"}, {"value": "Compendium.pf2e.classfeatures.Item.Blessed Shield"}, {"value": "Compendium.pf2e.classfeatures.Item.Blessed Swiftness"}]
   Instinct Ability:
-    # The Fury instinct's ability is a 1st-level barbarian feat; the other instincts' abilities are
-    # descriptive and need no choice.
+    # The instinct's own rules, in pf2e_class_features.yml, apply once this is held. The Fury instinct's
+    # ability also gives a 1st-level barbarian feat.
+    gives_archetype_subclass: true
+    # The Giant instinct's larger weapon.
+    grants:
+      grant_choice_once:
+        - Titan Mauler
     feat_choice:
       summary: a 1st-level barbarian feat
       prereq:

@@ -67,6 +67,23 @@ module AresMUSH
           nil
         end
 
+        # A companion's Speeds while its rider's feature raises them: a champion's Blessed Swiftness gives its
+        # bonus to the mount instead of the champion. Speed is the land Speed.
+        def self.speeds(npc, own)
+          row = own.key?('land') ? rider_row(npc) : nil
+          bonus = row ? mount_bonus(Combatants.holder_of(row)) : 0
+
+          bonus.positive? ? own.merge('land' => own['land'].to_i + bonus) : own
+        end
+
+        # What this rider's features add to the Speed of the companion they ride. Status bonuses don't stack, so
+        # it is the highest.
+        def self.mount_bonus(rider)
+          return 0 if rider.nil? || Actors.of(rider).creature?
+
+          Effects.chosen_options(rider).map { |name| Global.read_config('pf2e_class_features', name)['mount_speed'].to_i }.max.to_i
+        end
+
         # Whether this holder rides this companion.
         def self.rides?(holder, npc)
           mount = mount_of(holder)
@@ -106,6 +123,8 @@ module AresMUSH
 
           out = Acting.report
           out['lines'] << Telling.event('pf2e.companion_riding_mounted', :rider => rider.label, :mount => target.label)
+          bonus = mount_bonus(rider.holder)
+          out['lines'] << Telling.event('pf2e.companion_riding_speed', :rider => rider.label, :mount => target.label, :bonus => bonus) if bonus.positive?
           Acting.spend(scene, name, Actions.info(name), out)
 
           Ok.new(:state => out)

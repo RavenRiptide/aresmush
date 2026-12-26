@@ -18,6 +18,7 @@ module AresMUSH
       FORM = 'Spell Effect: Dragon Form'.freeze
       RAGE = 'Effect: Rage'.freeze
       INSTINCT = 'Dragon Instinct'.freeze
+      ARCHETYPE = 'Barbarian Archetype'.freeze
 
       # The round Dragon Form's breath is ready again.
       RECHARGE = 'dragon_breath_ready'.freeze
@@ -115,18 +116,25 @@ module AresMUSH
                            'tradition' => dragon['tradition'], 'dc' => spell_dc(holder, effect) })
       end
 
-      # What a Dragon Instinct barbarian's breath is, while they rage.
+      # What a Dragon Instinct barbarian's breath is, while they rage. An archetype barbarian has their instinct
+      # for all purposes from the dedication on, so theirs is the dragon they chose with it, against their
+      # barbarian class DC.
       def self.from_rage(holder)
         return Err.new(:not_raging, 'pf2e.breath_not_raging', 'actor' => holder.name) unless ActiveEffects.active?(holder, RAGE)
 
-        instinct = Effects.features(holder).find { |one| one['name'] == INSTINCT }
+        joined = Effects.archetype_subclass_source(holder, ARCHETYPE, INSTINCT)
+        instinct = joined || Effects.features(holder).find { |one| one['name'] == INSTINCT }
         dragon = instinct && selected(instinct, 'dragon')
 
         return Err.new(:no_dragon, 'pf2e.breath_no_dragon', 'actor' => holder.name) unless dragon
 
         Ok.new(:state => { 'formula' => "#{holder.pf2_level.to_i}d6", 'type' => dragon['damageType'], 'save' => 'reflex',
                            'area' => AREAS['cone'], 'tradition' => dragon['tradition'],
-                           'dc' => Stat.total(holder, 'class_dc') })
+                           'dc' => (joined && archetype_dc(holder)) || Stat.total(holder, 'class_dc') })
+      end
+
+      def self.archetype_dc(holder)
+        (Pf2eCombat.get_archetype_class_dcs(holder)[ARCHETYPE] || {})['dc']
       end
 
       def self.selected(source, flag)

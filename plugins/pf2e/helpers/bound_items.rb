@@ -21,10 +21,18 @@ module AresMUSH
     #   bound_item: [ { subclass_option: Staff Nexus, category: weapons, item: Makeshift Staff } ]
     #
     # and the item is bound to the option, usable while they hold it.
+    #
+    # A choice can hand over the item it picked, with `gives_item` on its block:
+    #
+    #   gives_item: { category: weapons, size: large }
+    #
+    # as Titan Mauler does. That item is bound to the choice, and is made once, at the level the choice was
+    # made: they may sell it once it has runes, and it isn't replaced.
     module BoundItems
 
-      # What hands them an item: [ [ feat or option, block ] ]. Their own feats, not one a daily choice
-      # lends them for the day, and their class's blocks for the subclass option they chose.
+      # What hands them an item: [ [ feat, option or choice, block ] ]. Their own feats, not one a daily choice
+      # lends them for the day, their class's blocks for the subclass option they chose, and what they picked
+      # from a choice that gives the item.
       def self.declared(char)
         feats = held_feats(char).filter_map do |name|
           info = Global.read_config('pf2e_feats', name)
@@ -33,7 +41,18 @@ module AresMUSH
           block.is_a?(Hash) && block['item'] ? [ name, block ] : nil
         end
 
-        feats + class_declared(char)
+        feats + class_declared(char) + chosen(char)
+      end
+
+      # What their choices give, each block with the item picked and the level it was picked at.
+      def self.chosen(char)
+        Pf2e.recorded_choices(char).filter_map do |name, label, level|
+          block = Pf2e.find_choice_block(char, name)
+
+          next unless block.is_a?(Hash) && block['gives_item'].is_a?(Hash) && Pf2e.feat_choice_open_to?(char, block)
+
+          [ name.to_s, block['gives_item'].merge('item' => label.to_s, 'chosen_at' => level.to_i) ]
+        end
       end
 
       def self.class_declared(char)
@@ -49,28 +68,36 @@ module AresMUSH
         (char.pf2_feats || {}).values.flatten.map(&:to_s).uniq
       end
 
-      # Whether they hold what an item is bound to: a feat, or their class's subclass option.
+      # Whether they hold what an item is bound to: a feat, their class's subclass option, or a choice they made.
       def self.holds_feat?(char, feat)
         held_feats(char).any? { |name| name.casecmp?(feat.to_s) } ||
-          class_declared(char).any? { |source, _block| source.casecmp?(feat.to_s) }
+          (class_declared(char) + chosen(char)).any? { |source, _block| source.casecmp?(feat.to_s) }
       end
 
       def self.category(block)
         Pf2egear::Inventory.canonical(block['category'] || 'magicitem')
       end
 
-      # The item bound to a feat, wherever it is carried.
+      # The item bound to a feat, wherever it is carried. A chosen one has to be the one they chose.
       def self.item_for(char, feat, block)
-        Pf2egear::Inventory.all(char, category(block)).find do |item|
+        bound_to(char, feat, block).find { |item| !block['chosen_at'] || item.name.to_s.casecmp?(block['item'].to_s) }
+      end
+
+      def self.bound_to(char, feat, block)
+        Pf2egear::Inventory.all(char, category(block)).select do |item|
           item.respond_to?(:bound_to) && item.bound_to.to_s.casecmp?(feat.to_s)
         end
       end
 
       # The commit step: an item made for each feat held without one, and each item's level kept at the
-      # character's. Answers the names of the items made.
+      # character's. A chosen item is made only at the level it was chosen, and keeps its own level. Answers the
+      # names of the items made.
       def self.settle!(char)
         declared(char).filter_map do |feat, block|
           found = item_for(char, feat, block)
+          chosen = !!block['chosen_at']
+
+          next nil if chosen && (found || block['chosen_at'] != char.pf2_level.to_i)
 
           if found
             found.update(:level => char.pf2_level.to_i) if found.respond_to?(:level) && found.level.to_i != char.pf2_level.to_i
@@ -85,11 +112,26 @@ module AresMUSH
             next nil
           end
 
-          made = Pf2egear.create_item(char, category(block), name, 1, info)
-          made.update(:bound_to => feat, :level => char.pf2_level.to_i)
+          # A level rolled back and taken again with another pick: the last one goes, unless it has runes.
+          bound_to(char, feat, block).each { |item| item.delete unless worth_selling?(item) } if chosen
 
-          name
+          info = Pf2egear::Oversized.sized(info, block['size'], :free => true) if block['size']
+          made = Pf2egear.create_item(char, category(block), name, 1, info)
+          made.update(:bound_to => feat)
+          made.update(:level => char.pf2_level.to_i) unless chosen
+
+          Pf2egear::Oversized.label(made)
         end
+      end
+
+      # A weapon Titan Mauler gave them has no value of its own, and is worth half its runes once it has some.
+      def self.sellable?(item)
+        !bound?(item) || Pf2egear::Oversized.oversized?(item)
+      end
+
+      # Whether the vendor pays anything for one: only the runes bought for it add to its price.
+      def self.worth_selling?(item)
+        item.price.to_i.positive? || !Pf2egear.rune_summary(item, 'weapons').nil?
       end
 
       def self.bound?(item)

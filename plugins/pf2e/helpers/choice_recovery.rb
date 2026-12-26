@@ -57,7 +57,8 @@ module AresMUSH
       def self.held(char)
         feats = (char.pf2_feats || {}).values.flatten.select { |feat| Pf2e.feat_choice_block_for(feat) }.tally
 
-        Pf2e.class_choice_blocks(char).keys.each_with_object(feats) { |name, out| out[name] ||= 1 }
+        Pf2e.class_choice_blocks(char).select { |_name, block| Pf2e.feat_choice_open_to?(char, block) }
+            .keys.each_with_object(feats) { |name, out| out[name] ||= 1 }
       end
 
       # Whether an option's grants are all on the sheet. An option that grants nothing the sheet can show

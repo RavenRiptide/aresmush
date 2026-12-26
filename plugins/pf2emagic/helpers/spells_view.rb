@@ -91,7 +91,7 @@ module AresMUSH
       end
 
       def self.innate(magic)
-        Entries.innate_grants(magic).map do |grant|
+        Entries.innate_in_play(magic).map do |grant|
           open = grant['name'].to_s.casecmp?(Entries::OPEN)
 
           { spell: open ? nil : Pf2e::ProfileSheet.item(Pf2e.pretty_string(grant['name']), 'spell'),

@@ -32,8 +32,8 @@ Staff can make some modifications to characters' sheets.
 
 ### Setting a chosen option for a feat or class feature
 **Command**:
-`admin/set <character>/choice = <feat or choice>: <what was chosen>`: Sets a choice for a character's feat or class feature with a choice to choose.
-`admin/set <character>/choice = delete <feat or choice>: <what was chosen>`: Deletes a choice for a character's feat or class feature with a choice to choose.
+`admin/set <character>/choice = <feat or choice>: <what was chosen>`: Sets a choice for a character's feat, class feature, or heritage with a choice to choose.
+`admin/set <character>/choice = delete <feat or choice>: <what was chosen>`: Deletes a choice for a character's feat, class feature, or heritage with a choice to choose.
 
 **Key**:
 `<character>`: The character's name.

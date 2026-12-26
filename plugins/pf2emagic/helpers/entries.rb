@@ -722,6 +722,15 @@ module AresMUSH
         Array(magic.innate_spells).select { |grant| grant.is_a?(Hash) }
       end
 
+      # The grants as they stand today: a cantrip a daily choice has changed is the one it was changed to (a
+      # Fey-Touched gnome's). `innate_grants` is what is stored, which is what anything that writes them back
+      # must read.
+      def self.innate_in_play(magic)
+        grants = innate_grants(magic)
+
+        AresMUSH.const_defined?('Pf2e') ? Pf2e::DailySpells.innate_changed(magic, grants) : grants
+      end
+
       def self.innate?(magic)
         !innate_grants(magic).empty?
       end
@@ -729,7 +738,7 @@ module AresMUSH
       # Every grant of a spell by that name. More than one is legitimate - the same spell from
       # two sources, at each source's own rank and tradition.
       def self.innate_for(magic, spell)
-        innate_grants(magic).select { |grant| grant['name'].to_s.casecmp?(spell.to_s) }
+        innate_in_play(magic).select { |grant| grant['name'].to_s.casecmp?(spell.to_s) }
       end
 
       # Which grant of a spell a cast should draw on.

@@ -28,6 +28,8 @@ module AresMUSH
         return refused if refused
 
         before = weapon.name
+        # A larger weapon stays as large in its new shape.
+        info = Pf2egear::Oversized.sized(info, weapon.built_for)
         weapon.update(SHAPE.to_h { |field| [ field.to_sym, info[field] ] }
                            .merge(:name => wanted, :shape_of => weapon.shape_of || before))
         quiet = suppress!(weapon)

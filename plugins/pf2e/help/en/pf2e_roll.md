@@ -40,6 +40,13 @@ Some bonuses only apply to a particular action. For example, a Skeleton Key help
 %t `roll thievery/pick-a-lock/25` does the same against DC 25.
 %t **Note:** You can put the DC and the action in either order.
 
+Some heritages give bonuses that depend on details the game can't see in a roll. Add the detail after a slash:
+
+- **Irongut goblin:** Add `ingested` to a saving throw against something you ate or drank, such as `roll fortitude/ingested/20`.
+- **Rock khazad:** Add `forced-movement` to a saving throw against a spell or effect that would move you, such as `roll fortitude/forced-movement/20`.
+- **Seer sildanyar:** Add `magical` when you decipher magical writing, such as `roll arcana/decipher-writing/magical`.
+%t **Note:** In an encounter, the game rolls the saving throw against a spell or a creature's ability for you, so you can't add a detail to it. An irongut goblin's bonus still counts against an ingested poison, and a rock khazad's bonus still counts against anything that would knock them prone.
+
 You don't need to specify the action for a bonus that only depends on your gear. An item you're wearing (and have invested, if it needs investing) applies its bonus on its own.
 
 `sheet/breakdown <stat>`: Lists your conditional bonuses for `<stat>`, and the circumstance each one needs, so you can see which ones are worth specifying.

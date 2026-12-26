@@ -69,6 +69,17 @@ module AresMUSH
         end
       end
 
+      # Status bonuses don't stack: Monk's unarmored bonus and Blessed Swiftness, whichever is higher.
+      it "should count only the higher of the unarmored status bonus and another status bonus" do
+        fast = [ entry('Incredible Movement', 'status_bonus' => 10, 'when' => 'unarmored') ]
+        blessed = [ { 'source' => 'Blessed Swiftness', 'value' => 5, 'type' => 'status' } ]
+
+        expect(compute(fast, :combat => true, :modifiers => blessed)['land']).to eq 35
+        expect(compute(fast, :combat => true, :armor => breastplate, :strength => 16, :modifiers => blessed)['land']).to eq 30
+        expect(compute(fast, :modifiers => blessed)['land']).to eq 30
+        expect(compute(fast, :combat => true, :modifiers => [ blessed.first.merge('value' => 15) ])['land']).to eq 40
+      end
+
       # PF2e: no penalty takes a Speed below 5 feet, whatever it came from.
       it "should keep a Speed at 5 feet however much is taken off it" do
         result = Movement.compute(25, [], :modifiers => [ { 'source' => 'Effect: Deep Mud', 'value' => -30 } ])

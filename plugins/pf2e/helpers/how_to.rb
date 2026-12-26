@@ -161,7 +161,7 @@ module AresMUSH
           named.call(ranks).map { |name| { 'name' => name, 'from' => from } }
         end
         focus = Pf2emagic::Entries.all_focus(magic).map { |name| { 'name' => name, 'from' => 'focus' } }
-        innate = Pf2emagic::Entries.innate_grants(magic).map { |grant| { 'name' => grant['name'], 'from' => 'innate' } }
+        innate = Pf2emagic::Entries.innate_in_play(magic).map { |grant| { 'name' => grant['name'], 'from' => 'innate' } }
 
         (prepared + repertoire + focus + innate).uniq
       end

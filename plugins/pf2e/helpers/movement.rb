@@ -41,17 +41,22 @@ module AresMUSH
         parts = [ [ 'ancestry', ancestry_speed.to_i, :base ] ]
 
         increases(entries).each { |source, amount| parts << [ source, amount, :increase ] }
+
+        conditional = conditional_bonuses(entries)
+        unarmored = armor.nil? || armor['category'].to_s.casecmp?('unarmored')
+        status = combat && unarmored ? conditional['unarmored'] : nil
+
+        # Status bonuses don't stack, so the higher of the unarmored one and any other counts.
+        given = modifiers.select { |row| row['type'] == 'status' && row['value'].to_i.positive? }
+        best = given.map { |row| row['value'].to_i }.max.to_i
+        status, modifiers = status['bonus'] > best ? [ status, modifiers - given ] : [ nil, modifiers ] if status
+
         modifiers.each { |row| parts << [ row['source'], row['value'].to_i, :modifier ] }
 
         permanent = parts.sum { |_s, amount, _k| amount }
-        conditional = conditional_bonuses(entries)
-
-        unarmored = armor.nil? || armor['category'].to_s.casecmp?('unarmored')
         penalty = combat ? armor_penalty(armor, strength) : 0
 
-        if combat && unarmored && conditional['unarmored']
-          parts << [ conditional['unarmored']['source'], conditional['unarmored']['bonus'], :status ]
-        end
+        parts << [ status['source'], status['bonus'], :status ] if status
 
         parts << [ armor['name'], penalty, :armor ] if penalty < 0
 
@@ -137,13 +142,16 @@ module AresMUSH
       end
 
       # What changes a Speed that no `movement` entry speaks for: an effect the character is under, a
-      # condition, something they carry, and a feat with no `movement` entry (Rapid Response). A feat with
-      # one is left out, because that entry is how it raises a Speed and counting both would count it twice.
+      # condition, something they carry, an option they chose (Blessed Swiftness), and a feat with no `movement`
+      # entry (Rapid Response). A feat with one is left out, because that entry is how it raises a Speed and
+      # counting both would count it twice.
       def self.modifiers_for(char)
         domains = Domains.for('speed', nil, nil)
         feats = Effects.feats(char).reject { |source| (Global.read_config('pf2e_feats', source['name']) || {})['movement'] }
+        chosen = Effects.chosen_options(char)
+        options = chosen.empty? ? [] : Effects.features(char).select { |source| chosen.include?(source['name']) }
         sources = Effects.conditions(char) + Effects.items(char) + Effects.runes(char) +
-                  ActiveEffects.sources(char) + feats
+                  ActiveEffects.sources(char) + feats + options
         held = Effects.options(char, domains)
         rows = Effects.modifiers(sources, domains, Effects.context(char), held).select { |row| row['met'] }
 

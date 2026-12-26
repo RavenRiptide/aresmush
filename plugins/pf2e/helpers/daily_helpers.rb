@@ -8,7 +8,9 @@ module AresMUSH
     def self.rest(holder)
       # What the last day's preparations made lapses before this day's are made.
       Equipment.lapse!(holder, 'rest')
-      Pf2eHP.modify_damage(holder, get_daily_healing(holder), true)
+      # `overnight` is what a bonus to a night's healing asks for: a Hillock bassin's.
+      Pf2eHP.modify_damage(holder, get_daily_healing(holder), true, nil, nil, [ 'overnight' ])
+      ease_conditions_overnight(holder)
       ActiveEffects.rested(holder)
       TurnState.reset(holder, 'rest')
 
@@ -60,6 +62,22 @@ module AresMUSH
 
       # What the alchemist's preparations made, which is what a caller asks of a rest.
       made
+    end
+
+    # What a full night's rest does to the conditions held, from each one's `daily` in config: a number is what
+    # its value changes by (Drained and Doomed, -1), and `false` ends it (Fatigued). It follows the night's
+    # healing, because a maximum that rises as Drained eases brings back none of the Hit Points it took.
+    def self.ease_conditions_overnight(holder)
+      (holder.pf2_conditions || {}).each_pair.to_a.each do |name, held|
+        info = Global.read_config('pf2e_conditions', name)
+        next unless info.is_a?(Hash) && info.key?('daily')
+        next remove_condition(holder, name) if info['daily'] == false
+
+        value = held.is_a?(Hash) ? held['value'].to_i : 0
+        left = value - ConditionFeats.rest_eases_by(holder, name, -info['daily'].to_i)
+
+        HitPointLoss.keeping_current(holder) { left.positive? ? set_condition(holder, name, left) : remove_condition(holder, name) }
+      end
     end
 
     # A full night's rest recovers Constitution modifier times level, doubled by Fast Recovery and its

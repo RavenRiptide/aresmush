@@ -2,6 +2,9 @@
 # A class feature's or subclass's rule elements, from Foundry's class-features pack, written
 # by scripts/import_foundry_rules.py. An entry is a feature some class or specialty grants, a
 # subclass, which says whose it is, or a subclass's option, which says whose option it is.
+#
+# `chosen_option: true` marks an option of another feature or a feat that is a feature of its own, such as a
+# blessing, and `mount_speed` is the status bonus it gives the Speed of an animal companion its holder rides.
 pf2e_class_features:
   "Abundant Vials":
     pack: "class-features"
@@ -458,6 +461,28 @@ pf2e_class_features:
         type: "circumstance"
         value: 2
         predicate: ["perception"]
+  "Blessed Armament":
+    pack: "class-features"
+    chosen_option: true
+  "Blessed Shield":
+    pack: "class-features"
+    chosen_option: true
+  "Blessed Swiftness":
+    pack: "class-features"
+    chosen_option: true
+    mount_speed: 5
+    rules:
+      - key: "FlatModifier"
+        selector: "land-speed"
+        type: "status"
+        value: 5
+        slug: "blessed-swiftness"
+        predicate: [{"not": "self:effect:mounted"}]
+      - key: "Aura"
+        radius: "@actor.flags.system.champion.aura"
+        slug: "champions-aura"
+        predicate: ["champions-aura", {"not": "self:condition:unconscious"}]
+        effects: [{"affects": "allies", "includesSelf": false, "uuid": "Compendium.pf2e.feat-effects.Item.Effect: Blessed Swiftness"}]
   "Bloodline: Aberrant":
     pack: "class-features"
     charclass: "Sorcerer"
@@ -1306,6 +1331,8 @@ pf2e_class_features:
     pack: "class-features"
     charclass: "Barbarian"
     subclass: "Giant"
+    # They may buy and use weapons built for a Large creature (Pf2egear::Oversized).
+    larger_weapons: true
     rules:
       - key: "ChoiceSet"
         flag: "energy"
@@ -1796,6 +1823,14 @@ pf2e_class_features:
         adjustment: {"success": "one-degree-better"}
   "Rage":
     pack: "class-features"
+  # The amount every instinct's own Resistance rule reads.
+  "Raging Resistance":
+    pack: "class-features"
+    rules:
+      - key: "ActiveEffectLike"
+        path: "flags.system.ragingResistance"
+        mode: "upgrade"
+        value: "3 + @actor.abilities.con.mod"
   "Ranger Expertise":
     pack: "class-features"
   "Ranger Weapon Expertise":
@@ -2097,7 +2132,7 @@ pf2e_class_features:
       - key: "ChoiceSet"
         flag: "ragingResistance"
         prompt: "Select associated magical traditions."
-        choices: [{"label": "Arcane and Occult", "value": {"label": "PF2E.SpecificRule.Barbarian.Superstition.RagingResistance.ResistanceLabels.ArcaneAndOccult", "resistanceOne": "arcane", "resistanceTwo": "occult"}}, {"label": "Arcane and Primal", "value": {"label": "PF2E.SpecificRule.Barbarian.Superstition.RagingResistance.ResistanceLabels.ArcaneAndPrimal", "resistanceOne": "arcane", "resistanceTwo": "primal"}}, {"label": "Divine and Occult", "value": {"label": "PF2E.SpecificRule.Barbarian.Superstition.RagingResistance.ResistanceLabels.DivineAndOccult", "resistanceOne": "divine", "resistanceTwo": "occult"}}, {"label": "Divine and Primal", "value": {"label": "PF2E.SpecificRule.Barbarian.Superstition.RagingResistance.ResistanceLabels.DivineAndPrimal", "resistanceOne": "divine", "resistanceTwo": "primal"}}]
+        choices: [{"label": "Arcane and Occult", "value": {"label": "arcane and occult spells", "resistanceOne": "arcane", "resistanceTwo": "occult"}}, {"label": "Arcane and Primal", "value": {"label": "arcane and primal spells", "resistanceOne": "arcane", "resistanceTwo": "primal"}}, {"label": "Divine and Occult", "value": {"label": "divine and occult spells", "resistanceOne": "divine", "resistanceTwo": "occult"}}, {"label": "Divine and Primal", "value": {"label": "divine and primal spells", "resistanceOne": "divine", "resistanceTwo": "primal"}}]
       - key: "Resistance"
         definition: ["item:type:spell", {"or": ["item:trait:{item|flags.system.rulesSelections.ragingResistance.resistanceOne}", "item:trait:{item|flags.system.rulesSelections.ragingResistance.resistanceTwo}"]}]
         type: "custom"

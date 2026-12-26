@@ -12,6 +12,7 @@ pf2e_heritage:
     traits: []
     attack: {}
   Runtboss:
+    reminder: "When you Coerce a goblin, a success becomes a critical success, and a critical failure becomes a failure."
     feat:
       - Group Coercion
     special:
@@ -23,6 +24,7 @@ pf2e_heritage:
     skills: []
     traits: []
   Shortshanks:
+    reminder: "You aren't off-guard while you Climb."
     action: []
     attack: {}
     defense: {}
@@ -34,6 +36,7 @@ pf2e_heritage:
       - Shortshanks Arvek
     traits: []
   Smokeworker:
+    reminder: "You automatically succeed at the flat check to target a creature concealed only by smoke."
     rules:
       - key: "Resistance"
         type: "fire"
@@ -47,6 +50,7 @@ pf2e_heritage:
     skills: []
     traits: []
   Warmarch:
+    reminder: "When you fail, but don't critically fail, to Subsist in the wilderness, you can still feed yourself with poor meals. You can Hustle twice as long before you have to stop."
     special:
       - Warmarch Arvek
     action: []
@@ -56,6 +60,7 @@ pf2e_heritage:
     skills: []
     traits: []
   Warrenbred:
+    reminder: "While you're underground, the flat check to target a concealed creature is DC 3, and DC 9 for a hidden one. A success on an Acrobatics check to Squeeze becomes a critical success."
     special:
       - Warrenbred Arvek
     action: []
@@ -66,6 +71,11 @@ pf2e_heritage:
     traits: []
   # Bassin Heritages
   Gutsy:
+    rules:
+      - key: "AdjustDegreeOfSuccess"
+        selector: "saving-throw"
+        adjustment: {"success": "one-degree-better"}
+        predicate: ["item:trait:emotion"]
     special:
       - Gutsy Bassin
     action: []
@@ -76,7 +86,12 @@ pf2e_heritage:
     skills: []
     traits: []
   Hillock:
-    rest_HP_bonus: true
+    rules:
+      # The snack that adds to Treat Wounds costs nothing, so it is always counted.
+      - key: "FlatModifier"
+        selector: "healing-received"
+        value: "@actor.level"
+        predicate: [{"or": ["overnight", "action:treat-wounds"]}]
     special:
       - Hillock Bassin
     action: []
@@ -98,9 +113,7 @@ pf2e_heritage:
     skills: []
     traits: []
   Nomadic:
-    language:
-      - open
-      - open
+    bonus_languages: 2
     action: []
     attack: {}
     defense: {}
@@ -120,6 +133,7 @@ pf2e_heritage:
     skills: []
     traits: []
   Wildwood:
+    reminder: "You ignore difficult terrain caused by plants and fungi, such as bushes, vines, and undergrowth."
     special:
       - Wildwood Bassin
     action: []
@@ -131,6 +145,7 @@ pf2e_heritage:
     traits: []
   # Ciith Heritage Feats
   Ahcan:
+    reminder: "When your coloring roughly matches the surroundings, you can spend a single action to blend in. You gain a +2 circumstance bonus to Stealth checks until the surroundings change."
     action: []
     attack: {}
     defense: {}
@@ -155,13 +170,19 @@ pf2e_heritage:
     attack: {}
     defense: {}
     feat:
-      - Terrain Stalker
+      - name: Terrain Stalker
+        choice: Underbrush
     reaction: []
     skills: []
     special:
       - Otocami Ciith
     traits: []
   Pantli:
+    rules:
+      - key: "AdjustDegreeOfSuccess"
+        selector: "athletics"
+        adjustment: {"success": "one-degree-better"}
+        predicate: ["action:climb"]
     feat:
       - Combat Climber
     special:
@@ -173,6 +194,7 @@ pf2e_heritage:
     reaction: []
     attack: {}
   Paeezh:
+    reminder: "When you Demoralize, the action is visual instead of auditory, and you take no penalty if the target doesn't understand your language."
     special:
       - Paeezh Ciith
     action:
@@ -184,6 +206,7 @@ pf2e_heritage:
     skills: []
     traits: []
   Xalli:
+    reminder: "Environmental heat effects are one step less extreme for you. You can go 10 times as long as normal before starvation or thirst affects you. Environmental cold effects are one step more extreme, unless you wear protective gear or take shelter."
     rules:
       - key: "Resistance"
         type: "fire"
@@ -198,6 +221,12 @@ pf2e_heritage:
     traits: []
   # Egalrin Heritages
   Dogtooth:
+    rules:
+      - key: "AdjustStrike"
+        property: "weapon-traits"
+        mode: "add"
+        definition: ["item:slug:beak"]
+        value: "deadly-d8"
     action: []
     attack: {}
     defense: {}
@@ -208,6 +237,13 @@ pf2e_heritage:
       - Dogtooth Egalrin
     traits: []
   Jinxed-egalrin:
+    condition_rules:
+      - { condition: Doomed, flat_check: 17, flat_check_less: 1 }
+    rules:
+      - key: "AdjustDegreeOfSuccess"
+        selector: "saving-throw"
+        adjustment: {"success": "one-degree-better"}
+        predicate: [{"or": ["item:trait:curse", "item:trait:misfortune"]}]
     special:
       - Jinxed Egalrin
     action: []
@@ -218,6 +254,10 @@ pf2e_heritage:
     skills: []
     traits: []
   Mountainkeeper:
+    # Each cast of a spell from this heritage or an egalrin ancestry feat may be divine or primal, as the caster says.
+    casts_as:
+      traditions: [ divine, primal ]
+      trait: egalrin
     magic_stats:
       innate_spell:
         level: cantrip
@@ -234,6 +274,7 @@ pf2e_heritage:
     skills: []
     traits: []
   Skyborn:
+    reminder: "You take no damage from falling, regardless of the distance."
     special:
       - Skyborn Egalrin
     action: []
@@ -244,6 +285,7 @@ pf2e_heritage:
     skills: []
     traits: []
   Stormtossed:
+    reminder: "You automatically succeed at the flat check to target a creature concealed only by rain or fog."
     rules:
       - key: "Resistance"
         type: "electricity"
@@ -261,6 +303,7 @@ pf2e_heritage:
       Talons:
         damage: 1d4
         damage_type: S
+        group: brawling
         traits:
           - agile
           - finesse
@@ -286,6 +329,7 @@ pf2e_heritage:
     traits: []
   # Gnome Heritages
   Chameleon:
+    reminder: "When your coloring roughly matches the surroundings, you can spend a single action to blend in. You gain a +2 circumstance bonus to Stealth checks until the surroundings change."
     traits: []
     special: []
     skills: []
@@ -301,8 +345,13 @@ pf2e_heritage:
       innate_spell:
         level: cantrip
         name: open
-        tradition: arcane
+        tradition: primal
         cast_stat: Charisma
+        daily: feytouched
+    daily_choice:
+      switch: feytouched
+      pick: innate_cantrip
+      lasts: until_changed
     action: []
     attack: {}
     defense: {}
@@ -311,6 +360,7 @@ pf2e_heritage:
     skills: []
     special: []
   Sensate:
+    reminder: "You gain a +2 circumstance bonus to Perception checks to locate an undetected creature within the range of your scent (30 feet)."
     special:
       - imprecise scent
       - Sensate Gnome
@@ -332,6 +382,7 @@ pf2e_heritage:
     skills: []
     traits: []
   Wellspring (Arcane):
+    reminder: "When you gain a primal innate spell from a gnome ancestry feat, its tradition is arcane instead."
     magic_stats:
       innate_spell:
         level: cantrip
@@ -347,6 +398,7 @@ pf2e_heritage:
     special: []
     traits: []
   Wellspring (Divine):
+    reminder: "When you gain a primal innate spell from a gnome ancestry feat, its tradition is divine instead."
     magic_stats:
       innate_spell:
         level: cantrip
@@ -362,6 +414,7 @@ pf2e_heritage:
     special: []
     traits: []
   Wellspring (Occult):
+    reminder: "When you gain a primal innate spell from a gnome ancestry feat, its tradition is occult instead."
     magic_stats:
       innate_spell:
         level: cantrip
@@ -382,6 +435,12 @@ pf2e_heritage:
       - key: "Resistance"
         type: "fire"
         value: "max(1,floor(@actor.level/2))"
+      - key: "ItemAlteration"
+        itemType: "condition"
+        property: "pd-recovery-dc"
+        mode: "subtract"
+        value: 5
+        predicate: ["item:damage:type:fire"]
     special:
       - Charhide Goblin
     traits: []
@@ -391,6 +450,17 @@ pf2e_heritage:
     reaction: []
     attack: {}
   Irongut:
+    rules:
+      # An ingested poison says so. For anything else swallowed, the player or GM says `ingested`.
+      - key: "FlatModifier"
+        selector: "saving-throw"
+        type: "circumstance"
+        value: 2
+        predicate: ["ingested"]
+      - key: "AdjustDegreeOfSuccess"
+        selector: "fortitude"
+        adjustment: {"success": "one-degree-better"}
+        predicate: ["ingested"]
     special:
       - Irongut Goblin
     action: []
@@ -417,6 +487,7 @@ pf2e_heritage:
     special: []
     traits: []
   Snow:
+    reminder: "Environmental cold effects are one step less extreme for you."
     rules:
       - key: "Resistance"
         type: "cold"
@@ -429,6 +500,7 @@ pf2e_heritage:
     special: []
     traits: []
   Unbreakable:
+    reminder: "When you fall, you take damage as if you had fallen half the distance."
     ancestry_HP: 10
     special:
       - Unbreakable Goblin
@@ -441,8 +513,22 @@ pf2e_heritage:
     traits: []
   # Human Heritages
   Skilled:
-    skills:
-      - open
+    # The skill is a named choice, so the character keeps which one it was and becomes an expert in it at 5th level.
+    feat_choice:
+      Skilled Heritage:
+        summary: a skill to become trained in, and an expert in at 5th level
+        from_skills:
+          min_prof: untrained
+          hidden: false
+        grants:
+          skill:
+            - chosen
+        at_level:
+          5:
+            raise_to:
+              expert:
+                - chosen
+    skills: []
     action: []
     attack: {}
     defense: {}
@@ -472,6 +558,7 @@ pf2e_heritage:
     reaction: []
     attack: {}
   Desert Kailli:
+    reminder: "With both hands free, your Speed can increase to 30 feet. Environmental heat effects are one step less extreme for you. You can go 10 times as long as normal before starvation or thirst affects you. Environmental cold effects are one step more extreme, unless you wear protective gear or take shelter."
     defense: {}
     traits: []
     special: []
@@ -481,6 +568,7 @@ pf2e_heritage:
     reaction: []
     attack: {}
   Longsnout Kailli:
+    reminder: "You gain a +2 circumstance bonus to Perception checks to Seek a creature or object within the range of your scent (30 feet)."
     traits: []
     special:
       - Scent (imprecise)
@@ -490,6 +578,21 @@ pf2e_heritage:
     reaction: []
     attack: {}
   Sewer Kailli:
+    rules:
+      - key: "FlatModifier"
+        selector: "saving-throw"
+        type: "circumstance"
+        value: 1
+        predicate: [{"or": ["item:trait:disease", "item:trait:poison"]}]
+      - key: "AdjustDegreeOfSuccess"
+        selector: "saving-throw"
+        adjustment: {"success": "one-degree-better"}
+        predicate: [{"or": ["item:trait:disease", "item:trait:poison"]}]
+      # With a class feature that already improves a success this way, a critical failure improves too.
+      - key: "AdjustDegreeOfSuccess"
+        selector: "fortitude"
+        adjustment: {"criticalFailure": "one-degree-better"}
+        predicate: [{"or": ["item:trait:disease", "item:trait:poison"]}, {"or": ["feature:battle-hardened", "feature:juggernaut", "feature:rogue-resilience", "feature:sacred-body", "feature:wardens-endurance"]}]
     traits: []
     special:
       - Sewer Kailli
@@ -499,6 +602,7 @@ pf2e_heritage:
     reaction: []
     attack: {}
   Shadow Kailli:
+    reminder: "You can Coerce animals, and you take no language penalty to Demoralize them. Animals' attitudes toward you start one step worse than normal."
     traits: []
     special:
       - Shadow Kailli
@@ -509,6 +613,7 @@ pf2e_heritage:
     reaction: []
     attack: {}
   Tunnel Kailli:
+    reminder: "Tight spaces aren't difficult terrain for you, unless the space is tight enough that you have to Squeeze."
     traits: []
     special:
       - Tunnel Kailli
@@ -519,6 +624,7 @@ pf2e_heritage:
     reaction: []
     attack: {}
   Snow Kailli:
+    reminder: "Environmental cold effects are one step less extreme for you."
     rules:
       - key: "Resistance"
         type: "cold"
@@ -543,6 +649,11 @@ pf2e_heritage:
     feat: []
     defense: {}
   Death Warden:
+    rules:
+      - key: "AdjustDegreeOfSuccess"
+        selector: "saving-throw"
+        adjustment: {"success": "one-degree-better"}
+        predicate: [{"or": ["item:trait:void", "origin:mode:undead", "origin:trait:undead"]}]
     traits: []
     special: []
     skills: []
@@ -552,6 +663,7 @@ pf2e_heritage:
     reaction: []
     attack: {}
   Forge:
+    reminder: "Environmental heat effects are one step less extreme for you."
     rules:
       - key: "Resistance"
         type: "fire"
@@ -564,6 +676,17 @@ pf2e_heritage:
     special: []
     traits: []
   Rock:
+    rules:
+      - key: "FlatModifier"
+        selector: ["fortitude-dc", "reflex-dc"]
+        type: "circumstance"
+        value: 2
+        predicate: [{"or": ["action:reposition", "action:shove", "action:trip"]}]
+      - key: "FlatModifier"
+        selector: "saving-throw"
+        type: "circumstance"
+        value: 2
+        predicate: [{"or": ["inflicts:prone", "forced-movement"]}]
     action: []
     attack: {}
     defense: {}
@@ -573,6 +696,8 @@ pf2e_heritage:
     special: []
     traits: []
   Strong-Blooded:
+    affliction_recovery:
+      - { trait: poison, extra: 1 }
     rules:
       - key: "Resistance"
         type: "poison"
@@ -597,6 +722,7 @@ pf2e_heritage:
     reaction: []
     attack: {}
   Badlands:
+    reminder: "You can Hustle twice as long before you have to stop. Environmental heat effects are one step less extreme for you."
     traits: []
     special:
       - Badlands Oruch
@@ -608,7 +734,8 @@ pf2e_heritage:
     attack: {}
   Deep Oruch:
     feat:
-      - Terrain Expertise/Underground
+      - name: Terrain Expertise
+        choice: Underground
       - Combat Climber
     traits: []
     special: []
@@ -627,6 +754,11 @@ pf2e_heritage:
       - key: "Resistance"
         type: "void"
         value: "max(1,floor(@actor.level/2))"
+      - key: "FlatModifier"
+        selector: "saving-throw"
+        type: "circumstance"
+        value: 1
+        predicate: [{"or": ["item:trait:death", "item:trait:void"]}]
     action: []
     reaction: []
     attack: {}
@@ -642,6 +774,17 @@ pf2e_heritage:
     special: []
     traits: []
   Rainfall:
+    rules:
+      - key: "FlatModifier"
+        selector: "athletics"
+        type: "circumstance"
+        value: 2
+        predicate: [{"or": ["action:climb", "action:swim"]}]
+      - key: "FlatModifier"
+        selector: "saving-throw"
+        type: "circumstance"
+        value: 1
+        predicate: ["item:trait:disease"]
     action: []
     attack: {}
     defense: {}
@@ -656,12 +799,14 @@ pf2e_heritage:
     defense: {}
     feat: []
     reaction: []
-    skills: []
-    special: []
-    traits:
+    skills:
+      - Survival
+    special:
       - Winter Oruch
+    traits: []
   # Sildanyar Heritages
   Arctic:
+    reminder: "Environmental cold effects are one step less extreme for you."
     traits: []
     rules:
       - key: "Resistance"
@@ -685,14 +830,20 @@ pf2e_heritage:
     reaction: []
     attack: {}
   Seer:
+    rules:
+      # Decipher Writing counts when the player says the writing is `magical`.
+      - key: "FlatModifier"
+        selector: "skill-check"
+        type: "circumstance"
+        value: 1
+        predicate: [{"or": ["action:identify-magic", {"and": ["action:decipher-writing", "magical"]}]}]
     magic_stats:
       innate_spell:
         level: cantrip
         name: Detect Magic
         tradition: arcane
         cast_stat: Charisma
-    action: {}
-    action_bonus: 1
+    action: []
     attack: {}
     defense: {}
     feat: []
@@ -701,6 +852,7 @@ pf2e_heritage:
     special: []
     traits: []
   Whisper:
+    reminder: "You gain a +2 circumstance bonus when you Seek hidden or undetected creatures within 30 feet. For you, the flat check to target a concealed creature is DC 3, and DC 9 for a hidden one. The flat checks don't change if you can't hear or the creature can't make sound."
     action: []
     attack: {}
     defense: {}
@@ -710,6 +862,7 @@ pf2e_heritage:
     special: []
     traits: []
   Woodland:
+    reminder: "When you Climb trees, vines, or other foliage without a climb Speed, you move at half your Speed on a success and at full Speed on a critical success (or on a success with Quick Climb). In forest terrain, you can Take Cover even without an obstacle nearby."
     action: []
     attack: {}
     defense: {}

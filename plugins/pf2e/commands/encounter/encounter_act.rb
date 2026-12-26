@@ -306,7 +306,10 @@ module AresMUSH
 
         return t('pf2emagic.not_caster') unless charclass || kind == 'innate'
 
-        Pf2emagic.cast_spell(char, charclass || 'Innate', self.spell, [], level, kind)
+        cast = Pf2emagic.cast_spell(char, charclass || 'Innate', self.spell, [], level, kind)
+        said = kind == 'innate' && cast.is_a?(Hash) ? Pf2emagic.innate_cast_as(char, cast['spell name'], self.words) : nil
+
+        said ? cast.merge('tradition' => said) : cast
       end
 
       # The combination slot casting the spell would spend, left unspent, or nil.

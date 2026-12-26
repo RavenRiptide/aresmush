@@ -1,6 +1,6 @@
 ---
 toc: Pathfinder Second Edition
-summary: Choices your feats and class features have you make each day.
+summary: Choices your feats, heritage, and class features have you make each day.
 aliases:
 - daily_choices
 - dailychoices
@@ -8,7 +8,7 @@ aliases:
 
 # Daily Choices
 
-Some feats and class features have you make a choice during your daily preparations. Each has its own switch on the `prepare` command. You can pick in an encounter or out of one. Your pick takes effect right away and stays locked until the GM next rests you (see `help rest`).
+Some feats, heritages, and class features have you make a choice during your daily preparations. Each has its own switch on the `prepare` command. You can pick in an encounter or out of one. Your pick takes effect right away and stays locked until the GM next rests you (see `help rest`).
 
 ## Commands
 
@@ -26,6 +26,7 @@ Some feats and class features have you make a choice during your daily preparati
 `prepare/armament <weapon>: <rune>`: **Blessed Armament.** Picks the weapon and the property rune for the day. Use `unarmed` for your unarmed attacks if you carry handwraps of mighty blows.
 `prepare/scales <life or death>`: **Nudge the Scales.** Picks your side of the scales for the day.
 `prepare/vialmaterial <material>`: **Advanced Vials** (Bomber). Picks the material of the day's versatile vials.
+`prepare/feytouched <cantrip>`: **Fey-Touched** (gnome heritage). Changes your innate cantrip from your heritage to another primal cantrip. It stays in force until you pick another.
 `prepare/broom <item>`: **Witch's Broom.** Picks the broom, staff, or polearm you anoint for the day.
 `prepare/cauldron <oil or potion>`: **Cauldron.** Picks the oil or potion you brew each day, from the formulas you know. It stays in force until you pick another, and each rest brews a new batch. If you pick in an encounter, the batch is brewed there right away, and changing your pick replaces what's left of the old batch.
 `prepare/charge <who>[, <who>...]`: **Witch's Charge.** Picks your charge for the day. With Witch's Communion, you can specify as many charges as your Intelligence modifier. Each charge sees the effect in their own effect list.

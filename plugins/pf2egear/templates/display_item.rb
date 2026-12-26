@@ -20,7 +20,7 @@ module AresMUSH
       end
 
       def title
-        name = @item.nickname ? "#{@item.nickname} (#{@item.name})" : @item.name
+        name = Pf2egear.get_item_name(@item)
 
         t('pf2egear.item_view_title', :name => name)
       end

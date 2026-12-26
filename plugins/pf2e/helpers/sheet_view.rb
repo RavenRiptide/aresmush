@@ -26,6 +26,7 @@ module AresMUSH
           iwr: iwr(IWR.sheet_rows(Actors.of(char).sheet_iwr)),
           movement: movement(Movement.for(char)),
           senses: Array(char.pf2_special).sort,
+          heritage_reminders: HeritageReminder.of(char),
           proficiencies: proficiencies(char, faith),
           skills: skills(char),
           feats: feats(char),

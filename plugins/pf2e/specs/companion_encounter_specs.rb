@@ -1452,6 +1452,21 @@ module AresMUSH
           expect(view).to include("ridden by #{@druid.name}")
         end
 
+        it "should raise the mount's Speed for a rider with Blessed Swiftness, and tell the room" do
+          as_mount
+          own = companion.stat_block['speeds']['land']
+          rider = Character[@druid.id]
+          rider.update(:pf2_features => rider.pf2_features.merge('archetype_features' => [ 'Blessing of the Devoted (Blessed Swiftness)' ]))
+          expect(companion.stat_block['speeds']['land']).to eq own
+
+          mount!
+          expect(said).to include("Ash gains a +5-foot status bonus to its Speed while it carries #{@druid.name}")
+          expect(companion.stat_block['speeds']['land']).to eq own + 5
+
+          run(PF2EncounterActCmd, 'encounter/act mount', @druid)
+          expect(companion.stat_block['speeds']['land']).to eq own
+        end
+
         it "should dismount with Mount again" do
           as_mount
           mount!

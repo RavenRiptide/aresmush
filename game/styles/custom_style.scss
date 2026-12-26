@@ -2169,27 +2169,10 @@ button.pf2-step:focus-visible,
     color: #89d2e1;
 }
 
-.pf2-chargen-type {
-    color: #E1B07E;
-    background-color: #302727; /* Dark Pine */
-    border: 1px solid #4b2b31; /* Brown Coffee */
-}
-
-.pf2-chargen-type-no {
-    color: #CBC0AD; /* Dark Vanilla */
-    background-color: transparent;
-    border: 1px dashed #594f4f; /* Dark Liver */
-}
-
 /* A chip whose card is open, matching the current part's underline. Hover changes nothing and keyboard focus keeps
    the browser's own ring, as on every other button on the portal. */
 .pf2-chip-button[aria-expanded="true"] {
     border-color: #E1B07E; /* Tumbleweed */
-}
-
-.pf2-chargen-uncommon {
-    color: #CBC0AD; /* Dark Vanilla */
-    background-color: #884633;
 }
 
 .pf2-chargen-facts dt {

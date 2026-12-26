@@ -17,13 +17,14 @@ You cast spells in an encounter, using what your last rest there gave you: the d
 %t `encounter/cast glitterdust=#3,#4/rank 2`
 %t `encounter/cast lay on hands=Bram/focus`
 %t `encounter/cast daze=#2/innate`
+%t `encounter/cast vitality lash=#2/divine`
 
 **Key**:
 `<spell>`: The spell's name.
 `<target>`: The combatant you're casting the spell at, by ID or name. Separate several targets with commas.
 `rank <n>`: The rank to cast the spell at, if it can be heightened. Without a rank, the game casts the spell at its base rank.
 `class <class>`: Which of your casting classes casts the spell, if you have more than one.
-`<how>`: The kind of casting: `focus` for a focus spell, `focusc` for a focus cantrip, `signature` for a signature spell at a higher rank, or `innate` for an innate spell.
+`<how>`: The kind of casting: `focus` for a focus spell, `focusc` for a focus cantrip, `signature` for a signature spell at a higher rank, or `innate` for an innate spell. If your heritage is mountainkeeper egalrin, use `divine` or `primal` to choose the tradition of a spell from your heritage or an egalrin ancestry feat.
 
 ## Casting spells on items
 

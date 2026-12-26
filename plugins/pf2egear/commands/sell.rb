@@ -70,7 +70,11 @@ module AresMUSH
         made_only = info.is_a?(Hash) && info['made_only']
 
         return client.emit_failure(t('pf2egear.cannot_sell_made', :item => item_id.name)) if
-          Pf2e::BoundItems.bound?(item_id) || made_only
+          !Pf2e::BoundItems.sellable?(item_id) || made_only
+
+        # The weapon Titan Mauler gave them has no value until runes bought for it add some.
+        return client.emit_failure(t('pf2egear.larger_weapon_no_value', :item => Pf2egear::Oversized.label(item_id))) if
+          Pf2e::BoundItems.bound?(item_id) && !item_id.price.to_i.positive?
 
         # A magical assistive item came through an RPP spend, which the vendor can't buy back.
         return client.emit_failure(t('pf2egear.cannot_sell_assistive', :item => item_id.name)) if
@@ -80,7 +84,7 @@ module AresMUSH
         item_qty = item_id.quantity if Pf2egear::Inventory.stackable?(category)
 
 
-        itemname = item_id.name
+        itemname = Pf2egear::Oversized.label(item_id)
         price = (item_id.price) / 2
 
         # Unless it's gear or a consumable, you only have one of that item.
